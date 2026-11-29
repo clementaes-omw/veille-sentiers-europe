@@ -5,14 +5,14 @@ itin: GR®131 Tenerife (traversée de la Corona Forestal et du parc national du 
 sev: INFO (dégradée depuis MOYENNE le 20/11/2026 ; le 27/11/2026, levée de la fermeture générale du 12/11 retrouvée, seul le barranco de Masca reste concerné)
 validite: fermeture générale décidée par le Cabildo de Tenerife le 10/11/2026 à 20h, levée le jeudi 12/11/2026 à 8h avec la désactivation du plan insulaire d'urgence ; le barranco de Masca restait fermé le 12/11 jusqu'à vérification des conditions de sécurité, aucune réouverture publiée depuis ; pistes forestières des sommets fermées aux véhicules à moteur le 12/11
 detection: 2026-11-13
-verif: 2026-11-27
-statut: ACTIF — CHANGÉ (27/11/2026) : levée de la fermeture générale retrouvée, PEIN de Tenerife désactivé le 12/11 à 8h (rtvc.es 12/11 18h57 et diariodeavisos 12/11, « quedan sin efecto las restricciones generales establecidas el martes ») ; Masca « permanecerá cerrado hasta que se confirme » ; barranco del Infierno non cité. Aucune réouverture de Masca trouvée (une recherche le 27/11). tenerifeon.es toujours en 403. Clôture dès qu'une réouverture de Masca est lue, ou au prochain passage ES-CANARIAS si rien de neuf.
+verif: 2026-11-29
+statut: ACTIF. État au 29/11 : levée de la fermeture générale du 12/11 acquise (rtvc.es et diariodeavisos du 12/11) ; Masca « permanecerá cerrado hasta que se confirme », aucune réouverture trouvée (recherche du 29/11 sans résultat ; caminobarrancodemasca.com lu, aucun avis daté). tenerifeon.es en 403. Clôture dès qu'une réouverture de Masca est lue, ou au prochain passage ES-CANARIAS si rien de neuf.
 ordre: 270
 ---
 
 ## Portion concernée
 
-**Tenerife : le barranco de Masca reste fermé au public depuis le passage de la tempête Charles ; aucune réouverture n'est publiée au 27/11/2026.** Raison : le Cabildo de Tenerife l'a maintenu fermé le 12 novembre jusqu'à ce que les conditions de sécurité soient vérifiées. La fermeture générale du parc national du Teide, de la Corona Forestal et des espaces naturels protégés de l'île, décidée le 10 novembre à 20h, a pris fin le jeudi 12 novembre à 8h, avec la levée du plan insulaire d'urgence. Le même jour, les pistes forestières des sommets de Garachico, El Tanque, Santiago del Teide, Guía de Isora, Adeje, Vilaflor et Granadilla de Abona restaient fermées aux véhicules à moteur, avec une réouverture progressive annoncée. Aucune source ne mentionne le barranco del Infierno depuis le 10 novembre. Les sept sentiers du pic du Teide réservés aux montagnards équipés depuis le 1er novembre relèvent d'une restriction distincte.
+**Tenerife : le barranco de Masca reste fermé au public depuis le passage de la tempête Charles ; aucune réouverture n'est publiée au 29/11/2026.** Raison : le Cabildo de Tenerife l'a maintenu fermé le 12 novembre jusqu'à ce que les conditions de sécurité soient vérifiées. La fermeture générale du parc national du Teide, de la Corona Forestal et des espaces naturels protégés de l'île, décidée le 10 novembre à 20h, a pris fin le jeudi 12 novembre à 8h, avec la levée du plan insulaire d'urgence. Le même jour, les pistes forestières des sommets de Garachico, El Tanque, Santiago del Teide, Guía de Isora, Adeje, Vilaflor et Granadilla de Abona restaient fermées aux véhicules à moteur, avec une réouverture progressive annoncée. Aucune source ne mentionne le barranco del Infierno depuis le 10 novembre. Les sept sentiers du pic du Teide réservés aux montagnards équipés depuis le 1er novembre relèvent d'une restriction distincte.
 
 ## Alternative
 

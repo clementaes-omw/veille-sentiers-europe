@@ -4,10 +4,10 @@ type: incendie / accès refuges
 itin: GR®55 (Traversée de la Vanoise, via Pralognan/Col de la Vanoise) ; TGV (Tour des Glaciers de la Vanoise) — [HYPOTHÈSE] accès aux refuges impacté, fermeture du tracé GR® lui-même non confirmée
 sev: INFO (motif requalifié 01/09 : chantier routier programmé et borné, plus une
   conséquence de l'incendie)
-validite: chantier de protection contre les chutes de blocs sur la RD915 annoncé du 17/08 à fin novembre 2026 (page pralognan.com relue le 24/11/2026) ; depuis le 28/09, du lundi au vendredi, route ouverte en alternat seulement de 8h30 à 10h, de 10h30 à 12h, de 13h15 à 14h45 et de 15h15 à 16h45, fermée le reste du temps, le vendredi à partir de 12h et tous les week-ends ; calendrier susceptible d'être décalé d'une semaine selon la météo ou les aléas de chantier ; aucune déviation pendant les fermetures
+validite: chantier de protection contre les chutes de blocs sur la RD915 annoncé du 17/08 à fin novembre 2026 (page pralognan.com relue le 29/11/2026) ; depuis le 28/09, du lundi au vendredi, route ouverte en alternat seulement de 8h30 à 10h, de 10h30 à 12h, de 13h15 à 14h45 et de 15h15 à 16h45, fermée le reste du temps, le vendredi à partir de 12h et tous les week-ends ; calendrier susceptible d'être décalé d'une semaine selon la météo ou les aléas de chantier ; aucune déviation pendant les fermetures
 detection: 2026-07-21
-verif: 2026-11-24
-statut: ACTIF — CHANGÉ (24/11) : pralognan.com/incendie-le-planay/ relue en texte brut : le tableau « Route ouverte (en alternat) / Route fermée » se lit en deux colonnes ; la route n'est ouverte que sur quatre créneaux en semaine, fermée avant 8h30, après 16h45, le vendredi dès 12h et tous les week-ends. La fiche décrivait l'inverse (route ouverte, fermée par créneaux) : portion et alternative corrigées. INFO maintenue (hors saison, refuges fermés). Fin annoncée « fin novembre » : relire début décembre et clôturer si la double voie est rétablie.
+verif: 2026-11-29
+statut: ACTIF. pralognan.com/incendie-le-planay/ relue le 29/11 : calendrier inchangé (« Travaux du 17 août à fin novembre 2026 », créneaux d'alternat identiques, « Le calendrier pourra être décalé d'une semaine »), aucune annonce de fin de chantier. INFO maintenue (hors saison, refuges fermés). Relire début décembre et clôturer si la double voie est rétablie.
 ordre: 40
 ---
 
