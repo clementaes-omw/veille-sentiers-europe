@@ -5,8 +5,8 @@ itin: GRP Tour de Brière (Loire-Atlantique, Parc naturel régional de Brière)
 sev: MOYENNE
 validite: fermeture temporaire annoncée pour 2026, sans date de réouverture publiée ; travaux prévus sur trois ans, de préférence de juillet à novembre
 detection: 2026-11-25
-verif: 2026-11-25
-statut: ACTIF — NOUVEAU (25/11) : avis FFRandonnée national du 24/06/2026 lu ; détail des tronçons fermés et « nouveau tracé » renvoyés vers le site du comité 44, non lu. Fermetures de section listées par Saint-Nazaire Tourisme (chemin de la Grole, Fossés Blancs ↔ îles de Camer) échues au printemps/juin 2026, état actuel non confirmé. Vérificateur 25/11 : avis national relu (en ligne, « en partie fermé », renvoie à loire-atlantique.ffrandonnee.fr/article/45704/ pour le nouveau tracé) ; cette page du comité répond 403. À lire : article 45704 du comité 44, avis 2027 du comité (fermeture annoncée « pour 2026 »).
+verif: 2026-12-02
+statut: ACTIF (créée le 25/11, relue le 02/12 : avis national inchangé) : avis FFRandonnée national du 24/06/2026 lu ; détail des tronçons fermés et « nouveau tracé » renvoyés vers le site du comité 44, non lu. Fermetures de section listées par Saint-Nazaire Tourisme (chemin de la Grole, Fossés Blancs ↔ îles de Camer) échues au printemps/juin 2026, état actuel non confirmé. Vérificateur 25/11 : avis national relu (en ligne, « en partie fermé », renvoie à loire-atlantique.ffrandonnee.fr/article/45704/ pour le nouveau tracé) ; cette page du comité répond 403. À lire : article 45704 du comité 44, avis 2027 du comité (fermeture annoncée « pour 2026 »).
 ordre: 284
 ---
 

@@ -5,7 +5,7 @@ itin: Aucun P1 identifié — secteur de randonnée majeur des Cairngorms (Glenm
 sev: INFO (dégradée MOYENNE→INFO le 11/11/2026 : le Ryvoan Trail et le sentier d'An Lochan Uaine ont rouvert, seules restent fermées des portions courtes autour d'Allt Mor)
 validite: fermetures résiduelles sans date de fin annoncée (parking et chemin d'Allt Mor, Lodge Trail) ; le Ryvoan Trail et l'accès à An Lochan Uaine ont rouvert début octobre
 detection: 2026-07-22
-verif: 2026-11-18
+verif: 2026-12-02
 statut: ACTIF. État au 18/11 : cairngorms.co.uk/alerts relue, mêmes deux fermetures qu'au 11/11 (parking et chemin d'Allt Mor, Lodge Trail), sans date de fin ; Ryvoan et Strath Nethy absents de la page. INFO depuis le 11/11. La même page liste des fermetures sans lien avec l'incendie (Glen Doll, Seven Bridges Walk à Ballater), non datées, notées en mémoire interne.
 ordre: 43
 ---

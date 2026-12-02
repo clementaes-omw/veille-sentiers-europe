@@ -6,7 +6,7 @@ itin: Aucun P1 confirmé ; [HYPOTHÈSE] la GTA (Grande Traversata delle Alpi) tr
   direct par le sommet du Monte Barone ou les sentiers G8/G1 soit confirmé à ce jour ; réseau
   local CAI Valsessera (sentiers G1, G1A, G10A, G8, G7, G4, G5, H31)
 sev: MOYENNE
-validite: ordonnances communales sans acte de levée publié au 28/11/2026 ; Rifugio Monte Barone rouvert le 17/10/2026 ; incendie éteint depuis le 21/08/2026
+validite: ordonnances communales sans échéance, valables jusqu'à levée (Coggiola : jusqu'au rétablissement complet des conditions de sécurité), sans acte de levée publié au 28/11/2026 ; Rifugio Monte Barone rouvert le 17/10/2026 ; incendie éteint depuis le 21/08/2026
 detection: 2026-08-29
 verif: 2026-11-28
 statut: ACTIF. État au 28/11 : validité remise à la date du jour (l'audit lisait le 23/11 comme une échéance). Recherches ciblées (sentieri riaperti, article newsbiella du 18/10 sur la réouverture du refuge) : l'article newsbiella ne remonte pas ; seule source nouvelle, une détermination de la Regione Piemonte du 06/10/2026 sur la concession du refuge au CAI Valsessera (19 ans), sans lien avec les sentiers. Aucun acte de levée des ordonnances de Coggiola, Postua, Curino. À lire : albo pretorio de Coggiola.
@@ -36,6 +36,8 @@ Aucune alternative connue à ce jour. Le comune di Coggiola a fermé la voie d'a
 17/10 : le Rifugio Monte Barone rouvre au public le samedi 17 octobre, plus de deux mois après l'incendie (La Provincia di Biella, 18/10/2026 : « La struttura e' tornata accessibile da ieri, sabato 17 ottobre »). L'article ne cite ni les sentiers d'accès ni les ordonnances communales.
 
 23/11 : aucun acte de levée ou de modification des ordonnances de Coggiola, Postua et Curino n'est publié à ce jour. La presse lue annonce la réouverture du refuge sans dire par quels sentiers on y monte ni lesquels restent interdits.
+
+28/11 : toujours aucun acte de levée des ordonnances de Coggiola, Postua et Curino n'est publié. La seule publication nouvelle trouvée, une décision de la Regione Piemonte du 06/10/2026, concerne la concession du refuge au CAI Valsessera et ne dit rien des sentiers.
 
 ## Source
 

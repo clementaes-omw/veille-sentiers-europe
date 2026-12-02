@@ -3,7 +3,7 @@ cle: fermeture|ES-CANARIAS-Tenerife|teide-corona-forestal-borrasca-charles|2026-
 type: fermeture / tempête
 itin: GR®131 Tenerife (traversée de la Corona Forestal et du parc national du Teide) [HYPOTHÈSE : la source ne nomme aucun sentier], sentiers du parc national du Teide, barranco de Masca, barranco del Infierno
 sev: INFO (dégradée depuis MOYENNE le 20/11/2026 ; le 27/11/2026, levée de la fermeture générale du 12/11 retrouvée, seul le barranco de Masca reste concerné)
-validite: fermeture générale décidée par le Cabildo de Tenerife le 10/11/2026 à 20h, levée le jeudi 12/11/2026 à 8h avec la désactivation du plan insulaire d'urgence ; le barranco de Masca restait fermé le 12/11 jusqu'à vérification des conditions de sécurité, aucune réouverture publiée depuis ; pistes forestières des sommets fermées aux véhicules à moteur le 12/11
+validite: fermeture générale décidée par le Cabildo de Tenerife le 10/11/2026 à 20h, levée le jeudi 12/11/2026 à 8h avec la désactivation du plan insulaire d'urgence ; le barranco de Masca reste fermé jusqu'à nouvel ordre depuis le 12/11 (réouverture subordonnée à la vérification des conditions de sécurité), aucune réouverture publiée au 29/11/2026 ; pistes forestières des sommets fermées aux véhicules à moteur le 12/11
 detection: 2026-11-13
 verif: 2026-11-29
 statut: ACTIF. État au 29/11 : levée de la fermeture générale du 12/11 acquise (rtvc.es et diariodeavisos du 12/11) ; Masca « permanecerá cerrado hasta que se confirme », aucune réouverture trouvée (recherche du 29/11 sans résultat ; caminobarrancodemasca.com lu, aucun avis daté). tenerifeon.es en 403. Clôture dès qu'une réouverture de Masca est lue, ou au prochain passage ES-CANARIAS si rien de neuf.

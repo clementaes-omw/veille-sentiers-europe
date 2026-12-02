@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: durable ou saisonnier selon les tronçons : fermetures hivernales du vallon de Vens (01/11 → 01/05) et du GR®5 au vallon de Sallevieille (31/10 → 30/04) en cours ; sept secteurs fermés sans échéance annoncée ; vallon de Mollières rouvert en octobre 2026 ; page du parc mise à jour le 06/11/2026
 detection: 2026-07-02
 verif: 2026-11-17
-statut: ACTIF — CHANGÉ (17/11) : page Info sentiers relue, mise à jour du 06/11/2026 (précédente lue : 22/08). Nouveautés : vallon de Mollières rouvert en octobre après travaux ; fermetures hivernales en cours (Vens balises 21 à 23, Sallevieille balises 143 à 110, passerelles démontées) ; Barels désormais décrit comme nouveau tracé à un gué (balises 153-154) et non plus interdit ; passage Petite Cayolle ↔ pas du Lausson non retrouvé dans la lecture du jour, à recouper. Reste MOYENNE.
+statut: ACTIF (17/11) : page Info sentiers relue, mise à jour du 06/11/2026 (précédente lue : 22/08). Nouveautés : vallon de Mollières rouvert en octobre après travaux ; fermetures hivernales en cours (Vens balises 21 à 23, Sallevieille balises 143 à 110, passerelles démontées) ; Barels désormais décrit comme nouveau tracé à un gué (balises 153-154) et non plus interdit ; passage Petite Cayolle ↔ pas du Lausson non retrouvé dans la lecture du jour, à recouper. Reste MOYENNE.
 ordre: 13
 ---
 

@@ -5,7 +5,7 @@ itin: South West Coast Path (Devon, secteur Branscombe ↔ Beer)
 sev: MOYENNE
 validite: fermé depuis mars 2026, aucune date de réouverture annoncée
 detection: 2026-09-16
-verif: 2026-11-25
+verif: 2026-12-02
 statut: ACTIF — INCHANGÉ 25/11 : page officielle « Route changes » de southwestcoastpath.org.uk relue le 25/11, l'avis figure toujours dans la liste (la page précise que tout changement non listé est rouvert).
 ordre: 232
 ---
