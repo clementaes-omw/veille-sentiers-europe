@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: du 01/12/2026 au 15/05/2027 (fermeture annuelle, chaque année du 1er décembre au 15 mai)
 detection: 2026-11-26
 verif: 2026-11-26
-statut: ACTIF — NOUVEAU 26/11 : annonce du TPN du 23/11/2026 lue (tpn.gov.pl/aktualnosci). Aucun texte juridique cité par la page, couleurs de balisage non données : non reprises. Effet au 01/12 : à reconfirmer dans le komunikat turystyczny (section « Zamknięte szlaki ») après cette date.
+statut: ACTIF 26/11 : annonce du TPN du 23/11/2026 lue (tpn.gov.pl/aktualnosci). Aucun texte juridique cité par la page, couleurs de balisage non données : non reprises. Effet au 01/12 : à reconfirmer dans le komunikat turystyczny (section « Zamknięte szlaki ») après cette date.
 ordre: 285
 ---
 

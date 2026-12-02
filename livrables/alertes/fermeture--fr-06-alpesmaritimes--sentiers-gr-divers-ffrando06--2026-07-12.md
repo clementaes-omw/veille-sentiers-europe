@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: fermetures maintenues jusqu'à nouvel ordre pour la plupart des sections (arrêtés de 2019 à 2025) ; GR®653A à Roquefort-les-Pins : fermeture du 26/10 au 27/11/2026 arrivée à échéance, sans prolongation trouvée au 29/11/2026 ; GR®5 à Beuil en fermeture annuelle du 31/10 au 30/04 ; échéances passées pour le GR®52A à Beuil (02/10/2026) et la Piste des Merveilles à Tende (30/10/2026) ; page FFRando 06 mise à jour au 27/10/2026
 detection: 2026-08-01
 verif: 2026-11-29
-statut: ACTIF — CHANGÉ (29/11/2026) : échéance du 27/11 atteinte pour le GR®653A à Roquefort-les-Pins (b.264-267), retirée du présent. Page FFRando 06 en 403 le 29/11 (WebFetch et curl), prolongation ni confirmée ni exclue ; une recherche ciblée sans résultat. À relire au prochain passage FR-06 : si la page liste une prolongation, rétablir la fermeture.
+statut: ACTIF (29/11/2026) : échéance du 27/11 atteinte pour le GR®653A à Roquefort-les-Pins (b.264-267), retirée du présent. Page FFRando 06 en 403 le 29/11 (WebFetch et curl), prolongation ni confirmée ni exclue ; une recherche ciblée sans résultat. À relire au prochain passage FR-06 : si la page liste une prolongation, rétablir la fermeture.
 ordre: 64
 ---
 

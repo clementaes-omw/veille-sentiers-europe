@@ -6,7 +6,7 @@ sev: MOYENNE (dégradée HAUTE→MOYENNE le 05/09 : l'interdiction totale d'Arge
 validite: Villelongue-dels-Monts : arrêté municipal n°18-2026 du 15/07/2026, jusqu'à nouvel ordre, aucune levée publiée au 13/11/2026 ; Cerbère : arrêté municipal en vigueur depuis le 17/07/2026, numéro non isolé, aucune levée trouvée ; Argelès-sur-Mer : accès à pied rétabli depuis le 03/09/2026, interdiction des véhicules au hameau de Lavall échue le 30/09/2026 ; Sorède : arrêté n°26.216 échu le 13/09/2026
 detection: 2026-07-20
 verif: 2026-11-13
-statut: ACTIF — CHANGÉ 13/11 : échéances de Sorède (13/09) et de Lavall (30/09) passées, retirées du présent. villelongue-dels-monts.com relu le 13/11 : le n°18-2026 reste le seul arrêté 2026 affiché, aucun acte de levée. Recherche web : aucune levée trouvée pour Villelongue ni pour Cerbère (numéro de l'arrêté de Cerbère toujours non isolé). sorede.fr et le site de Cerbère non relus ce jour. Si rien de neuf au prochain contrôle, envisager la clôture comme fiche saisonnière échue.
+statut: ACTIF 13/11 : échéances de Sorède (13/09) et de Lavall (30/09) passées, retirées du présent. villelongue-dels-monts.com relu le 13/11 : le n°18-2026 reste le seul arrêté 2026 affiché, aucun acte de levée. Recherche web : aucune levée trouvée pour Villelongue ni pour Cerbère (numéro de l'arrêté de Cerbère toujours non isolé). sorede.fr et le site de Cerbère non relus ce jour. Si rien de neuf au prochain contrôle, envisager la clôture comme fiche saisonnière échue.
 ordre: 35
 ---
 

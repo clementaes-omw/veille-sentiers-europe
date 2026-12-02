@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: fermetures saisonnières (Fontfroide, Pinèdes de Crémade, la Clape, Pinède Lézignanaise, île Sainte-Lucie, lac de la Cavayère) échues le 30/09/2026, aucune prolongation publiée ; zone incendiée de Ribaute interdite jusqu'à levée de l'arrêté préfectoral AP-2026-024, levée non publiée au 13/11/2026
 detection: 2026-07-06
 verif: 2026-11-13
-statut: ACTIF — CHANGÉ 13/11 : aude.gouv.fr relu en direct (page toujours datée du 11/09/2026) : aucune prolongation au-delà du 30/09 pour les six sites, régime saisonnier traité comme échu (la page n'annonce pas la réouverture en propres termes). Reste la zone brûlée de Ribaute (AP-2026-024, document daté du 02/07/2026), toujours affichée « jusqu'à la levée de l'arrêté », sans date de levée. À clôturer quand la levée de Ribaute sera publiée ; recoupement Ribaute/GR®36 toujours à faire.
+statut: ACTIF 13/11 : aude.gouv.fr relu en direct (page toujours datée du 11/09/2026) : aucune prolongation au-delà du 30/09 pour les six sites, régime saisonnier traité comme échu (la page n'annonce pas la réouverture en propres termes). Reste la zone brûlée de Ribaute (AP-2026-024, document daté du 02/07/2026), toujours affichée « jusqu'à la levée de l'arrêté », sans date de levée. À clôturer quand la levée de Ribaute sera publiée ; recoupement Ribaute/GR®36 toujours à faire.
 ordre: 17
 ---
 
