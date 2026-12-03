@@ -5,8 +5,8 @@ itin: GR®10 (Couserans, Ariège, tronçon Cap des Lauzes↔Étang d'Ayes, commu
 sev: HAUTE (fermeture confirmée par arrêté préfectoral du 31/08/2026, sans échéance)
 validite: fermé par arrêté préfectoral depuis le 07/08/2026 et jusqu'à nouvel ordre (Cap des Lauzes↔Étang d'Ayes) ; les tronçons de Seix (Faup↔Col de Pause) et d'Auzat (Marc↔étang d'Escalès), fermés par le même dispositif au plus fort de l'été, ont été rouverts par les arrêtés du 14/08 et du 31/08/2026
 detection: 2026-07-20
-verif: 2026-12-02
-statut: ACTIF. État au 02/12 : dernier acte connu = AP du 31/08/2026 (RAA n°09-2026-134, acte n°09-2026-08-31-00001 : Cap des Lauzes ↔ étang d'Ayes, depuis le 07/08 et jusqu'à nouvel ordre), d'où HAUTE. Piste tentée le 02/12 : liste RAA de novembre relue (2 nouveaux, n°185 et 186 du 30/11, lus via WebFetch + pdftotext : arrêté sanglier, composition CDAPH, AP pyrotechnie/carburants ; rien sur le GR®10) ; aucune page de décembre encore en ligne ; bordesuchentein.fr/gr10-ferme/ sert toujours l'avis ONF « GR10 désormais fermé » (PDF image non daté). RAA 174 à 186 tous lus. Restent : RAA septembre/octobre, mairies de Bethmale et d'Arrien-en-Bethmale, liste de décembre.
+verif: 2026-12-03
+statut: ACTIF. État au 03/12 : dernier acte connu = AP du 31/08/2026 (RAA n°09-2026-134, acte n°09-2026-08-31-00001 : Cap des Lauzes ↔ étang d'Ayes, depuis le 07/08 et jusqu'à nouvel ordre), d'où HAUTE. Piste tentée le 03/12 : page RAA de décembre toujours en 404 ; liste de novembre (MAJ 30/11) inchangée, n°174 à 186 tous lus ; recherche « GR10 Cap des Lauzes étang d'Ayes réouverture arrêté Bethmale décembre 2026 » sans résultat daté. Restent : RAA septembre/octobre, mairies de Bethmale et d'Arrien-en-Bethmale, liste de décembre dès sa mise en ligne.
 ordre: 34
 ---
 

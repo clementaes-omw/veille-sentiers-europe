@@ -5,8 +5,8 @@ itin: Tatranská magistrála (Sliezsky dom ↔ Batizovské pleso ↔ sedlo pod O
 sev: MOYENNE
 validite: du 01/11/2026 au 31/05 (2027, régime annuel du règlement de visite) ; Juráňova dolina du 01/11 au 30/04 ; sentier du Symbolický cintorín ouvert jusqu'au 14/12/2026, puis fermé du 15/12 au 30/04
 detection: 2026-11-12
-verif: 2026-11-26
-statut: ACTIF. État au 26/11 : tanap.sk relu, aucune modification de la liste des fermetures (actualités de novembre : 25/11 fermeture temporaire du musée TANAP, 17/11 comptage des chamois). Base : annexe 3 du règlement de visite n° 26/2023. Contradiction Predné Solisko / Baranec entre l'annonce du 30/10 et l'annexe toujours non tranchée.
+verif: 2026-12-03
+statut: ACTIF. État au 03/12 : tanap.sk relu, dernières actualités du 20/11, aucune modification de la liste des fermetures ; l'annonce du 30/10 reste la référence (restrictions jusqu'au 31/05). Le komunikat TPN du 03/12 rappelle aussi la fermeture des sentiers slovaques au-dessus des refuges du 01/11 au 31/05. Contradiction Predné Solisko / Baranec toujours non tranchée. Presse slovaque : article non daté donnant le 30/04, ancien régime écarté.
 ordre: 265
 ---
 
