@@ -5,8 +5,8 @@ itin: Sentiers du parc national des Tatras, versant polonais (TPN) : Przełęcz 
 sev: MOYENNE
 validite: du 01/12/2026 au 15/05/2027 (fermeture annuelle, chaque année du 1er décembre au 15 mai)
 detection: 2026-11-26
-verif: 2026-11-26
-statut: ACTIF 26/11 : annonce du TPN du 23/11/2026 lue (tpn.gov.pl/aktualnosci). Aucun texte juridique cité par la page, couleurs de balisage non données : non reprises. Effet au 01/12 : à reconfirmer dans le komunikat turystyczny (section « Zamknięte szlaki ») après cette date.
+verif: 2026-12-03
+statut: ACTIF. État au 03/12 : entrée en vigueur au 01/12 confirmée par le komunikat turystyczny du 03/12/2026 (« Od 1 grudnia do 15 maja zamknięte są trzy odcinki szlaków turystycznych (w obie strony) », mêmes trois tronçons). Aucun texte juridique cité. Hors fiche : interdiction de circuler la nuit (22h-5h) sur tous les sentiers du 01/12 à fin février (aktualności du 30/11), régime saisonnier.
 ordre: 285
 ---
 

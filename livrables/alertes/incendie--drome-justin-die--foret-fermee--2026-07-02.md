@@ -6,8 +6,8 @@ sev: HAUTE (remontée 25/08 — un nouvel arrêté préfectoral daté du 21/08/2
   confirmant la fermeture pour un motif désormais distinct de l'incendie lui-même)
 validite: le massif reste fermé de fait et de droit jusqu'à nouvel ordre ; l'arrêté préfectoral le plus récent (du 21/08/2026, présenté par la page de la mairie de Die) interdit l'accès aux forêts domaniales de Justin, Laup et Solaure-en-Diois pour risque de chutes de pierres, d'arbres et de branches fragilisés par l'incendie, dans l'attente d'une étude de risque en cours ; les deux arrêtés antérieurs restent par ailleurs non levés
 detection: 2026-07-18
-verif: 2026-12-02
-statut: ACTIF. État au 02/12 : HAUTE maintenue sur l'AP du 21/08/2026 présenté par mairie-die.fr (relue le 02/12, page inchangée depuis le 27/08, ni levée ni date, étude de risque « en cours »). Piste tentée le 02/12 : page RAA novembre relue, nouveaux recueils n°393 (30/11, ordinaire), 392 (27/11, spécial) et 396 (30/11, spécial) téléchargés et lus en texte intégral (pdftotext) : aucun acte sur Justin, Laup, Solaure-en-Diois ni forêts domaniales. Non lus : 394/395 (nominatifs), page de décembre pas encore ouverte. Rattachement GR®9/GR®93 toujours [HYPOTHÈSE] affaiblie.
+verif: 2026-12-03
+statut: ACTIF. État au 03/12 : HAUTE maintenue sur l'AP du 21/08/2026 présenté par mairie-die.fr. Piste tentée le 03/12 : page RAA de décembre (MAJ 02/12) ouverte, recueils spéciaux n°26-2026-397 du 01/12 (PDF image, lu sur les pages : délégation DDFiP, sécheresse Bièvre-Liers-Valloire) et n°26-2026-398 du 02/12 (logement, navigation sur le Rhône) lus en entier : aucun acte sur Justin, Laup, Solaure-en-Diois ni forêts domaniales. Rattachement GR®9/GR®93 toujours [HYPOTHÈSE] affaiblie.
 ordre: 31
 ---
 
