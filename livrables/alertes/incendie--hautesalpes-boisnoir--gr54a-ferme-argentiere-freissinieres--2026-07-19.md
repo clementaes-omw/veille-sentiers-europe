@@ -5,8 +5,8 @@ itin: GR®54A (fermeture attestée par le seul avis du parc national des Écrins
 sev: HAUTE (maintenue le 12/11/2026 : arrêté municipal n° A2026_08_12 du 15/08/2026 retrouvé en PDF et lu, sans échéance)
 validite: zone parcourue par l'incendie interdite d'accès par arrêté municipal n° A2026_08_12 du 15/08/2026, jusqu'à levée expresse par un nouvel arrêté ; aucune levée trouvée au 03/12/2026 ; incendie éteint ; RD38 rouverte depuis le 17/08/2026, RD138A et RD38B depuis le 06/08 ; parcours 22 et 23 et côte de Pallon rouverts depuis le 20/08/2026
 detection: 2026-07-22
-verif: 2026-12-03
-statut: ACTIF. État au 03/12 : HAUTE maintenue sur l'arrêté A2026_08_12 du 15/08/2026 (art. 4 « jusqu'à la levée expresse de la mesure par arrêté municipal », aucun sentier nommé ; PDF toujours en ligne, vérifié le 03/12). Piste tentée le 03/12 : liste « Arrêtés réglementaires » relue, dernier arrêté toujours daté du 21/09/2026, aucune levée ; page « Infos Feu du Bois noir » en 404 (02 et 03/12) et retirée du menu « Ma commune face aux risques » (qui ne propose plus que DICRIM, PCS, PPR, OLD) : page retirée, ce qui ne vaut pas levée ; recherche ciblée levée décembre 2026 sans résultat ; PDF Illiwap remonté par la recherche en 404.
+verif: 2026-12-04
+statut: ACTIF. État au 04/12 : HAUTE maintenue sur l'arrêté A2026_08_12 du 15/08/2026, PDF relu (art. 4 : applicable jusqu'à levée expresse par arrêté municipal). Liste des arrêtés de ville-argentiere.fr : plus récents du 21/09/2026, aucune levée ; la lecture automatique ne montre pas A2026_08_12 dans la liste (onglets non lus), à vérifier à la main.
 ordre: 41
 ---
 

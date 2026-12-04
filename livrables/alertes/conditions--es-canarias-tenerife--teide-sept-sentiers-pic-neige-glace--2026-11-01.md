@@ -5,7 +5,7 @@ itin: Sentiers du pic du Teide au-dessus de 2 700 m (PNT 07 Montaña Blanca ↔ 
 sev: MOYENNE
 validite: depuis le dimanche 01/11/2026, jusqu'à nouvelle résolution du Cabildo de Tenerife (jusqu'à nouvel ordre, aucune date de fin annoncée) ; dernière information datée du 05/11/2026 ; état actuel non confirmé
 detection: 2026-11-17
-verif: 2026-11-27
+verif: 2026-12-04
 statut: ACTIF. Revue du 27/11/2026 : article diariodeavisos du 01/11 relu (sept sentiers, aucune date de fin) et article canariasenred du 04/11 lu (« no ha establecido fecha de finalización ») ; une recherche, aucune résolution de levée ni article postérieur. La fermeture générale Charles a pris fin le 12/11 (fiche distincte). MOYENNE : presse concordante, pas d'acte officiel lu (tenerifeon.es en 403 le 27/11).
 ordre: 271
 ---

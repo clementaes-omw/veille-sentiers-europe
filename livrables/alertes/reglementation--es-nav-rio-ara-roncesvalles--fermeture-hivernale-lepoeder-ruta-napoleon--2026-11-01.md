@@ -5,14 +5,14 @@ itin: Camino Francés, variante Route Napoléon (Saint-Jean-Pied-de-Port ↔ Ron
 sev: MOYENNE
 validite: fermeture hivernale en cours, jusqu'au 31/03/2027 selon le régime annuel (du 1er novembre au 31 mars chaque hiver depuis 2015-2016) ; note officielle du Gobierno de Navarra pour la saison 2026-2027 non retrouvée
 detection: 2026-11-02
-verif: 2026-11-09
-statut: ACTIF. Régime annuel connu par la presse (Noticias de Navarra 07/11/2025) et un guide (viajecaminodesantiago.com, 08/10/2026) ; aucun texte officiel lu, ni pour 2026-2027 ni pour une année antérieure (ordre foral, nota de prensa) : le caractère annuel ne repose que sur la presse. verif laissé au 09/11. Tentés sans résultat les 23 et 25/11 : moteur interne de navarra.es (buscador?q=Lepoeder, pages institutionnelles seulement), recherches web « navarra.es nota de prensa » (pages 2021, 2024, que.es non daté), fil gronze « cierre camino por lepoeder » (unique message du 28/10/2024, piste épuisée). MOYENNE maintenue ; à passer HAUTE si le communiqué ou un panneau officiel est retrouvé. Pistes restantes : notas de prensa de navarra.es filtrées début novembre, site de la Colegiata de Roncesvalles, office de tourisme de Saint-Jean-Pied-de-Port.
+verif: 2026-12-04
+statut: ACTIF. État au 04/12 : saison 2026-2027 confirmée par Noticias de Navarra du 23/10/2026 relayant le Gobierno foral (fermeture du 01/11 au 31/03/2027, passage par Luzaide/Valcarlos et Ibañeta), connu par l'extrait de recherche, article non ouvert. Note officielle 2026 toujours non lue ; piste : turismoprofesional.navarra.es « aviso importante cierre invernal de Lepoeder » (non daté). Point de fermeture exact (43°3'2,02"N 1°16'6,04"W, près du col de Bentartea) tiré de la note navarra.es du 28/10/2024.
 ordre: 263
 ---
 
 ## Portion concernée
 
-**Variante Route Napoléon du Camino Francés, entre la frontière près du col de Bentartea (1 288 m) et le col de Lepoeder (1 432 m), puis la descente vers Roncesvalles : passage interdit du 1er novembre au 31 mars.** Raison : le Gobierno de Navarra ferme ce tronçon d'altitude chaque hiver pour limiter les secours en cas de brouillard ou de neige, sans village où descendre sur les 5 km au-dessus de la frontière. La note officielle du Gobierno de Navarra pour l'hiver 2026-2027 n'a pas été retrouvée au 23/11/2026 : la fermeture est connue par la presse (07/11/2025) et par un guide du 08/10/2026, qui décrivent un régime reconduit chaque hiver.
+**Variante Route Napoléon du Camino Francés, entre la frontière près du col de Bentartea (1 288 m) et le col de Lepoeder (1 432 m), puis la descente vers Roncesvalles : passage interdit du 1er novembre au 31 mars.** Raison : le Gobierno de Navarra ferme ce tronçon d'altitude chaque hiver pour limiter les secours en cas de brouillard ou de neige, sans village où descendre sur les 5 km au-dessus de la frontière. Pour l'hiver 2026-2027, la presse navarraise annonce le 23/10/2026, d'après le Gobierno de Navarra, une fermeture jusqu'au 31/03/2027 ; le texte officiel lui-même n'est pas en ligne à notre connaissance au 04/12/2026.
 
 ## Alternative
 
@@ -25,6 +25,8 @@ Variante de Valcarlos (Luzaide), ouverte toute l'année : Saint-Jean-Pied-de-Por
 08/10/2026 : un guide pour pèlerins rappelle les mêmes dates pour l'hiver 2026-2027 : fermeture du 1er novembre au 31 mars, passage obligatoire par Valcarlos. Des panneaux signalent la fermeture à la sortie de Saint-Jean-Pied-de-Port. La Navarre peut réclamer le coût du sauvetage à qui franchit le tronçon fermé, sans montant publié.
 02/11/2026 : aucun communiqué officiel de la saison 2026-2027 n'est retrouvé ; les dates reposent sur le régime annuel constant depuis 2015.
 
+23/10/2026 : la presse navarraise annonce, d'après le Gobierno de Navarra, la fermeture hivernale du passage de Lepoeder du 1er novembre 2026 au 31 mars 2027, avec passage obligatoire par Luzaide/Valcarlos et le col d'Ibañeta.
+
 ## Source
 
-[viajecaminodesantiago.com, Cierre invernal de la Ruta de Napoleón (08/10/2026)](https://viajecaminodesantiago.com/consejos-peregrinos/cierre-invernal-ruta-napoleon-valcarlos/) ; [Noticias de Navarra, Gobierno de Navarra activa el cierre invernal (07/11/2025)](https://www.noticiasdenavarra.com/navarra/2025/11/07/gobierno-navarra-activa-cierre-invernal-10316357.html) ; [alberguescaminosantiago.com, cierre invernal Lepoeder (2024)](https://www.alberguescaminosantiago.com/2024/10/navarra-activa-el-cierre-invernal-del-camino-de-santiago-frances-por-lepoeder/)
+[viajecaminodesantiago.com, Cierre invernal de la Ruta de Napoleón (08/10/2026)](https://viajecaminodesantiago.com/consejos-peregrinos/cierre-invernal-ruta-napoleon-valcarlos/) ; [Noticias de Navarra, Gobierno de Navarra activa el cierre invernal (07/11/2025)](https://www.noticiasdenavarra.com/navarra/2025/11/07/gobierno-navarra-activa-cierre-invernal-10316357.html) ; [alberguescaminosantiago.com, cierre invernal Lepoeder (2024)](https://www.alberguescaminosantiago.com/2024/10/navarra-activa-el-cierre-invernal-del-camino-de-santiago-frances-por-lepoeder/) ; [noticiasdenavarra.com, cierre invernal Camino de Santiago Lepoeder, 23/10/2026](https://www.noticiasdenavarra.com/navarra/2026/10/23/cierre-invernal-camino-santiago-lepoeder-11680085.html)
