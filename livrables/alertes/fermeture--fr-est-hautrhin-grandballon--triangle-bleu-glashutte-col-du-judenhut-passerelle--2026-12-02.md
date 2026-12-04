@@ -5,8 +5,8 @@ itin: Sentier balisé triangle bleu du Club Vosgien (Glashütte ↔ col du Juden
 sev: MOYENNE
 validite: fermeture provisoire depuis le 02/12/2026, sans date de fin publiée ; déviation balisée en place
 detection: 2026-12-03
-verif: 2026-12-03
-statut: ACTIF — NOUVEAU. Avis du Club Vosgien « Fermeture provisoire d'un sentier », publié le 02/12/2026 08:49, modifié 09:41 (métadonnées de la page), lu le 03/12. L'avis ne nomme ni commune ni massif : localisation (ferme-auberge de la Glashütte au-dessus de Rimbach-près-Guebwiller, col du Judenhut) tirée de fiches de randonnée Visorando et RandoGPS. Recoupement avec un GR® non vérifié. Source unique.
+verif: 2026-12-04
+statut: ACTIF. Avis du Club Vosgien du 02/12/2026 relu le 04/12 : texte inchangé, sans date de réouverture. Commune non nommée dans l'avis : Rimbach-près-Guebwiller tirée de fiches Visorando ; chalet de la Glasshutte attribué au Club Vosgien de Soultz par Visorando (non confirmé). Aucun recoupement avec un GR® trouvé. Source unique.
 ordre: 286
 ---
 

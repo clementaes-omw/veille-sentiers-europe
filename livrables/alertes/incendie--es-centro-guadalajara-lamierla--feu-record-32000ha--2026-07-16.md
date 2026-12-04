@@ -5,7 +5,7 @@ type: incendie
 sev: MOYENNE (dégradée depuis HAUTE le 23/09/2026, faute de calendrier de réouverture publié)
 validite: incendie de La Mierla déclaré officiellement éteint le 04/09/2026 à 18h30 après 51 jours d'opération (bilan final 34 447 ha) ; GR®167 étape 1 et GR®167.1 restent fermés jusqu'à nouvel ordre, réparation du balisage en cours sans date annoncée ; GR®10-ES (Cogolludo↔Muriel↔Tamajón) fermé depuis le 17/07/2026 pour la même raison, également sans date de réouverture
 detection: 2026-07-24
-verif: 2026-11-20
+verif: 2026-12-04
 statut: ACTIF — inchangé, reconfirmé le 20/11/2026 : la page d'accueil de senderosdecastillalamancha.org affiche toujours l'avis du 29/07/2026 (fermeture GR®167 étape 1 et GR®167.1, balisage détruit, rétablissement « lo antes posible »), sans avis de réouverture. Le GR®10-ES n'apparaît dans aucun avis de la page d'accueil : avis du 17/07/2026 non relu, levée non établie. Sévérité MOYENNE depuis le 23/09 (règle des 14 jours). Page de l'étape 1 non relue.
 ordre: 48
 ---

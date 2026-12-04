@@ -5,14 +5,14 @@ itin: GRT75 (Refuge du Ras de la Caranà ↔ Coll de Caranca) ; GR®10 (Thuès-E
 sev: INFO (dégradée MOYENNE → INFO le 23/11/2026 : aucune publication depuis le 31/07/2026, ni levée ni confirmation)
 validite: depuis le 24/07/2026 16h ; accès au secteur strictement interdit jusqu'à nouvel ordre selon le dernier communiqué (CP n°9 du 30/07/2026), sans échéance annoncée ; aucune publication depuis le 31/07/2026, aucun acte de levée publié, état actuel non confirmé ; feu qui serait éteint depuis le 02/08 selon une source non officielle [HYPOTHÈSE]
 detection: 2026-07-30
-verif: 2026-09-27
-statut: ACTIF, dégradée MOYENNE → INFO le 23/11/2026 : interdiction prononcée pendant un feu de juillet, rien de publié depuis le 31/07 (près de quatre mois), ni acte de levée ni reconduction. Recherches des 23 et 25/11 (« gorges de la Carança Thuès-entre-Valls arrêté accès incendie réouverture sentier automne 2026 », levée Carança) sans résultat daté postérieur au feu ; verif inchangé. Pièges écartés : ffrandonnee.fr « réouverture de la passerelle » (29/10/2024, éboulement) et « provisoirement inaccessibles » (30/09/2024) ; la fiche de l'office de tourisme « ouvert toute l'année 2026 » est une fiche permanente, pas un acte. Reste à lire : recueil des actes administratifs de la préfecture 66, mairie de Thuès-Entre-Valls, réserve naturelle de Nyer.
+verif: 2026-12-04
+statut: [CLÔTURÉ] (04/12/2026) : clôture faute d'acte, recommandée par le vérificateur qualité (4e fois le 03/12). Dernière lecture ciblée le 04/12 (recherche sur pyrenees-orientales.gouv.fr) : seuls les CP n°7 à 9 des 28-30/07/2026 remontent, aucun acte de levée ni mention postérieure au 31/07. À rouvrir si un texte réapparaît.
 ordre: 58
 ---
 
 ## Portion concernée
 
-Commune de Thuès-Entre-Valls (Conflent, Pyrénées-Orientales), secteur du torrent du Faget et du Roc dels Cimbels, vers 1 800 m d'altitude. **L'interdiction d'accès au secteur, en particulier aux gorges de la Caranca, prononcée par la préfecture pendant le feu de juillet 2026, n'a fait l'objet d'aucune publication depuis le 31/07/2026.** Aucun acte de levée n'est publié et l'état actuel de l'accès n'est pas confirmé. Le dernier communiqué de la préfecture, le 30/07/2026, disait l'accès « strictement interdit ». Raison : feu d'espace naturel déclenché le 24/07/2026 à 16h00 par un impact de foudre, 65 ha parcourus, situation stabilisée au 30/07 sans que le feu soit alors officiellement déclaré fixé ; aucun point de situation n'a suivi. Se renseigner auprès de la mairie de Thuès-Entre-Valls ou de la préfecture des Pyrénées-Orientales avant de s'engager dans les gorges.
+Commune de Thuès-Entre-Valls (Conflent, Pyrénées-Orientales), secteur du torrent du Faget et du Roc dels Cimbels, vers 1 800 m d'altitude. **L'interdiction d'accès au secteur, en particulier aux gorges de la Caranca, prononcée par la préfecture pendant le feu de juillet 2026, n'a fait l'objet d'aucune publication depuis le 31/07/2026 : l'alerte est close au 04/12/2026.** Aucun acte de levée n'a été publié par la préfecture. Raison de l'interdiction initiale : feu d'espace naturel déclenché le 24/07/2026 par la foudre, 65 ha parcourus. Se renseigner auprès de la mairie de Thuès-Entre-Valls avant de s'engager dans les gorges.
 
 ## Alternative
 
@@ -29,6 +29,8 @@ MAJ 20/08 : feuxdeforet.fr indique le feu fixé depuis le 02/08/2026, mais class
 MAJ 24/08 : la même fiche feuxdeforet.fr (commune de Nyer) affiche désormais le feu comme éteint, toujours à la date du 02/08/2026, sans reprise depuis. Source non officielle, non recoupée par un CP préfectoral : le statut du feu lui-même reste une hypothèse. L'interdiction d'accès au secteur, en particulier aux gorges de la Caranca, n'est levée par aucune source officielle ni de presse : elle reste la seule donnée ferme de cette fiche.
 
 MAJ 23/11 : près de quatre mois après le feu, aucun communiqué de la préfecture, aucun acte de levée et aucun article de presse postérieur au 31/07/2026 n'est publié. L'interdiction d'accès n'est ni confirmée ni levée : l'alerte est ramenée au niveau information. Les pages de la FFRandonnée sur la passerelle des gorges (fermeture du 30/09/2024, réouverture du 18/10/2024) concernent un éboulement de 2024 et non ce feu.
+
+MAJ 04/12 : plus de quatre mois après le feu, la préfecture n'a publié ni acte de levée ni nouveau communiqué : ses derniers textes sur ce feu restent les communiqués n°7 à 9 des 28 au 30/07/2026. L'alerte est close, faute de publication. Aucun texte ne dit que l'interdiction a été levée.
 
 ## Source
 

@@ -5,17 +5,17 @@ itin: Aucun P1 confirmé ; [HYPOTHÈSE] la GTA (Grande Traversata delle Alpi) tr
   et la Valsessera à proximité (secteur Bocchetto Sessera / Rifugio Rivetti) sans qu'un passage
   direct par le sommet du Monte Barone ou les sentiers G8/G1 soit confirmé à ce jour ; réseau
   local CAI Valsessera (sentiers G1, G1A, G10A, G8, G7, G4, G5, H31)
-sev: MOYENNE
+sev: INFO (dégradée MOYENNE → INFO le 04/12/2026 : feu éteint depuis le 21/08, refuge rouvert le 17/10, aucune publication sur les sentiers depuis le 18/10, ni levée ni confirmation)
 validite: ordonnances communales sans échéance, valables jusqu'à levée (Coggiola : jusqu'au rétablissement complet des conditions de sécurité), sans acte de levée publié au 28/11/2026 ; Rifugio Monte Barone rouvert le 17/10/2026 ; incendie éteint depuis le 21/08/2026
 detection: 2026-08-29
-verif: 2026-11-28
-statut: ACTIF. État au 28/11 : validité remise à la date du jour (l'audit lisait le 23/11 comme une échéance). Recherches ciblées (sentieri riaperti, article newsbiella du 18/10 sur la réouverture du refuge) : l'article newsbiella ne remonte pas ; seule source nouvelle, une détermination de la Regione Piemonte du 06/10/2026 sur la concession du refuge au CAI Valsessera (19 ans), sans lien avec les sentiers. Aucun acte de levée des ordonnances de Coggiola, Postua, Curino. À lire : albo pretorio de Coggiola.
+verif: 2026-12-04
+statut: ACTIF — CHANGÉ. Dégradée MOYENNE → INFO le 04/12 sur recommandation répétée du vérificateur (02/12 et 03/12), sans source nouvelle : aucune recherche web ce jour (zone IT-NO couverte le samedi). Dernier acte connu : ordonnances de Coggiola, Postua, Curino (août 2026), sans levée publiée. À lire au prochain passage IT-NO : albo pretorio de Coggiola.
 ordre: 211
 ---
 
 ## Portion concernée
 
-**Monte Barone (2044 m) et massif de la Valsessera, Alpi Biellesi (Piémont), communes de Coggiola, Postua et Curino** : le Rifugio Monte Barone a rouvert le samedi 17/10/2026, plus de deux mois après l'incendie d'août (La Provincia di Biella, 18/10/2026). L'article ne nomme aucun sentier d'accès et ne dit pas si les ordonnances communales ont été levées ou modifiées. Ces ordonnances interdisaient l'accès à tous les sentiers menant à la zone incendiée, notamment les sentiers CAI Valsessera G1, G1A, G10A, G8, G7, G4, G5 et H31. Au 28/11/2026, aucun acte de levée n'est publié et l'état sentier par sentier n'est pas confirmé. Raison : un incendie de forêt déclenché par la foudre le 03/08/2026 à Punta delle Camosce a parcouru plus de 2000 ha avant d'être déclaré éteint le 21/08/2026 ; le 27/08/2026, les sentiers présentaient des foyers résiduels entre les racines, des arbres tombés, un terrain instable et des portions effondrées. Se renseigner auprès du refuge ou du CAI Valsessera avant de monter.
+**Monte Barone (2044 m) et massif de la Valsessera, Alpi Biellesi (Piémont), communes de Coggiola, Postua et Curino** : le Rifugio Monte Barone a rouvert le samedi 17/10/2026, plus de deux mois après l'incendie d'août (La Provincia di Biella, 18/10/2026). L'article ne nomme aucun sentier d'accès et ne dit pas si les ordonnances communales ont été levées ou modifiées. Ces ordonnances interdisaient l'accès à tous les sentiers menant à la zone incendiée, notamment les sentiers CAI Valsessera G1, G1A, G10A, G8, G7, G4, G5 et H31. Au 04/12/2026, aucun acte de levée n'est publié et l'état sentier par sentier n'est pas confirmé ; aucune publication sur ces sentiers depuis le 18/10. Raison : un incendie de forêt déclenché par la foudre le 03/08/2026 à Punta delle Camosce a parcouru plus de 2000 ha avant d'être déclaré éteint le 21/08/2026 ; le 27/08/2026, les sentiers présentaient des foyers résiduels entre les racines, des arbres tombés, un terrain instable et des portions effondrées. Se renseigner auprès du refuge ou du CAI Valsessera avant de monter.
 
 ## Alternative
 
@@ -38,6 +38,8 @@ Aucune alternative connue à ce jour. Le comune di Coggiola a fermé la voie d'a
 23/11 : aucun acte de levée ou de modification des ordonnances de Coggiola, Postua et Curino n'est publié à ce jour. La presse lue annonce la réouverture du refuge sans dire par quels sentiers on y monte ni lesquels restent interdits.
 
 28/11 : toujours aucun acte de levée des ordonnances de Coggiola, Postua et Curino n'est publié. La seule publication nouvelle trouvée, une décision de la Regione Piemonte du 06/10/2026, concerne la concession du refuge au CAI Valsessera et ne dit rien des sentiers.
+
+04/12 : l'alerte passe de orange à information. L'incendie est éteint depuis le 21/08 et le refuge a rouvert le 17/10 ; depuis le 18/10, plus aucune publication ne porte sur les sentiers, ni pour les rouvrir ni pour confirmer leur fermeture. Les ordonnances de Coggiola, Postua et Curino n'ont pas été levées par un acte publié.
 
 ## Source
 
