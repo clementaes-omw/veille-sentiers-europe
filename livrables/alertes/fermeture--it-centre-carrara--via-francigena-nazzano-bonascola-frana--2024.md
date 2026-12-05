@@ -5,7 +5,7 @@ itin: Via Francigena — tronçon italien (P1)
 sev: INFO (dégradée MOYENNE → INFO le 30/11/2026 : aucune publication depuis le 10/06/2026, ni réouverture ni confirmation)
 validite: interruption maintenue jusqu'à nouvel ordre, aucune date de résorption annoncée par la presse locale (situation non résorbée depuis ~2024, dernière confirmation le 10/06/2026)
 detection: 2026-08-01 (avis de presse du 10/06/2026)
-verif: 2026-11-30
+verif: 2026-12-05
 statut: ACTIF. Dégradée MOYENNE → INFO le 30/11 sur recommandation du vérificateur (24/11 et 25/11) : trois recherches du 30/11 (frana Nazzano lavori 2026, avvisi viefrancigene.org tappa Sarzana-Massa, Lucertola ottobre/novembre 2026) sans source postérieure au 10/06/2026 ; frana de novembre 2026 à Carrara (NoiTV) = La Fabbrica, parking CGIL, sans rapport. Pistes non lues : albo pretorio et ordinanze du Comune di Carrara, Il Tirreno, Eco della Lunigiana. À remonter en MOYENNE si une source récente confirme la coupure.
 ordre: 96
 ---

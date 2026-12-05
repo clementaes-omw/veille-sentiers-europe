@@ -6,14 +6,14 @@ sev: MOYENNE
 validite: éboulement du 10/09/2026 ; route et parking restent fermés jusqu'à nouvel ordre, le
   temps des vérifications de sécurité, sans échéance de réouverture annoncée à ce jour
 detection: 2026-09-12
-verif: 2026-11-28
-statut: ACTIF. État au 28/11 : confirmation faible. Recherche ciblée (Passo Staulanza, rifugio Città di Fiume, riaperta) : seuls les articles du 10/09/2026 remontent, aucune annonce de réouverture. À chercher : ordonnance ou avis de la commune de Borca di Cadore.
+verif: 2026-12-05
+statut: ACTIF. 05/12 : article d'il nordest du 13/09/2026 trouvé et lu (maire de Borca : nouvelle coulée du Pelmo sur le parking du refuge, parking compris dans la zone interdite de l'ordonnance, barrière) ; c'est la même ordonnance que la fiche Pelmo nord-ouest. Aucune publication postérieure au 13/09, aucune réouverture. Texte de l'ordonnance de Borca di Cadore toujours non lu.
 ordre: 227
 ---
 
 ## Portion concernée
 
-**Route et parking du Passo Staulanza, commune de Borca di Cadore (Belluno), au pied du Monte Pelmo.** Raison : un éboulement survenu le 10/09/2026 en fin d'après-midi a recouvert une partie du parking et de la route forestière menant au Rifugio Città di Fiume, après plusieurs semaines d'écoulement de matériaux depuis le versant du Pelmo puis les premières pluies intenses de la saison. Au 28/11/2026, aucune annonce de réouverture n'a été trouvée, et aucune publication postérieure aux articles du 10/09/2026 non plus : l'état actuel de la route et du parking n'est confirmé par aucune source récente.
+**Route et parking du Passo Staulanza, commune de Borca di Cadore (Belluno), au pied du Monte Pelmo.** Raison : un éboulement survenu le 10/09/2026 en fin d'après-midi a recouvert une partie du parking et de la route forestière menant au Rifugio Città di Fiume. Le 13/09/2026, le maire indique qu'une nouvelle coulée a atteint le parking et que celui-ci est compris dans la zone interdite par son ordonnance sur le versant nord-ouest du Pelmo, fermée par une barrière. Aucune réouverture n'est publiée à ce jour.
 
 ## Alternative
 
@@ -25,6 +25,10 @@ Aucune alternative connue à ce jour.
 
 21/11/2026 : les deux articles du 10/09/2026 ont été relus. Aucune publication postérieure et aucune annonce de réouverture de la route ou du parking n'ont été trouvées.
 
+13/09/2026 : selon le maire de Borca di Cadore, Luca Olivotto, cité par il nordest, une nouvelle coulée descendue du Pelmo pendant la nuit atteint le parking du refuge. Le parking fait partie de la zone interdite par l'ordonnance municipale prise pour le versant nord-ouest du Pelmo, et une barrière en ferme l'accès.
+
+05/12/2026 : aucune publication postérieure au 13/09/2026 et aucune annonce de réouverture de la route ou du parking.
+
 ## Source
 
-[la Dolomiti (ladige.it), 10/09/2026, frana a Passo Staulanza sulle Dolomiti](https://www.ladige.it/attualita/frana-a-passo-staulanza-sulle-dolomiti-k5r3ge7o) ; [Radio Cortina Notizie, 10/09/2026, Passo Staulanza, Borca di Cadore : frana sulla strada per il rifugio Città di Fiume, in corso le verifiche](https://www.radiocortina.com/2026/09/10/passo-staulanza-borca-di-cadore-frana-sulla-strada-per-il-rifugio-citta-di-fiume-in-corso-le-verifiche/)
+[la Dolomiti (ladige.it), 10/09/2026, frana a Passo Staulanza sulle Dolomiti](https://www.ladige.it/attualita/frana-a-passo-staulanza-sulle-dolomiti-k5r3ge7o) ; [Radio Cortina Notizie, 10/09/2026, Passo Staulanza, Borca di Cadore : frana sulla strada per il rifugio Città di Fiume, in corso le verifiche](https://www.radiocortina.com/2026/09/10/passo-staulanza-borca-di-cadore-frana-sulla-strada-per-il-rifugio-citta-di-fiume-in-corso-le-verifiche/) ; [il nordest, « Dolomiti, frane, crolli, sentieri chiusi e curiosi: multe e controlli », 13/09/2026, lu le 05/12/2026](https://www.ilnordest.it/societa/dolomiti-frane-crolli-sentieri-chiusi-curiosi-multe-controlli-u9ol5lhq)

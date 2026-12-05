@@ -5,14 +5,14 @@ itin: GR®10 (Couserans, Ariège, tronçon Cap des Lauzes↔Étang d'Ayes, commu
 sev: HAUTE (fermeture confirmée par arrêté préfectoral du 31/08/2026, sans échéance)
 validite: fermé par arrêté préfectoral depuis le 07/08/2026 et jusqu'à nouvel ordre (Cap des Lauzes↔Étang d'Ayes) ; les tronçons de Seix (Faup↔Col de Pause) et d'Auzat (Marc↔étang d'Escalès), fermés par le même dispositif au plus fort de l'été, ont été rouverts par les arrêtés du 14/08 et du 31/08/2026
 detection: 2026-07-20
-verif: 2026-12-04
-statut: ACTIF. État au 04/12 : dernier acte connu = AP du 31/08/2026 (RAA n°09-2026-134). bordesuchentein.fr/gr10-ferme/ sert toujours l'affiche ONF de fermeture (PDF image, créé le 03/08). RAA de décembre toujours en 404 ; recherche ciblée (ariege.gouv.fr, onf.fr, mairies) sans acte nouveau.
+verif: 2026-12-05
+statut: ACTIF. État au 05/12 : dernier acte connu = AP du 31/08/2026 (RAA n°09-2026-134). RAA de novembre n°180 à 186 (jusqu'au 27/11) lus : rien sur le GR10 ; RAA de décembre toujours en 404. bordesuchentein.fr/gr10-ferme/ sert toujours l'affiche ONF de fermeture.
 ordre: 34
 ---
 
 ## Portion concernée
 
-**GR®10 fermé entre le Cap des Lauzes et l'étang d'Ayes**, sur les communes de Bordes-Uchentein, Arrien-en-Bethmale et Bethmale (Couserans, Ariège) ; aucune levée de cette fermeture n'a été trouvée au 04/12/2026. Raison : arrêté préfectoral du 31/08/2026, motivé par des chutes de pierres sur des versants déstabilisés par les incendies de juillet et août 2026 ; la fermeture court depuis le 7 août 2026 et reste sans échéance. Ce texte est publié au recueil des actes administratifs de la préfecture de l'Ariège (n°09-2026-134 du 31/08/2026) et repris sur le site de la mairie de Bordes-Uchentein. Les deux autres tronçons du GR®10 fermés cet été pour la même cause, entre le hameau de Faup et le col de Pause (Seix) et sous le pic de Sauve entre Marc et l'étang d'Escalès (Auzat), ont été rouverts par les arrêtés successifs des 14 et 31 août.
+**GR®10 fermé entre le Cap des Lauzes et l'étang d'Ayes**, sur les communes de Bordes-Uchentein, Arrien-en-Bethmale et Bethmale (Couserans, Ariège) ; aucune levée de cette fermeture n'a été trouvée au 05/12/2026. Raison : arrêté préfectoral du 31/08/2026, motivé par des chutes de pierres sur des versants déstabilisés par les incendies de juillet et août 2026 ; la fermeture court depuis le 7 août 2026 et reste sans échéance. Ce texte est publié au recueil des actes administratifs de la préfecture de l'Ariège (n°09-2026-134 du 31/08/2026) et repris sur le site de la mairie de Bordes-Uchentein. Les deux autres tronçons du GR®10 fermés cet été pour la même cause, entre le hameau de Faup et le col de Pause (Seix) et sous le pic de Sauve entre Marc et l'étang d'Escalès (Auzat), ont été rouverts par les arrêtés successifs des 14 et 31 août.
 
 ## Alternative
 

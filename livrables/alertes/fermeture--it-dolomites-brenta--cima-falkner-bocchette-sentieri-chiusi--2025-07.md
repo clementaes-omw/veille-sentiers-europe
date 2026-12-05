@@ -5,7 +5,7 @@ itin: Réseau Bocchette (hors P1)
 sev: MOYENNE
 validite: depuis juillet 2025
 detection: 2025-07
-verif: 2026-11-21
+verif: 2026-12-05
 statut: ACTIF. État au 21/11 : page de la SAT datée du 10/07/2026 relue, sans changement (journal de veille du 21/11) : sentiers O331 et O305 (via ferrata Benini) fermés, interdiction de transit vers les Vedrette di Vallesinella hors du sentier O316, aucune date de réouverture. Source officielle SAT retrouvée le 29/08, qui précise les sentiers par leur numéro. Fiche signalée par la vérification qualité du 02/11/2026, traitée le 21/11.
 ordre: 53
 ---
