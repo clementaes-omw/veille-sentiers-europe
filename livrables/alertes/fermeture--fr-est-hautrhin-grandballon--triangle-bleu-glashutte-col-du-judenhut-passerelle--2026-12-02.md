@@ -3,7 +3,7 @@ cle: fermeture|FR-EST-HautRhin-GrandBallon|triangle-bleu-glashutte-col-du-judenh
 type: fermeture
 itin: Sentier balisé triangle bleu du Club Vosgien (Glashütte ↔ col du Judenhut, Haut-Rhin)
 sev: MOYENNE
-validite: fermeture provisoire depuis le 02/12/2026, sans date de fin publiée ; déviation balisée en place
+validite: fermeture provisoire depuis le 02/12/2026, jusqu'à nouvel ordre (l'avis ne donne aucune date de réouverture) ; déviation balisée en place
 detection: 2026-12-03
 verif: 2026-12-04
 statut: ACTIF. Avis du Club Vosgien du 02/12/2026 relu le 04/12 : texte inchangé, sans date de réouverture. Commune non nommée dans l'avis : Rimbach-près-Guebwiller tirée de fiches Visorando ; chalet de la Glasshutte attribué au Club Vosgien de Soultz par Visorando (non confirmé). Aucun recoupement avec un GR® trouvé. Source unique.

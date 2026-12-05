@@ -5,7 +5,7 @@ itin: Sentier CAI 401 (Val Travenanzes, Cortina d'Ampezzo, Dolomites), hors trac
 sev: MOYENNE
 validite: fermeture par ordonnance n°171 du 04/10/2026, valable jusqu'à nouvel ordre, sans date de levée annoncée
 detection: 2026-10-17
-verif: 2026-11-28
+verif: 2026-12-05
 statut: ACTIF. État au 28/11 : confirmation faible. Recherche ciblée (sentier 401, Travenanzes, riapertura, ordinanza) : seuls les articles du 05/10/2026 remontent, aucune révocation de l'ordonnance n°171. Texte de l'ordonnance toujours non lu (site du comune de Cortina) : à chercher.
 ordre: 262
 ---

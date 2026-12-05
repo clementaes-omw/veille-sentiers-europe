@@ -5,7 +5,7 @@ itin: Aucun P1 confirmé ; Bivacco Gervasutti (Forcella Spè, Dolomiti Friulane,
 sev: MOYENNE
 validite: inagibile jusqu'à nouvel ordre depuis au moins le 09/09/2026, aucune date de fin de travaux annoncée
 detection: 2026-09-14
-verif: 2026-11-21
+verif: 2026-12-05
 statut: ACTIF. État au 21/11 : page du CAI de Cervignano relue, fermeture reconfirmée sans changement (journal de veille du 21/11), aucune date de fin de travaux. Date du 09/09/2026 confirmée par les métadonnées de publication de l'article il Dolomiti (piste connue en mémoire interne depuis le 12/09). Deux sources concordantes (CAI Cervignano, gestionnaire du bivouac, et il Dolomiti) : MOYENNE malgré ce double sourçage, faute d'itinéraire P1 impacté (bivouac isolé, accès difficile, hors GR® majeur de la zone). Fiche signalée par la vérification qualité du 02/11/2026, traitée le 21/11.
 ordre: 231
 ---
