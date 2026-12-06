@@ -6,14 +6,14 @@ sev: HAUTE (remontée 25/08 — un nouvel arrêté préfectoral daté du 21/08/2
   confirmant la fermeture pour un motif désormais distinct de l'incendie lui-même)
 validite: le massif reste fermé de fait et de droit jusqu'à nouvel ordre ; l'arrêté préfectoral le plus récent (du 21/08/2026, présenté par la page de la mairie de Die) interdit l'accès aux forêts domaniales de Justin, Laup et Solaure-en-Diois pour risque de chutes de pierres, d'arbres et de branches fragilisés par l'incendie, dans l'attente d'une étude de risque en cours ; les deux arrêtés antérieurs restent par ailleurs non levés
 detection: 2026-07-18
-verif: 2026-12-05
-statut: ACTIF. État au 05/12 : HAUTE maintenue sur l'AP du 21/08/2026. RAA de décembre (page MAJ 04/12) : recueil spécial n°26-2026-401 du 04/12 lu (pollution de l'air, sans rapport) ; n°398 lu, sans rapport ; n°397 non lisible automatiquement (scan), à contrôler à la main. mairie-die.fr inchangée depuis le 27/08.
+verif: 2026-12-06
+statut: ACTIF. État au 06/12 : HAUTE maintenue sur l'AP du 21/08/2026. Page RAA de décembre relue : aucun recueil après le n°26-2026-401 du 04/12 (pollution de l'air). n°397 (scan) toujours non contrôlé à la main. mairie-die.fr inchangée depuis le 27/08.
 ordre: 31
 ---
 
 ## Portion concernée
 
-**Forêts domaniales de Justin, Laup et Solaure-en-Diois**, hauteurs de Die (sud du Diois, Drôme). Un arrêté préfectoral daté du 21/08/2026 interdit l'accès à ces trois forêts, non plus au seul titre de l'incendie mais pour risque de chutes de pierres, d'arbres et de branches fragilisés par les flammes ; aucune date de levée n'est précisée, la sortie de la fermeture dépendant d'une étude de risque en cours. Ce texte abroge explicitement un arrêté antérieur du 24/07/2026 (mairie-die.fr) ; un premier arrêté, le n° 26-2026-6 du 3 juillet 2026, avait ouvert la fermeture du massif. Le massif est donc fermé de fait et de droit depuis l'incendie de ~4 400 ha (le plus important en Drôme depuis ~30 ans) déclaré « fixé » le 16/07/2026. Au 05/12/2026, la page de la mairie de Die, relue en entier, présente toujours l'arrêté du 21/08 et ne mentionne ni levée ni date de réouverture. Aucune levée n'a été annoncée, et l'ouverture générale de la chasse dans la Drôme, fixée au 13/09/2026, exclut explicitement le massif de Justin, confirmation supplémentaire que la fermeture reste effective.
+**Forêts domaniales de Justin, Laup et Solaure-en-Diois**, hauteurs de Die (sud du Diois, Drôme). Un arrêté préfectoral daté du 21/08/2026 interdit l'accès à ces trois forêts, non plus au seul titre de l'incendie mais pour risque de chutes de pierres, d'arbres et de branches fragilisés par les flammes ; aucune date de levée n'est précisée, la sortie de la fermeture dépendant d'une étude de risque en cours. Ce texte abroge explicitement un arrêté antérieur du 24/07/2026 (mairie-die.fr) ; un premier arrêté, le n° 26-2026-6 du 3 juillet 2026, avait ouvert la fermeture du massif. Le massif est donc fermé de fait et de droit depuis l'incendie de ~4 400 ha (le plus important en Drôme depuis ~30 ans) déclaré « fixé » le 16/07/2026. Au 06/12/2026, la page de la mairie de Die, relue en entier, présente toujours l'arrêté du 21/08 et ne mentionne ni levée ni date de réouverture. Aucune levée n'a été annoncée, et l'ouverture générale de la chasse dans la Drôme, fixée au 13/09/2026, exclut explicitement le massif de Justin, confirmation supplémentaire que la fermeture reste effective.
 
 ## Alternative
 

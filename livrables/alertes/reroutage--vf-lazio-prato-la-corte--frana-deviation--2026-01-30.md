@@ -5,8 +5,8 @@ itin: Via Francigena — tronçon italien (P1)
 sev: MOYENNE
 validite: temporaire, sans date de levée publiée
 detection: 2026-07-17 (avis du 30/01)
-verif: 2026-11-21
-statut: ACTIF. État au 21/11 : avis du 30/01/2026 relu sur parcodiveio.it, toujours en ligne, sans mise à jour ni date de réouverture ; portion remise au présent. Constats antérieurs (17/07, 06/08) versés dans la chronologie de « Zone (détails) ». Fiche signalée par la vérification qualité du 02/11/2026 (58 jours sans source récente), traitée le 21/11.
+verif: 2026-12-06
+statut: ACTIF. État au 06/12 : avis du 30/01/2026 relu sur parcodiveio.it, toujours en ligne, sans mise à jour ni date de réouverture ; déviation par la via dell'Ara (Monte Michele) jusqu'à la Riserva Campetti.
 ordre: 28
 ---
 

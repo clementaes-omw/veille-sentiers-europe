@@ -10,9 +10,8 @@ validite: en vigueur jusqu'à nouvel ordre (arrêté préfectoral n°2026-2028 d
   (Saint-Louis) rouverte par l'arrêté du 05/11 ; sentier du Trou de Fer (Salazie) interdit
   du 23/11 au 11/12/2026 inclus pour travaux (décision ONF n°36/2026 du 02/12/2026, qui prolonge la fermeture ouverte par la n°34/2026 du 16/11/2026) ; à Saint-Louis, sentier de la Onzième Ligne fermé du lundi au vendredi jusqu'au 31/12/2026 inclus, ouvert le week-end, et sentier de Montplaisir rouvert (décision ONF n°35/2026 du 19/11/2026)
 detection: 2026-07-04
-verif: 2026-12-05
-statut: ACTIF. Revue du 05/12 : page ONF toujours en version 371, aucune décision postérieure au 02/12 (pas de n°38) ; Trou de Fer fermé jusqu'au 11/12 inclus (décision n°36/2026), réouverture à constater le 12/12. Vigilance Météo-France Réunion non relue le 05/12 (dernière lecture le 04/12 : pas de vigilance ni de phénomène cyclonique).
-  Vigilance : aucune fermeture de sentier liée à la météo sur la page ONF au 03/12 ; aucune vigilance datée du 03/12 trouvée (Imaz Press, Clicanoo, Zinfos974 non relus).
+verif: 2026-12-06
+statut: ACTIF. État au 06/12 : page ONF « sentiers fermés » relue (version 371 des pièces jointes) : AP n°2026-2028 du 05/11 toujours le dernier, décision n°36-2026 (Trou de Fer fermé jusqu'au 11/12 inclus) toujours la plus récente pour les sentiers, pas de décision n°38. Aucune vigilance fortes pluies trouvée pour le 06/12.
 ordre: 16
 ---
 

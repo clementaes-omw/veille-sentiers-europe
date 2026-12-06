@@ -5,8 +5,8 @@ itin: Malerweg (Suisse Saxonne) — secteur Bastei ↔ Rathen ↔ Hohnstein ↔ 
 sev: MOYENNE
 validite: Pionierweg, Knotenweg et départ du Basteiweg vers la Felsenbühnenkasse fermés jusqu'à nouvel ordre, sans date de réouverture (réparations) ; Amselsee, bas de l'Amselgrund et Füllhölzelweg annoncés rouverts depuis le 07/11/2026 ; plus d'interdiction générale d'entrée en forêt depuis l'abrogation de l'Allgemeinverfügung du 14/08/2026 (effet le 06/11/2026 à 24h00)
 detection: 2026-08-06
-verif: 2026-11-19
-statut: ACTIF. État au 19/11 : nationalpark-saechsische-schweiz.de/warnungen/eilmeldung-waldsperrung relue (dernier ajout daté du 14/08, annonce de levée au 07/11 sans année) : Pionierweg, Knotenweg et branche du Basteiweg vers la Felsenbühnenkasse toujours fermés. saechsische-schweiz.de/gut-zu-wissen/aktuelles lisible, Stand 04/11/2026 08h00 (antérieur à la levée du 06/11 24h00) : étape 2 toujours décrite fermée en deux endroits, déviation publiée. Retrait de la déviation non confirmé, sort du Gamrig non daté : pas de clôture. Dégradée HAUTE→MOYENNE le 07/11. landratsamt-pirna.de/forst non relu.
+verif: 2026-12-06
+statut: ACTIF. État au 06/12 : nationalpark-saechsische-schweiz.de/warnungen/eilmeldung-waldsperrung relue : Pionierweg et Knotenweg toujours fermés (« Instandsetzungsarbeiten »), aucun ajout. saechsische-schweiz.de/gut-zu-wissen/aktuelles relue : étape 2 « noch an zwei Stellen gesperrt », déviation par le Basteiweg et l'Amselgrund ; Felsenburg Neurathen fermée, pont de la Bastei ouvert.
 ordre: 99
 ---
 

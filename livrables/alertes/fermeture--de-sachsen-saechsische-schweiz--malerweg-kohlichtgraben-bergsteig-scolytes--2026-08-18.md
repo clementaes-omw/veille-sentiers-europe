@@ -5,8 +5,8 @@ itin: Malerweg (Suisse Saxonne) — étape 3 (Kohlichtgraben, et Schindergraben�
 sev: MOYENNE
 validite: Kohlichtgraben et Bergsteig fermés jusqu'à nouvel ordre depuis le 18/08/2026 ; Schindergraben↔Halbenweg fermé jusqu'à nouvel ordre depuis la nuit du 19 au 20/08/2026 (nouvelle tempête) ; aucune échéance annoncée pour les trois secteurs, déviations balisées en place
 detection: 2026-08-18
-verif: 2026-11-19
-statut: ACTIF. État au 19/11 : saechsische-schweiz.de/gut-zu-wissen/aktuelles (Stand 04/11/2026 08h00) confirme Kohlichtgraben et Bergsteig bas impraticables, déviations publiées, sans date. Schindergraben ↔ Halbenweg : noms absents du résumé de la page du 04/11 (texte brut non lu), ni levée ni maintien confirmés ; à trancher au prochain passage DE.
+verif: 2026-12-06
+statut: ACTIF. État au 06/12 : saechsische-schweiz.de/gut-zu-wissen/aktuelles relue : Kohlichtgraben (étape 3) impraticable, forêt privée, aucune perspective de dégagement ; bas du Bergsteig (étape 5) impraticable, déviation par la Winterbergstraße et l'Erlsgrund (+700 m). Schindergraben ↔ Halbenweg absent de la page : ni levée ni maintien confirmés.
 ordre: 176
 ---
 

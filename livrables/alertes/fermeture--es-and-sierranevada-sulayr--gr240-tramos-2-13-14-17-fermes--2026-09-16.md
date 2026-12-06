@@ -5,14 +5,14 @@ itin: GR®240 Sulayr (Sierra Nevada, provinces de Grenade et Almería)
 sev: MOYENNE
 validite: trois avis officiels distincts affichés, sans date de réouverture pour aucun des trois
 detection: 2026-09-27
-verif: 2026-11-15
-statut: ACTIF. Dernier état lu : Ventana del Visitante (Junta de Andalucía), confirmé le 06/10 : tronçon 2 fermé depuis le 16/09, tronçons 13 et 14 en travaux forestiers, tronçon 17 fermé pour restauration. verif au 15/11 ; à relire sur juntadeandalucia.es au prochain passage ES-AND (sans source plus récente au 04/12).
+verif: 2026-12-06
+statut: ACTIF. État au 06/12 : Ventana del Visitante (Junta de Andalucía) relue : les trois avis sont toujours affichés (tronçon 17 du 28/08, tronçon 2 du 16/09, tronçons 13 et 14 du 23/04), aucun avis de réouverture.
 ordre: 253
 ---
 
 ## Portion concernée
 
-**Trois tronçons du GR®240 Sulayr (Sierra Nevada, Grenade) restent fermés au public**, selon les avis publiés par la Ventana del Visitante de la Junta de Andalucía. Le tronçon 2 (rivière Monachil ↔ Collado de Marín, 7 km, 960 m de dénivelé) fait l'objet d'une fermeture temporaire depuis le 16/09/2026, sans raison précisée par la source consultée. Le tronçon 17 est fermé pour travaux de restauration depuis le 28/08/2026. Les tronçons 13 et 14 sont concernés par un avis de travaux forestiers publié le 23/04/2026, dont la source ne précise pas s'il est toujours en vigueur cinq mois plus tard.
+**Trois tronçons du GR®240 Sulayr (Sierra Nevada, Grenade) restent fermés au public**, selon les avis publiés par la Ventana del Visitante de la Junta de Andalucía. Le tronçon 2 (rivière Monachil ↔ Collado de Marín, 7 km, 960 m de dénivelé) fait l'objet d'une fermeture temporaire depuis le 16/09/2026, sans raison précisée par la source consultée. Le tronçon 17 est fermé pour travaux de restauration depuis le 28/08/2026. Les tronçons 13 et 14 sont concernés par un avis de travaux forestiers publié le 23/04/2026, dont la source ne précise pas s'il est toujours en vigueur ; il reste affiché au 06/12/2026.
 
 ## Alternative
 
