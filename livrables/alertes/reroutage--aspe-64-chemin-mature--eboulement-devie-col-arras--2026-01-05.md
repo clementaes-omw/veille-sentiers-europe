@@ -24,7 +24,7 @@ Vallée d'Aspe (64) : le Chemin de la Mâture, portion emblématique du GR®10, 
 
 MAJ 03/08 : statut FERMÉ confirmé par recoupement de 2 sources indépendantes (refuges.info + office de tourisme des Pyrénées béarnaises). Cela résout le signal contradictoire relevé au 01/08 : l'article annonçant une réouverture après travaux n'est corroboré par aucune source fiable.
 
-MAJ 10/09 : nouvelle recherche, refuges.info (point 6895) reste la source la plus autoritative et continue d'afficher le passage « FERMÉ », sa fiche étant mise à jour au 03/02/2026 sans changement depuis. Aucune source, officielle ou de presse, postérieure ne documente une réouverture. L'article de travaux-cordiste.com sur des travaux de sécurisation (main courante à chaîne) reste isolé et non recoupé : toujours écarté. Statut inchangé, déviation par le col d'Arras toujours la seule option documentée.
+MAJ 10/09 : refuges.info (point 6895), la source la plus précise, continue d'afficher le passage « FERMÉ », sa fiche étant mise à jour au 03/02/2026 sans changement depuis. Aucune source, officielle ou de presse, postérieure ne documente une réouverture. L'article de travaux-cordiste.com sur des travaux de sécurisation (main courante à chaîne) n'est confirmé par aucune autre source. Situation inchangée, déviation par le col d'Arras toujours la seule option documentée.
 
 MAJ 14/09 : reconfirmé, refuges.info (point 6895) inchangé depuis le 03/02/2026, toujours affiché « FERMÉ ». Aucune source nouvelle sur une réouverture.
 
