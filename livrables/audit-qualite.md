@@ -1,6 +1,6 @@
 # Audit qualité du registre — 2026-12-07
 
-78 alertes actives · 26 fiches avec au moins un constat · **0 bloquant(s)**, 27 alerte(s), 0 info(s).
+78 alertes actives · 25 fiches avec au moins un constat · **0 bloquant(s)**, 26 alerte(s), 0 info(s).
 
 Carte : **0 bloquant(s)**, 0 alerte(s) (cohérence carte/registre, voir la section dédiée).
 
@@ -27,7 +27,6 @@ Généré par `site/audit_qualite.py` (déterministe, hors ligne). Le jugement s
 - **`fermeture|VS-Orsieres-ValFerret|Saleinaz-cabane-eboulement|2026-07-29`** — vérifiée il y a 13 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
 - **`incendie|DE-Schwarzwald-Oppenau|Panoramaweg-Rosi-Rotkehlchenweg-fermes|2026-07-28`** — vérifiée il y a 18 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
 - **`incendie|GR34-CapFrehel|fermeture-lande-fort-la-latte|2026-07-15`** — vérifiée il y a 26 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
-- **`incendie|Savoie-Planay-Pralognan|RD915-refuges-Vanoise|2026-07-07`** — la validité annoncée s'arrête au 04/12/2026, désormais passé : clôturer l'alerte, ou réécrire la validité si elle est prolongée.
 - **`refuge|Canigou-Cortalets|fermeture-travaux|2026-05`** — vérifiée il y a 24 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
 - **`reroutage|GR21-Loges-Bénouville|glissement-fermeture|2026-02-17`** — vérifiée il y a 26 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
 - **`risque-feu|Alberes-66|fermeture-massif-GR10|2026-07-10`** — vérifiée il y a 24 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
