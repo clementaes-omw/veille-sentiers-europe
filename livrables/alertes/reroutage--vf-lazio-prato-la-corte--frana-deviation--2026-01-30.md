@@ -12,7 +12,7 @@ ordre: 28
 
 ## Portion concernée
 
-Via Francigena italienne, tronçon Formello à La Storta (Parco di Veio, dernière étape avant Rome) : le sentier « Prato La Corte » est **fermé au transit**. En cause : un glissement de terrain. L'avis du 30/01/2026 est toujours en ligne sur le site du parc au 21/11/2026, sans mise à jour ni date de réouverture.
+Via Francigena italienne, tronçon Formello à La Storta (Parco di Veio, dernière étape avant Rome) : le sentier « Prato La Corte » est **fermé au transit**. En cause : un glissement de terrain. L'avis du 30/01/2026 est toujours en ligne sur le site du parc au 06/12/2026, sans mise à jour ni date de réouverture.
 
 ## Alternative
 
@@ -20,7 +20,7 @@ Itinéraire de substitution officiel indiqué par le parc : Via dell'Ara (Monte 
 
 ## Zone (détails)
 
-Parco di Veio (Latium) : fermeture « temporaire » sans date de réouverture. La détection est tardive (publication en 01/2026), le statut actuel reste donc à confirmer, comme sur le GR®21 entre Loges et Bénouville.
+Parco di Veio (Latium) : fermeture « temporaire » sans date de réouverture. L'avis date de janvier 2026 et le parc n'a publié depuis aucune mise à jour, ni de prolongation ni de réouverture.
 
 17/07/2026 : l'avis du 30/01/2026 est toujours en ligne sur le site du parc.
 

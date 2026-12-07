@@ -12,7 +12,7 @@ ordre: 176
 
 ## Portion concernée
 
-**Malerweg (Suisse Saxonne, Allemagne) : le Kohlichtgraben (étape 3, près de Goßdorf) et la partie basse du Bergsteig (étape 5, entre l'Erlsgrund et la Winterbergstraße) sont impraticables, sans date de réouverture, selon l'office de tourisme dans son état du 04/11/2026.** Raison : des épicéas attaqués par le scolyte (Borkenkäfer) doivent être abattus dans le Kohlichtgraben ; risque de chute d'arbres sur le Bergsteig. Sur l'étape 3, le passage entre le Schindergraben et le Halbenweg, coupé par un arbre tombé lors de la tempête de la nuit du 19 au 20/08, était encore signalé fermé le 30/10 ; l'état du 04/11 ne le nomme plus, sans annoncer sa réouverture.
+**Malerweg (Suisse Saxonne, Allemagne) : le Kohlichtgraben (étape 3, près de Goßdorf) et la partie basse du Bergsteig (étape 5, entre l'Erlsgrund et la Winterbergstraße) sont impraticables, sans date de réouverture, selon la page d'actualités de l'office de tourisme relue le 06/12/2026.** Raison : des épicéas attaqués par le scolyte (Borkenkäfer) doivent être abattus dans le Kohlichtgraben ; risque de chute d'arbres sur le Bergsteig. Sur l'étape 3, le passage entre le Schindergraben et le Halbenweg, coupé par un arbre tombé lors de la tempête de la nuit du 19 au 20/08, était encore signalé fermé le 30/10 ; la page relue le 06/12 ne le nomme plus, sans annoncer sa réouverture.
 
 ## Alternative
 

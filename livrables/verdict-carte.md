@@ -1,43 +1,48 @@
-# Verdict carte · 2026-12-04
+# Verdict carte · 2026-12-07
 
-Agent : Vérificateur Carte, passage ciblé sur la zone ajoutée aujourd'hui. Mon périmètre est la correspondance entre la zone d'une alerte et son marqueur (`zones-coords.csv` + `ALIAS_ZONE`). Je ne juge pas le fond des alertes. Je n'ai écrit ni l'alerte contrôlée ni la ligne CSV contrôlée.
+Agent : Vérificateur Carte, contrôle hebdomadaire du lundi, centré sur la zone ajoutée aujourd'hui. Mon périmètre est la correspondance entre la zone d'une alerte et son marqueur (`zones-coords.csv` + `ALIAS_ZONE`). Je ne juge pas le fond des alertes. Je n'ai écrit ni l'alerte contrôlée ni la ligne CSV contrôlée.
 
-## Verdict global : CONFORME. 0 alerte perdue, 39 marqueurs attendus, 39 affichés. Le repère d'Ault est plausible et je le garde tel quel.
+## Verdict global : CONFORME. 0 alerte perdue, 39 marqueurs attendus, 39 affichés. Le repère de Muskiz est plausible : coordonnée gardée telle quelle.
 
-- `python3 site/audit_qualite.py` (sans `--ecrire`) : 165 fiches, **0 alerte perdue**, 0 constat carte. Les 29 constats non bloquants concernent le registre (fraîcheur, validité échue) et sortent de mon périmètre.
-- `livrables/audit-qualite.md` (daté du 2026-12-04) : section « 🗺 Cohérence carte / registre » à 0 alerte perdue. Ce résultat concorde avec le mien.
-- `python3 site/build_site.py` : « OK (QA passée) », 76 alertes actives, **aucun `⚠ carte`** sur stderr.
-- J'ai refait le calcul en mémoire (`load_alertes`, `load_zones_coords`, `zones_carte`) : 76 actives, 39 zones résolues uniques, 0 zone non mappée.
-- Recherches web : 0, les repères connus suffisaient. Fichiers modifiés : ce verdict seulement. Je n'ai touché ni `zones-coords.csv`, ni `build_site.py`, ni les fiches d'alerte, ni `verdict-qualite.md`. Le build a régénéré `site/index.html`, ce que le passage autorisait.
-- Un autre vérificateur travaille sur `livrables/alertes/` en même temps que moi : le compte peut encore bouger.
+- `python3 site/audit_qualite.py` (sans `--ecrire`) : 167 fiches, **0 alerte perdue**, 0 constat carte. Les 27 constats non bloquants concernent le registre (fraîcheur, validité échue) et sortent de mon périmètre.
+- `livrables/audit-qualite.md` (daté du 2026-12-07) : section « 🗺 Cohérence carte / registre » à 0 alerte perdue. Concorde avec mon passage.
+- `python3 site/build_site.py` : « OK (QA passée) », 78 alertes actives, **aucun `⚠ carte`** sur stderr.
+- Recalcul en mémoire (`load_alertes`, `load_zones_coords`, `zones_carte`) : 78 actives, 39 zones résolues uniques, 0 zone non mappée.
+- Lectures web : 2 sur 4 (1 page Wikipédia en 404, 1 recherche). Fichiers modifiés : ce verdict seulement. Je n'ai touché ni `zones-coords.csv`, ni `build_site.py`, ni les fiches d'alerte. Le build a régénéré `site/index.html`.
 
 ## Actions à porter
 
-Aucune action bloquante. Rien n'est à corriger dans la fiche d'alerte : sa zone `FR-EST-Somme-Ault` correspond exactement au code CSV.
+Aucune action bloquante. Une seule recommandation de rangement, non bloquante (voir §4) : la ligne `ES-NORTE-Bizkaia-Muskiz` a été placée en fin de fichier, dans le bloc « Extension v3 (Scandinavie, Balkans, Grèce, Tatras) », au lieu du bloc « ESPAGNE & PORTUGAL nord (Caminos) », sous `ES-NORTE`. C'est sans effet sur le marqueur.
 
-## 1. Zone contrôlée : `FR-EST-Somme-Ault`
+## 1. Zone contrôlée : `ES-NORTE-Bizkaia-Muskiz`
 
-Alerte : `fermeture|FR-EST-Somme-Ault|GR120-falaise-centre-bourg-bois-de-cise-glissement|2026-11-26` (active, MOYENNE). Fiche : `livrables/alertes/fermeture--fr-est-somme-ault--gr120-falaise-centre-bourg-bois-de-cise-glissement--2026-11-26.md`.
+Alerte : `fermeture|ES-NORTE-Bizkaia-Muskiz|GR123-Camino-Norte-Itsaslur-Pobena-Kobaron|2026-09-21` (active, MOYENNE). Fiche : `livrables/alertes/fermeture--es-norte-bizkaia-muskiz--gr123-camino-norte-itsaslur-pobena-kobaron--2026-09-21.md`.
 
-La ligne a été ajoutée avant mon passage, dans le bloc « FRANCE (T2/T3) », juste sous FR-EST :
-`FR-EST-Somme-Ault;Ault (GR®120, côte picarde, Somme);50.10;1.45`
+Ligne ajoutée avant mon passage (ligne 74 de `zones-coords.csv`) :
+`ES-NORTE-Bizkaia-Muskiz;Pobeña ↔ Kobaron (Itsaslur, Camino del Norte / GR 123, Muskiz);43.35;-3.14`
 
-- **Résolution** : le code correspond exactement à la zone de l'alerte, donc l'alerte a son propre marqueur. OK.
-- **Rattachement** : conforme. D'après le §5b de `zones-sources.md`, le département 80 (Somme) relève de **FR-EST**. Le tableau des zones-sources cite aussi le GR120 dans FR-EST. Le code suit la convention `XX-…` avec le préfixe FR-EST, ce qui le rend plus propre que le précédent `Loire-Atlantique-Briere`.
-- **Plausibilité : PLAUSIBLE.** Repère : le bourg d'Ault (Somme), environ 50°06′ N, 1°27′ E, au sud de la baie de Somme, entre Mers-les-Bains/Le Tréport et Cayeux-sur-Mer. Le Bois de Cise est à environ 2 km au sud-ouest du bourg. Le point se trouve donc sur le tronçon fermé, à moins de 3 km de ses deux extrémités, et bien sur le littoral picard.
-- **Pourquoi une ligne dédiée plutôt qu'un alias vers FR-EST** : je ne recommande pas d'alias. Le centroïde de FR-EST (48.10 ; 6.80, Vosges) est à environ 450 km d'Ault. Un alias, ou la simple résolution par préfixe si la ligne n'existait pas, placerait cette fermeture de falaise picarde au milieu des Vosges. Le marqueur le plus proche, FR-NOR (49.70 ; 0.35, côte d'Albâtre), est déjà à environ 90 km. La ligne dédiée suit le même modèle que `Cotes-Armor-Trebeurden`, `Cotes-Armor-Lancieux` et `Loire-Atlantique-Briere`.
-- **Effet sur le compte** : +1 marqueur. La zone n'est fusionnée avec aucun autre code.
+- **Résolution** : le code est identique à la zone de l'alerte, donc l'alerte a son propre marqueur. OK.
+- **Rattachement** : conforme. D'après `zones-sources.md`, ES-NORTE couvre País Vasco + Cantabria + Asturias et le Camino del Norte. Bizkaia est en País Vasco. Le code suit la convention `XX-…` avec le préfixe ES-NORTE.
+- **Plausibilité : PLAUSIBLE, coordonnée non corrigée.** Repères :
+  - Pobeña, point de départ de la Vía Verde d'Itsaslur : environ 43.346 ; -3.125 (folleto Vía Verde Itsaslur Pobeña > Kobaron, vu en extrait de recherche le 07/12).
+  - Kobaron, à l'ouest, côté Cantabria : environ 43.35 ; -3.15 (repère connu : hameau de Muskiz entre Pobeña et Ontón).
+  - Le tronçon fait 2 à 3,5 km selon les sources (Viasverdes, Deia, bizkaia.eus).
+  - Le point 43.35 ; -3.14 est à environ 1,3 km à l'ouest-nord-ouest de Pobeña, soit sur le sentier côtier d'Itsaslur, entre ses deux extrémités, dans la commune de Muskiz. À deux décimales près (environ 1 km), on ne peut pas faire mieux.
+- **Pourquoi une ligne dédiée plutôt qu'un alias vers ES-NORTE** : je ne recommande pas d'alias. Le centroïde d'ES-NORTE (43.25 ; -4.50, Cantabria intérieure) est à environ 110 km de Muskiz. Avec un alias, ou par simple résolution de préfixe sans cette ligne, la coupure d'Itsaslur se retrouverait au milieu de la Cantabria. La ligne dédiée suit le modèle de `ES-NAV-RIO-ARA-Roncesvalles` et des lignes bretonnes ou picarde.
+- **Effet sur le compte** : +1 marqueur. Aucune autre alerte active ne se résout vers `ES-NORTE` : le marqueur parent n'est pas affiché, et il n'y a pas de doublon.
 
-## 2. Zone mère contrôlée : `FR-EST` (48.10 ; 6.80)
+## 2. Zone mère : `ES-NORTE` (43.25 ; -4.50)
 
-Elle porte 2 alertes actives : `FR-EST-BasRhin-Obersteinbach` (GR53, Vosges du Nord) et `FR-EST-HautRhin-GrandBallon`. Le centroïde se trouve dans le massif des Vosges : il est **plausible** pour le Grand Ballon (à environ 40 km) et **approximatif** pour Obersteinbach (Vosges du Nord, environ 49.03 ; 7.70, à 120 km environ). Le point Vosges du Nord était déjà inscrit dans les recommandations du 23/11 et je le reconduis. Grâce à sa ligne dédiée, l'alerte d'Ault n'utilise pas ce centroïde.
+Elle ne porte aucune alerte active aujourd'hui, donc je n'ai pas de plausibilité à juger. Pour mémoire : ce centroïde couvre mal une zone qui s'étend sur environ 350 km d'est en ouest (Irun → Asturies). Toute future alerte localisée en Bizkaia, Gipuzkoa ou Asturies méritera elle aussi une ligne dédiée plutôt que le repli sur ce point.
 
 ## 3. Compte de marqueurs
 
-Attendu (zones uniques actives résolues) : **39**. Affiché dans `site/index.html` : « **39** zones en alerte active ». **Conforme.**
-Le 25/11, 39 marqueurs étaient déjà attendus. Ault ajoute 1 marqueur, et les autres mouvements du registre depuis cette date (clôtures et ajouts) le compensent.
+Attendu (zones uniques actives résolues) : **39**. Affiché dans `site/index.html` après le build : « **39** zones en alerte active ». **Conforme.**
+Le 04/12, il y avait aussi 39 marqueurs. Muskiz ajoute 1 marqueur, et les mouvements du registre depuis cette date le compensent (clôtures ; 76 → 78 actives).
 
 ## 4. Recommandations laissées (non appliquées)
 
-- Nouvelle, facultative et cosmétique : le libellé de FR-EST, « Grand Est & Jura (Vosges) », ne nomme pas les Hauts-de-France, alors que la zone couvre 59, 62, 80, 02 et 60 selon `zones-sources.md`. Cela n'a aucun effet sur le marqueur d'Ault, qui a son propre libellé. À reprendre seulement si l'on modifie un jour cette entrée existante. Je ne l'ai pas fait, car la ligne sort de mon périmètre.
-- Je reconduis sans réexamen les recommandations précédentes (verdicts des 23/11 et 25/11) : Tenerife, Latium, Côte d'Émeraude (alias Dinard et Saint-Briac), Valais (alias Randa et Orsières), Vosges du Nord, Chartreuse, Lot / GR65, FR-BRE (centroïde situé dans les terres), rangement de la ligne Roncesvalles, et renommage facultatif de `Loire-Atlantique-Briere` en `FR-BRE-Briere`.
+- **Nouvelle, rangement** : déplacer la ligne `ES-NORTE-Bizkaia-Muskiz` du bloc « Extension v3 (Scandinavie, Balkans, Grèce, Tatras) » vers le bloc « ESPAGNE & PORTUGAL nord (Caminos) », juste sous `ES-NORTE`. Même remarque pour `ES-NAV-RIO-ARA-Roncesvalles`, déjà signalée : à ranger sous `ES-NAV-RIO-ARA`. Aucun effet sur les marqueurs. Je ne l'ai pas fait, car une entrée existante sort de mon périmètre.
+- Je reconduis sans réexamen les recommandations précédentes (verdicts des 23/11, 25/11 et 04/12) : Tenerife, Latium, Côte d'Émeraude (alias Dinard et Saint-Briac), Valais (alias Randa et Orsières), Vosges du Nord, Chartreuse, Lot / GR65, FR-BRE (centroïde situé dans les terres), renommage facultatif de `Loire-Atlantique-Briere` en `FR-BRE-Briere`, libellé de FR-EST qui ne nomme pas les Hauts-de-France.
+
+Sources web consultées : [bizkaia.eus, GR 123 étape 15 (bandeau de coupure)](https://www.bizkaia.eus/es/gr123/etapa/-/asset_publisher/ANte0czxRqC8/content/etapa-15-portugalete-muskiz/880303) ; [Viasverdes, folleto Vía Verde Montes de Hierro / Itsaslur](https://viasverdes.com/pdf/folletos/folleto_VVMontesdeHierro.pdf) ; [Deia, 15/06/2024](https://www.deia.eus/bizkaia/2024/06/15/senda-itsaslur-muskiz-reabrira-publico-8362349.html) (titres et extraits de recherche uniquement).

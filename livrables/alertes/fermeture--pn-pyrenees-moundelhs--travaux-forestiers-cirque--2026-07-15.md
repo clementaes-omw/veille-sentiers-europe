@@ -5,14 +5,14 @@ itin: Aucun P1 identifié — sentier local du PN des Pyrénées, à recouper
 sev: INFO
 validite: fermeture depuis le 15/07/2026, maintenue jusqu'à nouvel ordre (aucune date de réouverture annoncée)
 detection: 2026-07-20
-verif: 2026-11-23
-statut: ACTIF. État au 23/11 : première page de la liste des actualités du parc (pyrenees-parcnational.fr/fr/actualites, 12 items du 16/11/2026 au 09/07/2026) relue : l'avis de fermeture du 9 juillet 2026 y figure toujours, aucun avis de réouverture ni de fin de chantier publié depuis. Mairie de Bielle et ONF non consultés (budget). Chantier forestier d'été sans avis de fin : confirmation toujours faible, chercher la mairie de Bielle ou de Bilhères, ou l'ONF, au prochain passage.
+verif: 2026-12-07
+statut: ACTIF. État au 07/12 : avis du parc du 9 juillet 2026 relu en direct, texte inchangé (travaux « du 15 juillet 2026 jusqu'à nouvel ordre »), aucun avis de réouverture dans la liste des actualités (dernières entrées des 3 et 4 décembre, sans rapport). Mairie de Bielle et ONF toujours non consultés.
 ordre: 38
 ---
 
 ## Portion concernée
 
-Sentier et pistes forestières menant au cirque du Moundelhs (forêt indivise de Bielle et Bilières, PN des Pyrénées), **fermés au public depuis le 15/07/2026**. Raison : chantier forestier (sécurité). L'avis du parc national, publié le 9 juillet 2026, est toujours en ligne au 23/11/2026, sans mise à jour ni date de réouverture ; il ne dit rien de l'avancement du chantier, et le parc n'a publié aucun avis de réouverture depuis.
+Sentier et pistes forestières menant au cirque du Moundelhs (forêt indivise de Bielle et Bilières, PN des Pyrénées), **fermés au public depuis le 15/07/2026**. Raison : chantier forestier (sécurité). L'avis du parc national, publié le 9 juillet 2026, est toujours en ligne au 07/12/2026, sans mise à jour ni date de réouverture ; il ne dit rien de l'avancement du chantier, et le parc n'a publié aucun avis de réouverture depuis.
 
 ## Alternative
 

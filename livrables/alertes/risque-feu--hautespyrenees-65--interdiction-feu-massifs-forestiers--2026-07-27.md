@@ -3,16 +3,16 @@ cle: risque-feu|HautesPyrenees-65|interdiction-feu-massifs-forestiers|2026-07-27
 type: risque-feu
 itin: GR®10, HRP, HRMP, GR®101
 sev: MOYENNE
-validite: en vigueur depuis le 27/07/2026 jusqu'à nouvel ordre, sans date de fin dans le texte (article 1 : l'arrêté « pourra être abrogé » si les conditions climatiques et l'état d'assèchement du sol s'améliorent) ; aucune abrogation trouvée sur le site de la préfecture au 23/11/2026
+validite: en vigueur depuis le 27/07/2026 jusqu'à nouvel ordre, sans date de fin dans le texte (article 1 : l'arrêté « pourra être abrogé » si les conditions climatiques et l'état d'assèchement du sol s'améliorent) ; aucune abrogation trouvée sur le site de la préfecture au 07/12/2026
 detection: 2026-08-24
-verif: 2026-11-23
-statut: ACTIF. État au 23/11 : page communiqué hautes-pyrenees.gouv.fr relue (toujours « Mis à jour le 04/09/2026 », « évolueront en fonction des conditions climatiques », ni levée ni lien vers un communiqué plus récent) ; 1 recherche ciblée d'un arrêté d'abrogation sans résultat (ne remonte que l'arrêté du 24/07 et sa copie lourdes.fr). Recueil des actes administratifs du 65 toujours non consulté directement (URL de la rubrique 2026 à trouver sur hautes-pyrenees.gouv.fr/Publications). Régime d'été vraisemblablement caduc dans les faits fin novembre, pas juridiquement : clôture ou passage en INFO dès qu'une abrogation est lue.
+verif: 2026-12-07
+statut: ACTIF. État au 07/12 : communiqué hautes-pyrenees.gouv.fr relu, toujours « Mis à jour le 04/09/2026 », sans levée. Recueil des actes du 65 toujours non consulté. Le vérificateur recommande la clôture : régime d'été caduc dans les faits, à clôturer dès qu'une abrogation est lue.
 ordre: 179
 ---
 
 ## Portion concernée
 
-**Tous les massifs forestiers des Hautes-Pyrénées (formations boisées de plus de 0,5 hectare)** : l'emploi du feu est interdit en forêt et jusqu'à 200 mètres des bois, l'accès à l'aide de véhicules à moteur est interdit hors voies revêtues, et la pénétration dans les massifs est fortement déconseillée à tous les usagers. Raison : risque d'incendie très élevé, arrêté préfectoral du 24/07/2026 applicable depuis le 27/07/2026, complété par un second arrêté le 30/07/2026. Le texte ne fixe aucune date de fin : il prévoit seulement qu'il pourra être abrogé quand la météo et l'humidité des sols s'amélioreront. Au 23/11/2026, la préfecture n'a publié ni arrêté d'abrogation ni annonce de fin des mesures, et la page de son communiqué n'a pas changé depuis le 04/09/2026.
+**Tous les massifs forestiers des Hautes-Pyrénées (formations boisées de plus de 0,5 hectare)** : l'emploi du feu est interdit en forêt et jusqu'à 200 mètres des bois, l'accès à l'aide de véhicules à moteur est interdit hors voies revêtues, et la pénétration dans les massifs est fortement déconseillée à tous les usagers. Raison : risque d'incendie très élevé, arrêté préfectoral du 24/07/2026 applicable depuis le 27/07/2026, complété par un second arrêté le 30/07/2026. Le texte ne fixe aucune date de fin : il prévoit seulement qu'il pourra être abrogé quand la météo et l'humidité des sols s'amélioreront. Au 07/12/2026, la préfecture n'a publié ni arrêté d'abrogation ni annonce de fin des mesures, et la page de son communiqué n'a pas changé depuis le 04/09/2026.
 
 ## Alternative
 
