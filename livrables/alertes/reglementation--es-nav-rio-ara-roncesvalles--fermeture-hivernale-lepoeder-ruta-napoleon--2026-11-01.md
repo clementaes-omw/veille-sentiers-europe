@@ -5,14 +5,14 @@ itin: Camino Francés, variante Route Napoléon (Saint-Jean-Pied-de-Port ↔ Ron
 sev: MOYENNE
 validite: fermeture hivernale en cours, jusqu'au 31/03/2027 selon le régime annuel (du 1er novembre au 31 mars chaque hiver depuis 2015-2016) ; note officielle du Gobierno de Navarra pour la saison 2026-2027 non retrouvée
 detection: 2026-11-02
-verif: 2026-12-04
-statut: ACTIF. État au 04/12 : saison 2026-2027 confirmée par Noticias de Navarra du 23/10/2026 relayant le Gobierno foral (fermeture du 01/11 au 31/03/2027, passage par Luzaide/Valcarlos et Ibañeta), connu par l'extrait de recherche, article non ouvert. Note officielle 2026 toujours non lue ; piste : turismoprofesional.navarra.es « aviso importante cierre invernal de Lepoeder » (non daté). Point de fermeture exact (43°3'2,02"N 1°16'6,04"W, près du col de Bentartea) tiré de la note navarra.es du 28/10/2024.
+verif: 2026-12-07
+statut: ACTIF. État au 07/12 : article Noticias de Navarra du 23/10/2026 ouvert et lu (titre et chapeau : fermeture hivernale par Lepoeder, passage obligatoire par Luzaide-Valcarlos, mesure en vigueur jusqu'au 31/03/2027). Note officielle 2026 toujours non lue. Point de fermeture exact tiré de la note navarra.es du 28/10/2024.
 ordre: 263
 ---
 
 ## Portion concernée
 
-**Variante Route Napoléon du Camino Francés, entre la frontière près du col de Bentartea (1 288 m) et le col de Lepoeder (1 432 m), puis la descente vers Roncesvalles : passage interdit du 1er novembre au 31 mars.** Raison : le Gobierno de Navarra ferme ce tronçon d'altitude chaque hiver pour limiter les secours en cas de brouillard ou de neige, sans village où descendre sur les 5 km au-dessus de la frontière. Pour l'hiver 2026-2027, la presse navarraise annonce le 23/10/2026, d'après le Gobierno de Navarra, une fermeture jusqu'au 31/03/2027 ; le texte officiel lui-même n'est pas en ligne à notre connaissance au 04/12/2026.
+**Variante Route Napoléon du Camino Francés, entre la frontière près du col de Bentartea (1 288 m) et le col de Lepoeder (1 432 m), puis la descente vers Roncesvalles : passage interdit du 1er novembre au 31 mars.** Raison : le Gobierno de Navarra ferme ce tronçon d'altitude chaque hiver pour limiter les secours en cas de brouillard ou de neige, sans village où descendre sur les 5 km au-dessus de la frontière. Pour l'hiver 2026-2027, la presse navarraise annonce le 23/10/2026, d'après le Gobierno de Navarra, une fermeture jusqu'au 31/03/2027 ; le texte officiel lui-même n'est pas en ligne à notre connaissance au 07/12/2026.
 
 ## Alternative
 
