@@ -1,48 +1,46 @@
-# Verdict carte · 2026-12-07
+# Verdict carte · 2026-12-08
 
-Agent : Vérificateur Carte, contrôle hebdomadaire du lundi, centré sur la zone ajoutée aujourd'hui. Mon périmètre est la correspondance entre la zone d'une alerte et son marqueur (`zones-coords.csv` + `ALIAS_ZONE`). Je ne juge pas le fond des alertes. Je n'ai écrit ni l'alerte contrôlée ni la ligne CSV contrôlée.
+Agent : Vérificateur Carte, passage hors lundi déclenché par l'ajout de la zone `FR-MC-Sancy` ce matin. Mon périmètre est la correspondance entre la zone d'une alerte et son marqueur (`zones-coords.csv` + `ALIAS_ZONE`). Je ne juge pas le fond des alertes. Je n'ai écrit ni l'alerte contrôlée ni la ligne CSV contrôlée.
 
-## Verdict global : CONFORME. 0 alerte perdue, 39 marqueurs attendus, 39 affichés. Le repère de Muskiz est plausible : coordonnée gardée telle quelle.
+## Verdict global : CONFORME. 0 alerte perdue, 40 marqueurs attendus, 40 affichés. Le repère du Sancy est plausible : coordonnée gardée telle quelle.
 
-- `python3 site/audit_qualite.py` (sans `--ecrire`) : 167 fiches, **0 alerte perdue**, 0 constat carte. Les 27 constats non bloquants concernent le registre (fraîcheur, validité échue) et sortent de mon périmètre.
-- `livrables/audit-qualite.md` (daté du 2026-12-07) : section « 🗺 Cohérence carte / registre » à 0 alerte perdue. Concorde avec mon passage.
-- `python3 site/build_site.py` : « OK (QA passée) », 78 alertes actives, **aucun `⚠ carte`** sur stderr.
-- Recalcul en mémoire (`load_alertes`, `load_zones_coords`, `zones_carte`) : 78 actives, 39 zones résolues uniques, 0 zone non mappée.
-- Lectures web : 2 sur 4 (1 page Wikipédia en 404, 1 recherche). Fichiers modifiés : ce verdict seulement. Je n'ai touché ni `zones-coords.csv`, ni `build_site.py`, ni les fiches d'alerte. Le build a régénéré `site/index.html`.
+- `python3 site/audit_qualite.py` (sans `--ecrire`) : 168 fiches, **0 alerte perdue**, 0 constat carte, 0 bloquant. Les 15 constats non bloquants concernent le registre (fraîcheur) et sortent de mon périmètre.
+- `livrables/audit-qualite.md` (daté du 2026-12-08) : section « 🗺 Cohérence carte / registre » à 0 alerte perdue. Concorde avec mon passage.
+- `python3 site/build_site.py` : « OK (QA passée) », 79 alertes actives, **aucun `⚠ carte`** sur stderr.
+- Recalcul en mémoire (`load_alertes`, `load_zones_coords`, `zones_carte`) : 79 actives, 40 zones résolues uniques, 0 zone non mappée.
+- Fichiers modifiés : ce verdict seulement. Je n'ai touché ni `zones-coords.csv`, ni `build_site.py`, ni les fiches d'alerte. Le build a régénéré `site/index.html`.
 
 ## Actions à porter
 
-Aucune action bloquante. Une seule recommandation de rangement, non bloquante (voir §4) : la ligne `ES-NORTE-Bizkaia-Muskiz` a été placée en fin de fichier, dans le bloc « Extension v3 (Scandinavie, Balkans, Grèce, Tatras) », au lieu du bloc « ESPAGNE & PORTUGAL nord (Caminos) », sous `ES-NORTE`. C'est sans effet sur le marqueur.
+Aucune action bloquante. Aucune nouvelle recommandation : la ligne `FR-MC-Sancy` est bien rangée dans le bloc « FRANCE (T2/T3) », sous `FR-MC`.
 
-## 1. Zone contrôlée : `ES-NORTE-Bizkaia-Muskiz`
+## 1. Zone contrôlée : `FR-MC-Sancy`
 
-Alerte : `fermeture|ES-NORTE-Bizkaia-Muskiz|GR123-Camino-Norte-Itsaslur-Pobena-Kobaron|2026-09-21` (active, MOYENNE). Fiche : `livrables/alertes/fermeture--es-norte-bizkaia-muskiz--gr123-camino-norte-itsaslur-pobena-kobaron--2026-09-21.md`.
+Alerte : `reglementation|FR-MC-Sancy|GR4-GR30-puy-de-Sancy-cretes-acces-pietons-interdit-domaine-skiable|2026-12-19` (statut ACTIF, MOYENNE). Fiche : `livrables/alertes/reglementation--fr-mc-sancy--gr4-gr30-puy-de-sancy-cretes-acces-pietons-interdit-domaine-skiable--2026-12-19.md`.
 
-Ligne ajoutée avant mon passage (ligne 74 de `zones-coords.csv`) :
-`ES-NORTE-Bizkaia-Muskiz;Pobeña ↔ Kobaron (Itsaslur, Camino del Norte / GR 123, Muskiz);43.35;-3.14`
+Ligne ajoutée avant mon passage (bloc « FRANCE (T2/T3) ») :
+`FR-MC-Sancy;Massif du Sancy (puy de Sancy, crêtes, Le Mont-Dore);45.53;2.81`
 
 - **Résolution** : le code est identique à la zone de l'alerte, donc l'alerte a son propre marqueur. OK.
-- **Rattachement** : conforme. D'après `zones-sources.md`, ES-NORTE couvre País Vasco + Cantabria + Asturias et le Camino del Norte. Bizkaia est en País Vasco. Le code suit la convention `XX-…` avec le préfixe ES-NORTE.
-- **Plausibilité : PLAUSIBLE, coordonnée non corrigée.** Repères :
-  - Pobeña, point de départ de la Vía Verde d'Itsaslur : environ 43.346 ; -3.125 (folleto Vía Verde Itsaslur Pobeña > Kobaron, vu en extrait de recherche le 07/12).
-  - Kobaron, à l'ouest, côté Cantabria : environ 43.35 ; -3.15 (repère connu : hameau de Muskiz entre Pobeña et Ontón).
-  - Le tronçon fait 2 à 3,5 km selon les sources (Viasverdes, Deia, bizkaia.eus).
-  - Le point 43.35 ; -3.14 est à environ 1,3 km à l'ouest-nord-ouest de Pobeña, soit sur le sentier côtier d'Itsaslur, entre ses deux extrémités, dans la commune de Muskiz. À deux décimales près (environ 1 km), on ne peut pas faire mieux.
-- **Pourquoi une ligne dédiée plutôt qu'un alias vers ES-NORTE** : je ne recommande pas d'alias. Le centroïde d'ES-NORTE (43.25 ; -4.50, Cantabria intérieure) est à environ 110 km de Muskiz. Avec un alias, ou par simple résolution de préfixe sans cette ligne, la coupure d'Itsaslur se retrouverait au milieu de la Cantabria. La ligne dédiée suit le modèle de `ES-NAV-RIO-ARA-Roncesvalles` et des lignes bretonnes ou picarde.
-- **Effet sur le compte** : +1 marqueur. Aucune autre alerte active ne se résout vers `ES-NORTE` : le marqueur parent n'est pas affiché, et il n'y a pas de doublon.
+- **Rattachement** : conforme. D'après `zones-sources.md`, FR-MC couvre le Puy-de-Dôme (63) et les sentiers GR4 et GR30. Le code suit la convention de sous-zone (préfixe `FR-MC-`).
+- **Plausibilité : PLAUSIBLE, coordonnée non corrigée.** Repères (géographie connue, sans lecture web) :
+  - sommet du puy de Sancy (1 885 m) : environ 45.528 ; 2.814 ;
+  - Le Mont-Dore (bourg) : environ 45.576 ; 2.809, à environ 5 km au nord du sommet.
+  - Le point 45.53 ; 2.81 se trouve à environ 300 à 400 m du sommet, sur la ligne de crêtes du Sancy (Pas de l'Âne, GR4/GR30), dans le Puy-de-Dôme. C'est exactement la portion visée par l'alerte. À deux décimales près, on ne peut pas faire mieux.
+- **Pourquoi une ligne dédiée plutôt qu'un alias vers FR-MC** : je ne recommande pas d'alias. Le centroïde de FR-MC (45.10 ; 2.85, Cantal) est à environ 48 km au sud du Sancy. Avec un alias, ou par simple résolution de préfixe sans cette ligne, l'interdiction des crêtes du Sancy serait affichée en plein Cantal.
+- **Effet sur le compte** : +1 marqueur. Aucune autre alerte active ne se résout vers `FR-MC` : le marqueur parent n'est pas affiché, et il n'y a pas de doublon.
+- **Remarque hors périmètre, pour le vérificateur d'alertes** : la validité de l'alerte commence le 19/12/2026, mais la fiche est au statut ACTIF dès aujourd'hui, donc le marqueur est déjà visible. C'est cohérent avec une alerte annoncée ; je ne juge pas ce choix.
 
-## 2. Zone mère : `ES-NORTE` (43.25 ; -4.50)
+## 2. Zone mère : `FR-MC` (45.10 ; 2.85)
 
-Elle ne porte aucune alerte active aujourd'hui, donc je n'ai pas de plausibilité à juger. Pour mémoire : ce centroïde couvre mal une zone qui s'étend sur environ 350 km d'est en ouest (Irun → Asturies). Toute future alerte localisée en Bizkaia, Gipuzkoa ou Asturies méritera elle aussi une ligne dédiée plutôt que le repli sur ce point.
+Elle ne porte aucune alerte active aujourd'hui, donc je n'ai pas de plausibilité à juger. Pour mémoire : FR-MC couvre onze départements (03 à 87). Comme pour ES-NORTE, toute future alerte localisée (Aubrac, Lot, Limousin, Puy-de-Dôme) méritera une ligne dédiée plutôt que le repli sur ce point.
 
 ## 3. Compte de marqueurs
 
-Attendu (zones uniques actives résolues) : **39**. Affiché dans `site/index.html` après le build : « **39** zones en alerte active ». **Conforme.**
-Le 04/12, il y avait aussi 39 marqueurs. Muskiz ajoute 1 marqueur, et les mouvements du registre depuis cette date le compensent (clôtures ; 76 → 78 actives).
+Attendu (zones uniques actives résolues) : **40**. Affiché dans `site/index.html` après le build : « **40** zones en alerte active ». **Conforme.**
+Le 07/12, il y avait 39 marqueurs pour 78 actives. Le Sancy ajoute 1 alerte et 1 marqueur (79 actives, 40 marqueurs).
 
 ## 4. Recommandations laissées (non appliquées)
 
-- **Nouvelle, rangement** : déplacer la ligne `ES-NORTE-Bizkaia-Muskiz` du bloc « Extension v3 (Scandinavie, Balkans, Grèce, Tatras) » vers le bloc « ESPAGNE & PORTUGAL nord (Caminos) », juste sous `ES-NORTE`. Même remarque pour `ES-NAV-RIO-ARA-Roncesvalles`, déjà signalée : à ranger sous `ES-NAV-RIO-ARA`. Aucun effet sur les marqueurs. Je ne l'ai pas fait, car une entrée existante sort de mon périmètre.
-- Je reconduis sans réexamen les recommandations précédentes (verdicts des 23/11, 25/11 et 04/12) : Tenerife, Latium, Côte d'Émeraude (alias Dinard et Saint-Briac), Valais (alias Randa et Orsières), Vosges du Nord, Chartreuse, Lot / GR65, FR-BRE (centroïde situé dans les terres), renommage facultatif de `Loire-Atlantique-Briere` en `FR-BRE-Briere`, libellé de FR-EST qui ne nomme pas les Hauts-de-France.
-
-Sources web consultées : [bizkaia.eus, GR 123 étape 15 (bandeau de coupure)](https://www.bizkaia.eus/es/gr123/etapa/-/asset_publisher/ANte0czxRqC8/content/etapa-15-portugalete-muskiz/880303) ; [Viasverdes, folleto Vía Verde Montes de Hierro / Itsaslur](https://viasverdes.com/pdf/folletos/folleto_VVMontesdeHierro.pdf) ; [Deia, 15/06/2024](https://www.deia.eus/bizkaia/2024/06/15/senda-itsaslur-muskiz-reabrira-publico-8362349.html) (titres et extraits de recherche uniquement).
+- Aucune nouvelle.
+- Je reconduis sans réexamen les recommandations précédentes (verdicts des 23/11, 25/11, 04/12 et 07/12) : rangement de `ES-NORTE-Bizkaia-Muskiz` sous `ES-NORTE` et de `ES-NAV-RIO-ARA-Roncesvalles` sous `ES-NAV-RIO-ARA` ; Tenerife, Latium, Côte d'Émeraude (alias Dinard et Saint-Briac), Valais (alias Randa et Orsières), Vosges du Nord, Chartreuse, Lot / GR65, FR-BRE (centroïde situé dans les terres), renommage facultatif de `Loire-Atlantique-Briere` en `FR-BRE-Briere`, libellé de FR-EST qui ne nomme pas les Hauts-de-France.

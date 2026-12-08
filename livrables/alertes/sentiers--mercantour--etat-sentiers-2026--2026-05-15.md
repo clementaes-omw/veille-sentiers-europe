@@ -26,7 +26,7 @@ GR®56A Cimet (Allos) : déviation en place, tracé historique dangereux. GR®52
 
 29/07 : page officielle non retrouvée avec une date postérieure au 09/07 déjà connu ; aucun nouveau constat spécifique (GR®56, GR®52, GR®5).
 
-31/07 : fetch direct confirmé, page toujours datée du 9 juillet 2026, aucune fermeture nouvelle ni actualité de sécurité trouvée.
+31/07 : page relue directement, toujours datée du 9 juillet 2026, aucune fermeture nouvelle ni actualité de sécurité trouvée.
 
 MAJ 12/08 : la page, figée depuis le 09/07 (32 jours), a été mise à jour le 10/08/2026. Quatre secteurs fermés jusqu'ici non documentés apparaissent : Pezza Maurina (Breil-sur-Roya, éboulements), Pas de Colle Rousse (Tende, risque de chute de blocs), Tavels (Valdeblore, séquelles de la tempête Alex) et le Vallon de Mollières (Saint-Sauveur-sur-Tinée, travaux 2025-2026). Les gués du GR®52 et la déviation GR®56A du Cimet restent d'actualité dans les mêmes termes.
 
@@ -38,7 +38,7 @@ MAJ 05/09 : la page de mercantour-parcnational.fr (toujours datée du 22/08/2026
 
 MAJ 14/09 : mercantour-parcnational.fr relu en direct, page toujours datée du 22/08/2026, aucun changement de fond ni nouveau secteur signalé.
 
-MAJ 18/09 : lecture directe impossible le 18/09 (WebFetch indisponible, panne du proxy réseau, erreurs 503 systématiques constatées même sur des sites de test hors périmètre). Aucun changement n'a été trouvé par recherche web de contournement ; dernière donnée sûre inchangée, page datée du 22/08/2026.
+MAJ 18/09 : la page du parc n'a pas pu être consultée directement le 18/09 (erreurs 503). Aucun changement n'a été trouvé par d'autres recherches ; la dernière donnée sûre reste la page datée du 22/08/2026.
 
 MAJ 20/09 : mercantour-parcnational.fr relu directement, page toujours datée du 22/08/2026, aucun changement de fond ni nouveau secteur signalé.
 

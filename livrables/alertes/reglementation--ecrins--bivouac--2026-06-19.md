@@ -22,6 +22,8 @@ Bivouac autorisé de 19h à 9h, 1 nuit par site, à plus d'1h des limites du cœ
 
 Écrins, cœur du parc. Aux lacs Lauvitel et Muzelle, le bivouac est interdit à moins de 500 m, sauf zones dédiées. Règle générale dans le cœur : 19h→9h, 1 nuit par site, à plus d'1h des limites du cœur et des parkings, réchaud à gaz seul. Pas de quotas en 2026.
 
+17/11/2026 : la page du parc « La réglementation du bivouac évolue », relue ce jour, donne les mêmes règles (19h à 9h, une nuit, 500 m des lacs Lauvitel et Muzelle hors zones dédiées) ; aucun quota n'a été appliqué à l'été 2026.
+
 ## Source
 
 [ecrins-parcnational.fr](https://www.ecrins-parcnational.fr/actualite/reglementation-bivouac-evolue) + PDF arrêté 16/06/2026

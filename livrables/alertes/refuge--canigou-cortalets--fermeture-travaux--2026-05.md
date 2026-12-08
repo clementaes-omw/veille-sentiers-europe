@@ -22,9 +22,9 @@ Conseil du refuge pour le GR®10 : passer directement de Mariailles à Saint-Gui
 
 Refuge des Cortalets, Canigou (Mariailles↔Batère)
 
-Constat affiché jusqu'au 13/11/2026 (état au 28/09) : Refuge des Cortalets (Canigou, entre Mariailles et Batère, GR®10). Fermé ~3 ans pour travaux depuis mai 2026. Raison : rénovation complète.
+État au 28/09/2026 : Refuge des Cortalets (Canigou, entre Mariailles et Batère, GR®10). Fermé ~3 ans pour travaux depuis mai 2026. Raison : rénovation complète.
 
-Alternative affichée jusqu'au 13/11/2026 : Accueil provisoire sous tente (Barnum, 20 places) sur site jusqu'à fin septembre 2026, avec priorité aux randonneurs itinérants type Tour du Canigó. Pas de douches ni d'eau potable, demi-pension en bungalow. Conseil FFCAM/GR®10 : privilégier l'étape Mariailles → Saint-Guilhem → Batère pour éviter le passage par les Cortalets.
+Solution proposée jusqu'à la mi-octobre 2026 : Accueil provisoire sous tente (Barnum, 20 places) sur site jusqu'à fin septembre 2026, avec priorité aux randonneurs itinérants type Tour du Canigó. Pas de douches ni d'eau potable, demi-pension en bungalow. Conseil FFCAM/GR®10 : privilégier l'étape Mariailles → Saint-Guilhem → Batère pour éviter le passage par les Cortalets.
 
 13/11/2026 : le site du refuge (information datée du 01/10/2026) indique que les réservations de l'accueil sous tente étaient acceptées jusqu'au 17/10/2026 ; cette date est passée et aucun accueil n'est annoncé pour l'hiver. Le refuge d'hiver est fermé et inaccessible pendant les travaux, en cours depuis le 28/06/2026 et prévus sur 2026, 2027 et 2028. Un abri de 4 places se trouve plus bas, à la jasse des Cortalets. Le conseil pour le GR®10 reste de passer de Mariailles à Saint-Guilhem puis de rejoindre le sentier à Batère.
 

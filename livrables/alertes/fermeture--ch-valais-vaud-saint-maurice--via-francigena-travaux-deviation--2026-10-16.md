@@ -5,7 +5,7 @@ itin: Via Francigena (tronçon suisse, Saint-Maurice, Valais) ; prolonge le GR®
 sev: MOYENNE
 validite: 16/10/2026 → 31/12/2026 (travaux), flux officiel id 2603430
 detection: 2026-11-24
-verif: 2026-12-04
+verif: 2026-12-08
 statut: ACTIF. État au 04/12 : flux officiel data.geo.admin.ch (fichier du 04/12/2026, 05:36 GMT) relu, id 2603430 « St-Maurice - Via Francigena » (16.10 → 31.12.2026) et id 2600620 (passage sous-voie, → 30.07.2027) toujours présents, inchangés.
 ordre: 283
 ---

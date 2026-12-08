@@ -5,8 +5,8 @@ itin: GR®34 (Côtes-d'Armor, commune de Lancieux)
 sev: MOYENNE
 validite: depuis fin octobre 2026, travaux prévus jusqu'en décembre 2026 sous réserve de la météo ; déviation en place
 detection: 2026-11-11
-verif: 2026-11-11
-statut: ACTIF. verif laissé au 11/11 : seule source, l'avis FFRando 22 du 29/10/2026 (aucun arrêté cité, date exacte de début des travaux non publiée). Tentés les 23 et 25/11 : recherche « Lancieux digue de La Roche travaux GR34 déviation novembre 2026 » (fiches de circuits anciennes seulement), cotes-d-armor.ffrandonnee.fr en 403, letelegramme.fr et actu.fr inaccessibles à l'outil. Avis de marché de la CC Côte d'Émeraude « Travaux de réparation du corps de la digue de la Roche » (marchesonline, mis en ligne le 24/07/2026, offres au 24/08, marché de 15 mois, démarrage non indiqué) : fin de chantier en décembre non garantie [HYPOTHÈSE]. MOYENNE maintenue (dégât physique, chantier annoncé). À lire : site de la mairie de Lancieux, CC Côte d'Émeraude, ouest-france.fr.
+verif: 2026-12-08
+statut: ACTIF. État au 08/12 : seule source, l'avis FFRando 22 du 29/10/2026 (page toujours en 403 à l'outil). Recherche du 08/12 « Lancieux digue de la Roche travaux GR34 décembre 2026 » : seuls l'avis de marché de la CC Côte d'Émeraude (marché de 15 mois, démarrage non indiqué) et l'étude de dangers de 2025 ressortent ; aucune annonce de fin de travaux. La validité « jusqu'en décembre 2026 » reste celle de l'avis ; fin de chantier non garantie [HYPOTHÈSE]. MOYENNE maintenue. À lire : mairie de Lancieux, CC Côte d'Émeraude.
 ordre: 264
 ---
 

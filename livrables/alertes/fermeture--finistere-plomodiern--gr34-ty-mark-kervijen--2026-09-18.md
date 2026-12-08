@@ -12,7 +12,7 @@ ordre: 242
 
 ## Portion concernée
 
-**Commune de Plomodiern (Finistère), sur 1,8 km entre Ty Mark et Kervijen.** Le GR®34 est fermé sur cette section depuis le 18/09/2026 par arrêté municipal. Raison : risque d'effondrement de l'assise du sentier côtier.
+**Commune de Plomodiern (Finistère), sur 1,8 km entre Ty Mark et Kervijen.** Le GR®34 est fermé sur cette section depuis le 18/09/2026 par arrêté municipal. Raison : risque d'effondrement de l'assise du sentier côtier. L'avis du comité FFRandonnée du Finistère, toujours publié le 18/11/2026, est la dernière information disponible : aucune réouverture n'est annoncée.
 
 ## Alternative
 
