@@ -5,7 +5,7 @@ itin: Via Alpina (Suisse, tronçon 1.20, dernière étape vers Montreux, gorges 
 sev: MOYENNE
 validite: 19/11/2026 → 30/04/2027 (fermeture hivernale, réouverture « lorsque les conditions le permettront »), flux officiel id 2606736 et 2606744
 detection: 2026-11-24
-verif: 2026-12-04
+verif: 2026-12-08
 statut: ACTIF. État au 04/12 : flux officiel data.geo.admin.ch (fichier du 04/12/2026, 05:36 GMT) relu, id 2606736 et 2606744 « Gorges du Chauderon » toujours présents, 19.11.2026 → 30.04.2027, texte inchangé.
 ordre: 281
 ---

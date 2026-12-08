@@ -3,7 +3,7 @@ cle: reroutage|GR21-Loges-Bénouville|glissement-fermeture|2026-02-17
 type: reroutage / fermeture locale
 itin: GR®21
 sev: MOYENNE
-validite: provisoire, pas de date de levée trouvée ; détection tardive (publié 02/2026) → statut actuel à confirmer
+validite: provisoire, aucune date de levée publiée ; aucune information postérieure à février 2026, état actuel non confirmé
 detection: 2026-07-12
 verif: 2026-11-11
 statut: ACTIF. Aucune source postérieure à février 2026 (recherches ciblées des 11/11 et 25/11) ; pages du comité 76 (accueil, GR21) sans alerte visible (accueil lu tronqué le 11/11). Déviation maintenue par défaut, verif inchangé. Normandie Tourisme mentionne, sans date, une déviation de 2,6 km entre Fond d'Étigues et la valleuse du Curé, à recouper. À lire : mairies des Loges et de Bénouville.

@@ -13,7 +13,7 @@ ordre: 109
 
 ## Portion concernée
 
-GR®34 entre le parking du **Cap Fréhel** et le Fort La Latte (Plévenon, Côtes-d'Armor). Raison : incendie de la lande de Fréhel dans la nuit du 12 au 13 juillet 2026 (deux départs de feu à cinq minutes d'intervalle, l'un au Cap Fréhel, l'autre au Fort La Latte), éteint le 16 juillet. Un arrêté municipal interdit l'accès à cette portion depuis le 15 juillet 2026, le temps que la végétation se régénère.
+GR®34 entre le parking du **Cap Fréhel** et le Fort La Latte (Plévenon, Côtes-d'Armor). Raison : incendie de la lande de Fréhel dans la nuit du 12 au 13 juillet 2026 (deux départs de feu à cinq minutes d'intervalle, l'un au Cap Fréhel, l'autre au Fort La Latte), éteint le 16 juillet. Un arrêté municipal interdit l'accès à cette portion depuis le 15 juillet 2026, le temps que la végétation se régénère. L'avis de déviation du comité FFRandonnée des Côtes-d'Armor, toujours publié le 11/11/2026 sans date de réouverture, est la dernière information officielle disponible.
 
 ## Alternative
 
@@ -28,6 +28,8 @@ Déviation officielle d'environ 1,5 km balisée par la FFRandonnée Côtes-d'Arm
 16/07/2026 : le feu est déclaré totalement éteint. La FFRandonnée Côtes-d'Armor publie la déviation officielle.
 
 12/08/2026 : un mois après l'incendie, la portion reste fermée pour laisser repousser la végétation ; le détour d'environ 1,5 km reste en vigueur. Une amende de 135 euros sanctionne le passage en zone interdite.
+
+11/11/2026 : l'avis du comité FFRandonnée des Côtes-d'Armor (16/07, arrêté municipal du 15/07) est toujours publié dans ses alertes sentiers, sans date de réouverture.
 
 ## Source
 
