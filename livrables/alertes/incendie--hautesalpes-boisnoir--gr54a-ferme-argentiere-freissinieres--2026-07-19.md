@@ -5,8 +5,8 @@ itin: GR®54A (fermeture attestée par le seul avis du parc national des Écrins
 sev: HAUTE (maintenue le 12/11/2026 : arrêté municipal n° A2026_08_12 du 15/08/2026 retrouvé en PDF et lu, sans échéance)
 validite: zone parcourue par l'incendie interdite d'accès par arrêté municipal n° A2026_08_12 du 15/08/2026, jusqu'à levée expresse par un nouvel arrêté ; aucune levée trouvée au 07/12/2026 ; incendie éteint ; RD38 rouverte depuis le 17/08/2026, RD138A et RD38B depuis le 06/08 ; parcours 22 et 23 et côte de Pallon rouverts depuis le 20/08/2026
 detection: 2026-07-22
-verif: 2026-12-08
-statut: ACTIF. État au 08/12 : HAUTE maintenue sur l'arrêté A2026_08_12 du 15/08/2026 (applicable jusqu'à levée expresse). Liste des arrêtés de ville-argentiere.fr relue le 08/12 : dernier ajout toujours A2026_09_30 (sans rapport), aucune levée ; recherche web sans annonce de réouverture.
+verif: 2026-12-09
+statut: ACTIF. État au 09/12 : HAUTE maintenue sur l'arrêté A2026_08_12 du 15/08/2026 (applicable jusqu'à levée expresse). Liste des arrêtés de ville-argentiere.fr relue le 09/12 : dernier ajout toujours A2026_09_30 (sans rapport), aucune levée.
 ordre: 41
 ---
 
