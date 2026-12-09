@@ -5,14 +5,14 @@ itin: GR®34
 sev: MOYENNE
 validite: depuis le 20/04/2026, jusqu'à nouvel ordre ; déviation balisée en place
 detection: 2026-09-02
-verif: 2026-11-11
-statut: ACTIF. Avis toujours listé sur ille-et-vilaine.ffrandonnee.fr le 11/11, sans mention de réouverture. Le 25/11 : comité 35 en 403, aucune source web 2026, verif inchangé. À lire : page de l'avis en direct, mairie de Dinard.
+verif: 2026-12-09
+statut: ACTIF. Page d'accueil du comité FFRandonnée 35 lue le 09/12 via le navigateur (403 en ligne de commande seulement) : avis Dinard du 20/04/2026 toujours affiché, texte inchangé (arrêté municipal, déviation par l'avenue du Manoir). Aucune réouverture. Mairie de Dinard non consultée.
 ordre: 214
 ---
 
 ## Portion concernée
 
-GR®34 à Dinard (Ille-et-Vilaine), entre le **chemin du Port de la Vicomté et la rue du Port-Bernard**. Raison : fermeture par arrêté municipal, motif non précisé par la source. L'avis du comité FFRandonnée d'Ille-et-Vilaine, toujours en ligne le 11/11/2026, est la dernière information publiée : l'état actuel n'a pas été reconfirmé depuis.
+GR®34 à Dinard (Ille-et-Vilaine), entre le **chemin du Port de la Vicomté et la rue du Port-Bernard**. Raison : fermeture par arrêté municipal, motif non précisé par la source. L'avis du comité FFRandonnée d'Ille-et-Vilaine, toujours en ligne le 09/12/2026, ne mentionne aucune réouverture.
 
 ## Alternative
 
@@ -25,6 +25,8 @@ Déviation balisée par le comité FFRandonnée 35 : au niveau du chemin du Port
 11/09/2026 : l'avis de fermeture reste affiché à l'identique sur le site du comité FFRandonnée d'Ille-et-Vilaine, sans mention de réouverture ni de date de levée.
 
 11/11/2026 : l'avis est toujours en ligne, sans mention de réouverture.
+
+09/12/2026 : l'avis est toujours en ligne parmi les alertes sentiers du comité, sans mention de réouverture.
 
 ## Source
 

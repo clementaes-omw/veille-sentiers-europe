@@ -6,14 +6,14 @@ sev: MOYENNE
 validite: jusqu'à nouvel ordre ; fermeture par arrêté municipal depuis le 15/07/2026, le
   temps que la végétation se régénère, aucune échéance de levée annoncée
 detection: 2026-08-12
-verif: 2026-11-11
-statut: ACTIF. Avis FFRandonnée 22 « Plévenon – Cap Fréhel » (16/07, arrêté municipal du 15/07) toujours publié dans « Alertes sentiers » le 11/11, sans date de réouverture. Le 25/11 : comité 22 en 403, verif inchangé ; seul indice, Unidivers du 30/10/2026 (« à l'est du cap Fréhel, le GR 34 demeure interdit »). À lire : page de l'avis en direct, mairie de Plévenon.
+verif: 2026-12-09
+statut: ACTIF. Liste « Alertes » du comité FFRandonnée 22 lue le 09/12 via le navigateur (le site renvoie 403 aux outils en ligne de commande, pas au navigateur) : avis « Plévenon – Cap Fréhel : déviation du GR® 34 » toujours affiché, sans date de réouverture. Mairie de Plévenon non consultée.
 ordre: 109
 ---
 
 ## Portion concernée
 
-GR®34 entre le parking du **Cap Fréhel** et le Fort La Latte (Plévenon, Côtes-d'Armor). Raison : incendie de la lande de Fréhel dans la nuit du 12 au 13 juillet 2026 (deux départs de feu à cinq minutes d'intervalle, l'un au Cap Fréhel, l'autre au Fort La Latte), éteint le 16 juillet. Un arrêté municipal interdit l'accès à cette portion depuis le 15 juillet 2026, le temps que la végétation se régénère. L'avis de déviation du comité FFRandonnée des Côtes-d'Armor, toujours publié le 11/11/2026 sans date de réouverture, est la dernière information officielle disponible.
+GR®34 entre le parking du **Cap Fréhel** et le Fort La Latte (Plévenon, Côtes-d'Armor). Raison : incendie de la lande de Fréhel dans la nuit du 12 au 13 juillet 2026 (deux départs de feu à cinq minutes d'intervalle, l'un au Cap Fréhel, l'autre au Fort La Latte), éteint le 16 juillet. Un arrêté municipal interdit l'accès à cette portion depuis le 15 juillet 2026, le temps que la végétation se régénère. L'avis de déviation du comité FFRandonnée des Côtes-d'Armor, toujours publié le 09/12/2026 sans date de réouverture, est la dernière information officielle disponible.
 
 ## Alternative
 
@@ -30,6 +30,8 @@ Déviation officielle d'environ 1,5 km balisée par la FFRandonnée Côtes-d'Arm
 12/08/2026 : un mois après l'incendie, la portion reste fermée pour laisser repousser la végétation ; le détour d'environ 1,5 km reste en vigueur. Une amende de 135 euros sanctionne le passage en zone interdite.
 
 11/11/2026 : l'avis du comité FFRandonnée des Côtes-d'Armor (16/07, arrêté municipal du 15/07) est toujours publié dans ses alertes sentiers, sans date de réouverture.
+
+09/12/2026 : l'avis de déviation du comité FFRandonnée des Côtes-d'Armor est toujours publié parmi ses alertes, sans date de réouverture.
 
 ## Source
 

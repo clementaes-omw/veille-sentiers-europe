@@ -5,8 +5,8 @@ itin: South West Coast Path (Devon, The Ness, Shaldon)
 sev: MOYENNE
 validite: déviation en place depuis avril 2026, aucune date de fin annoncée
 detection: 2026-09-16
-verif: 2026-12-02
-statut: ACTIF — INCHANGÉ 25/11 : page officielle « Route changes » de southwestcoastpath.org.uk relue le 25/11, l'avis figure toujours dans la liste (la page précise que tout changement non listé est rouvert).
+verif: 2026-12-09
+statut: ACTIF. Page Route changes du South West Coast Path relue le 09/12 via le navigateur (403 en ligne de commande) : l'avis est toujours listé, texte inchangé.
 ordre: 233
 ---
 
