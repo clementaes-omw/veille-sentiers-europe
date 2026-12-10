@@ -5,14 +5,14 @@ itin: GR®34 (Finistère, commune de Plomodiern)
 sev: MOYENNE
 validite: fermé jusqu'à nouvel ordre depuis le 18/09/2026, par arrêté municipal
 detection: 2026-09-23
-verif: 2026-11-18
-statut: ACTIF. Dernière lecture de l'avis du 18/09 le 18/11 (actualités de finistere.ffrandonnee.fr : fermé jusqu'à nouvel ordre sur 1,8 km par arrêté municipal, déviation balisée de 2,5 km ; absent de « Actualités des sentiers »). 25/11 et 09/12 (vérificateur) : page Actualités relue, l'avis est sorti de la première page, aucune mention de levée. À lire : mairie de Plomodiern, pages suivantes des actualités FFRando 29.
+verif: 2026-12-10
+statut: ACTIF. 10/12 : l'avis du 18/09 est passé dans les archives des actualités de finistere.ffrandonnee.fr (page archives-actus), toujours en ligne sans mise à jour : GR®34 fermé jusqu'à nouvel ordre sur 1,8 km entre Ty Mark et Kervijen par l'arrêté municipal n°2026-119 (PDF non lu). Aucune réouverture dans les actualités du 28/09 au 08/12. Site de la mairie non lu.
 ordre: 242
 ---
 
 ## Portion concernée
 
-**Commune de Plomodiern (Finistère), sur 1,8 km entre Ty Mark et Kervijen.** Le GR®34 est fermé sur cette section depuis le 18/09/2026 par arrêté municipal. Raison : risque d'effondrement de l'assise du sentier côtier. L'avis du comité FFRandonnée du Finistère, toujours publié le 18/11/2026, est la dernière information disponible : aucune réouverture n'est annoncée.
+**Commune de Plomodiern (Finistère), sur 1,8 km entre Ty Mark et Kervijen.** Le GR®34 est fermé sur cette section depuis le 18/09/2026 par arrêté municipal. Raison : risque d'effondrement de l'assise du sentier côtier. L'avis du comité FFRandonnée du Finistère, relu le 10/12/2026 dans les archives de ses actualités, n'a pas changé : fermeture jusqu'à nouvel ordre, et aucune réouverture n'est annoncée.
 
 ## Alternative
 
@@ -24,6 +24,8 @@ Déviation balisée de 2,5 km via les petites voies communales ; un plan et l'ar
 
 18/11/2026 : l'avis du 18/09 figure toujours dans les actualités du comité FFRandonnée du Finistère : GR®34 fermé jusqu'à nouvel ordre sur 1,8 km par arrêté municipal, déviation balisée de 2,5 km. Aucune réouverture n'est publiée.
 
+10/12/2026 : l'avis du 18/09 est passé dans les archives des actualités du comité FFRandonnée du Finistère, sans mise à jour : GR®34 fermé jusqu'à nouvel ordre sur 1,8 km entre Ty Mark et Kervijen par arrêté municipal (n°2026-119, joint à l'avis), déviation balisée de 2,5 km. Les actualités publiées depuis le 28/09 n'annoncent aucune réouverture.
+
 ## Source
 
-[FFRandonnée Finistère, Plomodiern, fermeture temporaire d'un tronçon du GR®34 (18/09/2026)](https://finistere.ffrandonnee.fr/html/6831/actualites)
+[FFRandonnée Finistère, Plomodiern, fermeture temporaire d'un tronçon du GR®34 (18/09/2026)](https://finistere.ffrandonnee.fr/html/6831/actualites) ; [FFRandonnée Finistère, archives des actualités, avis du 18/09/2026 relu le 10/12/2026](https://finistere.ffrandonnee.fr/html/7175/archives-actus)

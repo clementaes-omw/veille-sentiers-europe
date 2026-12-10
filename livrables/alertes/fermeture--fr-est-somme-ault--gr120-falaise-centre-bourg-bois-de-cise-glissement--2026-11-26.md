@@ -5,8 +5,8 @@ itin: GR®120 (sentier côtier de la côte picarde, Ault ↔ Bois de Cise, Somme
 sev: MOYENNE
 validite: interdit depuis le 26/11/2026 par arrêté municipal, jusqu'à levée de l'arrêté ; aucune date de réouverture publiée au 04/12/2026
 detection: 2026-12-04
-verif: 2026-12-05
-statut: ACTIF. 05/12 : arrêté municipal toujours non lu ; les dix derniers articles de ault.fr (10/11 au 02/12) n'en parlent pas ; aucune déviation publiée. Source unique (FFRandonnée, 29/11). À demander : mairie d'Ault, comité FFRandonnée de la Somme.
+verif: 2026-12-10
+statut: ACTIF. 10/12 : arrêté municipal toujours non lu (rubrique « Les arrêtés de juillet à décembre 2026 » de ault.fr repérée, contenu non lu) ; aucune actualité de ault.fr sur la falaise ; recherche web : seul l'article FFRandonnée du 29/11, aucune déviation publiée. Source unique. À demander : mairie d'Ault, comité FFRandonnée de la Somme.
 ordre: 287
 ---
 
