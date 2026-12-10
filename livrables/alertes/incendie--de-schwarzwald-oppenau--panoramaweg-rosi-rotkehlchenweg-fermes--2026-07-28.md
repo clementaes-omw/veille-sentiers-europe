@@ -5,8 +5,8 @@ itin: sentiers locaux d'Oppenau (Forêt-Noire nord) — lien avec le Westweg (GR
 sev: MOYENNE
 validite: « jusqu'à nouvel ordre », aucune date de réouverture annoncée
 detection: 2026-08-06
-verif: 2026-11-19
-statut: ACTIF. État au 19/11 : oppenau.de « Wegsperrungen » relue (« Erstellt am 28. Juli 2026 », aucune date de mise à jour) : Panoramaweg über den Burgerwald, Rosi-Rotkehlchen-Weg et chemins voisins de la zone incendiée toujours « bis auf Weiteres » ; Kleinebene non concernée ; aucune Aufhebung nouvelle. Page figée depuis près de quatre mois : elle ne prouve pas l'application sur le terrain. Non relus : page « Aufhebung Wegsperrungen » du 31/07, renchtal-tourismus, presse. Extinction du feu non sourcée.
+verif: 2026-12-10
+statut: ACTIF. État au 10/12 : oppenau.de « Wegsperrungen » (28/07) et « Aufhebung Wegsperrungen » (31/07) relues, inchangées : Panoramaweg über den Burgerwald, Rosi-Rotkehlchen-Weg et chemins voisins fermés « bis auf Weiteres » ; Kletthütte ↔ Scheibenfelsen toujours non praticable. Aucun communiqué de la ville sur les sentiers depuis le 31/07 (dernier communiqué du 26/11). Non relus : renchtal-tourismus, presse.
 ordre: 100
 ---
 

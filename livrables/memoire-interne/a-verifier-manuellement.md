@@ -189,3 +189,9 @@
 - **ES-NAV-RIO-ARA — Camino Aragonés, passerelle sous le barrage de Canfranc [tentative 2]** : article alberguescaminosantiago.com du 03/10/2026 relu : aucune fermeture générale établie, problèmes d'entretien et de signalisation ; rien de plus récent trouvé. Pas de fiche.
 - **Aspe-64 — Chemin de la Mâture, réouverture annoncée en mars 2026 (gr10.org/CDRP64) [tentative 2]** : rien trouvé ; refuges.info toujours « Fermé » (modif. 03/02/2026), pyrenees-bearnaises.com muet. Chercher la mairie d'Etsaut.
 - ES-NORTE — Ruta del Cares : recherche du 07/12 ne remonte que l'article que.es du 20/10/2026 sur la coupure d'octobre, déjà classée le 23/11 (réouverture au 01/11). RAS.
+
+### Passage du 10/12/2026 (filet local)
+- **SI-HR — Papuk (Croatie), Šulerov put n°114 et sentier Lapjak ↔ Jankovac n°183 [tentative 1]** : avertissement HPS du jeudi 29/10/2026 (https://www.hps.hr/vijesti/26621/upozorenje-planinarima-sjeca-i-izvlacenje-drva-na-sulerovom-putu-114-i-putu-lapjak-jankovac-183-na-papuku/) : coupe et débardage de bois par Hrvatske šume (Šumarija Velika) jusqu'au Nouvel An, la HPS demande d'éviter ces sentiers. Pas une fermeture officielle, aucune déviation : pas de fiche. À relire : registre des sentiers fermés HPS (info.hps.hr/putovi/putovi?q=zatvoren).
+- SI-HR — PZS stanje-poti.pzs.si : 25 sentiers fermés listés sans date ; impossible d'en tirer une fermeture nouvelle. Adresses du référentiel à corriger : pzs.si/novice.php (404 → pzs.si/novice/), tnp.si « Current conditions » (404 → tnp.si/en/visiting-park/latest/actual-conditions/).
+- FR-EST — Ault : rubrique « Les arrêtés de juillet à décembre 2026 » de ault.fr repérée, contenu non lu. À lire en priorité au prochain passage FR-EST.
+- Agrégateurs : vigilance Météo-France (métropole et Réunion) et liste des actualités ffrandonnee.fr illisibles en ligne de commande le 10/12 (JS) ; à lire au navigateur.

@@ -5,8 +5,8 @@ itin: GR®34
 sev: MOYENNE
 validite: depuis février 2026, jusqu'à nouvel ordre ; aucune déviation officielle connue
 detection: 2026-09-02
-verif: 2026-11-11
-statut: ACTIF. Aucune annonce de réouverture (recherches web des 11/11 et 25/11), aucune source postérieure à février 2026, verif inchangé. Figaro Nautisme du 17/02/2026 cite un arrêté d'accès interdit depuis le 14/02/2026 (date à intégrer si confirmée par l'acte). Piège écarté : l'arrêté préfectoral « Arrete_pointe_Castelli » est le projet d'arrêté 2020/SEE/0005 de protection géologique, sans lien avec la fermeture. À lire : mairie de Piriac-sur-Mer, comité FFRandonnée 44.
+verif: 2026-12-10
+statut: ACTIF. 10/12 : deux recherches web, aucune annonce de réouverture ni avis de la mairie ou du comité FFRandonnée 44 ; aucune source postérieure à février 2026. Figaro Nautisme du 17/02/2026 cite un accès interdit par la commune depuis le samedi 14/02/2026. Piège écarté : l'arrêté préfectoral « Arrete_pointe_Castelli » est le projet d'arrêté 2020/SEE/0005 de protection géologique, sans lien. À lire : site de la mairie de Piriac-sur-Mer.
 ordre: 216
 ---
 

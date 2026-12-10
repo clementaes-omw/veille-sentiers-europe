@@ -5,8 +5,8 @@ itin: Aucun P1 identifié — sentier local de la vallée du Silvretta, à proxi
 sev: MOYENNE
 validite: fermeture pérenne depuis l'éboulement de mi-juillet 2024, aggravée par de nouveaux glissements de terrain en été 2025, maintenue jusqu'à nouvel ordre : aucune source ne documente d'échéance de réouverture pour la rive ouest du tour du lac (Uferweg/Rundweg Silvrettasee), toujours affichée fermée par le gestionnaire (avis « August 2026 », relu le 19/11/2026), ni pour la liaison pédestre Partenen ↔ Bielerhöhe (dernière confirmation directe de sa fermeture : 13/08/2026) ; la Silvretta-Hochalpenstraße elle-même ne rouvrira pas avant l'été 2030 (travaux de sécurisation 2027-2029)
 detection: 2026-07-23
-verif: 2026-12-03
-statut: ACTIF : inchangé au 03/12. montafon.at « Bielerhöhe Seerundweg » relue le 03/12 : avis « Status: August 2026 » identique (rive ouest fermée pour chutes de pierres à partir du Kunstraum2032silvretta, tour complet impossible), aucune date de réouverture. tirol.orf.at et vorarlberg.orf.at relus : rien sur les sentiers.
+verif: 2026-12-10
+statut: ACTIF : inchangé au 10/12. montafon.at « Bielerhöhe Seerundweg » relue : avis « Status: August 2026 » identique (rive ouest fermée pour chutes de pierres à partir du Kunstraum2032silvretta), aucune date de réouverture. vorarlberg.orf.at et tirol.orf.at relus : routes seulement (L198 Lech-Warth fermée pour neige), aucune fermeture de sentier.
 ordre: 44
 ---
 

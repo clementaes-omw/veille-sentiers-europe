@@ -5,8 +5,8 @@ itin: GR®53 (Wissembourg ↔ Donon), étape Obersteinbach ↔ Niederbronn-les-B
 sev: MOYENNE
 validite: fermé pour six mois, soit jusqu'en février 2027 si le délai court depuis août 2026 (avis du Club Vosgien, sans date de fin écrite) ; déviations balisées en place
 detection: 2026-11-19
-verif: 2026-12-03
-statut: ACTIF. État au 03/12 : avis du Club Vosgien du 21/08/2026 toujours le dernier trouvé (accueil club-vosgien.eu relu le 03/12 : seul avis récent = triangle bleu Glashütte ↔ col du Judenhut, Haut-Rhin, hors secteur). Fiche Geotrek du PNR des Vosges du Nord (trek 4730, GR®53 étape 2, MAJ 01/10/2026) muette sur la fermeture, comme pendant la fermeture : ne vaut pas levée. MOYENNE, source unique. Pistes restantes : ONF, mairie d'Obersteinbach.
+verif: 2026-12-10
+statut: ACTIF. État au 10/12 : accueil club-vosgien.eu relu, ni levée ni nouvel avis ; l'avis du 21/08/2026 reste le dernier trouvé. MOYENNE, source unique. Pistes restantes : ONF, mairie d'Obersteinbach (non lues le 10/12).
 ordre: 274
 ---
 
