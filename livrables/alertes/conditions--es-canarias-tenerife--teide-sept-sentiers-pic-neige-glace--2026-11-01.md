@@ -5,14 +5,14 @@ itin: Sentiers du pic du Teide au-dessus de 2 700 m (PNT 07 Montaña Blanca ↔ 
 sev: MOYENNE
 validite: depuis le dimanche 01/11/2026, jusqu'à nouvelle résolution du Cabildo de Tenerife (jusqu'à nouvel ordre, aucune date de fin annoncée) ; dernière information datée du 05/11/2026 ; état actuel non confirmé
 detection: 2026-11-17
-verif: 2026-12-04
-statut: ACTIF. Revue du 27/11/2026 : article diariodeavisos du 01/11 relu (sept sentiers, aucune date de fin) et article canariasenred du 04/11 lu (« no ha establecido fecha de finalización ») ; une recherche, aucune résolution de levée ni article postérieur. La fermeture générale Charles a pris fin le 12/11 (fiche distincte). MOYENNE : presse concordante, pas d'acte officiel lu (tenerifeon.es en 403 le 27/11).
+verif: 2026-12-11
+statut: ACTIF. 11/12 : une recherche, aucune résolution de levée ni article postérieur au 05/11 sur les sept sentiers. Piège déjoué : articles RTVC et eldiario sur l'accès des fédérés (quota de 100 par jour) datés du 02/01/2025, sans rapport avec 2026. MOYENNE : presse concordante, pas d'acte officiel lu (tenerifeon.es en 403).
 ordre: 271
 ---
 
 ## Portion concernée
 
-**Parc national du Teide (Tenerife) : sept sentiers du pic réservés aux montagnards équipés au-dessus de 2 700 m depuis le dimanche 1er novembre 2026.** Sont concernés le PNT 07 Montaña Blanca ↔ La Rambleta, le PNT 09 Teide ↔ Pico Viejo ↔ mirador de Las Narices del Teide (à partir de sa jonction avec le PNT 38 Cuevas Negras), le PNT 10 Telesforo Bravo, qui mène au sommet, le PNT 11 mirador de La Fortaleza, le PNT 12 mirador de Pico Viejo, le PNT 23 Los Regatones Negros et le PNT 28 Chafarí. Raison : neige et glace après la chute de neige du 1er novembre. Le Cabildo de Tenerife n'y admet que les personnes formées et expérimentées en haute montagne, ou accompagnées de professionnels accrédités par le parc, munies de crampons et d'un piolet et d'une autorisation Tenerife ON en cours de validité. Aucune date de fin n'est fixée. La dernière information publiée date du 5 novembre, et aucune levée n'est publiée au 27/11/2026. La fermeture générale du parc décidée pour la tempête Charles, du 10 au 12 novembre, a pris fin et ne change rien à ces restrictions.
+**Parc national du Teide (Tenerife) : sept sentiers du pic réservés aux montagnards équipés au-dessus de 2 700 m depuis le dimanche 1er novembre 2026.** Sont concernés le PNT 07 Montaña Blanca ↔ La Rambleta, le PNT 09 Teide ↔ Pico Viejo ↔ mirador de Las Narices del Teide (à partir de sa jonction avec le PNT 38 Cuevas Negras), le PNT 10 Telesforo Bravo, qui mène au sommet, le PNT 11 mirador de La Fortaleza, le PNT 12 mirador de Pico Viejo, le PNT 23 Los Regatones Negros et le PNT 28 Chafarí. Raison : neige et glace après la chute de neige du 1er novembre. Le Cabildo de Tenerife n'y admet que les personnes formées et expérimentées en haute montagne, ou accompagnées de professionnels accrédités par le parc, munies de crampons et d'un piolet et d'une autorisation Tenerife ON en cours de validité. Aucune date de fin n'est fixée. La dernière information publiée date du 5 novembre, et aucune levée n'est publiée au 11/12/2026. La fermeture générale du parc décidée pour la tempête Charles, du 10 au 12 novembre, a pris fin et ne change rien à ces restrictions.
 
 ## Alternative
 
@@ -29,6 +29,10 @@ Les sentiers de basse altitude du parc national, les miradors et les routes rest
 17/11 : aucune information postérieure au 05/11 n'a été trouvée sur ces sept sentiers. Le parc national a été fermé dans son ensemble le 10/11 à 20h pour la tempête Charles ; aucune annonce de réouverture n'a été trouvée.
 
 20/11 : aucune information postérieure au 05/11 n'a été trouvée sur ces sept sentiers, et aucune résolution du Cabildo levant la restriction n'est publiée dans les sources consultées. L'article du 01/11 précise que la restriction vaut jusqu'à une nouvelle résolution et qu'elle n'équivaut pas à une fermeture générale du parc national. [FAIT, diariodeavisos.elespanol.com, 01/11/2026]
+
+27/11 : l'article du Diario de Avisos du 01/11, relu, ne fixe toujours aucune date de fin pour les sept sentiers, et un article de Canarias en Red du 04/11 indique que le Cabildo n'a pas fixé de date de fin. Aucune résolution de levée ni article plus récent n'a été trouvé.
+
+11/12 : aucune résolution du Cabildo levant la restriction et aucun article plus récent sur les sept sentiers n'ont été trouvés. La fermeture générale liée à la tempête Charles a pris fin le 12/11 et ne change rien à ces restrictions.
 
 ## Source
 

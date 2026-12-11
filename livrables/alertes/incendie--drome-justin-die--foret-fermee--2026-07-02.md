@@ -6,8 +6,8 @@ sev: HAUTE (remontée 25/08 — un nouvel arrêté préfectoral daté du 21/08/2
   confirmant la fermeture pour un motif désormais distinct de l'incendie lui-même)
 validite: le massif reste fermé de fait et de droit jusqu'à nouvel ordre ; l'arrêté préfectoral le plus récent (du 21/08/2026, présenté par la page de la mairie de Die) interdit l'accès aux forêts domaniales de Justin, Laup et Solaure-en-Diois pour risque de chutes de pierres, d'arbres et de branches fragilisés par l'incendie, dans l'attente d'une étude de risque en cours ; les deux arrêtés antérieurs restent par ailleurs non levés
 detection: 2026-07-18
-verif: 2026-12-10
-statut: ACTIF. État au 10/12 : HAUTE maintenue sur l'AP du 21/08/2026. Page RAA de décembre relue (MAJ 08/12) : aucun recueil après le n°26-2026-407 du 08/12. Aucun acte sur Justin, Laup ou Solaure.
+verif: 2026-12-11
+statut: ACTIF. État au 11/12 : HAUTE maintenue sur l'AP du 21/08/2026. Page RAA de décembre relue : nouveau recueil spécial n°26-2026-408 du 10/12 lu (protection judiciaire de la jeunesse), rien sur Justin, Laup ou Solaure.
 ordre: 31
 ---
 
