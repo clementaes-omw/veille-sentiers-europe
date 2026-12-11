@@ -1,4 +1,4 @@
-# Audit qualité du registre — 2026-12-10
+# Audit qualité du registre — 2026-12-11
 
 80 alertes actives · 7 fiches avec au moins un constat · **0 bloquant(s)**, 7 alerte(s), 0 info(s).
 
@@ -8,13 +8,13 @@ Généré par `site/audit_qualite.py` (déterministe, hors ligne). Le jugement s
 
 ## ⚠️ À traiter
 
-- **`crue|Écrins-GR54|sentiers-refuges-endommages-crues-27-28-aout|2026-08-27`** — vérifiée il y a 23 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
-- **`refuge|Canigou-Cortalets|fermeture-travaux|2026-05`** — vérifiée il y a 27 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
-- **`reroutage|GR21-Loges-Bénouville|glissement-fermeture|2026-02-17`** — vérifiée il y a 29 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
-- **`risque-feu|Alberes-66|fermeture-massif-GR10|2026-07-10`** — vérifiée il y a 27 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
-- **`risque-feu|Aude-11|fermeture-5-massifs-saison|2026-07-03`** — vérifiée il y a 27 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
-- **`réglementation|Écrins|bivouac|2026-06-19`** — vérifiée il y a 23 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
-- **`sentiers|Mercantour|etat-sentiers-2026|2026-05-15`** — vérifiée il y a 23 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
+- **`crue|Écrins-GR54|sentiers-refuges-endommages-crues-27-28-aout|2026-08-27`** — vérifiée il y a 24 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
+- **`refuge|Canigou-Cortalets|fermeture-travaux|2026-05`** — vérifiée il y a 28 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
+- **`reroutage|GR21-Loges-Bénouville|glissement-fermeture|2026-02-17`** — vérifiée il y a 30 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
+- **`risque-feu|Alberes-66|fermeture-massif-GR10|2026-07-10`** — vérifiée il y a 28 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
+- **`risque-feu|Aude-11|fermeture-5-massifs-saison|2026-07-03`** — vérifiée il y a 28 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
+- **`réglementation|Écrins|bivouac|2026-06-19`** — vérifiée il y a 24 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
+- **`sentiers|Mercantour|etat-sentiers-2026|2026-05-15`** — vérifiée il y a 24 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
 
 ## 🗺 Cohérence carte / registre
 
