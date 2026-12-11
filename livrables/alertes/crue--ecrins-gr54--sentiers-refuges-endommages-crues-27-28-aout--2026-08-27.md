@@ -4,16 +4,16 @@ type: crue / conditions sentiers
 itin: GR®54 (Tour de l'Oisans et des Écrins) — plusieurs tronçons endommagés, praticables avec
   déviation ou passage à gué ; GR®54B (variante col de Romeïou) remise en état
 sev: MOYENNE
-validite: dégâts constatés depuis les crues du 27-28/08/2026, réparations en cours vallée par vallée sans échéance de fin annoncée ; la route d'Ailefroide au Pré de Madame Carle (accès Glacier Blanc, hors tracé GR®54 lui-même) ne sera pas reconstruite, situation durable ; aucune source postérieure au 07/09/2026 retrouvée aux vérifications du 23/09/2026 et du 17/11/2026
+validite: dégâts constatés depuis les crues du 27-28/08/2026, réparations en cours vallée par vallée sans échéance de fin annoncée ; la route d'Ailefroide au Pré de Madame Carle (accès Glacier Blanc, hors tracé GR®54 lui-même) ne sera pas reconstruite, situation durable ; aucune source postérieure au 07/09/2026 retrouvée aux vérifications du 23/09/2026, du 17/11/2026 et du 11/12/2026
 detection: 2026-09-20
-verif: 2026-11-17
-statut: ACTIF. État au 17/11 : article du parc national des Écrins du 04/09/2026 relu, sans mise à jour ; aucune actualité d'octobre ou novembre sur les sentiers ; FFRandonnée (05/09) : tout ne sera pas réparé cette année. Passerelles du cœur de parc en partie démontées pour l'hiver. À reprendre au printemps 2027 (remontage des passerelles, bilan des travaux).
+verif: 2026-12-11
+statut: ACTIF. 11/12 : actualité du parc des Écrins relue, dernière mise à jour le 01/09 ; aucune actualité du parc sur les sentiers après les crues parmi les publications des 6, 8 et 10/12. Recommandation du vérificateur (INFO ou suspension hivernale) non tranchée.
 ordre: 241
 ---
 
 ## Portion concernée
 
-**Vallées des Écrins (Vallouise, Valgaudemar, Oisans/Vénéon, Valbonnais), Hautes-Alpes et Isère.** Les orages et pluies du 27 et 28 août 2026 ont endommagé des portions de sentiers et emporté plusieurs passerelles sur le tracé du GR®54. Raison : crues torrentielles. En Vallouise, la route reliant Ailefroide au Pré de Madame Carle (accès aux refuges du Glacier Blanc et des Écrins) a été détruite sur plusieurs centaines de mètres et ne sera pas reconstruite ; l'accès à pied reste possible par le sentier de la Poire, rive droite du torrent Saint-Pierre, avec environ 4,8 km et 360 m de dénivelé supplémentaires depuis Ailefroide. Ce site n'est pas sur le tracé du GR®54 lui-même mais dessert les mêmes refuges de haute montagne. Au 17/11/2026, le parc n'a publié aucun nouveau point depuis septembre et les passerelles du cœur de parc sont en partie démontées pour l'hiver : les passages décrits ci-dessous datent de l'été.
+**Vallées des Écrins (Vallouise, Valgaudemar, Oisans/Vénéon, Valbonnais), Hautes-Alpes et Isère.** Les orages et pluies du 27 et 28 août 2026 ont endommagé des portions de sentiers et emporté plusieurs passerelles sur le tracé du GR®54. Raison : crues torrentielles. En Vallouise, la route reliant Ailefroide au Pré de Madame Carle (accès aux refuges du Glacier Blanc et des Écrins) a été détruite sur plusieurs centaines de mètres et ne sera pas reconstruite ; l'accès à pied reste possible par le sentier de la Poire, rive droite du torrent Saint-Pierre, avec environ 4,8 km et 360 m de dénivelé supplémentaires depuis Ailefroide. Ce site n'est pas sur le tracé du GR®54 lui-même mais dessert les mêmes refuges de haute montagne. Au 11/12/2026, le parc n'a publié aucun nouveau point depuis septembre et les passerelles du cœur de parc sont en partie démontées pour l'hiver : les passages décrits ci-dessous datent de l'été.
 
 ## Alternative
 
@@ -34,6 +34,8 @@ Vallouise : passage à gué en place pour la passerelle du Glacier Noir, emport�
 23/09/2026 : page ecrins-parcnational.fr relue directement, toujours datée du 04/09/2026, aucune mise à jour postérieure. La remise en état vallée par vallée n'a pas fait l'objet d'un nouveau point depuis le 07/09.
 
 17/11/2026 : l'article du parc national des Écrins du 04/09/2026, relu ce jour, n'a pas été mis à jour, et le parc n'a publié aucune actualité sur l'état des sentiers en octobre ni en novembre. La FFRandonnée indiquait le 05/09 que tout ne serait pas réparé cette année. Les passerelles du cœur de parc sont en partie démontées pour l'hiver.
+
+11/12/2026 : l'actualité du parc sur les perturbations après les orages, relue, porte toujours sa dernière mise à jour du 01/09/2026. Le parc n'a publié aucun nouveau point sur l'état des sentiers depuis septembre.
 
 ## Source
 

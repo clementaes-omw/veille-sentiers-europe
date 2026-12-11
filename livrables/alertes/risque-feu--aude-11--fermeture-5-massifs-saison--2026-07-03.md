@@ -3,16 +3,16 @@ cle: risque-feu|Aude-11|fermeture-5-massifs-saison|2026-07-03
 type: risque feu / fermeture massifs saisonnière
 itin: GR®36 & GR®78 — [HYPOTHÈSE] massifs fermés a priori hors tracé (côté littoral) ; Ribaute (Corbières) à recouper
 sev: MOYENNE
-validite: fermetures saisonnières (Fontfroide, Pinèdes de Crémade, la Clape, Pinède Lézignanaise, île Sainte-Lucie, lac de la Cavayère) échues le 30/09/2026, aucune prolongation publiée ; zone incendiée de Ribaute interdite jusqu'à levée de l'arrêté préfectoral AP-2026-024, levée non publiée au 13/11/2026
+validite: fermetures saisonnières (Fontfroide, Pinèdes de Crémade, la Clape, Pinède Lézignanaise, île Sainte-Lucie, lac de la Cavayère) échues le 30/09/2026, aucune prolongation publiée ; zone incendiée de Ribaute interdite jusqu'à levée de l'arrêté préfectoral AP-2026-024, levée non publiée au 11/12/2026
 detection: 2026-07-06
-verif: 2026-11-13
-statut: ACTIF 13/11 : aude.gouv.fr relu en direct (page toujours datée du 11/09/2026) : aucune prolongation au-delà du 30/09 pour les six sites, régime saisonnier traité comme échu (la page n'annonce pas la réouverture en propres termes). Reste la zone brûlée de Ribaute (AP-2026-024, document daté du 02/07/2026), toujours affichée « jusqu'à la levée de l'arrêté », sans date de levée. À clôturer quand la levée de Ribaute sera publiée ; recoupement Ribaute/GR®36 toujours à faire.
+verif: 2026-12-11
+statut: ACTIF 11/12 : aude.gouv.fr relu en direct (page toujours datée du 11/09/2026) : aucune prolongation au-delà du 30/09 pour les six sites, régime saisonnier traité comme échu. Reste la zone brûlée de Ribaute (AP-2026-024, document daté du 02/07/2026), toujours affichée « jusqu'à la levée de l'arrêté », sans date de levée. Recommandation du vérificateur (recentrer sur Ribaute) non appliquée ; recoupement Ribaute/GR®36 toujours à faire.
 ordre: 17
 ---
 
 ## Portion concernée
 
-**Aude, zone incendiée de Ribaute (Corbières) : l'accès reste interdit jusqu'à la levée de l'arrêté préfectoral AP-2026-024 du 02/07/2026**, sauf pour les propriétaires, ayants droit, secours et gestionnaires ; aucune date de levée n'est publiée sur aude.gouv.fr au 13/11/2026. Les fermetures saisonnières de Fontfroide, des Pinèdes de Crémade, de la Clape, de la Pinède Lézignanaise, de l'île Sainte-Lucie et du lac de la Cavayère ont pris fin le 30/09/2026 : la page de la préfecture, inchangée depuis le 11/09, n'annonce aucune prolongation, sans publier non plus d'avis de réouverture. Ces sites sont a priori hors des tracés du GR®36 et du GR®78. Raison : gestion post-incendie à Ribaute ; fin de la saison de risque incendie pour les autres massifs.
+**Aude, zone incendiée de Ribaute (Corbières) : l'accès reste interdit jusqu'à la levée de l'arrêté préfectoral AP-2026-024 du 02/07/2026**, sauf pour les propriétaires, ayants droit, secours et gestionnaires ; aucune date de levée n'est publiée sur aude.gouv.fr au 11/12/2026. Les fermetures saisonnières de Fontfroide, des Pinèdes de Crémade, de la Clape, de la Pinède Lézignanaise, de l'île Sainte-Lucie et du lac de la Cavayère ont pris fin le 30/09/2026 : la page de la préfecture, inchangée depuis le 11/09, n'annonce aucune prolongation, sans publier non plus d'avis de réouverture. Ces sites sont a priori hors des tracés du GR®36 et du GR®78. Raison : gestion post-incendie à Ribaute ; fin de la saison de risque incendie pour les autres massifs.
 
 ## Alternative
 
@@ -35,6 +35,8 @@ Aude : Fontfroide, Pinèdes de Crémade, la Clape, Pinède Lézignanaise fermés
 Solution proposée jusqu'au 30/09/2026 : « Zones vertes » de la Clape et de la Lézignanaise circulables le matin (avant 11h) tant que le risque reste sous « sévère ». L'Abbaye de Fontfroide reste accessible malgré la fermeture du massif environnant.
 
 13/11/2026 : la page aude.gouv.fr « FERMETURE DES MASSIFS 2026 », relue ce jour, est toujours datée du 11/09/2026. Elle n'annonce aucune prolongation au-delà du 30 septembre 2026 pour Fontfroide, les Pinèdes de Crémade, la Clape, la Pinède Lézignanaise, l'île Sainte-Lucie et le lac de la Cavayère, et ne publie pas non plus d'avis de réouverture : les fermetures saisonnières ont pris fin à leur échéance. La zone incendiée de Ribaute y figure toujours comme interdite jusqu'à la levée de l'arrêté préfectoral AP-2026-024 (document daté du 02/07/2026), sans date de levée.
+
+11/12/2026 : la page de la préfecture, relue ce jour, est toujours datée du 11/09/2026. Elle n'annonce aucune prolongation des fermetures saisonnières et affiche toujours la zone incendiée de Ribaute comme interdite jusqu'à la levée de l'arrêté préfectoral AP-2026-024, sans date de levée.
 
 ## Source
 

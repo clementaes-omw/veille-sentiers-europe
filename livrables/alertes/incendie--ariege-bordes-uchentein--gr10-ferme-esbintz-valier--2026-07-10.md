@@ -5,8 +5,8 @@ itin: GR®10 (Couserans, Ariège, tronçon Cap des Lauzes↔Étang d'Ayes, commu
 sev: HAUTE (fermeture confirmée par arrêté préfectoral du 31/08/2026, sans échéance)
 validite: fermé par arrêté préfectoral depuis le 07/08/2026 et jusqu'à nouvel ordre (Cap des Lauzes↔Étang d'Ayes) ; les tronçons de Seix (Faup↔Col de Pause) et d'Auzat (Marc↔étang d'Escalès), fermés par le même dispositif au plus fort de l'été, ont été rouverts par les arrêtés du 14/08 et du 31/08/2026
 detection: 2026-07-20
-verif: 2026-12-10
-statut: ACTIF. État au 10/12 : dernier acte connu = AP du 31/08/2026 (RAA n°09-2026-134). Page RAA de décembre (MAJ 09/12) : nouveau recueil n°190 du 09/12 lu (gibier, alcool sur la voie publique, conventions ARS), rien sur le GR10 ni sur Bordes-Uchentein.
+verif: 2026-12-11
+statut: ACTIF. État au 11/12 : dernier acte connu = AP du 31/08/2026 (RAA n°09-2026-134). Page RAA de décembre relue le 11/12 : aucun recueil après le n°190 du 09/12 (déjà lu, sans rapport).
 ordre: 34
 ---
 
