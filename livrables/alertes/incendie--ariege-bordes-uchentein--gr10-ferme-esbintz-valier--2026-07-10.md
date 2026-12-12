@@ -5,14 +5,14 @@ itin: GR®10 (Couserans, Ariège, tronçon Cap des Lauzes↔Étang d'Ayes, commu
 sev: HAUTE (fermeture confirmée par arrêté préfectoral du 31/08/2026, sans échéance)
 validite: fermé par arrêté préfectoral depuis le 07/08/2026 et jusqu'à nouvel ordre (Cap des Lauzes↔Étang d'Ayes) ; les tronçons de Seix (Faup↔Col de Pause) et d'Auzat (Marc↔étang d'Escalès), fermés par le même dispositif au plus fort de l'été, ont été rouverts par les arrêtés du 14/08 et du 31/08/2026
 detection: 2026-07-20
-verif: 2026-12-11
-statut: ACTIF. État au 11/12 : dernier acte connu = AP du 31/08/2026 (RAA n°09-2026-134). Page RAA de décembre relue le 11/12 : aucun recueil après le n°190 du 09/12 (déjà lu, sans rapport).
+verif: 2026-12-12
+statut: ACTIF. État au 12/12 : dernier acte connu = AP du 31/08/2026 (RAA n°09-2026-134). Page RAA de décembre relue le 12/12 : nouveau recueil n°191 publié le 11/12 lu (fermeture exceptionnelle du service de la publicité foncière, AP sécheresse DDT-SER-2026-091), rien sur le GR®10.
 ordre: 34
 ---
 
 ## Portion concernée
 
-**GR®10 fermé entre le Cap des Lauzes et l'étang d'Ayes**, sur les communes de Bordes-Uchentein, Arrien-en-Bethmale et Bethmale (Couserans, Ariège) ; aucune levée de cette fermeture n'a été trouvée au 07/12/2026. Raison : arrêté préfectoral du 31/08/2026, motivé par des chutes de pierres sur des versants déstabilisés par les incendies de juillet et août 2026 ; la fermeture court depuis le 7 août 2026 et reste sans échéance. Ce texte est publié au recueil des actes administratifs de la préfecture de l'Ariège (n°09-2026-134 du 31/08/2026) et repris sur le site de la mairie de Bordes-Uchentein. Les deux autres tronçons du GR®10 fermés cet été pour la même cause, entre le hameau de Faup et le col de Pause (Seix) et sous le pic de Sauve entre Marc et l'étang d'Escalès (Auzat), ont été rouverts par les arrêtés successifs des 14 et 31 août.
+**GR®10 fermé entre le Cap des Lauzes et l'étang d'Ayes**, sur les communes de Bordes-Uchentein, Arrien-en-Bethmale et Bethmale (Couserans, Ariège) ; aucune levée de cette fermeture n'a été trouvée au 12/12/2026. Raison : arrêté préfectoral du 31/08/2026, motivé par des chutes de pierres sur des versants déstabilisés par les incendies de juillet et août 2026 ; la fermeture court depuis le 7 août 2026 et reste sans échéance. Ce texte est publié au recueil des actes administratifs de la préfecture de l'Ariège (n°09-2026-134 du 31/08/2026) et repris sur le site de la mairie de Bordes-Uchentein. Les deux autres tronçons du GR®10 fermés cet été pour la même cause, entre le hameau de Faup et le col de Pause (Seix) et sous le pic de Sauve entre Marc et l'étang d'Escalès (Auzat), ont été rouverts par les arrêtés successifs des 14 et 31 août.
 
 ## Alternative
 
@@ -91,6 +91,10 @@ MAJ 21/11 : l'arrêté préfectoral du 31/08/2026 est lu dans le recueil des act
 MAJ 22/11 : aucune annonce de levée ou de réouverture n'a été trouvée dans la presse au 22/11/2026. Les recueils des actes administratifs de la préfecture de l'Ariège postérieurs au 31/08/2026 n'ont pas été lus. L'arrêté préfectoral du 31/08/2026 reste le dernier texte connu : le GR®10 reste fermé entre le Cap des Lauzes et l'étang d'Ayes.
 
 MAJ 23/11 : le recueil des actes administratifs de la préfecture de l'Ariège n°09-2026-179, publié le 18 novembre 2026 et lu en entier, ne contient aucun acte sur le GR®10 : ses sept actes portent sur la coopération intercommunale, des délégations de signature, les listes électorales et un centre de soins. Les six autres recueils de novembre (n°174 à 178 et n°180, publiés du 4 au 20 novembre) et ceux de septembre et d'octobre n'ont pas été lus. Aucune annonce de levée ou de réouverture datée de novembre 2026 n'a été trouvée. L'arrêté préfectoral du 31/08/2026 reste le dernier texte connu : le GR®10 reste fermé entre le Cap des Lauzes et l'étang d'Ayes.
+
+MAJ 11/12 : la page des recueils des actes administratifs de décembre de la préfecture de l'Ariège ne porte aucun recueil après le n°190 du 09/12, sans rapport avec le GR®10.
+
+MAJ 12/12 : le recueil n°191, publié le 11/12/2026 et lu, porte sur la fermeture exceptionnelle du service de la publicité foncière et sur un arrêté sécheresse ; il ne contient rien sur le GR®10. L'arrêté préfectoral du 31/08/2026 reste le dernier texte connu : le GR®10 reste fermé entre le Cap des Lauzes et l'étang d'Ayes.
 
 ## Source
 
