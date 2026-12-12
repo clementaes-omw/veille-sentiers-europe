@@ -1,12 +1,14 @@
-# Audit qualité du registre — 2026-12-11
+# Audit qualité du registre — 2026-12-12
 
-81 alertes actives · 0 fiches avec au moins un constat · **0 bloquant(s)**, 0 alerte(s), 0 info(s).
+81 alertes actives · 1 fiches avec au moins un constat · **0 bloquant(s)**, 1 alerte(s), 0 info(s).
 
 Carte : **0 bloquant(s)**, 0 alerte(s) (cohérence carte/registre, voir la section dédiée).
 
 Généré par `site/audit_qualite.py` (déterministe, hors ligne). Le jugement sur le fond — la source dit-elle vraiment cela, l'alerte a-t-elle encore un sens sur le terrain — relève de `agents/verificateur-alertes.md` ; la plausibilité des centroïdes de la carte, de `agents/verificateur-carte.md`.
 
-Aucun constat de fraîcheur : le registre est à jour.
+## ⚠️ À traiter
+
+- **`fermeture|FR-06-AlpesMaritimes|sentiers-gr-divers-ffrando06|2026-07-12`** — vérifiée il y a 13 j (seuil 12 j — sévérité moyenne). Le site présente cette restriction comme actuelle.
 
 ## 🗺 Cohérence carte / registre
 
