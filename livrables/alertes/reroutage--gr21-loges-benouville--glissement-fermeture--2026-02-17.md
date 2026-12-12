@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: déviation pour une durée indéterminée depuis le 17/02/2026 ; toujours affichée par le comité FFRandonnée de Seine-Maritime au 11/12/2026, aucune date de levée publiée
 detection: 2026-07-12
 verif: 2026-12-11
-statut: ACTIF — CHANGÉ. 11/12 : page d'accueil de seine-maritime.ffrandonnee.fr lue en entier : encart « Déviation entre les communes des Loges et de Bénouville » toujours en ligne, carte PDF du 17/02/2026 « Déviation du GR®21 pour une durée indéterminée » (1:12 500) lue. Maintien confirmé par le gestionnaire du balisage ; arrêtés municipaux toujours non lus (mairies des Loges et de Bénouville).
+statut: ACTIF. 11/12 : page d'accueil de seine-maritime.ffrandonnee.fr lue en entier : encart « Déviation entre les communes des Loges et de Bénouville » toujours en ligne, carte PDF du 17/02/2026 « Déviation du GR®21 pour une durée indéterminée » (1:12 500) lue. Maintien confirmé par le gestionnaire du balisage ; arrêtés municipaux toujours non lus (mairies des Loges et de Bénouville).
 ordre: 5
 ---
 

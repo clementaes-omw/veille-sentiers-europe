@@ -3,10 +3,10 @@ cle: fermeture|FR-06-AlpesMaritimes|sentiers-gr-divers-ffrando06|2026-07-12
 type: fermeture
 itin: GR®510 (Rigaud, Massoins) ; GR®52-GTM (Entraunes, portion balises 35-36) ; GR®52A (Entraunes ravin du Brec, Tende baisse de la Lagouna) ; GR®653A (Roquefort-les-Pins, balises 264-267) ; GR®5 (Levens, Beuil, Roure)
 sev: MOYENNE
-validite: fermetures maintenues jusqu'à nouvel ordre pour la plupart des sections (arrêtés de 2019 à 2025) ; GR®653A à Roquefort-les-Pins : fermeture du 26/10 au 27/11/2026 arrivée à échéance, sans prolongation trouvée au 29/11/2026 ; GR®5 à Beuil en fermeture annuelle du 31/10 au 30/04 ; échéances passées pour le GR®52A à Beuil (02/10/2026) et la Piste des Merveilles à Tende (30/10/2026) ; page FFRando 06 mise à jour au 27/10/2026
+validite: fermetures maintenues jusqu'à nouvel ordre pour la plupart des sections (arrêtés de 2019 à 2025) ; GR®653A à Roquefort-les-Pins : fermeture du 26/10 au 27/11/2026 arrivée à échéance, sans prolongation trouvée au 12/12/2026 ; GR®5 à Beuil en fermeture annuelle du 31/10 au 30/04 ; échéances passées pour le GR®52A à Beuil (02/10/2026) et la Piste des Merveilles à Tende (30/10/2026) ; page FFRando 06 mise à jour au 27/10/2026
 detection: 2026-08-01
-verif: 2026-11-29
-statut: ACTIF (29/11/2026) : échéance du 27/11 atteinte pour le GR®653A à Roquefort-les-Pins (b.264-267), retirée du présent. Page FFRando 06 en 403 le 29/11 (WebFetch et curl), prolongation ni confirmée ni exclue ; une recherche ciblée sans résultat. À relire au prochain passage FR-06 : si la page liste une prolongation, rétablir la fermeture.
+verif: 2026-12-12
+statut: ACTIF. 12/12 : page FFRando 06 lue via le navigateur (403 en ligne de commande), toujours « Mise à jour : 27/10/2026 », listes inchangées ; GR®653A Roquefort-les-Pins toujours affiché avec l'échéance du 27/11, sans prolongation.
 ordre: 64
 ---
 
@@ -48,6 +48,8 @@ Constat affiché jusqu'au 13/11/2026 (état au 06/10) : Alpes-Maritimes : sectio
 
 29/11/2026 : la fermeture du GR®653A à Roquefort-les-Pins (balises 264 à 267, accès piéton interdit du 26/10 au 27/11/2026) a atteint son échéance. Aucune prolongation n'a été trouvée, mais la page de la FFRandonnée Alpes-Maritimes n'a pas pu être relue ce jour : se renseigner auprès de la mairie de Roquefort-les-Pins avant de passer. Les autres fermetures sont inchangées.
 
+12/12/2026 : la page de la FFRandonnée Alpes-Maritimes est relue. Elle est toujours datée du 27/10/2026 et ses listes n'ont pas changé. Le GR®653A à Roquefort-les-Pins y figure toujours avec l'échéance du 27/11/2026, sans prolongation annoncée.
+
 ## Source
 
-[FFRando 06, Fermeture des sentiers GR Alpes-Maritimes](https://alpes-maritimes.ffrandonnee.fr/post/fermeture-des-sentiers-gr-alpes-maritimes/) (page mise à jour au 12/09/2026, consultée le 12/07/2026, le 02/09/2026 puis le 14/09/2026) ; [FFRando 06, Fermeture des sentiers GR Alpes-Maritimes, page mise à jour au 27/10/2026, consultée le 13/11/2026](https://alpes-maritimes.ffrandonnee.fr/post/fermeture-des-sentiers-gr-alpes-maritimes/)
+[FFRando 06, Fermeture des sentiers GR Alpes-Maritimes](https://alpes-maritimes.ffrandonnee.fr/post/fermeture-des-sentiers-gr-alpes-maritimes/) (page mise à jour au 12/09/2026, consultée le 12/07/2026, le 02/09/2026 puis le 14/09/2026) ; [FFRando 06, Fermeture des sentiers GR Alpes-Maritimes, page mise à jour au 27/10/2026, consultée le 13/11/2026 et le 12/12/2026](https://alpes-maritimes.ffrandonnee.fr/post/fermeture-des-sentiers-gr-alpes-maritimes/)

@@ -5,14 +5,14 @@ itin: Via Francigena — tronçon italien (P1)
 sev: MOYENNE
 validite: temporaire, sans date de levée publiée
 detection: 2026-07-17 (avis du 30/01)
-verif: 2026-12-06
-statut: ACTIF. État au 06/12 : avis du 30/01/2026 relu sur parcodiveio.it, toujours en ligne, sans mise à jour ni date de réouverture ; déviation par la via dell'Ara (Monte Michele) jusqu'à la Riserva Campetti.
+verif: 2026-12-12
+statut: ACTIF. 12/12 : avis du 30/01/2026 relu sur parcodiveio.it, toujours en ligne, sans mise à jour.
 ordre: 28
 ---
 
 ## Portion concernée
 
-Via Francigena italienne, tronçon Formello à La Storta (Parco di Veio, dernière étape avant Rome) : le sentier « Prato La Corte » est **fermé au transit**. En cause : un glissement de terrain. L'avis du 30/01/2026 est toujours en ligne sur le site du parc au 06/12/2026, sans mise à jour ni date de réouverture.
+Via Francigena italienne, tronçon Formello à La Storta (Parco di Veio, dernière étape avant Rome) : le sentier « Prato La Corte » est **fermé au transit**. En cause : un glissement de terrain. L'avis du 30/01/2026 est toujours en ligne sur le site du parc au 12/12/2026, sans mise à jour ni date de réouverture.
 
 ## Alternative
 
@@ -27,6 +27,8 @@ Parco di Veio (Latium) : fermeture « temporaire » sans date de réouverture. L
 06/08/2026 : l'avis est toujours en ligne sur parcodiveio.it, sans date de réouverture, et aucune source contraire n'a été trouvée. Dans le Latium, l'alerte incendie de niveau « Elevato » a été prolongée du 18 au 20/07 (RISICOLazio) ; aucune fermeture de la Via Francigena liée à cette alerte n'est confirmée.
 
 21/11/2026 : l'avis du 30/01/2026 est toujours en ligne sur le site du parc, sans mise à jour ni date de réouverture.
+
+12/12/2026 : l'avis du 30/01/2026 est toujours en ligne sur le site du parc, sans mise à jour ni date de réouverture.
 
 ## Source
 

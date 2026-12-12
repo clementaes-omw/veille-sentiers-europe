@@ -6,8 +6,8 @@ sev: MOYENNE
 validite: éboulement du 10/09/2026 ; route et parking restent fermés jusqu'à nouvel ordre, le
   temps des vérifications de sécurité, sans échéance de réouverture annoncée à ce jour
 detection: 2026-09-12
-verif: 2026-12-05
-statut: ACTIF. 05/12 : article d'il nordest du 13/09/2026 trouvé et lu (maire de Borca : nouvelle coulée du Pelmo sur le parking du refuge, parking compris dans la zone interdite de l'ordonnance, barrière) ; c'est la même ordonnance que la fiche Pelmo nord-ouest. Aucune publication postérieure au 13/09, aucune réouverture. Texte de l'ordonnance de Borca di Cadore toujours non lu.
+verif: 2026-12-12
+statut: ACTIF. 12/12 : une recherche ciblée (Pelmo, Staulanza, ordinanza, revoca) : aucune révocation trouvée ; il nordest du 13/09/2026 reste la dernière source. Même ordonnance que la fiche Pelmo nord-ouest ; texte de l'ordonnance de Borca di Cadore toujours non lu.
 ordre: 227
 ---
 
@@ -28,6 +28,8 @@ Aucune alternative connue à ce jour.
 13/09/2026 : selon le maire de Borca di Cadore, Luca Olivotto, cité par il nordest, une nouvelle coulée descendue du Pelmo pendant la nuit atteint le parking du refuge. Le parking fait partie de la zone interdite par l'ordonnance municipale prise pour le versant nord-ouest du Pelmo, et une barrière en ferme l'accès.
 
 05/12/2026 : aucune publication postérieure au 13/09/2026 et aucune annonce de réouverture de la route ou du parking.
+
+12/12/2026 : aucune révocation de l'ordonnance et aucune annonce de réouverture de la route ou du parking n'ont été trouvées.
 
 ## Source
 

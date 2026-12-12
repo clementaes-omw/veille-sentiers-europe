@@ -5,8 +5,8 @@ itin: Alta Via 1 (P1) — les sentiers 472 et 480 (Rifugio Venezia ↔ Rifugio C
 sev: MOYENNE
 validite: fermeture jusqu'à nouvel ordre depuis le 10/08/2026, aucune date de levée annoncée ; nouveaux éboulements le 13/08 (6-7 chutes de pierres par jour)
 detection: 2026-08-15
-verif: 2026-12-05
-statut: ACTIF. 05/12 : article d'il nordest du 13/09/2026 lu : toute la zone sous la paroi nord reste interdite à cette date, panneaux et parking du Rifugio Città di Fiume compris ; aucune révocation trouvée depuis. Texte de l'ordonnance toujours non lu (site de la commune).
+verif: 2026-12-12
+statut: ACTIF. 12/12 : une recherche ciblée (Pelmo, Staulanza, ordinanza, revoca) : aucune révocation trouvée ; il nordest du 13/09/2026 reste la dernière source. Texte de l'ordonnance toujours non lu (site de la commune).
 ordre: 115
 ---
 
@@ -33,6 +33,8 @@ Sans objet pour l'Alta Via 1 : son tracé (sentiers 472 et 480) n'emprunte pas l
 13/09/2026 : le maire de Borca di Cadore confirme à il nordest que l'ordonnance reste appliquée sur toute la zone sous la paroi nord, panneaux à l'appui, parking du Rifugio Città di Fiume compris, après une nouvelle coulée nocturne arrivée sur ce parking. L'article ne mentionne pas les sentiers 472 et 480 de l'Alta Via 1, dont l'ouverture repose sur les articles d'août.
 
 05/12/2026 : aucune révocation de l'ordonnance n'est publiée.
+
+12/12/2026 : aucune révocation de l'ordonnance n'est publiée.
 
 ## Source
 
