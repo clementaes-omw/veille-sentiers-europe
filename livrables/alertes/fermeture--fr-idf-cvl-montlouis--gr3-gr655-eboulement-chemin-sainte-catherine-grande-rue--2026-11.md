@@ -3,10 +3,10 @@ cle: fermeture|FR-IDF-CVL-Montlouis|GR3-GR655-eboulement-chemin-sainte-catherine
 type: fermeture / éboulement
 itin: GR®3 (sentier de la Loire) et GR®655 (chemin de Tours vers Compostelle), Montlouis-Husseau (Indre-et-Loire)
 sev: MOYENNE
-validite: chemin fermé aux piétons depuis novembre 2026, déviation balisée en place ; aucune date de réouverture publiée au 11/12/2026
+validite: chemin fermé aux piétons depuis novembre 2026, jusqu'à nouvel ordre (aucune date de réouverture publiée) ; déviation balisée en place
 detection: 2026-12-11
-verif: 2026-12-11
-statut: ACTIF. 11/12 : avis du comité FFRandonnée d'Indre-et-Loire (novembre 2026, daté du 12/11 dans les résultats de recherche) lu via le navigateur, 403 en ligne de commande. Source unique ; aucun arrêté municipal trouvé. À chercher : site de la mairie de Montlouis-sur-Loire.
+verif: 2026-12-15
+statut: ACTIF. 15/12 : avis du comité FFRandonnée d'Indre-et-Loire relu via le navigateur, texte inchangé, sans date de réouverture. Source unique ; aucun arrêté municipal trouvé. À chercher : site de la mairie de Montlouis-sur-Loire. Validité reformulée le 15/12 : l'audit lisait la date de vérification (11/12) comme une échéance.
 ordre: 293
 ---
 
@@ -24,6 +24,8 @@ Novembre 2026 : un éboulement coupe le chemin entre le chemin Sainte-Catherine 
 
 11/12/2026 : l'avis est toujours en ligne, sans date de réouverture.
 
+15/12/2026 : l'avis du comité est toujours en ligne, avec la même déviation et sans date de réouverture.
+
 ## Source
 
-[indre-et-loire.ffrandonnee.fr, Déviation sur MONTLOUIS-Husseau, novembre 2026 (lu le 11/12/2026)](https://indre-et-loire.ffrandonnee.fr/post/deviation-montlouis-husseau/)
+[indre-et-loire.ffrandonnee.fr, Déviation sur MONTLOUIS-Husseau, novembre 2026 (lu le 11/12/2026, relu le 15/12/2026)](https://indre-et-loire.ffrandonnee.fr/post/deviation-montlouis-husseau/)

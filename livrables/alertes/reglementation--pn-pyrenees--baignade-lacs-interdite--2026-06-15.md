@@ -5,8 +5,8 @@ itin: GR®10 / HRP / HRMP
 sev: MOYENNE
 validite: permanente (arrêté du directeur 2026-45 pour la baignade et les activités nautiques dans les lacs, 2026-112 pour la pêche)
 detection: 2026-07-02
-verif: 2026-12-10
-statut: ACTIF. 10/12 : PDF de l'arrêté 2026-45 lu (scan converti en image) : signé à Tarbes le 02/06/2026 par le directeur du parc, sans date de fin ; article 1 interdit baignade, navigation et immersion dans les lacs et laquets de la zone cœur, animaux de compagnie compris ; article 2 prévoit des dérogations individuelles. Actualité du parc publiée le 3 août 2026. Libellé de la source corrigé (15/06 → 02/06 pour l'arrêté, 03/08 pour l'actualité). Cours d'eau : seule la randonnée aquatique est interdite (guide du 04/08).
+verif: 2026-12-15
+statut: ACTIF. 15/12 : liste des actualités du parc relue (dernières entrées des 3 et 4 décembre, sans rapport) : aucune modification ni abrogation de l'arrêté 2026-45 (signé le 02/06/2026, sans date de fin, lu le 10/12). Actualité de présentation publiée le 03/08/2026. Cours d'eau : seule la randonnée aquatique est interdite (guide du 04/08).
 ordre: 11
 ---
 
