@@ -3,20 +3,20 @@ cle: reroutage|GR21-Loges-Bénouville|glissement-fermeture|2026-02-17
 type: reroutage / fermeture locale
 itin: GR®21
 sev: MOYENNE
-validite: déviation pour une durée indéterminée depuis le 17/02/2026 ; toujours affichée par le comité FFRandonnée de Seine-Maritime au 11/12/2026, aucune date de levée publiée
+validite: déviation pour une durée indéterminée depuis le 17/02/2026, jusqu'à nouvel ordre : le comité FFRandonnée de Seine-Maritime l'affiche toujours et ne publie aucune date de levée
 detection: 2026-07-12
-verif: 2026-12-11
-statut: ACTIF. 11/12 : page d'accueil de seine-maritime.ffrandonnee.fr lue en entier : encart « Déviation entre les communes des Loges et de Bénouville » toujours en ligne, carte PDF du 17/02/2026 « Déviation du GR®21 pour une durée indéterminée » (1:12 500) lue. Maintien confirmé par le gestionnaire du balisage ; arrêtés municipaux toujours non lus (mairies des Loges et de Bénouville).
+verif: 2026-12-15
+statut: ACTIF. 15/12 : page d'accueil de seine-maritime.ffrandonnee.fr relue, encart « Déviation du GR® 21 entre les communes des Loges et de Bénouville » toujours en ligne. Arrêtés municipaux toujours non lus (mairies des Loges et de Bénouville). Validité reformulée le 15/12 : l'audit lisait la date de vérification (11/12) comme une échéance.
 ordre: 5
 ---
 
 ## Portion concernée
 
-GR®21 entre la valleuse des Loges et Bénouville (secteur Étretat ↔ Fécamp, Seine-Maritime) : **accès interdit par arrêtés municipaux, GR®21 dévié pour une durée indéterminée**. Raison : effondrement du sentier après un glissement de terrain en février 2026. Les arrêtés des deux communes ont été annoncés le 17/02/2026 par la FFRandonnée et par France Bleu. Au 11/12/2026, le comité FFRandonnée de Seine-Maritime affiche toujours la déviation sur son site ; aucune date de réouverture n'est publiée.
+GR®21 entre la valleuse des Loges et Bénouville (secteur Étretat ↔ Fécamp, Seine-Maritime) : **accès interdit par arrêtés municipaux, GR®21 dévié pour une durée indéterminée**. Raison : effondrement du sentier après un glissement de terrain en février 2026. Les arrêtés des deux communes ont été annoncés le 17/02/2026 par la FFRandonnée et par France Bleu. Au 15/12/2026, le comité FFRandonnée de Seine-Maritime affiche toujours la déviation sur son site ; aucune date de réouverture n'est publiée.
 
 ## Alternative
 
-Déviation cartographiée par la FFRandonnée (carte au 1:12 500 du 17/02/2026, en lien en sources), toujours en vigueur au 11/12/2026.
+Déviation cartographiée par la FFRandonnée (carte au 1:12 500 du 17/02/2026, en lien en sources), toujours en vigueur au 15/12/2026.
 
 ## Zone (détails)
 
@@ -26,6 +26,8 @@ Déviation cartographiée par la FFRandonnée (carte au 1:12 500 du 17/02/2026, 
 
 11/12/2026 : le comité FFRandonnée de Seine-Maritime affiche toujours sur la page d'accueil de son site l'encart « Déviation entre les communes des Loges et de Bénouville », avec la carte du 17/02/2026 qui annonce une déviation du GR®21 « pour une durée indéterminée ». Aucune levée n'est publiée.
 
+15/12/2026 : l'encart de déviation est toujours affiché sur la page d'accueil du comité de Seine-Maritime. Aucune levée n'est publiée.
+
 ## Source
 
-[FFRandonnée 17/02/2026](https://www.ffrandonnee.fr/s-informer/actualites/le-sentier-gr-2-1-provisoirement-ferme-pres-d-etretat) ; [France Bleu](https://www.francebleu.fr/normandie/seine-maritime-76/les-loges/entre-etretat-et-fecamp-l-acces-au-gr21-interdit-apres-un-glissement-de-terrain-1013096) ; [seine-maritime.ffrandonnee.fr, encart Déviation entre les communes des Loges et de Bénouville (lu le 11/12/2026)](https://seine-maritime.ffrandonnee.fr/) ; [FFRandonnée CD76, Suite effondrement du sentier, Déviation du GR21 pour une durée indéterminée, carte du 17/02/2026](https://cms.ffrandonnee.fr/data/CD76/files/gr21-effondrement-les-loges.pdf)
+[FFRandonnée 17/02/2026](https://www.ffrandonnee.fr/s-informer/actualites/le-sentier-gr-2-1-provisoirement-ferme-pres-d-etretat) ; [France Bleu](https://www.francebleu.fr/normandie/seine-maritime-76/les-loges/entre-etretat-et-fecamp-l-acces-au-gr21-interdit-apres-un-glissement-de-terrain-1013096) ; [seine-maritime.ffrandonnee.fr, encart Déviation entre les communes des Loges et de Bénouville (lu le 11/12/2026, relu le 15/12/2026)](https://seine-maritime.ffrandonnee.fr/) ; [FFRandonnée CD76, Suite effondrement du sentier, Déviation du GR21 pour une durée indéterminée, carte du 17/02/2026](https://cms.ffrandonnee.fr/data/CD76/files/gr21-effondrement-les-loges.pdf)
