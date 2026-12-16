@@ -4,10 +4,10 @@ type: incendie / accès refuges
 itin: GR®55 (Traversée de la Vanoise, via Pralognan/Col de la Vanoise) ; TGV (Tour des Glaciers de la Vanoise) — [HYPOTHÈSE] accès aux refuges impacté, fermeture du tracé GR® lui-même non confirmée
 sev: INFO (motif requalifié 01/09 : chantier routier programmé et borné, plus une
   conséquence de l'incendie)
-validite: chantier de protection contre les chutes de blocs sur la RD915 annoncé du 17/08 à fin novembre 2026, décalable d'une semaine ; échéance passée sans annonce de fin de chantier ni de retour à la double voie ; la page pralognan.com qui publiait ce calendrier n'est plus en ligne le 13/12/2026 ; dernier régime connu, depuis le 28/09 : du lundi au vendredi, alternat de 8h30 à 10h, de 10h30 à 12h, de 13h15 à 14h45 et de 15h15 à 16h45, route fermée le reste du temps, le vendredi à partir de 12h et le week-end ; aucune déviation pendant les fermetures
+validite: [CLÔTURÉ] échéance du chantier dépassée sans prolongation publiée ; chantier de protection contre les chutes de blocs sur la RD915 annoncé du 17/08 à fin novembre 2026, décalable d'une semaine ; échéance passée sans annonce de fin de chantier ni de retour à la double voie ; la page pralognan.com qui publiait ce calendrier n'est plus en ligne le 13/12/2026 ; dernier régime connu, depuis le 28/09 : du lundi au vendredi, alternat de 8h30 à 10h, de 10h30 à 12h, de 13h15 à 14h45 et de 15h15 à 16h45, route fermée le reste du temps, le vendredi à partir de 12h et le week-end ; aucune déviation pendant les fermetures
 detection: 2026-07-21
-verif: 2026-12-13
-statut: ACTIF. 13/12 : pralognan.com/incendie-le-planay/ répond 404 (page retirée), accueil du site sans mention du chantier ; deux recherches (fin des travaux, circulation rétablie) ne remontent que des articles de juillet et le communiqué du Département du 10/07. Retrait de la page ≠ fin de chantier confirmée : INFO maintenue. Clôturer dès qu'une source (savoie.fr, mairie du Planay) annonce le retour au double sens ; l'audit resignalera la validité vers le 16/12.
+verif: 2026-12-16
+statut: [CLÔTURÉ] (2026-12-16) : échéance annoncée du chantier (fin novembre, décalage d'une semaine compris) dépassée, page de calendrier retirée (404 depuis le 13/12), aucune source ne documente une prolongation. Recherche du 16/12 (savoie.fr, presse) : rien après juillet, le « point de situation » savoie.fr est le communiqué du 10/07. Fin de chantier non confirmée en propres termes ; clôture recommandée par le vérificateur les 13 et 15/12. À rouvrir si une fermeture de la RD915 est publiée.
 ordre: 40
 ---
 
@@ -48,6 +48,8 @@ Constat affiché jusqu'au 15/11/2026 (état au 08/09) : RD915 et RD91D, accès �
 10/12/2026 : la page, relue ce jour, n'a pas changé : travaux « du 17 août à fin novembre 2026 », mêmes créneaux d'alternat, même mention d'un décalage possible d'une semaine. Aucune nouvelle échéance n'est publiée, et la page n'annonce ni la fin du chantier ni le retour à la circulation à double sens.
 
 13/12/2026 : la page d'information de Pralognan sur l'incendie du Planay n'est plus en ligne, et la page d'accueil du site ne parle pas du chantier. Aucune autre source n'annonce la fin des travaux ni le retour à la circulation à double sens.
+
+16/12/2026 : alerte close. Le chantier était annoncé jusqu'à fin novembre, décalage d'une semaine compris, et aucune source du Département, de la commune ou de la presse ne publie de prolongation ni de nouvelle restriction sur la RD915. La fin des travaux n'est pas annoncée en propres termes.
 
 ## Source
 

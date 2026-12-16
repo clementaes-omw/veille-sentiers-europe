@@ -5,14 +5,14 @@ itin: GR®34
 sev: MOYENNE
 validite: depuis le 09/02/2026, jusqu'à nouvel ordre ; déviation balisée en place
 detection: 2026-09-02
-verif: 2026-12-09
-statut: ACTIF. Page d'accueil du comité FFRandonnée 35 lue le 09/12 via le navigateur (403 en ligne de commande seulement) : avis Saint-Briac du 09/02/2026 toujours affiché, texte inchangé. Aucune réouverture. Mairie de Saint-Briac-sur-Mer non consultée.
+verif: 2026-12-16
+statut: ACTIF. Page d'accueil du comité FFRandonnée 35 relue le 16/12 via le navigateur : alerte Saint-Briac du 09/02/2026 toujours listée. Aucune réouverture. Mairie de Saint-Briac-sur-Mer non consultée.
 ordre: 215
 ---
 
 ## Portion concernée
 
-GR®34 à Saint-Briac-sur-Mer (Ille-et-Vilaine), entre la **plage de la Petite Salinette et la plage de la Grande Salinette**. Raison : dégradation du sentier côtier. L'avis du comité FFRandonnée d'Ille-et-Vilaine, toujours en ligne le 09/12/2026, ne mentionne aucune réouverture.
+GR®34 à Saint-Briac-sur-Mer (Ille-et-Vilaine), entre la **plage de la Petite Salinette et la plage de la Grande Salinette**. Raison : dégradation du sentier côtier. L'avis du comité FFRandonnée d'Ille-et-Vilaine, toujours en ligne le 16/12/2026, ne mentionne aucune réouverture.
 
 ## Alternative
 
@@ -27,6 +27,8 @@ Déviation balisée par le comité FFRandonnée 35, au départ du yacht-club : c
 11/11/2026 : l'avis est toujours en ligne, sans mention de réouverture.
 
 09/12/2026 : l'avis est toujours en ligne parmi les alertes sentiers du comité, sans mention de réouverture.
+
+16/12/2026 : l'avis est toujours listé parmi les alertes du comité, sans mention de réouverture.
 
 ## Source
 

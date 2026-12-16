@@ -5,8 +5,8 @@ itin: GR®34
 sev: MOYENNE
 validite: variable (arrêtés jusqu'à nouvel ordre pour la plupart)
 detection: 2026-07-03
-verif: 2026-12-09
-statut: ACTIF. Page Actualités FFRando 29 relue le 09/12 : nouvelle entrée du 08/12 (Douarnenez, passage de l'Armen) suivie dans sa propre fiche ; Roscanvel toujours affiché (16/11/2026 au 30/06/2027). Plomodiern suivi dans sa propre fiche ; Rosmellec dans la fiche rade de Brest.
+verif: 2026-12-16
+statut: ACTIF. Page Actualités FFRando 29 relue le 16/12 : seule entrée nouvelle, le 14/12 (travaux d'entretien des Trottes-Sentiers de Morlaix), sans fermeture. Roscanvel toujours affiché (16/11/2026 au 30/06/2027) ; Douarnenez (08/12) suivi dans sa propre fiche ; Plomodiern dans la sienne ; Rosmellec dans la fiche rade de Brest.
 ordre: 9
 ---
 

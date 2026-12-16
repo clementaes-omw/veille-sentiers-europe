@@ -5,8 +5,8 @@ itin: GRP Tour de Brière (Loire-Atlantique, Parc naturel régional de Brière)
 sev: MOYENNE
 validite: fermeture temporaire annoncée pour 2026, sans date de réouverture publiée ; travaux prévus sur trois ans, de préférence de juillet à novembre
 detection: 2026-11-25
-verif: 2026-12-15
-statut: ACTIF. 15/12 : avis FFRandonnée national du 24/06/2026 relu (toujours en ligne) ; page du comité 44 (loire-atlantique.ffrandonnee.fr/article/45704/) enfin lue via le navigateur : fermeture temporaire « pour 2026 », mêmes tronçons ouverts, quatre cartes des travaux (nord-ouest, est, sud-est, sud-ouest) non lues. Aucun avis 2027 du comité trouvé. Piste conservée : fermetures de section listées par Saint-Nazaire Tourisme (chemin de la Grole, Fossés Blancs ↔ îles de Camer), échues au printemps et en juin 2026, état actuel non confirmé.
+verif: 2026-12-16
+statut: ACTIF. 16/12 : page du comité 44 relue ; carte nord-ouest des travaux lue (programme prévisionnel juillet-novembre 2026, point 3 inaccessible à partir de septembre pour curage du canal, PR La posture du Héron interrompu, aucun contournement tracé) ; cartes est, sud-est et sud-ouest non lues (téléchargement refusé hors navigateur). Aucun avis 2027. Piste Saint-Nazaire Tourisme (chemin de la Grole, Fossés Blancs ↔ îles de Camer) toujours non confirmée.
 ordre: 284
 ---
 
@@ -16,7 +16,7 @@ ordre: 284
 
 ## Alternative
 
-Aucune déviation n'est décrite dans l'avis national, qui renvoie au nouveau tracé publié par le comité FFRandonnée de Loire-Atlantique sur son site (loire-atlantique.ffrandonnee.fr) : le consulter avant de partir. Les tronçons Fossés Blancs ↔ Bréca et Loncé ↔ Rozé restent praticables.
+Aucune déviation n'est décrite dans l'avis national, qui renvoie au nouveau tracé publié par le comité FFRandonnée de Loire-Atlantique sur son site (loire-atlantique.ffrandonnee.fr) : le consulter avant de partir. Les tronçons Fossés Blancs ↔ Bréca et Loncé ↔ Rozé restent praticables. La carte des travaux du secteur nord-ouest, publiée par le comité, ne trace aucun itinéraire de contournement.
 
 ## Zone (détails)
 
@@ -26,6 +26,8 @@ Aucune déviation n'est décrite dans l'avis national, qui renvoie au nouveau tr
 
 15/12/2026 : la page du comité FFRandonnée de Loire-Atlantique consacrée au circuit confirme la fermeture temporaire du GR® de Pays Tour de Brière pour 2026 : les travaux débutent sur le territoire de Saint-Nazaire Agglo (passerelles de Villeneuve, Bilot, Cabeno et Mare aux Plies, platelage de la chaussée Gauthier) ; les tronçons des ports des Fossés Blancs à Bréca et des ports de Loncé à Rozé restent accessibles, mais le circuit n'est pas praticable dans son intégralité. Le comité publie quatre cartes de la situation des travaux, en précisant qu'il s'agit d'un calendrier prévisionnel. Aucune date de réouverture n'est annoncée.
 
+16/12/2026 : la carte du secteur nord-ouest prévoit des travaux de juillet à novembre 2026 ; au point 3, le curage du canal rend le cheminement impraticable à partir de septembre (fermeture au public) ; le circuit de promenade et randonnée La posture du Héron est également interrompu. La carte ne trace pas de contournement.
+
 ## Source
 
-[FFRandonnée, En Loire-Atlantique, le GR® de Pays Tour de Brière en partie fermé pour travaux (24/06/2026)](https://www.ffrandonnee.fr/s-informer/actualites/en-loire-atlantique-le-gr-de-pays-tour-de-briere-en-partie-ferme-pour-travaux), relu le 25/11/2026 ; [loire-atlantique.ffrandonnee.fr, GR® de Pays Tour de Brière (page du comité, lue le 15/12/2026)](https://loire-atlantique.ffrandonnee.fr/article/45704/)
+[FFRandonnée, En Loire-Atlantique, le GR® de Pays Tour de Brière en partie fermé pour travaux (24/06/2026)](https://www.ffrandonnee.fr/s-informer/actualites/en-loire-atlantique-le-gr-de-pays-tour-de-briere-en-partie-ferme-pour-travaux), relu le 25/11/2026 ; [loire-atlantique.ffrandonnee.fr, GR® de Pays Tour de Brière (page du comité, lue le 15/12/2026, relue le 16/12/2026 avec sa carte des travaux du secteur nord-ouest)](https://loire-atlantique.ffrandonnee.fr/article/45704/)

@@ -5,8 +5,8 @@ itin: GR®34 (Finistère, Douarnenez, passage de l'Armen) + GRP du Cap Sizun et 
 sev: MOYENNE
 validite: interdit jusqu'à nouvel ordre par arrêté municipal (durée indéterminée, en vigueur depuis le 26/11/2026) ; déviation temporaire en place
 detection: 2026-12-09
-verif: 2026-12-09
-statut: ACTIF. Arrêté G-2026-113 du 26/11/2026 lu en entier (scan, transmis en préfecture le 27/11), plan de la portion fermée et de la déviation joint ; relayé par le comité FFRandonnée du Finistère le 08/12. Aucune date de réouverture.
+verif: 2026-12-16
+statut: ACTIF. Page Actualités FFRando 29 relue le 16/12 : seule entrée nouvelle, le 14/12 (travaux d'entretien des Trottes-Sentiers de Morlaix), sans fermeture. avis du 08/12 (arrêté G-2026-113 du 26/11/2026) toujours affiché. Aucune date de réouverture.
 ordre: 291
 ---
 
@@ -22,7 +22,9 @@ Déviation temporaire signalée sur place par la commune, par les rues situées 
 
 26/11/2026 : le maire de Douarnenez prend l'arrêté G-2026-113, qui interdit pour une durée indéterminée la circulation sur 15 mètres du sentier côtier du passage de l'Armen, au droit de la passerelle piétonne entre le parc du Rheun et la chapelle Saint-Jean. Les services techniques installent un périmètre de sécurité et des panneaux d'information, et la venelle du passage est mise en impasse à partir de la chapelle Saint-Jean. Un plan joint montre la portion fermée et l'itinéraire de contournement par les rues.
 
-08/12/2026 : le comité FFRandonnée du Finistère publie l'arrêté et précise que la fermeture concerne le GR®34, le GRP du Cap Sizun et le PR des Roches Blanches au Port-Rhu, avec un panneau de déviation temporaire sur place.
+08/12/2026 : le comité FFRandonnée du Finistère publie l'arrêté et précise que la fermeture concerne le GR®34, le GRP du Cap Sizun et le PR des Roches Blanches au Port-Rhu, avec un panneau de déviation temporaire sur place. L'arrêté publié est un scan, transmis en préfecture le 27/11/2026.
+
+16/12/2026 : l'avis du comité du 08/12 est toujours affiché ; aucune date de réouverture n'est publiée.
 
 ## Source
 
