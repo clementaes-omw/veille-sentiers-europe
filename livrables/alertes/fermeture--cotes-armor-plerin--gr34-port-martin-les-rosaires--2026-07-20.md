@@ -5,14 +5,14 @@ itin: GR®34 (Côtes-d'Armor, commune de Plérin)
 sev: MOYENNE
 validite: fermé jusqu'à nouvel ordre depuis le 17/07/2026 (avis du comité publié le 20/07/2026), déviation balisée en place
 detection: 2026-09-16
-verif: 2026-12-09
-statut: ACTIF. Liste « Alertes » du comité FFRandonnée 22 lue le 09/12 via le navigateur (le site renvoie 403 aux outils en ligne de commande, pas au navigateur) : avis Plérin toujours affiché, texte inchangé (fermeture depuis le 17/07, déviation par le chemin de la Ville Tréhen). Aucune réouverture. Mairie de Plérin non consultée.
+verif: 2026-12-16
+statut: ACTIF. Liste « Alertes » du comité FFRandonnée 22 relue le 16/12 via le navigateur : avis Plérin toujours affiché, texte inchangé. Aucune réouverture. Mairie de Plérin non consultée.
 ordre: 231
 ---
 
 ## Portion concernée
 
-**Commune de Plérin (Côtes-d'Armor), entre Port Martin et Les Rosaires.** Le GR®34 est interdit d'accès sur cette section depuis le 17/07/2026. Raison : non précisée par la source, qui documente uniquement la fermeture et la déviation. L'avis du comité FFRandonnée des Côtes-d'Armor, toujours publié le 09/12/2026, ne mentionne aucune réouverture.
+**Commune de Plérin (Côtes-d'Armor), entre Port Martin et Les Rosaires.** Le GR®34 est interdit d'accès sur cette section depuis le 17/07/2026. Raison : non précisée par la source, qui documente uniquement la fermeture et la déviation. L'avis du comité FFRandonnée des Côtes-d'Armor, toujours publié le 16/12/2026, ne mentionne aucune réouverture.
 
 ## Alternative
 
@@ -24,7 +24,9 @@ Déviation balisée en place entre Port Martin et Les Rosaires, mise en place pa
 
 11/11/2026 : l'avis du comité FFRandonnée des Côtes-d'Armor, toujours publié, précise que la portion entre Port Martin et Les Rosaires est interdite d'accès depuis le 17 juillet (l'avis lui-même est daté du 20/07). Aucune réouverture n'est annoncée.
 
-09/12/2026 : l'avis du comité FFRandonnée des Côtes-d'Armor est toujours publié parmi ses alertes, sans mention de réouverture.
+09/12/2026 : l'avis du comité FFRandonnée des Côtes-d'Armor est toujours publié parmi ses alertes, sans mention de réouverture. Son texte annonce la fermeture depuis le 17/07 et la déviation par le chemin de la Ville Tréhen.
+
+16/12/2026 : l'avis est toujours affiché, texte inchangé ; aucune réouverture n'est annoncée.
 
 ## Source
 
