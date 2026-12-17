@@ -5,14 +5,14 @@ itin: GR®53 (Wissembourg ↔ Donon), étape Obersteinbach ↔ Niederbronn-les-B
 sev: MOYENNE
 validite: fermé pour six mois, soit jusqu'en février 2027 si le délai court depuis août 2026 (avis du Club Vosgien, sans date de fin écrite) ; déviations balisées en place
 detection: 2026-11-19
-verif: 2026-12-10
-statut: ACTIF. État au 10/12 : accueil club-vosgien.eu relu, ni levée ni nouvel avis ; l'avis du 21/08/2026 reste le dernier trouvé. MOYENNE, source unique. Pistes restantes : ONF, mairie d'Obersteinbach (non lues le 10/12).
+verif: 2026-12-17
+statut: ACTIF. État au 17/12 : accueil club-vosgien.eu relu, ni levée ni nouvel avis sur Obersteinbach ; l'avis du 21/08/2026 reste le dernier trouvé. MOYENNE, source unique. Pistes restantes : ONF, mairie d'Obersteinbach.
 ordre: 274
 ---
 
 ## Portion concernée
 
-**GR®53 fermé entre le lavoir d'Obersteinbach et le Gabelfels (Bas-Rhin, Vosges du Nord, forêt domaniale de Steinbach), pour six mois selon l'avis du Club Vosgien mis à jour le 21/08/2026.** Raison : dégâts de la tornade du 3 au 4 août 2026 et travaux forestiers. Le Club Vosgien juge la traversée de ce secteur très dangereuse et demande de ne pas franchir les panneaux et les rubans. L'avis ne donne pas de date de fin, et aucune version postérieure au 21 août n'a été trouvée sur le site du Club Vosgien : l'état du sentier au 03/12/2026 n'est confirmé par aucun texte daté. Comptés depuis août, les six mois mènent à février 2027.
+**GR®53 fermé entre le lavoir d'Obersteinbach et le Gabelfels (Bas-Rhin, Vosges du Nord, forêt domaniale de Steinbach), pour six mois selon l'avis du Club Vosgien mis à jour le 21/08/2026.** Raison : dégâts de la tornade du 3 au 4 août 2026 et travaux forestiers. Le Club Vosgien juge la traversée de ce secteur très dangereuse et demande de ne pas franchir les panneaux et les rubans. L'avis ne donne pas de date de fin, et aucune version postérieure au 21 août n'a été trouvée sur le site du Club Vosgien : l'état du sentier au 17/12/2026 n'est confirmé par aucun texte daté. Comptés depuis août, les six mois mènent à février 2027.
 
 ## Alternative
 

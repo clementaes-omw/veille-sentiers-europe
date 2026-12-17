@@ -5,14 +5,14 @@ itin: Malerweg (Suisse Saxonne) — secteur Bastei ↔ Rathen ↔ Hohnstein ↔ 
 sev: MOYENNE
 validite: Pionierweg, Knotenweg et départ du Basteiweg vers la Felsenbühnenkasse fermés jusqu'à nouvel ordre, sans date de réouverture (réparations) ; Amselsee, bas de l'Amselgrund et Füllhölzelweg annoncés rouverts depuis le 07/11/2026 ; plus d'interdiction générale d'entrée en forêt depuis l'abrogation de l'Allgemeinverfügung du 14/08/2026 (effet le 06/11/2026 à 24h00)
 detection: 2026-08-06
-verif: 2026-12-06
-statut: ACTIF. État au 06/12 : nationalpark-saechsische-schweiz.de/warnungen/eilmeldung-waldsperrung relue : Pionierweg et Knotenweg toujours fermés (« Instandsetzungsarbeiten »), aucun ajout. saechsische-schweiz.de/gut-zu-wissen/aktuelles relue : étape 2 « noch an zwei Stellen gesperrt », déviation par le Basteiweg et l'Amselgrund ; Felsenburg Neurathen fermée, pont de la Bastei ouvert.
+verif: 2026-12-17
+statut: ACTIF. État au 17/12 : Eilmeldung Waldsperrung relue : Pionierweg et Knotenweg toujours fermés (Instandsetzungsarbeiten), branche du Basteiweg vers la Felsenbühnenkasse fermée, aucun ajout. saechsische-schweiz.de/gut-zu-wissen/aktuelles relue : étape 2 toujours « an zwei Stellen gesperrt », déviation par le Basteiweg et l'Amselgrund ; Felsenburg Neurathen et Gabrielensteig fermés.
 ordre: 99
 ---
 
 ## Portion concernée
 
-Parc national de la Suisse Saxonne (Saxe, Allemagne), situation au 06/12/2026 : **le Landratsamt de Pirna a abrogé l'arrêté de fermeture des forêts avec effet le 06/11/2026 à 24h00.** L'Amselsee et le bas de l'Amselgrund entre Rathen et la jonction des Schwedenöcher, ainsi que le Füllhölzelweg, sont annoncés rouverts au 07/11 par le parc. Le Pionierweg et le Knotenweg restent fermés pour réparations, sans date, comme la branche du Basteiweg vers la Felsenbühnenkasse. Des travaux forestiers et de chemins continuent : le Landratsamt rappelle que l'entrée en forêt n'est pas permise dans les zones concernées (§ 11 al. 3 SächsWaldG), que les propriétaires balisent sur place. Raison : tempête du 31/07/2026, environ 25 ha touchés.
+Parc national de la Suisse Saxonne (Saxe, Allemagne), situation au 17/12/2026 : **le Landratsamt de Pirna a abrogé l'arrêté de fermeture des forêts avec effet le 06/11/2026 à 24h00.** L'Amselsee et le bas de l'Amselgrund entre Rathen et la jonction des Schwedenöcher, ainsi que le Füllhölzelweg, sont annoncés rouverts au 07/11 par le parc. Le Pionierweg et le Knotenweg restent fermés pour réparations, sans date, comme la branche du Basteiweg vers la Felsenbühnenkasse. Des travaux forestiers et de chemins continuent : le Landratsamt rappelle que l'entrée en forêt n'est pas permise dans les zones concernées (§ 11 al. 3 SächsWaldG), que les propriétaires balisent sur place. Raison : tempête du 31/07/2026, environ 25 ha touchés.
 
 ## Alternative
 

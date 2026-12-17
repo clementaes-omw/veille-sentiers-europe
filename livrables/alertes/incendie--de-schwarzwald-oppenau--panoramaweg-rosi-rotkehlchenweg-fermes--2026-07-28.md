@@ -5,14 +5,14 @@ itin: sentiers locaux d'Oppenau (Forêt-Noire nord) — lien avec le Westweg (GR
 sev: MOYENNE
 validite: « jusqu'à nouvel ordre », aucune date de réouverture annoncée
 detection: 2026-08-06
-verif: 2026-12-10
-statut: ACTIF. État au 10/12 : oppenau.de « Wegsperrungen » (28/07) et « Aufhebung Wegsperrungen » (31/07) relues, inchangées : Panoramaweg über den Burgerwald, Rosi-Rotkehlchen-Weg et chemins voisins fermés « bis auf Weiteres » ; Kletthütte ↔ Scheibenfelsen toujours non praticable. Aucun communiqué de la ville sur les sentiers depuis le 31/07 (dernier communiqué du 26/11). Non relus : renchtal-tourismus, presse.
+verif: 2026-12-17
+statut: ACTIF. État au 17/12 : oppenau.de « Wegsperrungen » (28/07) et « Aufhebung Wegsperrungen » (31/07) relues, inchangées. Aucun communiqué de la ville sur les sentiers depuis le 31/07. Non relus : renchtal-tourismus, presse.
 ordre: 100
 ---
 
 ## Portion concernée
 
-Oppenau, secteur du Burgerwald (Forêt-Noire nord, Bade-Wurtemberg) : le Panoramaweg, le Rosi-Rotkehlchen-Weg et le tronçon entre la Kletthütte et le Scheibenfelsen, avec son sentier de raccordement au Schlossgrundweg, **restent fermés jusqu'à nouvel ordre.** Raison : un incendie de forêt survenu dans les jours précédant le 28/07/2026, et le risque de chute de pierres et de bois lié aux travaux de sécurisation du service forestier. Le Promenadenweg, l'essentiel du Schlossgrundweg, l'accès à la Kletthütte par le Burgerwald et l'accès à la Friedenseiche par la Kleinebene ont rouvert le 31/07/2026 après déblaiement. La page de la ville qui annonce la fermeture, relue le 19/11/2026, n'a pas été mise à jour depuis le 28/07/2026 : aucune levée n'y est publiée, mais rien ne confirme non plus l'état actuel sur le terrain.
+Oppenau, secteur du Burgerwald (Forêt-Noire nord, Bade-Wurtemberg) : le Panoramaweg, le Rosi-Rotkehlchen-Weg et le tronçon entre la Kletthütte et le Scheibenfelsen, avec son sentier de raccordement au Schlossgrundweg, **restent fermés jusqu'à nouvel ordre.** Raison : un incendie de forêt survenu dans les jours précédant le 28/07/2026, et le risque de chute de pierres et de bois lié aux travaux de sécurisation du service forestier. Le Promenadenweg, l'essentiel du Schlossgrundweg, l'accès à la Kletthütte par le Burgerwald et l'accès à la Friedenseiche par la Kleinebene ont rouvert le 31/07/2026 après déblaiement. La page de la ville qui annonce la fermeture, relue le 17/12/2026, n'a pas été mise à jour depuis le 28/07/2026 : aucune levée n'y est publiée, mais rien ne confirme non plus l'état actuel sur le terrain.
 
 ## Alternative
 

@@ -3,10 +3,10 @@ cle: incendie|AT-Vorarlberg-Silvretta|coulee-boue-sentiers-fermes|2026-07-12
 type: terrain / fermeture
 itin: Aucun P1 identifié — sentier local de la vallée du Silvretta, à proximité de la Haute Route silvretta (côté suisse, hors périmètre)
 sev: MOYENNE
-validite: fermeture pérenne depuis l'éboulement de mi-juillet 2024, aggravée par de nouveaux glissements de terrain en été 2025, maintenue jusqu'à nouvel ordre : aucune source ne documente d'échéance de réouverture pour la rive ouest du tour du lac (Uferweg/Rundweg Silvrettasee), toujours affichée fermée par le gestionnaire (avis « August 2026 », relu le 19/11/2026), ni pour la liaison pédestre Partenen ↔ Bielerhöhe (dernière confirmation directe de sa fermeture : 13/08/2026) ; la Silvretta-Hochalpenstraße elle-même ne rouvrira pas avant l'été 2030 (travaux de sécurisation 2027-2029)
+validite: fermeture pérenne depuis l'éboulement de mi-juillet 2024, aggravée par de nouveaux glissements de terrain en été 2025, maintenue jusqu'à nouvel ordre : aucune source ne documente d'échéance de réouverture pour la rive ouest du tour du lac (Uferweg/Rundweg Silvrettasee), toujours affichée fermée par le gestionnaire (avis « August 2026 », relu le 17/12/2026), ni pour la liaison pédestre Partenen ↔ Bielerhöhe (dernière confirmation directe de sa fermeture : 13/08/2026) ; la Silvretta-Hochalpenstraße elle-même ne rouvrira pas avant l'été 2030 (travaux de sécurisation 2027-2029)
 detection: 2026-07-23
-verif: 2026-12-10
-statut: ACTIF : inchangé au 10/12. montafon.at « Bielerhöhe Seerundweg » relue : avis « Status: August 2026 » identique (rive ouest fermée pour chutes de pierres à partir du Kunstraum2032silvretta), aucune date de réouverture. vorarlberg.orf.at et tirol.orf.at relus : routes seulement (L198 Lech-Warth fermée pour neige), aucune fermeture de sentier.
+verif: 2026-12-17
+statut: ACTIF : inchangé au 17/12. montafon.at « Bielerhöhe Seerundweg » relue : avis « Status: August 2026 » identique (rive ouest fermée à partir du Kunstraum2032silvretta), aucune date de réouverture. Recherche ORF : aucune fermeture de sentier ; risque d'avalanche fort (4) signalé le 11/12 sur Rätikon et Silvretta par une source secondaire, sans fermeture.
 ordre: 44
 ---
 
