@@ -5,14 +5,14 @@ itin: Malerweg (Suisse Saxonne) — étape 3 (Kohlichtgraben, et Schindergraben�
 sev: MOYENNE
 validite: Kohlichtgraben et Bergsteig fermés jusqu'à nouvel ordre depuis le 18/08/2026 ; Schindergraben↔Halbenweg fermé jusqu'à nouvel ordre depuis la nuit du 19 au 20/08/2026 (nouvelle tempête) ; aucune échéance annoncée pour les trois secteurs, déviations balisées en place
 detection: 2026-08-18
-verif: 2026-12-06
-statut: ACTIF. État au 06/12 : saechsische-schweiz.de/gut-zu-wissen/aktuelles relue : Kohlichtgraben (étape 3) impraticable, forêt privée, aucune perspective de dégagement ; bas du Bergsteig (étape 5) impraticable, déviation par la Winterbergstraße et l'Erlsgrund (+700 m). Schindergraben ↔ Halbenweg absent de la page : ni levée ni maintien confirmés.
+verif: 2026-12-17
+statut: ACTIF. État au 17/12 : saechsische-schweiz.de/gut-zu-wissen/aktuelles relue, sans date de MAJ affichée : Kohlichtgraben (étape 3) impraticable, forêt privée, détour d'environ 2 km ou variante par Waitzdorf ; bas du Bergsteig (étape 5) impraticable, déviation par la Winterbergstraße et l'Erlsgrund (+700 m). Schindergraben ↔ Halbenweg toujours absent de la page. sandsteinwandern.de non relu.
 ordre: 176
 ---
 
 ## Portion concernée
 
-**Malerweg (Suisse Saxonne, Allemagne) : le Kohlichtgraben (étape 3, près de Goßdorf) et la partie basse du Bergsteig (étape 5, entre l'Erlsgrund et la Winterbergstraße) sont impraticables, sans date de réouverture, selon la page d'actualités de l'office de tourisme relue le 06/12/2026.** Raison : des épicéas attaqués par le scolyte (Borkenkäfer) doivent être abattus dans le Kohlichtgraben ; risque de chute d'arbres sur le Bergsteig. Sur l'étape 3, le passage entre le Schindergraben et le Halbenweg, coupé par un arbre tombé lors de la tempête de la nuit du 19 au 20/08, était encore signalé fermé le 30/10 ; la page relue le 06/12 ne le nomme plus, sans annoncer sa réouverture.
+**Malerweg (Suisse Saxonne, Allemagne) : le Kohlichtgraben (étape 3, près de Goßdorf) et la partie basse du Bergsteig (étape 5, entre l'Erlsgrund et la Winterbergstraße) sont impraticables, sans date de réouverture, selon la page d'actualités de l'office de tourisme relue le 17/12/2026.** Raison : des épicéas attaqués par le scolyte (Borkenkäfer) doivent être abattus dans le Kohlichtgraben ; risque de chute d'arbres sur le Bergsteig. Sur l'étape 3, le passage entre le Schindergraben et le Halbenweg, coupé par un arbre tombé lors de la tempête de la nuit du 19 au 20/08, était encore signalé fermé le 30/10 ; la page relue le 17/12 ne le nomme plus, sans annoncer sa réouverture.
 
 ## Alternative
 
