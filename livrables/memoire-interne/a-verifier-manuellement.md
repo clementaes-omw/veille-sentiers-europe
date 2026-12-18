@@ -207,3 +207,13 @@
 - DE — Berchtesgaden : article non daté (tageskarte.io) sur une zone d'environ 10 ha interdite pour 5 ans au-dessus de la rive est du Königssee (Königsbach) ; ancienneté non établie, à vérifier sur le site du parc national au prochain passage DE.
 - FR-EST — Ault : arrêtés n°277 à 281 (30/11 au 14/12) non ouverts ; levée éventuelle de l'arrêté n°276/2026 à vérifier au prochain passage.
 - Agrégateurs 17/12 : vigilance Météo-France métropole et La Réunion ouvertes au navigateur mais cartes illisibles en texte ; aucune vigilance orange trouvée par recherche pour le 17/12 ; meteofrance.re/fr/vigilance en 404.
+
+## Mise à jour du 2026-12-18 (vendredi)
+
+- FR-EST — Ault : arrêtés n°213A et n°277 à 281/2026 lus à l'image le 18/12 (stationnement, marché de Noël, chantiers) : aucun ne touche le n°276/2026. Piste close ; fiche passée en HAUTE.
+- GR-E4 — Crète, gorge de Zaros [tentative 3] : une recherche le 18/12, aucune source postérieure à mars 2026 ; un guide en ligne rappelle la fermeture hivernale de Samaria depuis mi-novembre (déjà connue).
+- ES-CENTRO — Vía de la Plata, Cáceres [tentative 2] : une recherche le 18/12, aucun tronçon coupé trouvé ; seul l'albergue de l'embalse de Alcántara est donné fermé (gronze, non daté, hébergement : hors critères).
+- ES-CANARIAS — La Palma : une recherche le 18/12 fait remonter rtvc.es « Cierre de senderos y suspensión de caza menor por la actividad sísmica », non daté dans l'extrait (probablement l'épisode de 2021) ; non retenu sans date. Piège déjà connu : GR-131 Tazacorte ↔ El Time = 27/03/2025.
+- Agrégateurs 18/12 : coup de vent annoncé samedi 19/12 sur Manche et Atlantique (prévisions du 14-15/12), carte de vigilance du jour non lue ; à regarder au prochain passage FR-BRE/FR-NOR si une fermeture de sentier côtier en découle. Piège : article « jeudi 18 décembre » = 2025.
+- Drôme : nouvelle adresse des RAA déjà reportée au référentiel (zones-sources.md, FR-84-26-07) ; piste close.
+

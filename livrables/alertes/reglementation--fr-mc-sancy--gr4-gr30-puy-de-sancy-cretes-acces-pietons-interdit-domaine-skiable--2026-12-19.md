@@ -5,8 +5,8 @@ itin: GR®4 et GR®30 (puy de Sancy et crêtes du Sancy, Le Mont-Dore)
 sev: MOYENNE
 validite: du 19/12/2026 au 21/03/2027, pendant l'ouverture des domaines skiables du Mont-Dore et de Super-Besse ; avant cette date, fréquentation des secteurs d'altitude fortement déconseillée sans crampons (plaques de neige verglacées, page de l'office du 15/12/2026)
 detection: 2026-12-08
-verif: 2026-12-16
-statut: ACTIF — CHANGÉ. 16/12 : page « état des chemins » de sancy.com relue, MAJ du 15/12/2026 : interdiction piétons et raquettes ajoutée pour tout le domaine skiable de Super-Besse (même période) ; plaques de neige verglacées sur tous les secteurs d'altitude, fréquentation fortement déconseillée sans crampons. Arrêté municipal du Mont-Dore n°2023/398 déjà lu (pistes seulement) ; arrêté de Super-Besse et arrêté préfectoral de la crête de Coq non lus. MOYENNE (régime saisonnier annoncé, prise d'effet le 19/12).
+verif: 2026-12-18
+statut: ACTIF. État au 18/12 : page « État des chemins de randonnée du Sancy » relue le 18/12, inchangée : interdiction piétons et raquettes du 19/12/2026 au 21/03/2027 au Mont-Dore et sur tout le domaine de Super-Besse, plaques de neige verglacées en altitude. Remontée en HAUTE recommandée par le vérificateur (prise d'effet le 19/12) : à trancher au prochain run, l'interdiction n'étant portée que par la page de l'office et un arrêté de 2023 qui vise les pistes.
 ordre: 290
 ---
 
