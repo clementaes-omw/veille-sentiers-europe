@@ -5,14 +5,14 @@ itin: Sentiers du pic du Teide au-dessus de 2 700 m (PNT 07 Montaña Blanca ↔ 
 sev: MOYENNE
 validite: depuis le dimanche 01/11/2026, jusqu'à nouvelle résolution du Cabildo de Tenerife (jusqu'à nouvel ordre, aucune date de fin annoncée) ; dernière information datée du 05/11/2026 ; état actuel non confirmé
 detection: 2026-11-17
-verif: 2026-12-11
-statut: ACTIF. 11/12 : une recherche, aucune résolution de levée ni article postérieur au 05/11 sur les sept sentiers. Piège déjoué : articles RTVC et eldiario sur l'accès des fédérés (quota de 100 par jour) datés du 02/01/2025, sans rapport avec 2026. MOYENNE : presse concordante, pas d'acte officiel lu (tenerifeon.es en 403).
+verif: 2026-12-18
+statut: ACTIF. 18/12 : une recherche, aucune résolution de levée ni article postérieur au 05/11 sur les sept sentiers (un résumé de recherche évoque une couverture du 09/11, non ouverte) ; tenerifeon.es toujours en 403. MOYENNE : presse concordante, pas d'acte officiel lu.
 ordre: 271
 ---
 
 ## Portion concernée
 
-**Parc national du Teide (Tenerife) : sept sentiers du pic réservés aux montagnards équipés au-dessus de 2 700 m depuis le dimanche 1er novembre 2026.** Sont concernés le PNT 07 Montaña Blanca ↔ La Rambleta, le PNT 09 Teide ↔ Pico Viejo ↔ mirador de Las Narices del Teide (à partir de sa jonction avec le PNT 38 Cuevas Negras), le PNT 10 Telesforo Bravo, qui mène au sommet, le PNT 11 mirador de La Fortaleza, le PNT 12 mirador de Pico Viejo, le PNT 23 Los Regatones Negros et le PNT 28 Chafarí. Raison : neige et glace après la chute de neige du 1er novembre. Le Cabildo de Tenerife n'y admet que les personnes formées et expérimentées en haute montagne, ou accompagnées de professionnels accrédités par le parc, munies de crampons et d'un piolet et d'une autorisation Tenerife ON en cours de validité. Aucune date de fin n'est fixée. La dernière information publiée date du 5 novembre, et aucune levée n'est publiée au 11/12/2026. La fermeture générale du parc décidée pour la tempête Charles, du 10 au 12 novembre, a pris fin et ne change rien à ces restrictions.
+**Parc national du Teide (Tenerife) : sept sentiers du pic réservés aux montagnards équipés au-dessus de 2 700 m depuis le dimanche 1er novembre 2026.** Sont concernés le PNT 07 Montaña Blanca ↔ La Rambleta, le PNT 09 Teide ↔ Pico Viejo ↔ mirador de Las Narices del Teide (à partir de sa jonction avec le PNT 38 Cuevas Negras), le PNT 10 Telesforo Bravo, qui mène au sommet, le PNT 11 mirador de La Fortaleza, le PNT 12 mirador de Pico Viejo, le PNT 23 Los Regatones Negros et le PNT 28 Chafarí. Raison : neige et glace après la chute de neige du 1er novembre. Le Cabildo de Tenerife n'y admet que les personnes formées et expérimentées en haute montagne, ou accompagnées de professionnels accrédités par le parc, munies de crampons et d'un piolet et d'une autorisation Tenerife ON en cours de validité. Aucune date de fin n'est fixée. La dernière information publiée date du 5 novembre, et aucune levée n'est publiée au 18/12/2026. La fermeture générale du parc décidée pour la tempête Charles, du 10 au 12 novembre, a pris fin et ne change rien à ces restrictions.
 
 ## Alternative
 

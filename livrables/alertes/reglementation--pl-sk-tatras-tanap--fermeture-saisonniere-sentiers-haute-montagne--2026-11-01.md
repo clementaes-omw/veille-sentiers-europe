@@ -3,7 +3,7 @@ cle: reglementation|PL-SK-TATRAS-TANAP|fermeture-saisonniere-sentiers-haute-mont
 type: réglementation / fermeture saisonnière
 itin: Tatranská magistrála (Sliezsky dom ↔ Batizovské pleso ↔ sedlo pod Ostrvou ↔ Popradské pleso ; Trigan ↔ Popradské pleso ; sedlo pod Svišťovkou) ; sentiers du Rysy et du Kriváň ; cols et crêtes de haute montagne des Tatras slovaques (TANAP)
 sev: MOYENNE
-validite: du 01/11/2026 au 31/05 (2027, régime annuel du règlement de visite) ; Juráňova dolina du 01/11 au 30/04 ; sentier du Symbolický cintorín ouvert jusqu'au 14/12/2026, puis fermé du 15/12 au 30/04
+validite: du 01/11/2026 au 31/05/2027 (régime annuel du règlement de visite) ; Juráňova dolina du 01/11/2026 au 30/04/2027 ; sentier du Symbolický cintorín fermé depuis le 15/12/2026 et jusqu'au 30/04/2027
 detection: 2026-11-12
 verif: 2026-12-17
 statut: ACTIF. État au 17/12 : tanap.sk relu, actualités du 11/12 et du 14/12 sans rapport avec les fermetures ; l'annonce du 30/10 reste la référence (restrictions jusqu'au 31/05). Symbolický cintorín : fermeture au 15/12 tirée de l'annexe 3 du règlement de visite, aucune annonce sur l'accueil. Contradiction Predné Solisko / Baranec toujours non tranchée.

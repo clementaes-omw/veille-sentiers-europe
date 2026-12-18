@@ -1,12 +1,12 @@
 ---
 cle: incendie|FR-IDF-Fontainebleau|foret-fermee-arrete-jusqua-26-07|2026-07-12
 type: incendie / fermeture massif
-itin: GR®1, GR®2, GR®3, GR®11, GR®13, GR®655 — tous traversent le massif de Fontainebleau, fermeture de facto par arrêté de massif (détail tronçon par tronçon non publié)
-sev: MOYENNE (dégradée 22/08 — 80 % du massif rouvre, la fermeture ne porte plus que sur les parcelles brûlées et leur périmètre de sécurité)
+itin: GR®1, GR®2, GR®3, GR®11, GR®13, GR®655 : tous traversent le massif de Fontainebleau, fermeture de facto par arrêté de massif (détail tronçon par tronçon non publié)
+sev: MOYENNE (dégradée 22/08 : 80 % du massif rouvre, la fermeture ne porte plus que sur les parcelles brûlées et leur périmètre de sécurité)
 validite: 80 % du massif (18 000 ha sur 22 000) restent ouverts au public depuis le samedi 22/08/2026, jusqu'à nouvel ordre, sans échéance de réouverture annoncée pour les parcelles incendiées et leur périmètre de sécurité, qui restent fermées
-detection: 2026-07-22 (feu du 12/07 — détection tardive, 10 jours)
-verif: 2026-12-04
-statut: ACTIF. État au 04/12 : page ONF « faisons le point » inchangée (seule date 23/10/2026). Article FFRandonnée du 30/11/2026 (repris de mesinfos.fr) : six zones fermées pendant le chantier de sécurisation ONF/Sécurité civile, à rouvrir une à une ; ni zones, ni GR®, ni dates nommés. Correspondance avec le périmètre de l'arrêté non établie.
+detection: 2026-07-22 (feu du 12/07, détection tardive, 10 jours)
+verif: 2026-12-18
+statut: ACTIF. État au 18/12 : page ONF « Feux de forêt à Fontainebleau : faisons le point » relue le 18/12 : 10 % de la forêt encore fermée, zones brûlées et zone tampon interdites par arrêté préfectoral, diagnostic et sécurisation en cours ; aucune date de réouverture. MOYENNE depuis le 22/08.
 ordre: 42
 ---
 

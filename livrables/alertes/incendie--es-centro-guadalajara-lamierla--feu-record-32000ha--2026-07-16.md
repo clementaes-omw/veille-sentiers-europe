@@ -1,18 +1,18 @@
 ---
 cle: incendie|ES-CENTRO-Guadalajara-LaMierla|feu-record-32000ha|2026-07-16
-itin: GR®167 Sierra Norte de Guadalajara, étape 1 (Majadas del Bornoba↔Pradena de Atienza↔Albendiego) et variante GR®167.1 — balisage détruit par l'incendie, fermeture officielle [FAIT] ; GR®10-ES, tronçon Cogolludo↔Muriel↔Tamajón — fermé depuis le 17/07/2026 pour le même incendie, sans mise à jour depuis [FAIT] ; Camino de Madrid/Vía de la Plata/Camino de Levante non concernés (hors secteur)
+itin: GR®167 Sierra Norte de Guadalajara, étape 1 (Majadas del Bornoba↔Pradena de Atienza↔Albendiego) et variante GR®167.1 : balisage détruit par l'incendie, fermeture officielle [FAIT] ; GR®10-ES, tronçon Cogolludo↔Muriel↔Tamajón, fermé depuis le 17/07/2026 pour le même incendie, sans mise à jour depuis [FAIT] ; Camino de Madrid/Vía de la Plata/Camino de Levante non concernés (hors secteur)
 type: incendie
 sev: MOYENNE (dégradée depuis HAUTE le 23/09/2026, faute de calendrier de réouverture publié)
 validite: incendie de La Mierla déclaré officiellement éteint le 04/09/2026 à 18h30 après 51 jours d'opération (bilan final 34 447 ha) ; GR®167 étape 1 et GR®167.1 restent fermés jusqu'à nouvel ordre, réparation du balisage en cours sans date annoncée ; GR®10-ES (Cogolludo↔Muriel↔Tamajón) fermé depuis le 17/07/2026 pour la même raison, également sans date de réouverture
 detection: 2026-07-24
-verif: 2026-12-11
-statut: ACTIF, reconfirmé le 11/12/2026 : la page d'accueil de senderosdecastillalamancha.org affiche toujours l'avis du 29/07/2026 (fermeture GR®167 étape 1 et GR®167.1), sans avis de réouverture ; une recherche web, rien de nouveau. GR®10-ES absent des avis de la page d'accueil, levée non établie. MOYENNE depuis le 23/09.
+verif: 2026-12-18
+statut: ACTIF, reconfirmé le 18/12/2026 : la page d'accueil de senderosdecastillalamancha.org affiche toujours l'avis du 29/07/2026 (fermeture GR®167 étape 1 et GR®167.1), sans avis de réouverture ; une recherche web, rien de nouveau. GR®10-ES absent des avis de la page d'accueil, levée non établie. MOYENNE depuis le 23/09.
 ordre: 48
 ---
 
 ## Portion concernée
 
-**GR®167 (Sierra Norte de Guadalajara), étape 1 entre Majadas del Bornoba et Albendiego (via Pradena de Atienza), et sa variante GR®167.1 restent fermées ; la fermeture du GR®10-ES entre Cogolludo, Muriel et Tamajón, annoncée le 17/07/2026, n'a été ni levée ni confirmée depuis.** Raison : l'incendie de La Mierla, déclaré éteint le 04/09/2026 après 51 jours et 34 447 ha brûlés, a détruit le balisage sur ces trois tronçons. Aucun arrêté ni avis ne fixe de date de réouverture : au 11/12/2026, le site officiel des sentiers de Castille-La Manche affiche toujours l'avis de fermeture du 29/07/2026 pour le GR®167 et le GR®167.1, sans avis de réouverture ni de remise en état du balisage, et n'a rien publié de nouveau pour le GR®10-ES depuis l'avis du 17/07/2026, qui ne figure plus parmi les avis de sa page d'accueil : la réouverture de ce tronçon n'est pas établie. L'organisme officiel recommande en particulier d'éviter l'accès à la zone du río Sorbe dans son cours moyen. Le plan de récupération régional, présenté le 13/09/2026, prévoit un diagnostic des sentiers, géoroutes et panneaux touristiques du parc en vue de réparations, sans calendrier de réouverture publié à ce jour.
+**GR®167 (Sierra Norte de Guadalajara), étape 1 entre Majadas del Bornoba et Albendiego (via Pradena de Atienza), et sa variante GR®167.1 restent fermées ; la fermeture du GR®10-ES entre Cogolludo, Muriel et Tamajón, annoncée le 17/07/2026, n'a été ni levée ni confirmée depuis.** Raison : l'incendie de La Mierla, déclaré éteint le 04/09/2026 après 51 jours et 34 447 ha brûlés, a détruit le balisage sur ces trois tronçons. Aucun arrêté ni avis ne fixe de date de réouverture : au 18/12/2026, le site officiel des sentiers de Castille-La Manche affiche toujours l'avis de fermeture du 29/07/2026 pour le GR®167 et le GR®167.1, sans avis de réouverture ni de remise en état du balisage, et n'a rien publié de nouveau pour le GR®10-ES depuis l'avis du 17/07/2026, qui ne figure plus parmi les avis de sa page d'accueil : la réouverture de ce tronçon n'est pas établie. L'organisme officiel recommande en particulier d'éviter l'accès à la zone du río Sorbe dans son cours moyen. Le plan de récupération régional, présenté le 13/09/2026, prévoit un diagnostic des sentiers, géoroutes et panneaux touristiques du parc en vue de réparations, sans calendrier de réouverture publié à ce jour.
 
 ## Alternative
 
