@@ -5,8 +5,8 @@ itin: Réseau Bocchette (hors P1)
 sev: MOYENNE
 validite: depuis juillet 2025
 detection: 2025-07
-verif: 2026-12-12
-statut: ACTIF. 12/12 : page de la SAT relue, titre inchangé (le sentier Benini et la vedretta di Vallesinella restent fermés) ; aucune réouverture trouvée par recherche.
+verif: 2026-12-19
+statut: ACTIF. 19/12 : page de la SAT relue, toujours datée du 10/07/2026 (le sentier Benini O305 et la vedretta di Vallesinella restent fermés) ; aucune réouverture trouvée par recherche.
 ordre: 53
 ---
 

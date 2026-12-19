@@ -1,12 +1,12 @@
 ---
 cle: incendie|IT-ValGrande|interdiction-acces-sentiers-parc|2026-07-10
 type: incendie / interdiction d'accès
-itin: Aucun P1 ; [HYPOTHÈSE] Sentiero Italia CAI (P3, secteur VCO) — recouper
+itin: Aucun P1 ; [HYPOTHÈSE] Sentiero Italia CAI (P3, secteur VCO), à recouper
 sev: MOYENNE
 validite: fermetures multiples jusqu'à nouvel ordre, aucune date de levée annoncée pour aucune d'elles. Volet incendie Premosello Chiovenda : levée partielle depuis le 17/07 (2 itinéraires restent fermés, sans date de réouverture). Volet orage (Colloro↔Alpe Lut↔La Piana) : route Alpe Lut ↔ La Piana de nouveau praticable à pied depuis l'ordonnance n°59 du 15/09, situation de Colloro ↔ Alpe Lut non précisée. Volet incendie Val Caurì : Via Ferrata Selvaggio Verde (Ponte Velina↔l'Arca↔In la Piana) fermée depuis le 17/08 13h00. Volet éboulement : sentiero Cossogno-Cicogna (P00) fermé depuis le 21/08. Volet travaux : strada vicinale di Pogallo fermée depuis le 10/11 entre Cicogna et sa jonction avec la Strada Sutermeister, jusqu'à nouvel ordre (ordonnance de Cossogno n°40 du 09/11)
 detection: 2026-07-17 (avis du 10/07)
-verif: 2026-12-12
-statut: ACTIF. 12/12 : liste des avis du parc relue ; cinq avis postérieurs à l'id 88840 (88902, 88908, 88909, 88962, 88978, du 17 au 24/11) lus en titre et chapeau : caserne, chantier forestier de Cicogna, microcentrale de Parpinasca, colloques ; aucun ne lève ni ne modifie les interdictions. Ordonnance de Cossogno n°40 elle-même toujours non lue.
+verif: 2026-12-19
+statut: ACTIF. 19/12 : liste des avis du parc relue ; un seul avis postérieur au 24/11 (id 89233, calendrier 2027 du parc en kiosque), sans rapport ; aucun ne lève ni ne modifie les interdictions. Ordonnance de Cossogno n°40 elle-même toujours non lue.
 ordre: 25
 ---
 

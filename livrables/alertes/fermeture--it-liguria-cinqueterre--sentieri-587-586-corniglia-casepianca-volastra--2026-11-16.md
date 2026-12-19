@@ -1,12 +1,12 @@
 ---
 cle: fermeture|IT-Liguria-CinqueTerre|sentieri-587-586-Corniglia-CasePianca-Volastra|2026-11-16
 type: fermeture / sentier
-itin: Sentiero 587 et sentiero 586 (Cinque Terre, Ligurie), liaison Corniglia ↔ Case Pianca ↔ Volastra — sentiers locaux hors liste des itinéraires majeurs P1 de la zone IT-NO, mentionnés pour information
+itin: Sentiero 587 et sentiero 586 (Cinque Terre, Ligurie), liaison Corniglia ↔ Case Pianca ↔ Volastra ; sentiers locaux hors liste des itinéraires majeurs P1 de la zone IT-NO, mentionnés pour information
 sev: MOYENNE
 validite: sentier 587 fermé depuis le 16/11/2026 pour environ trois mois (ordonnance n°19 du 02/11/2026 de la commune de Vernazza), soit jusqu'à mi-février 2027 environ, date de fin non fixée ; sentier 586 interrompu jusqu'à nouvel ordre, sans date de réouverture (avis du parc publié le 17/11/2026)
 detection: 2026-11-21
-verif: 2026-12-12
-statut: ACTIF. 12/12 : liste des actualités du parc sur parks.it relue (ids 89118 à 89172), aucun avis sur les sentiers 586 et 587 ; une recherche ne trouve aucune réouverture annoncée. Ordonnance de fermeture du 586 annoncée par le parc le 17/11 toujours non retrouvée. Fin des travaux du 587 à surveiller vers mi-février 2027.
+verif: 2026-12-19
+statut: ACTIF. 19/12 : actualités du parc sur parks.it relues (ids 89173, 89212, 89252) : journée de la transparence, forum CETS, alerte météo jaune orages du 19/12 de 18h à 24h (le parc invite à ne pas parcourir les sentiers) ; aucun avis de réouverture des sentiers 586 et 587. Ordonnance de fermeture du 586 annoncée par le parc le 17/11 toujours non retrouvée. Fin des travaux du 587 à surveiller vers mi-février 2027.
 ordre: 280
 ---
 

@@ -3,10 +3,10 @@ cle: fermeture|FR-EST-Somme-Ault|GR120-falaise-centre-bourg-bois-de-cise-glissem
 type: fermeture / éboulement
 itin: GR®120 (sentier côtier de la côte picarde, Ault ↔ Bois de Cise, Somme)
 sev: HAUTE (remontée le 18/12/2026 : interdiction d'accès par arrêté municipal n°276/2026 en vigueur, sans déviation publiée)
-validite: interdit depuis le 26/11/2026 jusqu'à nouvel ordre par l'arrêté municipal n°276/2026 ; aucune levée ni date de réouverture au 18/12/2026, les arrêtés pris ensuite par la commune (n°213A et n°277 à 281, du 30/11 au 14/12/2026) portant sur le stationnement et des chantiers en ville
+validite: interdit depuis le 26/11/2026 jusqu'à nouvel ordre par l'arrêté municipal n°276/2026 ; aucune levée ni date de réouverture au 19/12/2026, les arrêtés pris ensuite par la commune (n°213A et n°277 à 281, du 30/11 au 14/12/2026) portant sur le stationnement et des chantiers en ville
 detection: 2026-12-04
-verif: 2026-12-18
-statut: ACTIF, CHANGÉ. 18/12 : arrêtés n°213A/2026 (30/11, échafaudage 14 rue Quinquerue), 277 (30/11, stationnement marché de Noël), 278 (04/12, travaux rue de la Corderie), 279 (08/12, chantier gaz du 04/01 au 31/03/2027), 280 (11/12, nacelle 1 Grande Rue) et 281/2026 (14/12, benne rue de St Valéry) lus à l'image sur ault.fr : aucun ne lève, ne modifie ni ne précise le n°276/2026. Remontée MOYENNE → HAUTE le 18/12 sur recommandation du vérificateur (interdiction en vigueur par acte officiel). Reste : déviation éventuelle du comité FFRandonnée de la Somme, non publiée.
+verif: 2026-12-19
+statut: ACTIF. 19/12 : liste des arrêtés de juillet à décembre 2026 d'ault.fr relue (page modifiée le 18/12 au soir), toujours aucun arrêté après le n°281/2026 du 14/12 ; le n°276/2026 reste en vigueur. HAUTE depuis le 18/12 (interdiction par acte officiel). Reste : déviation éventuelle du comité FFRandonnée de la Somme, non publiée.
 ordre: 287
 ---
 
@@ -27,6 +27,8 @@ Aucune déviation balisée n'est publiée à ce jour. La FFRandonnée demande de
 17/12/2026 : l'arrêté de la commune est publié sur son site. L'arrêté n°276/2026 du 26/11/2026, « portant mise en sécurité » du chemin des douaniers, en interdit l'accès à toute personne jusqu'à nouvel ordre en raison du risque d'éboulement et de circonstances météorologiques exceptionnelles. La zone est fermée par des barrières, de la rubalise ou des panneaux. L'arrêté ne donne pas de périmètre plus précis.
 
 18/12/2026 : les arrêtés pris par la commune après le n°276/2026 (n°213A et n°277 à 281, du 30/11 au 14/12/2026) concernent le stationnement, le marché de Noël et des chantiers en ville. Aucun ne lève ni ne modifie l'interdiction du chemin des douaniers, qui reste en vigueur sans date de fin et sans déviation balisée.
+
+19/12/2026 : la commune ne publie aucun arrêté nouveau ; l'interdiction du chemin des douaniers reste en vigueur, sans date de fin et sans déviation balisée.
 
 ## Source
 
