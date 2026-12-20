@@ -5,8 +5,8 @@ itin: GR®4 et GR®30 (puy de Sancy et crêtes du Sancy, Le Mont-Dore)
 sev: HAUTE (remontée le 19/12/2026 : l'interdiction d'accès à pied et en raquettes au domaine skiable du Mont-Dore, secteur du puy de Sancy, et à celui de Super-Besse prend effet ce jour)
 validite: en vigueur du 19/12/2026 au 21/03/2027, pendant l'ouverture des domaines skiables du Mont-Dore et de Super-Besse ; fréquentation des secteurs d'altitude fortement déconseillée sans crampons (plaques de neige verglacées, page de l'office du 15/12/2026)
 detection: 2026-12-08
-verif: 2026-12-19
-statut: ACTIF, CHANGÉ. 19/12 : page « État des chemins de randonnée du Sancy » relue le 19/12 (toujours datée du 15/12) : interdiction piétons et raquettes du 19/12/2026 au 21/03/2027 sous « Le Mont-Dore - Puy de Sancy » (domaine skiable du Mont-Dore) et « Super-Besse - Puy de Sancy » (tout le domaine) ; crêtes, Chaudefour, GR®4 et GR®30 seulement « fortement déconseillés » (verglas). Portion corrigée le 19/12 sur constat du vérificateur (elle disait les crêtes et le Pas de l'Âne interdits). Remontée MOYENNE → HAUTE le 19/12 : interdiction en vigueur sur le secteur du puy de Sancy. Ouverture effective du domaine du Mont-Dore au 19/12 non confirmée (annoncée par sancy.com et skipass).
+verif: 2026-12-20
+statut: ACTIF. 20/12 : page « État des chemins de randonnée du Sancy » relue le 20/12, toujours datée du 15/12 : interdiction piétons et raquettes du 19/12/2026 au 21/03/2027 sous « Le Mont-Dore - Puy de Sancy » et « Super-Besse - Puy de Sancy » ; crêtes, Chaudefour, GR®4 et GR®30 seulement déconseillés (verglas). Point du vérificateur du 19/12 soldé (portion corrigée le 19/12). Ouverture effective du domaine du Mont-Dore toujours non confirmée : sancy.com « dates à confirmer », skiinfo annonce le 20/12 ; l'interdiction publiée est datée du 19/12, indépendamment.
 ordre: 290
 ---
 
@@ -29,4 +29,4 @@ Aucune alternative balisée n'est publiée pour contourner les domaines skiables
 
 ## Source
 
-[sancy.com, état des chemins de randonnée dans le massif du Sancy (mise à jour du 04/12/2026, puis du 15/12/2026, relue le 16/12/2026 puis le 19/12/2026)](https://www.sancy.com/voir-faire/balades-et-randonnees/etat-chemins-randonnee-sancy) ; [Mairie du Mont-Dore, arrêté n°2023/398, réglementation de la pratique du ski alpin et mesures de sécurité sur le domaine skiable (transmis le 30/11/2023)](https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/187/174/28487355/2023-398-Rglementation_et_scurit_-_ski_alpin-1.pdf) ; [rectoverso.co, Mont-Dore, tour des crêtes (tracé GR4 et GR30)](https://www.rectoverso.co/fiches/randonnee-auvergne/mont-dore-tour-cretes)
+[sancy.com, état des chemins de randonnée dans le massif du Sancy (mise à jour du 04/12/2026, puis du 15/12/2026, relue le 16/12/2026, le 19/12/2026 puis le 20/12/2026)](https://www.sancy.com/voir-faire/balades-et-randonnees/etat-chemins-randonnee-sancy) ; [Mairie du Mont-Dore, arrêté n°2023/398, réglementation de la pratique du ski alpin et mesures de sécurité sur le domaine skiable (transmis le 30/11/2023)](https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/187/174/28487355/2023-398-Rglementation_et_scurit_-_ski_alpin-1.pdf) ; [rectoverso.co, Mont-Dore, tour des crêtes (tracé GR4 et GR30)](https://www.rectoverso.co/fiches/randonnee-auvergne/mont-dore-tour-cretes)

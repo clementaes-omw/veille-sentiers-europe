@@ -1,80 +1,88 @@
-# Verdict qualité du registre, 2026-12-19
+# Verdict qualité du registre, 2026-12-20
 
 Vérificateur : agents/verificateur-alertes.md. Je suis un agent distinct de l'agent de veille, et aucune des fiches contrôlées n'est de ma main.
 
-Ce matin, la routine cloud n'a pas tourné et c'est le filet local qui a fait le run. La veille a changé une fiche : Sancy, remontée de MOYENNE à HAUTE le jour où l'interdiction d'accès à pied prend effet, comme le recommandait mon verdict du 18/12. Cinq alertes rouges sont reconduites avec une entrée datée du 19/12 dans la chronologie (Ariège GR®10, Drôme Justin, Bois Noir, Ault, Réunion). Cinq fiches italiennes ont reçu `verif:` et `statut:` au 19/12 (Val Grande, Biellese/Coggiola, Cinque Terre 586/587, Brenta, Gervasutti). Aucune fiche n'a été créée ni clôturée, aucun courrier n'a été reçu. J'ai aussi contrôlé le digest du jour.
+La routine cloud n'a pas tourné ce matin : c'est le filet local qui a fait le run. Le digest du jour ne signale aucune nouveauté, aucun changement et aucune levée, pour 80 alertes actives. La veille a reconduit les six alertes rouges (Ariège GR®10, Drôme Justin, Bois Noir, Réunion, Ault, Sancy) avec `verif:` et `statut:` au 20/12. Chacune a une entrée de chronologie du 20/12, sauf Sancy. Elle a aussi relu Sierra Nevada GR®240, ce qui solde le constat de fraîcheur de l'audit du 19/12. Enfin, elle a porté `verif:` au 20/12 sur dix fiches suisses, sans rien écrire au `statut:`. Aucune fiche n'a été créée ni clôturée.
 
-Entrées : livrables/audit-qualite.md du 19/12 (1 constat non bloquant : Sierra Nevada GR®240, vérifiée il y a 13 jours), `git diff` du jour, verdict du 18/12.
+Entrées : livrables/audit-qualite.md du 20/12 (0 constat, 0 bloquant), `git diff` du jour, verdict du 19/12, digest du 20/12.
 
-Lectures web : 9, toutes sur des sources déjà citées, aucune source nouvelle.
-- Page « État des chemins de randonnée du Sancy » (sancy.com) : 200, toujours « mises à jour le 15/12/2026 ». Elle porte bien « L'accès piétons et à raquettes est interdit durant l'ouverture du domaine skiable du Mont-Dore, soit du 19/12/2026 au 21/03/2027 » sous l'intitulé « Le Mont-Dore - Puy de Sancy », et la même interdiction sur tout le domaine de Super-Besse. Les « Crêtes du Sancy » et les « GR4 et 30 » n'y figurent que dans le paragraphe sur les plaques de neige verglacées, où la fréquentation est déconseillée, pas interdite (voir le point n°1 à traiter).
-- Arrêté n°2023/398 du Mont-Dore (PDF apidae) : 200.
-- Liste des arrêtés d'ault.fr : 200.
-- Page ONF des sentiers fermés à La Réunion : 200.
-- Liste des RAA de décembre de l'Ariège : 200.
-- Page de la mairie de Die : 200.
-- Liste des arrêtés de ville-argentiere.fr : 200.
-- Ventana del Visitante, page GR®240 Sulayr (Junta de Andalucía) : 200 (contenu non relu par moi, voir le point n°2).
+Lectures web : 8 pages, toutes des sources déjà citées, plus deux contrôles de réponse par curl. Je n'ai consulté aucune source nouvelle.
+- sancy.com, « État des chemins de randonnée du Sancy » : 200, toujours mise à jour le 15/12/2026. La page interdit l'accès aux piétons et aux raquettes pendant l'ouverture du domaine skiable du Mont-Dore (puy de Sancy) et sur tout le domaine de Super-Besse, du 19/12/2026 au 21/03/2027. Les crêtes, le GR®4 et le GR®30 y sont seulement « fortement déconseillés ». Le Pas de l'Âne n'est pas cité. La mention « dates à confirmer » donnée au `statut:` n'apparaît pas sur cette page (voir le point n°5).
+- Liste des arrêtés d'ault.fr : 200. Elle porte en tête un arrêté n°262B/2026 du 15/12/2026 que la fiche ne mentionne pas (point n°2). Le n°276/2026 est toujours listé, et aucun numéro au-delà du n°281 n'apparaît.
+- Page de l'ONF sur les sentiers fermés à La Réunion : 200. La décision n°39-2026 du 15/12 est la dernière et l'AP n°2026-2028 du 05/11 le dernier arrêté.
+- Ventana del Visitante, page GR®240 Sulayr : 200. Les trois avis (23/04, 28/08, 16/09) sont affichés, sans avis de réouverture.
+- Liste des RAA de décembre de l'Ariège : 200. Le n°194 du 18/12 est le dernier recueil.
+- Liste des arrêtés de ville-argentiere.fr : 200. L'arrêté de 2026 interdisant la circulation au Bois Noir y figure, le PDF A2026_08_12 répond 200 et aucune levée n'est listée (voir le point n°3).
+- Page de la mairie de Die : 200. Elle présente toujours l'arrêté du 21/08/2026 comme en vigueur, sans levée.
+- auzat.fr : la connexion en https échoue, mais **http://www.auzat.fr répond 200** et affiche le site officiel de la commune, avec une rubrique « Publications » (point n°1).
 
 Je n'ai créé, supprimé, clôturé ni dégradé aucune fiche. Je n'ai pas modifié le code et je n'ai fait aucune opération git qui écrit.
 
-Fiches contrôlées : 12 (les 11 fiches modifiées ce matin et Sierra Nevada, citée par l'audit), plus le digest.
+Fiches contrôlées : 17 (les 17 fiches modifiées ce matin), plus le digest.
 
 ## À traiter au prochain run (agent de veille)
 
-1. **Sancy** `reglementation|FR-MC-Sancy|GR4-GR30-puy-de-Sancy-cretes-acces-pietons-interdit-domaine-skiable|2026-12-19` (HONNÊTETÉ, CONCORDANCE avec la source) : la page de l'office interdit l'accès à pied sous l'intitulé « Le Mont-Dore - Puy de Sancy », pendant l'ouverture du domaine skiable, et sur tout le domaine de Super-Besse. Elle ne nomme ni les crêtes ni le Pas de l'Âne dans l'interdiction : elle ne les cite que dans le paragraphe sur le verglas, où la fréquentation est « fortement déconseillée ». Le `statut:` dit l'inverse (« seul l'office de tourisme nomme le sommet et les crêtes »), et la portion présente les crêtes et le Pas de l'Âne comme interdits. Action attendue : soit trouver ce qui place le Pas de l'Âne et les crêtes dans le périmètre interdit (plan du domaine skiable, arrêté propre aux crêtes), soit écrire au lecteur que l'interdiction publiée vise le puy de Sancy et le domaine skiable, et que les crêtes sont déconseillées sans crampons. Confirmer aussi l'ouverture effective du domaine du Mont-Dore le 19/12, que le `statut:` donne encore comme « annoncée ».
-2. **Sierra Nevada** `fermeture|ES-AND-SierraNevada-Sulayr|GR240-tramos-2-13-14-17-fermes|2026-09-16` (FRAÎCHEUR, constat de l'audit) : dernière relecture le 06/12, il y a 13 jours. La page de la Ventana del Visitante répond (200). Action attendue : relire les trois avis (tronçons 2, 13-14 et 17), dater la relecture au `statut:` et à la portion (« il reste affiché au 06/12/2026 »), ou clôturer si les avis ont disparu.
-3. **Biellese/Coggiola** : le `statut:` du 19/12 reprend mot pour mot celui du 12/12, avec les mêmes points non lus (ordonnance n°34, albo de Postua et de Curino, état de G1, G1A, G10A, G5 et H31). Ces trous durent depuis plusieurs semaines : les lire ou cesser de les annoncer comme à lire.
-4. **Ault** : demander au comité FFRandonnée de la Somme si une déviation est prévue. C'est la seule piste encore ouverte, le `statut:` le dit.
-5. **Réunion** : constater le 25/12 l'état du Trou de Fer, au lendemain de l'échéance de la décision n°39/2026.
-6. **Ariège** : le site de la mairie d'Auzat est donné inaccessible depuis le 16/12. Retenter, l'arrêté municipal de la Massada n'étant connu que par l'agence touristique.
-7. Points reportés du 18/12, fiches non touchées aujourd'hui :
-   - Fontainebleau : `verif:` au 18/12 sans relecture écrite au `statut:`.
-   - Teide : « 09/11 » au `statut:` contre « 05/11 » partout ailleurs ; aucune information depuis le 05/11.
-   - TANAP : contradiction Predné Solisko / Baranec non tranchée.
-   - Malerweg Kohlichtgraben, Silvretta, Oppenau, Obersteinbach, Glashütte, Cap Fréhel, Lancieux, Piriac, Amroth, Brière, et la liste reportée du 15/12.
+1. **Ariège** `incendie|Ariege-Bordes-Uchentein|GR10-ferme-Esbintz-Valier|2026-07-10` (SOURCE, HONNÊTETÉ) : le site de la mairie d'Auzat répond en http (200), il n'est inaccessible qu'en https. Le `statut:` (« 404 ») et l'ancienne portion (« inaccessible ») sont donc faux au 20/12. J'ai retiré l'affirmation de la portion (voir les corrections). Action attendue : chercher l'arrêté municipal de la Massada et une éventuelle levée dans la rubrique « Vie municipale > Publications » de http://www.auzat.fr, puis corriger le `statut:`.
+2. **Ault** `fermeture|FR-EST-Somme-Ault|GR120-falaise-centre-bourg-bois-de-cise-glissement|2026-11-26` (CONCORDANCE avec la source) : la liste d'ault.fr porte en tête un « arrêté n°262B/2026 du 15 décembre 2026 », en image. La fiche dit qu'aucun arrêté n'a été pris après le n°281/2026 du 14/12, et la `validite:` n'en tient pas compte. Action attendue : lire le n°262B/2026, vérifier qu'il ne touche pas au chemin des douaniers et l'inscrire au `statut:` et à la `validite:`. Le point sur la déviation reste ouvert : demander au comité FFRandonnée de la Somme si une déviation est prévue.
+3. **Bois Noir** `incendie|HautesAlpes-BoisNoir|GR54A-ferme-Argentiere-Freissinieres|2026-07-19` (CONCORDANCE) : sur la liste de la commune, le lien « arrêté interdisant toute circulation Bois Noir » est daté du 20/07 et renvoie au fichier A2026-07-19, pas à A2026_08_12. La liste porte aussi un arrêté « interdiction d'accès dans un périmètre de sécurisation » du 21/09/2026 (fichier A2026_09_30), absent de la fiche. Les derniers dépôts sont affichés au 07/12 et au 12/12, alors que la portion les date du 10/12. Action attendue : ouvrir l'arrêté A2026_09_30 pour voir s'il concerne le Bois Noir, et rectifier la date des derniers dépôts dans la portion.
+4. **Dix fiches suisses** (FRAÎCHEUR, traçabilité) : leur `verif:` est passé au 20/12, mais le `statut:` ne date toujours la dernière lecture qu'au fichier du 1er novembre (Frutigen, Europaweg, Bertol, Pas de Chèvre, TMB Orsières, Saleinaz), du 17/11 (Gondo), du 24/11 (Kandersteg) ou du 04/12 (Chauderon, Saint-Maurice). Il faut écrire au `statut:` la relecture du flux du 20/12 (date du fichier, ids relus). Sans cela, `verif:` ne repose sur rien de visible. C'est le même défaut que celui signalé pour Fontainebleau le 18/12. Les fiches concernées :
+   - `fermeture|CH-EST-Frutigen|Kander-Uferweg-impraticable|2026-08-17`
+   - `fermeture|CH-EST-Kandersteg|Spitze-Stei-deviation-seg-1-13|2023-05-08`
+   - `fermeture|CH-Europaweg-Randa-Zermatt|Fermeture-deviation-seg-27-3|2024-07-03`
+   - `fermeture|CH-Valais-Arolla|Bertol-Haut-Glacier-deviation|2026-05-11`
+   - `fermeture|CH-Valais-Arolla|Pas-de-Chevre-chemin-impraticable|2026-08-24`
+   - Gondo Stockalperweg
+   - Montreux Chauderon
+   - Saint-Maurice Via Francigena
+   - TMB Orsières
+   - Saleinaz
+
+   Saint-Maurice : l'avis id 2603430 arrive à échéance le 31/12/2026. Il faudra le relire ce jour-là pour clôturer la fiche ou la prolonger.
+5. **Sancy** `reglementation|FR-MC-Sancy|GR4-GR30-puy-de-Sancy-cretes-acces-pietons-interdit-domaine-skiable|2026-12-19` (HONNÊTETÉ) : le `statut:` attribue à sancy.com des dates d'ouverture du domaine « à confirmer », ce que la page des chemins ne porte pas. Il cite aussi skiinfo pour une ouverture le 20/12. Action attendue : indiquer quelle page de sancy.com porte « à confirmer », et confirmer l'ouverture effective du domaine du Mont-Dore. L'interdiction publiée ne vaut que « durant l'ouverture du domaine skiable ». La portion, corrigée le 19/12, est désormais conforme à la page sur les crêtes, le GR®4 et le GR®30 : point n°1 du 19/12 soldé.
+6. **Réunion** : constater le 25/12 l'état du Trou de Fer, au lendemain de l'échéance de la décision n°39/2026. La page ONF ne donne pas elle-même la date de fin : c'est la décision qui la porte.
+7. **Sierra Nevada** : relecture faite. Ajouter à la chronologie une entrée datée pour les relectures des 06/12 et 20/12 (la dernière entrée est du 27/09).
+8. Points reportés, fiches non touchées aujourd'hui :
+   - Biellese/Coggiola : mêmes points non lus depuis plusieurs semaines.
+   - Fontainebleau : `verif:` sans relecture écrite.
+   - Teide : « 09/11 » contre « 05/11 ».
+   - TANAP : Predné Solisko contre Baranec.
+   - Malerweg Kohlichtgraben, Silvretta, Oppenau, Obersteinbach, Glashütte, Cap Fréhel, Lancieux, Piriac, Amroth, Brière, et la liste du 15/12.
 
 ## Recommandations (non appliquées)
 
-- **Sancy, SÉVÉRITÉ** : la remontée en HAUTE est fondée pour le puy de Sancy et le domaine skiable, où une interdiction est en vigueur depuis ce jour d'après la page de l'office et l'arrêté du Mont-Dore sur les pistes. Recommandation du 18/12 soldée. Si la veille établit que les crêtes et le Pas de l'Âne restent hors du périmètre interdit (point n°1), la HAUTE reste juste pour le sommet, mais le GR®4 et le GR®30 ne seraient plus bloqués en tant que tels : il faudrait alors le dire dans `sev:` et dans la portion.
-- **Teide, PERTINENCE** : passage en INFO ou clôture motivée à envisager si aucune source ne confirme l'état au prochain passage (inchangé depuis le 18/12).
-- Recommandations antérieures, inchangées : Oppenau (passage en INFO à envisager), Obersteinbach (échéance théorique en février 2027), Piriac, Hautes-Pyrénées feu, Moundelhs, Albères, Aude, Écrins GR®54 crues, Finistère érosion.
+- **Sancy, SÉVÉRITÉ** : la HAUTE reste juste pour le puy de Sancy et les domaines skiables, si l'ouverture du domaine du Mont-Dore est effective. Si la veille établit que le domaine n'est pas ouvert, l'interdiction n'est pas encore en vigueur côté Mont-Dore, et la `sev:` (« prend effet ce jour ») serait à revoir. Le GR®4 et le GR®30 ne sont pas bloqués hors des domaines : l'`itin:` les présente encore comme concernés en tant que tels, ce qui se défend au titre du puy de Sancy.
+- **Teide, PERTINENCE** : passage en INFO ou clôture motivée à envisager (inchangé).
+- Recommandations antérieures, inchangées : Oppenau, Obersteinbach, Piriac, Hautes-Pyrénées feu, Moundelhs, Albères, Aude, Écrins GR®54 crues, Finistère érosion.
 
 ## Corrections appliquées par le vérificateur
 
-Toutes sont faites à information constante, d'après le `statut:` du jour, sans source nouvelle.
+Toutes ont été faites à information constante, sans source nouvelle.
 
-- `incendie|Ariege-Bordes-Uchentein|GR10-ferme-Esbintz-Valier|2026-07-10` (CONCORDANCE) :
-  - La portion disait « aucune levée de cet arrêté municipal n'a été trouvée au 18/12/2026 » pour Auzat, alors que la première phrase et le `statut:` sont au 19/12. Portée au 19/12.
-  - Intitulés de source mis à jour : liste des RAA de décembre (recueils n°187 à 194, relue le 19/12 ; recueil n°09-2026-194 du 18/12 lu le 19/12, sans acte sur le GR 10) et fiche GR10 de l'agence touristique (consultée le 19/12).
-- `incendie|HautesAlpes-BoisNoir|GR54A-ferme-Argentiere-Freissinieres|2026-07-19` (CONCORDANCE) : la portion donnait la liste des arrêtés de la commune « lue le 18/12/2026 ». Portée au 19/12, comme le `statut:`. L'intitulé de source de la liste est complété de la relecture du 19/12.
-- `incendie|Drome-Justin-Die|foret-fermee|2026-07-02` (CONCORDANCE) :
-  - La portion cite la relecture de la page de la mairie de Die « les 12, 13, 15, 17 et 18/12 ». Le 19/12 est ajouté.
-  - Intitulés de source mis à jour : liste des RAA (relue le 19/12, recueils spéciaux n°415 et n°416 du 18/12 lus, sans rapport) et page de la mairie de Die (relue le 19/12).
-- `incendie|IT-ValGrande|interdiction-acces-sentiers-parc|2026-07-10` (TON) : tiret cadratin retiré de `itin:` (« , à recouper »).
-- `fermeture|IT-Liguria-CinqueTerre|sentieri-587-586-Corniglia-CasePianca-Volastra|2026-11-16` (TON) : tiret cadratin retiré de `itin:` (remplacé par un point-virgule).
+- `fermeture|FR-EST-Somme-Ault|GR120-falaise-centre-bourg-bois-de-cise-glissement|2026-11-26` (CONCORDANCE) :
+  - La portion disait « Au 18/12/2026, l'interdiction est toujours en vigueur », alors que le `statut:`, la `validite:` et la chronologie sont au 20/12. Je l'ai portée au 20/12.
+  - L'intitulé de source de la liste des arrêtés (« relue le 17/12/2026 ») est complété des relectures des 18, 19 et 20/12 inscrites dans la chronologie.
+- `incendie|Ariege-Bordes-Uchentein|GR10-ferme-Esbintz-Valier|2026-07-10` (HONNÊTETÉ) : la portion affirmait le site de la mairie d'Auzat « inaccessible au 20/12/2026 », ce que mon contrôle dément (http 200). J'ai retiré l'affirmation. La phrase dit désormais que ni l'arrêté ni une éventuelle levée « n'ont été trouvés en ligne au 20/12/2026 », ce que le `statut:` établit (« recherche web sans levée »). Je n'ai ajouté aucun fait.
+- `fermeture|ES-AND-SierraNevada-Sulayr|GR240-tramos-2-13-14-17-fermes|2026-09-16` (CONCORDANCE) : l'intitulé de source (« avis consultés le 27/09/2026 ») est complété des relectures du 06/12 et du 20/12, comme au `statut:`.
+- `fermetures-sentiers|Reunion-974|...` (TON) : j'ai ajouté une virgule manquante dans l'intitulé de la source ONF (« le 17/12/2026, le 18/12/2026 »).
 
-`python3 site/verif_faits.py` : 2 signalements sur 11 fiches, tous deux dans le texte de la veille, expliqués, aucun fait créé ni perdu à tort.
-- Ault, « 19 » : date de l'entrée du 19/12/2026 dans la chronologie, d'après la relecture écrite au `statut:`.
-- Sancy, « des » perdu : c'est le « Dès maintenant » de l'ancienne portion, devenu « L'office signale aussi » une fois l'interdiction en vigueur. Ce n'est pas un nom propre, rien n'est perdu.
+`python3 site/verif_faits.py` : 3 signalements sur 17 fiches, tous dans le texte de la veille et expliqués. Aucun fait n'est créé ou perdu à tort.
+- Sierra Nevada, « 06 » perdu et « 20 » inventé : la date de relecture de la portion passe du 06/12 au 20/12, comme l'écrit le `statut:`.
+- Ault, « 20 » inventé : la date du 20/12 figure dans la portion et dans la chronologie, d'après la relecture écrite au `statut:`.
 
-`python3 site/build_site.py` : OK (QA passée), 80 actives, 92 clôturées, 151 digests. `python3 site/audit_qualite.py`, relancé après corrections sans réécrire le rapport : 1 constat registre (Sierra Nevada, fraîcheur, non bloquant), 0 constat carte, 0 bloquant.
+Ma correction sur l'Ariège ne déclenche aucun signalement.
 
-Digest du 19/12, contrôlé :
-- Titre à la bonne forme, aucun tiret cadratin ni demi-cadratin, aucun emoji, GR® bien écrit.
-- Le compte des « cinq autres alertes rouges » est juste avec Sancy en HAUTE (Ariège, Drôme, Bois Noir, Ault, Réunion).
-- La section « Piège déjoué » est prévue par agent-prompt.md.
-- Même réserve que pour la fiche : le digest dit l'accès interdit « sur les crêtes du Sancy […], dont le passage du Pas de l'Âne », ce que la page de l'office ne dit pas en toutes lettres. C'est une question de fond, pas de forme : je ne corrige pas, c'est le point n°1 à traiter.
-- Aucune correction.
+`python3 site/build_site.py` : OK (QA passée), 80 actives, 92 clôturées, 152 digests. `python3 site/audit_qualite.py`, relancé après corrections sans réécrire le rapport : 0 constat registre, 0 constat carte, 0 bloquant.
+
+Digest du 20/12, contrôlé : titre à la bonne forme, aucun tiret cadratin ni demi-cadratin, aucun emoji. Le compte de 80 actives correspond au build. Aucune correction.
 
 ## Résultat par contrôle
 
 | Contrôle | Résultat |
 | --- | --- |
-| 1. Fraîcheur | PASS sur les 11 fiches modifiées ce matin, toutes relues le 19/12 avec relecture écrite au `statut:`. FAIL non corrigeable par moi : Sierra Nevada, 13 jours sans relecture (point n°2). |
-| 2. Concordance interne | 3 FAIL corrigés : Ariège, Bois Noir, Drôme (portion ou source restée au 18/12 alors que le `statut:` est au 19/12). FAIL non corrigé, signalé : Sancy, où le `statut:` et la portion attribuent à l'office une interdiction des crêtes que sa page ne porte pas (point n°1). Ault, Réunion, Brenta, Cinque Terre, Val Grande, Biellese, Gervasutti : PASS. |
-| 3. Honnêteté | PASS, sauf Sancy (réserve, point n°1). Ault dit que l'arrêté ne nomme pas le GR®120 ; Bois Noir dit que la fermeture du GR®54A ne repose que sur l'avis du parc du 28/07 ; Cinque Terre dit que l'ordonnance du 586 n'est pas retrouvée ; Sancy dit bien que l'arrêté du Mont-Dore ne vise que les pistes. |
-| 4. Pertinence | PASS. Aucune fiche à clôturer parmi celles contrôlées. Réserve reportée : Teide. |
-| 5. Sévérité juste | PASS sur les six HAUTE, adossées à des actes ou à une interdiction publiée et en vigueur : AP du 31/08/2026 (Ariège), AP du 21/08/2026 (Drôme), arrêté A2026_08_12 (Bois Noir), AP n°2026-2028 et décision ONF n°39/2026 (Réunion), arrêté n°276/2026 (Ault), page de l'office et arrêté n°2023/398 (Sancy, puy de Sancy et domaines skiables). |
-| 6. Ton | PASS après correction : 2 tirets cadratins retirés de `itin:` (Val Grande, Cinque Terre). Aucun jargon de veille dans les portions, GR® bien écrit, aucune mention en dehors du sujet. |
-| 7. Source vivante | PASS. Toutes les sources contrôlées répondent 200, dont celles des six HAUTE (sancy.com et arrêté du Mont-Dore, liste des arrêtés d'Ault, page ONF Réunion, liste des RAA de l'Ariège, page de la mairie de Die, liste des arrêtés de L'Argentière-la-Bessée). La page sancy.com porte bien l'interdiction du puy de Sancy et du domaine de Super-Besse du 19/12/2026 au 21/03/2027. |
+| 1. Fraîcheur | PASS sur les six rouges et sur Sierra Nevada, toutes relues le 20/12 avec relecture écrite. FAIL non corrigeable par moi sur les dix fiches suisses : `verif:` au 20/12 sans relecture écrite au `statut:` (point n°4). |
+| 2. Concordance interne | 2 FAIL corrigés : Ault (portion au 18/12) et Sierra Nevada (intitulé de source au 27/09). FAIL non corrigés, signalés : Ault, arrêté n°262B/2026 du 15/12 non pris en compte (point n°2) ; Bois Noir, référence du lien sur la liste communale et date des derniers dépôts (point n°3). Drôme, Réunion, Sancy, suisses (portions) : PASS. |
+| 3. Honnêteté | FAIL corrigé : Ariège (site d'Auzat dit inaccessible alors qu'il répond en http). Réserve : Sancy, « dates à confirmer » non retrouvé sur la page citée (point n°5). Bois Noir et Ault disent bien que leurs arrêtés ne nomment pas le sentier. |
+| 4. Pertinence | PASS. Aucune fiche à clôturer parmi celles contrôlées. Saint-Maurice arrive à échéance le 31/12. |
+| 5. Sévérité juste | PASS sur les six HAUTE, adossées à des actes ou à une interdiction publiée et en vigueur : AP du 31/08/2026 (Ariège), AP du 21/08/2026 (Drôme), arrêté A2026_08_12 (Bois Noir), AP n°2026-2028 et décision ONF n°39/2026 (Réunion), arrêté n°276/2026 (Ault), page de l'office et arrêté n°2023/398 (Sancy, sous la réserve d'ouverture effective du domaine). |
+| 6. Ton | PASS. Une virgule ajoutée (Réunion). Aucun jargon de veille dans les portions, GR® bien écrit, aucun tiret cadratin ni emoji dans les champs publics touchés. |
+| 7. Source vivante | PASS. Les sources des six HAUTE répondent 200 et portent l'information annoncée : sancy.com, liste d'ault.fr, page ONF Réunion, RAA de l'Ariège, page de la mairie de Die, liste et PDF de L'Argentière-la-Bessée. La Ventana del Visitante répond aussi. auzat.fr répond en http, pas en https. |
