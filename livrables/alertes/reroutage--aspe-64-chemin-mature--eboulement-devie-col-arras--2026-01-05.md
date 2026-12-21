@@ -5,14 +5,14 @@ itin: GR®10 (vallée d'Aspe)
 sev: MOYENNE
 validite: depuis le 05/01/2026, jusqu'à nouvel ordre
 detection: 2026-07-20
-verif: 2026-12-15
-statut: ACTIF. État au 15/12 : refuges.info (point 6895) relu, toujours « Fermé », dernière modification le 03/02/2026. Recherche de décembre : aucune annonce de réouverture, seuls les avis FFRandonnée de janvier remontent. Mairie d'Etsaut et arrêté municipal toujours non trouvés.
+verif: 2026-12-21
+statut: ACTIF. État au 21/12 : refuges.info (point 6895) relu le 21/12, toujours « Fermé » (fermé depuis le 5 janvier 2026 et jusqu'à nouvel ordre), dernière modification le 03/02/2026. Recherche du 21/12 : aucune annonce de réouverture. Mairie d'Etsaut et arrêté municipal toujours non trouvés.
 ordre: 36
 ---
 
 ## Portion concernée
 
-Chemin de la Mâture (vallée d'Aspe, Pyrénées-Atlantiques), portion du GR®10 : **fermé depuis le 05/01/2026 par arrêté municipal, « jusqu'à nouvel ordre »**. Raison : éboulement. Dernière information datée : la fiche de refuges.info, mise à jour le 03/02/2026 et inchangée au 15/12/2026, porte toujours la mention « Fermé » ; aucune annonce de réouverture ni de travaux n'a été trouvée.
+Chemin de la Mâture (vallée d'Aspe, Pyrénées-Atlantiques), portion du GR®10 : **fermé depuis le 05/01/2026 par arrêté municipal, « jusqu'à nouvel ordre »**. Raison : éboulement. Dernière information datée : la fiche de refuges.info, mise à jour le 03/02/2026 et inchangée au 21/12/2026, porte toujours la mention « Fermé » ; aucune annonce de réouverture ni de travaux n'a été trouvée.
 
 ## Alternative
 

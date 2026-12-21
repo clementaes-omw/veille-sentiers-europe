@@ -3,16 +3,16 @@ cle: fermeture|ES-NORTE-Bizkaia-Muskiz|GR123-Camino-Norte-Itsaslur-Pobena-Kobaro
 type: fermeture
 itin: Camino del Norte et GR®123 Bizkaiko Bira (Pobeña ↔ Kobaron, sentier côtier d'Itsaslur, Muskiz, Bizkaia)
 sev: MOYENNE
-validite: tronçon coupé depuis l'avis de la Diputación Foral de Bizkaia daté du 21/09/2026, jusqu'à nouvel ordre ; avis toujours affiché le 15/12/2026 ; déviation provisoire par Campomar
+validite: tronçon coupé depuis l'avis de la Diputación Foral de Bizkaia daté du 21/09/2026, jusqu'à nouvel ordre ; avis toujours affiché le 21/12/2026 ; déviation provisoire par Campomar
 detection: 2026-12-07
-verif: 2026-12-15
-statut: ACTIF. État au 15/12 : bandeau officiel relu le 15/12 sur la page de l'étape 15 Portugalete-Muskiz du GR®123 (bizkaia.eus), texte inchangé, cause toujours non publiée. Le lien du bandeau vers l'avis de la fédération de montagne de Bizkaia (bmf-fvm.org/aviso-importante-gr-123-vuelta-a-bizkaia/) répond 404.
+verif: 2026-12-21
+statut: ACTIF. État au 21/12 : bandeau officiel relu le 21/12 sur la page de l'étape 15 Portugalete-Muskiz du GR®123 (bizkaia.eus), texte inchangé (corte Pobeña ↔ Kobaron, desvío provisional por Campomar), cause toujours non publiée. Recherche presse sans nouveauté.
 ordre: 289
 ---
 
 ## Portion concernée
 
-**Sentier côtier d'Itsaslur coupé entre Pobeña et Kobaron (Muskiz, Bizkaia)**, tronçon commun au GR®123 Bizkaiko Bira et au Camino del Norte entre Portugalete et Castro Urdiales. La Diputación Foral de Bizkaia annonce que le tracé habituel est interrompu temporairement dans ce secteur et demande de ne pas s'engager sur le tronçon fermé ; son avis est toujours affiché le 15 décembre 2026. Raison : non précisée dans l'avis. Aucune date de réouverture n'est donnée : la Diputación annoncera la réouverture quand les conditions de sécurité seront rétablies.
+**Sentier côtier d'Itsaslur coupé entre Pobeña et Kobaron (Muskiz, Bizkaia)**, tronçon commun au GR®123 Bizkaiko Bira et au Camino del Norte entre Portugalete et Castro Urdiales. La Diputación Foral de Bizkaia annonce que le tracé habituel est interrompu temporairement dans ce secteur et demande de ne pas s'engager sur le tronçon fermé ; son avis est toujours affiché le 21 décembre 2026. Raison : non précisée dans l'avis. Aucune date de réouverture n'est donnée : la Diputación annoncera la réouverture quand les conditions de sécurité seront rétablies.
 
 ## Alternative
 
@@ -26,6 +26,8 @@ La Diputación Foral de Bizkaia établit un itinéraire provisoire par Campomar,
 
 15/12/2026 : le bandeau officiel est toujours affiché sur la page de l'étape 15 Portugalete-Muskiz, avec le même texte : tronçon Pobeña ↔ Kobaron coupé, déviation provisoire par Campomar. Aucune réouverture n'est annoncée.
 
+21/12/2026 : le bandeau officiel est toujours affiché sur la page de l'étape 15 Portugalete-Muskiz, avec le même texte. La cause de la coupure n'est toujours pas publiée et aucune réouverture n'est annoncée.
+
 ## Source
 
-[bizkaia.eus, GR 123, Etapa 15 Portugalete - Muskiz, bandeau « Corte del tramo Pobeña–Kobaron (Itsaslur) y desvío provisional del GR 123 Vuelta a Bizkaia » (lu le 07/12/2026, relu le 15/12/2026)](https://www.bizkaia.eus/es/gr123/etapa/-/asset_publisher/ANte0czxRqC8/content/etapa-15-portugalete-muskiz/880303) ; [bizkaia.eus, Kirolbide Pro, Pobeña-Kobaron Itsaslur tartearen itxiera eta GR 123 Bizkaiko Biraren behin-behineko desbideratzea (avis du 21/09/2026, contenu vu en extrait de recherche le 07/12/2026)](https://www.bizkaia.eus/es/kirolbidepro/publicacion-detalle/-/asset_publisher/hAfe1q5ipej5/content/pobe%C3%B1a-kobaron-itsaslur-tartearen-itxiera-eta-gr-123-bizkaiko-biraren-behin-behineko-desbideratzea/880303) ; [deia.eus, 15/06/2024, La senda Itsaslur de Muskiz se reabrirá al público el próximo día 19](https://www.deia.eus/bizkaia/2024/06/15/senda-itsaslur-muskiz-reabrira-publico-8362349.html)
+[bizkaia.eus, GR 123, Etapa 15 Portugalete - Muskiz, bandeau « Corte del tramo Pobeña–Kobaron (Itsaslur) y desvío provisional del GR 123 Vuelta a Bizkaia » (lu le 07/12/2026, relu le 15/12/2026 puis le 21/12/2026)](https://www.bizkaia.eus/es/gr123/etapa/-/asset_publisher/ANte0czxRqC8/content/etapa-15-portugalete-muskiz/880303) ; [bizkaia.eus, Kirolbide Pro, Pobeña-Kobaron Itsaslur tartearen itxiera eta GR 123 Bizkaiko Biraren behin-behineko desbideratzea (avis du 21/09/2026, contenu vu en extrait de recherche le 07/12/2026)](https://www.bizkaia.eus/es/kirolbidepro/publicacion-detalle/-/asset_publisher/hAfe1q5ipej5/content/pobe%C3%B1a-kobaron-itsaslur-tartearen-itxiera-eta-gr-123-bizkaiko-biraren-behin-behineko-desbideratzea/880303) ; [deia.eus, 15/06/2024, La senda Itsaslur de Muskiz se reabrirá al público el próximo día 19](https://www.deia.eus/bizkaia/2024/06/15/senda-itsaslur-muskiz-reabrira-publico-8362349.html)
