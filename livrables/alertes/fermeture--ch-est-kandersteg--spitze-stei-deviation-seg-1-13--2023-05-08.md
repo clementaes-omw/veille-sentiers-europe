@@ -7,8 +7,8 @@ sev: INFO (déviation stable et balisée depuis plus de trois ans, aucun blocage
 validite: 08/05/2023 → 31/10/2027 dans le flux officiel (échéance reconduite le 23/11/2026,
   précédemment 30/11/2026 ; « jusqu'à nouvel ordre »)
 detection: 2026-09-08
-verif: 2026-12-20
-statut: ACTIF (CHANGÉ le 24/11) : flux officiel data.geo.admin.ch (fichier du 24/11/2026, Last-Modified 05h36 UTC) : id 2596765 « Kandersteg », modifié le 23/11/2026 11h06, échéance reconduite du 30/11/2026 au 31/10/2027, motif « Chemin impraticable », état de validation « provisoire », texte de déviation inchangé. Prochaine échéance à relire : 31/10/2027.
+verif: 2026-12-22
+statut: ACTIF. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2596765 toujours présent, échéance 31/10/2027, inchangé.
 ordre: 225
 ---
 

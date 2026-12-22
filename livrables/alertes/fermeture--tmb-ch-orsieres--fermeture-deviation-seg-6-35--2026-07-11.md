@@ -5,8 +5,8 @@ itin: TMB (variante suisse Champex/Orsières, Val Ferret) ; [HYPOTHÈSE] tronço
 sev: MOYENNE
 validite: 11/07/2026 → 07/07/2027
 detection: 2026-07-17
-verif: 2026-12-20
-statut: ACTIF — INCHANGÉ : flux officiel data.geo.admin.ch (fichier du 1er novembre 2026, téléchargé le 2 novembre) relu par le vérificateur : id 2599515 « Orsières - Tour du Mont Blanc » du 11.07.2026 au 07.07.2027, dernière modification 08/07/2026, aucun changement depuis la dernière vérification.
+verif: 2026-12-22
+statut: ACTIF. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2599515 toujours présent, échéance 07/07/2027, inchangé.
 ordre: 26
 ---
 

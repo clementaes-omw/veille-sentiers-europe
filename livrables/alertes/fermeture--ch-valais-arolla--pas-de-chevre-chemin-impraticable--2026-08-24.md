@@ -6,8 +6,8 @@ itin: Haute Route Chamonix-Zermatt (variante Cabane de Prafleuri ↔ Arolla via 
 sev: MOYENNE
 validite: 24/08/2026 → 07/03/2027
 detection: 2026-09-08
-verif: 2026-12-20
-statut: ACTIF — INCHANGÉ : flux officiel data.geo.admin.ch (fichier du 1er novembre 2026, téléchargé le 2 novembre) relu par le vérificateur : id 2601065 « Arolla: Pas de Chèvre » du 24/08/2026 au 07/03/2027, dernière modification 02/09/2026, aucun changement depuis la dernière vérification.
+verif: 2026-12-22
+statut: ACTIF. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2601065 toujours présent, échéance 07/03/2027, inchangé.
 ordre: 223
 ---
 
