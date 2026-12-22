@@ -6,8 +6,8 @@ itin: TMB (val Ferret, secteur Praz-de-Fort) ; [HYPOTHÈSE] chemin d'accès à u
 sev: MOYENNE
 validite: fermé depuis le 29/07/2026, sans échéance annoncée par la commune ; le flux officiel Suisse Rando affiche une validité du 01/09/2026 au 31/01/2027
 detection: 2026-09-08
-verif: 2026-12-20
-statut: ACTIF — INCHANGÉ : flux officiel data.geo.admin.ch (fichier du 1er novembre 2026, téléchargé le 2 novembre) relu par le vérificateur : id 2601396 « Orsières: Saleinaz » du 01.09.2026 au 31.01.2027, dernière modification 02/09/2026, aucun changement depuis la dernière vérification.
+verif: 2026-12-22
+statut: ACTIF — CHANGÉ. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2601396 toujours présent, échéance 31/01/2027, inchangé. Alternative rectifiée par le vérificateur : le flux porte une ligne de déviation (2 041 m) que la fiche niait.
 ordre: 222
 ---
 
@@ -17,7 +17,7 @@ ordre: 222
 
 ## Alternative
 
-Pour les alpinistes expérimentés, la cabane de Saleinaz reste accessible par des itinéraires alpins engagés, depuis la cabane de l'A Neuve ou la cabane du Trient. Aucun itinéraire de repli n'est proposé pour un randonneur empruntant normalement le chemin de Praz-de-Fort.
+Pour les alpinistes expérimentés, la cabane de Saleinaz reste accessible par des itinéraires alpins engagés, depuis la cabane de l'A Neuve ou la cabane du Trient. Pour un randonneur empruntant normalement le chemin de Praz-de-Fort, l'avis officiel de Suisse Rando classe la fermeture « avec déviation » et en trace une d'environ 2 km sur sa carte, sans la décrire : se renseigner auprès de la commune d'Orsières ou de la cabane avant de s'y engager.
 
 ## Zone (détails)
 
@@ -25,6 +25,8 @@ Pour les alpinistes expérimentés, la cabane de Saleinaz reste accessible par d
 
 08/09/2026 : le flux officiel Suisse Rando (data.geo.admin.ch, id 2601396) confirme la fermeture pour chute de pierres, avec une validité affichée du 01/09/2026 au 31/01/2027. Une synthèse de presse évoque par ailleurs un orage survenu dans la soirée du lundi 24/08/2026 dans le val Ferret, ayant causé des coulées et rendu plusieurs autres chemins du secteur temporairement impraticables ou déviés (le flux officiel montre notamment des fermetures ponctuelles aux lieux-dits Le Darbellay et Montatuay, du 27/08 au 09/09/2026) : ces fermetures distinctes, de courte durée et sans lien direct avec l'éboulement du 29/07, arrivaient à échéance à la date de vérification. Le tronçon du TMB entre Prayon et Branche, fermé depuis le 11/07/2026 pour un motif antérieur et sans lien, n'est pas concerné par cet épisode (voir la fiche dédiée).
 
+22/12/2026 : l'avis officiel de Suisse Rando, modifié le 11/11/2026, est de type « fermeture avec déviation ». Le tronçon fermé mesure environ 1,3 km et la déviation tracée environ 2 km ; l'avis ne comporte pas de texte explicatif.
+
 ## Source
 
-[Le Nouvelliste, Val Ferret: un double éboulement bloque l'accès à la cabane de Saleinaz](https://www.lenouvelliste.ch/valais/bas-valais/entremont-district/orsieres-commune/val-ferret-un-double-eboulement-bloque-lacces-a-la-cabane-de-saleinaz-1508572) ; [CSV officiel data.geo.admin.ch](https://data.geo.admin.ch/ch.astra.wanderland-sperrungen_umleitungen/csv/2056/ch.astra.wanderland-sperrungen_umleitungen_line.csv) (id 2601396)
+[Le Nouvelliste, Val Ferret: un double éboulement bloque l'accès à la cabane de Saleinaz](https://www.lenouvelliste.ch/valais/bas-valais/entremont-district/orsieres-commune/val-ferret-un-double-eboulement-bloque-lacces-a-la-cabane-de-saleinaz-1508572) ; [CSV officiel data.geo.admin.ch](https://data.geo.admin.ch/ch.astra.wanderland-sperrungen_umleitungen/csv/2056/ch.astra.wanderland-sperrungen_umleitungen_line.csv) (id 2601396, fichier du 22/12/2026)
