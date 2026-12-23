@@ -3,16 +3,16 @@ cle: fermeture|FR-EST-Somme-Ault|GR120-falaise-centre-bourg-bois-de-cise-glissem
 type: fermeture / éboulement
 itin: GR®120 (sentier côtier de la côte picarde, Ault ↔ Bois de Cise, Somme)
 sev: HAUTE (remontée le 18/12/2026 : interdiction d'accès par arrêté municipal n°276/2026 en vigueur, sans déviation publiée)
-validite: interdit depuis le 26/11/2026 jusqu'à nouvel ordre par l'arrêté municipal n°276/2026 ; aucune levée ni date de réouverture au 22/12/2026, les arrêtés pris ensuite par la commune (n°213A et n°277 à 281, du 30/11 au 14/12/2026, puis n°262B du 15/12/2026) portant sur le stationnement et des chantiers en ville
+validite: interdit depuis le 26/11/2026 jusqu'à nouvel ordre par l'arrêté municipal n°276/2026 ; aucune levée ni date de réouverture au 23/12/2026, les arrêtés pris ensuite par la commune (n°213A et n°277 à 281, du 30/11 au 14/12/2026, puis n°262B du 15/12/2026) portant sur le stationnement et des chantiers en ville
 detection: 2026-12-04
-verif: 2026-12-22
-statut: ACTIF. 22/12 : liste des arrêtés d'ault.fr relue (page toujours modifiée le 18/12), en tête le n°262B/2026 du 15/12 puis le n°281/2026 du 14/12 ; aucun arrêté nouveau, le n°276/2026 reste en vigueur. HAUTE depuis le 18/12 (interdiction par acte officiel). Reste : déviation éventuelle du comité FFRandonnée de la Somme, non publiée (recherche du 22/12 sans résultat).
+verif: 2026-12-23
+statut: ACTIF. 23/12 : liste des arrêtés d'ault.fr relue (page toujours modifiée le 18/12), en tête le n°262B/2026 du 15/12 puis le n°281/2026 du 14/12 ; aucun arrêté nouveau, le n°276/2026 reste en vigueur. HAUTE depuis le 18/12 (interdiction par acte officiel). Reste : déviation éventuelle du comité FFRandonnée de la Somme, non publiée.
 ordre: 287
 ---
 
 ## Portion concernée
 
-**GR®120, chemin des douaniers en haut de falaise entre le centre-bourg d'Ault et le Bois de Cise (Somme) : accès interdit à toute personne depuis le 26/11/2026 et jusqu'à nouvel ordre (arrêté municipal n°276/2026).** L'arrêté vise le chemin des douaniers sans en fixer les limites et ne nomme ni le GR®120 ni le Bois de Cise : c'est la FFRandonnée qui situe la portion fermée entre le centre-bourg et le Bois de Cise. Raison : risque d'éboulement après le glissement du haut de falaise. Au 22/12/2026, l'interdiction est toujours en vigueur : les arrêtés pris ensuite par la commune, jusqu'au n°281/2026 du 14/12 et au n°262B/2026 du 15/12, portent sur le stationnement et des chantiers en ville et ne la lèvent pas.
+**GR®120, chemin des douaniers en haut de falaise entre le centre-bourg d'Ault et le Bois de Cise (Somme) : accès interdit à toute personne depuis le 26/11/2026 et jusqu'à nouvel ordre (arrêté municipal n°276/2026).** L'arrêté vise le chemin des douaniers sans en fixer les limites et ne nomme ni le GR®120 ni le Bois de Cise : c'est la FFRandonnée qui situe la portion fermée entre le centre-bourg et le Bois de Cise. Raison : risque d'éboulement après le glissement du haut de falaise. Au 23/12/2026, l'interdiction est toujours en vigueur : les arrêtés pris ensuite par la commune, jusqu'au n°281/2026 du 14/12 et au n°262B/2026 du 15/12, portent sur le stationnement et des chantiers en ville et ne la lèvent pas.
 
 ## Alternative
 
@@ -36,6 +36,8 @@ Aucune déviation balisée n'est publiée à ce jour. La FFRandonnée demande de
 
 22/12/2026 : la commune ne publie aucun arrêté nouveau ; l'interdiction du chemin des douaniers reste en vigueur, sans date de fin et sans déviation balisée.
 
+23/12/2026 : la commune ne publie aucun arrêté nouveau ; l'interdiction du chemin des douaniers reste en vigueur, sans date de fin et sans déviation balisée.
+
 ## Source
 
-[ffrandonnee.fr, Dans la Somme, le sentier côtier GR 120 partiellement interdit après un effondrement de la falaise, 29/11/2026 (lu le 04/12/2026)](https://www.ffrandonnee.fr/s-informer/actualites/dans-la-somme-le-sentier-cotier-gr-120-partiellement-interdit-apres-un-effondrement-de-la-falaise) ; [ault.fr, Arrêté n°276/2026 du 26/11/2026 portant mise en sécurité, Chemin des douaniers (image, lue le 17/12/2026)](https://www.ault.fr/wp-content/uploads/2026/11/276.jpg) ; [ault.fr, Les arrêtés de la ville d'Ault de juillet à décembre 2026 (relue le 17/12/2026, le 18/12/2026, le 19/12/2026, le 20/12/2026, le 21/12/2026 puis le 22/12/2026)](https://www.ault.fr/la-vie-municipale-de-ault/les-arretes-de-la-ville-dault-de-juillet-a-decembre-2026/) ; [ault.fr, arrêtés n°213A/2026 et n°277/2026 à n°281/2026, du 30/11 au 14/12/2026 (images, lues le 18/12/2026)](https://www.ault.fr/la-vie-municipale-de-ault/les-arretes-de-la-ville-dault-de-juillet-a-decembre-2026/)
+[ffrandonnee.fr, Dans la Somme, le sentier côtier GR 120 partiellement interdit après un effondrement de la falaise, 29/11/2026 (lu le 04/12/2026)](https://www.ffrandonnee.fr/s-informer/actualites/dans-la-somme-le-sentier-cotier-gr-120-partiellement-interdit-apres-un-effondrement-de-la-falaise) ; [ault.fr, Arrêté n°276/2026 du 26/11/2026 portant mise en sécurité, Chemin des douaniers (image, lue le 17/12/2026)](https://www.ault.fr/wp-content/uploads/2026/11/276.jpg) ; [ault.fr, Les arrêtés de la ville d'Ault de juillet à décembre 2026 (relue le 17/12/2026, le 18/12/2026, le 19/12/2026, le 20/12/2026, le 21/12/2026, le 22/12/2026 puis le 23/12/2026)](https://www.ault.fr/la-vie-municipale-de-ault/les-arretes-de-la-ville-dault-de-juillet-a-decembre-2026/) ; [ault.fr, arrêtés n°213A/2026 et n°277/2026 à n°281/2026, du 30/11 au 14/12/2026 (images, lues le 18/12/2026)](https://www.ault.fr/la-vie-municipale-de-ault/les-arretes-de-la-ville-dault-de-juillet-a-decembre-2026/)

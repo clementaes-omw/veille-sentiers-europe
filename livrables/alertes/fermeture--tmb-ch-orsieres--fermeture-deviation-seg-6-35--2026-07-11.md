@@ -5,14 +5,14 @@ itin: TMB (variante suisse Champex/Orsières, Val Ferret) ; [HYPOTHÈSE] tronço
 sev: MOYENNE
 validite: 11/07/2026 → 07/07/2027
 detection: 2026-07-17
-verif: 2026-12-22
-statut: ACTIF. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2599515 toujours présent, échéance 07/07/2027, inchangé.
+verif: 2026-12-23
+statut: ACTIF. 23/12 : flux officiel relu, id 2599515 toujours présent, échéance 07/07/2027, inchangé. Longueur ramenée de 1,6 à 1,4 km, mesure du tracé fermé du flux (point n°3 du vérificateur du 22/12) ; l'origine du 1,6 km n'est pas retrouvée.
 ordre: 26
 ---
 
 ## Portion concernée
 
-TMB côté suisse, commune d'Orsières (VS), secteur Treutsebo : **sentier fermé et dévié entre Prayon et Branche** (~1,6 km), déplacé sur la rive droite de la Dranse de Ferret, depuis le samedi 11/07/2026. Raison : [FAIT] risque de chutes de pierres (confirmé par Le Nouvelliste, décision de la mairie d'Orsières).
+TMB côté suisse, commune d'Orsières (VS), secteur Treutsebo : **sentier fermé et dévié entre Prayon et Branche** (environ 1,4 km d'après le tracé officiel), déplacé sur la rive droite de la Dranse de Ferret, depuis le samedi 11/07/2026. Raison : [FAIT] risque de chutes de pierres (confirmé par Le Nouvelliste, décision de la mairie d'Orsières).
 
 ## Alternative
 
@@ -21,6 +21,8 @@ Nouveau tracé balisé et opérationnel depuis le 11/07 (rive droite de la Drans
 ## Zone (détails)
 
 Flux data.geo.admin.ch `ch.astra.wanderland-sperrungen_umleitungen` (dernière MAJ flux 08/07/2026, champ officiel `reason_fr`="Autre" toujours générique) ; motif et portion précisés via presse (Le Nouvelliste, relayé par FFRandonnée).
+
+23/12/2026 : l'avis officiel est toujours publié, avec une échéance au 07/07/2027. Le tracé fermé y mesure environ 1,4 km et la déviation environ 1,3 km.
 
 ## Source
 

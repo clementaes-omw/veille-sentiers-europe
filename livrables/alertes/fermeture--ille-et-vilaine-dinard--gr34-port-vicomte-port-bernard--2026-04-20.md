@@ -5,14 +5,14 @@ itin: GR®34
 sev: MOYENNE
 validite: depuis le 20/04/2026, jusqu'à nouvel ordre ; déviation balisée en place
 detection: 2026-09-02
-verif: 2026-12-16
-statut: ACTIF. Page d'accueil du comité FFRandonnée 35 relue le 16/12 via le navigateur : alerte Dinard du 20/04/2026 toujours listée. Aucune réouverture. Mairie de Dinard non consultée.
+verif: 2026-12-23
+statut: ACTIF. Page d'accueil du comité FFRandonnée 35 relue le 23/12 via le navigateur : alerte Dinard du 20/04/2026 toujours listée. Aucune réouverture. Mairie non consultée.
 ordre: 214
 ---
 
 ## Portion concernée
 
-GR®34 à Dinard (Ille-et-Vilaine), entre le **chemin du Port de la Vicomté et la rue du Port-Bernard**. Raison : fermeture par arrêté municipal, motif non précisé par la source. L'avis du comité FFRandonnée d'Ille-et-Vilaine, toujours en ligne le 16/12/2026, ne mentionne aucune réouverture.
+GR®34 à Dinard (Ille-et-Vilaine), entre le **chemin du Port de la Vicomté et la rue du Port-Bernard**. Raison : fermeture par arrêté municipal, motif non précisé par la source. L'avis du comité FFRandonnée d'Ille-et-Vilaine, toujours en ligne le 23/12/2026, ne mentionne aucune réouverture.
 
 ## Alternative
 
@@ -29,6 +29,8 @@ Déviation balisée par le comité FFRandonnée 35 : au niveau du chemin du Port
 09/12/2026 : l'avis est toujours en ligne parmi les alertes sentiers du comité, sans mention de réouverture.
 
 16/12/2026 : l'avis est toujours listé parmi les alertes du comité, sans mention de réouverture.
+
+23/12/2026 : l'avis est toujours listé parmi les alertes du comité, sans mention de réouverture.
 
 ## Source
 

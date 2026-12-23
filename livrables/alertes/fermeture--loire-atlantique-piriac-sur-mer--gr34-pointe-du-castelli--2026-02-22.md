@@ -5,14 +5,14 @@ itin: GR®34
 sev: MOYENNE
 validite: depuis février 2026, jusqu'à nouvel ordre ; aucune déviation officielle connue
 detection: 2026-09-02
-verif: 2026-12-16
-statut: ACTIF. 16/12 : recherche web sans annonce de réouverture ni avis de la mairie ou du comité 44 ; aucune source postérieure à février 2026 (Figaro Nautisme du 17/02/2026 : accès interdit par la commune depuis le 14/02/2026). À lire : site de la mairie de Piriac-sur-Mer.
+verif: 2026-12-23
+statut: ACTIF. 23/12 : accueil du comité 44 relu, aucune actualité de sentier ; recherche GR®34 sans annonce de réouverture ; aucune source postérieure à février 2026. À lire : site de la mairie de Piriac-sur-Mer.
 ordre: 216
 ---
 
 ## Portion concernée
 
-GR®34 à Piriac-sur-Mer (Loire-Atlantique), sur environ 800 mètres à la **pointe du Castelli**, sur une portion récemment réhabilitée. Raison : éboulement. Cette information repose sur l'article de la FFRandonnée du 22/02/2026 et sur des retours de randonneurs d'août 2026 ; au 16/12/2026, aucune publication plus récente de la mairie ou du comité FFRandonnée de Loire-Atlantique n'a été trouvée et l'état actuel n'est pas confirmé.
+GR®34 à Piriac-sur-Mer (Loire-Atlantique), sur environ 800 mètres à la **pointe du Castelli**, sur une portion récemment réhabilitée. Raison : éboulement. Cette information repose sur l'article de la FFRandonnée du 22/02/2026 et sur des retours de randonneurs d'août 2026 ; au 23/12/2026, aucune publication plus récente de la mairie ou du comité FFRandonnée de Loire-Atlantique n'a été trouvée et l'état actuel n'est pas confirmé.
 
 ## Alternative
 
@@ -27,6 +27,8 @@ Aucune déviation officielle connue à ce jour. Des randonneurs signalent un pas
 11/11/2026 : aucune annonce de réouverture n'a été trouvée. Un arrêté préfectoral intitulé « Arrete_pointe_Castelli », qui ressort des recherches, est un projet d'arrêté de protection géologique de 2020 (n°2020/SEE/0005), sans rapport avec cette fermeture.
 
 16/12/2026 : nouvelle recherche, toujours sans annonce de réouverture ni avis de la mairie ou du comité de Loire-Atlantique.
+
+23/12/2026 : toujours aucune annonce de réouverture ni avis de la mairie ou du comité de Loire-Atlantique.
 
 ## Source
 

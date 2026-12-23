@@ -5,8 +5,8 @@ itin: GR®34
 sev: MOYENNE
 validite: variable (arrêtés jusqu'à nouvel ordre pour la plupart)
 detection: 2026-07-03
-verif: 2026-12-16
-statut: ACTIF. Page Actualités FFRando 29 relue le 16/12 : seule entrée nouvelle, le 14/12 (travaux d'entretien des Trottes-Sentiers de Morlaix), sans fermeture. Roscanvel toujours affiché (16/11/2026 au 30/06/2027) ; Douarnenez (08/12) suivi dans sa propre fiche ; Plomodiern dans la sienne ; Rosmellec dans la fiche rade de Brest.
+verif: 2026-12-23
+statut: ACTIF. Pages Actualités et Actualités des sentiers du comité FFRandonnée 29 relues le 23/12 : aucune entrée nouvelle depuis le 14/12. Roscanvel toujours affiché (16/11/2026 au 30/06/2027) ; Douarnenez, Plomodiern et Rosmellec suivis dans leurs propres fiches.
 ordre: 9
 ---
 

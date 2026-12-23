@@ -6,8 +6,8 @@ sev: MOYENNE
 validite: fermé et dévié depuis le 18/12/2025, jusqu'à nouvel ordre : aucune date de
   réouverture n'est annoncée par la source
 detection: 2026-09-23
-verif: 2026-12-16
-statut: ACTIF. Page Route changes du South West Coast Path relue le 16/12 via le navigateur (section dépliée par script) : l'avis est toujours listé, texte inchangé.
+verif: 2026-12-23
+statut: ACTIF. Page Route changes du South West Coast Path relue le 23/12 via le navigateur : l'avis est toujours listé, texte inchangé.
 ordre: 243
 ---
 

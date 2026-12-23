@@ -5,8 +5,8 @@ itin: South West Coast Path (Cornouailles Ouest, Newquay, secteur du North Pier)
 sev: MOYENNE
 validite: fermé et dévié depuis février 2026, aucune date de réouverture annoncée
 detection: 2026-09-23
-verif: 2026-12-16
-statut: ACTIF. Page Route changes du South West Coast Path relue le 16/12 via le navigateur (section dépliée par script) : l'avis est toujours listé, texte inchangé.
+verif: 2026-12-23
+statut: ACTIF. Page Route changes du South West Coast Path relue le 23/12 via le navigateur : l'avis est toujours listé, texte inchangé.
 ordre: 244
 ---
 

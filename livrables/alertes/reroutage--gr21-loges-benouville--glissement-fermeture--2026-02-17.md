@@ -5,18 +5,18 @@ itin: GR®21
 sev: MOYENNE
 validite: déviation pour une durée indéterminée depuis le 17/02/2026, jusqu'à nouvel ordre : le comité FFRandonnée de Seine-Maritime l'affiche toujours et ne publie aucune date de levée
 detection: 2026-07-12
-verif: 2026-12-16
-statut: ACTIF. 16/12 : page d'accueil de seine-maritime.ffrandonnee.fr relue via le navigateur, encart « /!\ Déviation du GR® 21 » toujours en ligne. Recherche Normandie du 16/12 : aucun avis plus récent. Arrêtés municipaux toujours non lus (mairies des Loges et de Bénouville).
+verif: 2026-12-23
+statut: ACTIF. 23/12 : page d'accueil de seine-maritime.ffrandonnee.fr relue, encart « /!\ Déviation du GR® 21 » toujours en ligne. Recherche Normandie du 23/12 : aucun avis plus récent. Arrêtés municipaux toujours non lus.
 ordre: 5
 ---
 
 ## Portion concernée
 
-GR®21 entre la valleuse des Loges et Bénouville (secteur Étretat ↔ Fécamp, Seine-Maritime) : **accès interdit par arrêtés municipaux, GR®21 dévié pour une durée indéterminée**. Raison : effondrement du sentier après un glissement de terrain en février 2026. Les arrêtés des deux communes ont été annoncés le 17/02/2026 par la FFRandonnée et par France Bleu. Au 16/12/2026, le comité FFRandonnée de Seine-Maritime affiche toujours la déviation sur son site ; aucune date de réouverture n'est publiée.
+GR®21 entre la valleuse des Loges et Bénouville (secteur Étretat ↔ Fécamp, Seine-Maritime) : **accès interdit par arrêtés municipaux, GR®21 dévié pour une durée indéterminée**. Raison : effondrement du sentier après un glissement de terrain en février 2026. Les arrêtés des deux communes ont été annoncés le 17/02/2026 par la FFRandonnée et par France Bleu. Au 23/12/2026, le comité FFRandonnée de Seine-Maritime affiche toujours la déviation sur son site ; aucune date de réouverture n'est publiée.
 
 ## Alternative
 
-Déviation cartographiée par la FFRandonnée (carte au 1:12 500 du 17/02/2026, en lien en sources), toujours en vigueur au 16/12/2026.
+Déviation cartographiée par la FFRandonnée (carte au 1:12 500 du 17/02/2026, en lien en sources), toujours en vigueur au 23/12/2026.
 
 ## Zone (détails)
 
@@ -29,6 +29,8 @@ Déviation cartographiée par la FFRandonnée (carte au 1:12 500 du 17/02/2026, 
 15/12/2026 : l'encart de déviation est toujours affiché sur la page d'accueil du comité de Seine-Maritime. Aucune levée n'est publiée.
 
 16/12/2026 : l'encart de déviation est toujours affiché ; aucun avis plus récent n'est trouvé en Normandie.
+
+23/12/2026 : l'encart de déviation est toujours affiché ; aucun avis plus récent n'est trouvé en Normandie.
 
 ## Source
 

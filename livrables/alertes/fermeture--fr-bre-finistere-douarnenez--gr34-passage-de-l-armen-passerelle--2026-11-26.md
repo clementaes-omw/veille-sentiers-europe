@@ -5,8 +5,8 @@ itin: GR®34 (Finistère, Douarnenez, passage de l'Armen) + GRP du Cap Sizun et 
 sev: MOYENNE
 validite: interdit jusqu'à nouvel ordre par arrêté municipal (durée indéterminée, en vigueur depuis le 26/11/2026) ; déviation temporaire en place
 detection: 2026-12-09
-verif: 2026-12-16
-statut: ACTIF. Page Actualités FFRando 29 relue le 16/12 : seule entrée nouvelle, le 14/12 (travaux d'entretien des Trottes-Sentiers de Morlaix), sans fermeture. avis du 08/12 (arrêté G-2026-113 du 26/11/2026) toujours affiché. Aucune date de réouverture.
+verif: 2026-12-23
+statut: ACTIF. Pages Actualités et Actualités des sentiers du comité FFRandonnée 29 relues le 23/12 : aucune entrée nouvelle depuis le 14/12. Avis du 08/12 (arrêté G-2026-113 du 26/11/2026) toujours affiché. Aucune date de réouverture.
 ordre: 291
 ---
 
@@ -25,6 +25,8 @@ Déviation temporaire signalée sur place par la commune, par les rues situées 
 08/12/2026 : le comité FFRandonnée du Finistère publie l'arrêté et précise que la fermeture concerne le GR®34, le GRP du Cap Sizun et le PR des Roches Blanches au Port-Rhu, avec un panneau de déviation temporaire sur place. L'arrêté publié est un scan, transmis en préfecture le 27/11/2026.
 
 16/12/2026 : l'avis du comité du 08/12 est toujours affiché ; aucune date de réouverture n'est publiée.
+
+23/12/2026 : l'avis du comité du 08/12 est toujours affiché ; aucune date de réouverture n'est publiée.
 
 ## Source
 
