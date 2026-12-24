@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: du 01/10/2026 au 31/03/2027 (travaux de construction), flux officiel id 2602392
 detection: 2026-08-18
 verif: 2026-12-22
-statut: ACTIF — CHANGÉ. 22/12 : la fiche disait à tort qu'aucune déviation n'existait, l'avis (modifié le 11/11) en signale une. Flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2602392 toujours présent, échéance 31/03/2027 inchangée. Portion précisée par le vérificateur d'après le tracé du flux (910 m, à Reichenbach).
+statut: ACTIF. 22/12 : la fiche disait à tort qu'aucune déviation n'existait, l'avis (modifié le 11/11) en signale une. Flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2602392 toujours présent, échéance 31/03/2027 inchangée. Portion précisée par le vérificateur d'après le tracé du flux (910 m, à Reichenbach).
 ordre: 173
 ---
 

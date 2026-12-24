@@ -5,8 +5,8 @@ itin: Sentiers du parc national des Tatras, versant polonais (TPN) : Przełęcz 
 sev: MOYENNE
 validite: du 01/12/2026 au 15/05/2027 (fermeture annuelle, chaque année du 1er décembre au 15 mai)
 detection: 2026-11-26
-verif: 2026-12-17
-statut: ACTIF. État au 17/12 : komunikat turystyczny du 17/12/2026 relu, les trois tronçons restent fermés ; degré 3 d'avalanche (TOPR, redoux), aucune fermeture supplémentaire. Aktualności : seule actualité après le 09/12 le 15/12 (sentier pédagogique vers Morskie Oko), sans fermeture.
+verif: 2026-12-24
+statut: ACTIF. État au 24/12 : komunikat turystyczny du 24/12/2026 relu, les trois tronçons restent fermés ; sentiers verglacés en altitude, aucune fermeture supplémentaire dans le parc.
 ordre: 285
 ---
 
@@ -21,6 +21,8 @@ Aucune alternative publiée par le parc. Le TPN demande de suivre le balisage su
 ## Zone (détails)
 
 23/11/2026 : le parc national des Tatras rappelle sur son site que, pour des raisons de protection de la nature, trois tronçons de sentiers sont fermés chaque année du 1er décembre au 15 mai : Przełęcz w Grzybowcu ↔ Wyżnia Kondracka Przełęcz, Dolina Tomanowa ↔ Chuda Przełączka, et Dolina Pięciu Stawów Polskich ↔ Świstówka Roztocka ↔ Morskie Oko. La fermeture vaut dans les deux sens. L'annonce ne cite pas de texte juridique et ne décrit pas de déviation. Le versant slovaque relève d'un autre régime, celui du parc TANAP, fermé du 1er novembre au 31 mai pour ses sentiers de haute montagne.
+
+24/12/2026 : le communiqué touristique du parc confirme la fermeture des trois tronçons. Il signale de la glace et de la neige dure dans les parties hautes, où il demande crampons, piolet, casque et matériel d'avalanche.
 
 ## Source
 

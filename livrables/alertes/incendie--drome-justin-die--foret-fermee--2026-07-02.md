@@ -5,8 +5,8 @@ itin: GR®95 et GR®965 « Sur les pas des Huguenots » (Die ↔ col du Royet, D
 sev: HAUTE (interdiction d'accès par arrêté préfectoral du 18/12/2026, sans échéance)
 validite: interdit jusqu'à nouvel ordre par l'arrêté préfectoral n°26-2026-12-18-00016 du 18/12/2026, publié le 22/12/2026, qui abroge et remplace celui du 21/08/2026
 detection: 2026-07-18
-verif: 2026-12-23
-statut: ACTIF — CHANGÉ. 23/12 : recueil spécial n°26-2026-423 du 22/12 lu à l'image : nouvel AP du 18/12/2026, qui abroge celui du 21/08. Sa carte annexée (fond IGN) montre le GR®95 et le GR®965 dans le périmètre : l'ancien rattachement hypothétique au GR®9/GR®93 est abandonné. Recueils n°421 (drones) et 422 (nominatif) sans rapport. Page de la mairie de Die pas encore à jour (arrêté du 21/08). À chercher : déviation du GR®965, carte dynamique de la préfecture.
+verif: 2026-12-24
+statut: ACTIF. 24/12 : liste des recueils de la Drôme relue, aucun après le n°26-2026-423 du 22/12 : l'AP du 18/12/2026 reste le dernier acte. Page de la mairie de Die toujours sur l'arrêté abrogé du 21/08. FFRandonnée Drôme relue et recherche du 24/12 : aucune déviation du GR®95 ni du GR®965 publiée. À chercher : carte dynamique de la préfecture.
 ordre: 31
 ---
 
@@ -16,7 +16,7 @@ ordre: 31
 
 ## Alternative
 
-Aucune déviation du GR®95 ni du GR®965 n'est publiée : au 23/12/2026, la page des modifications d'itinéraires du comité FFRandonnée de la Drôme ne mentionne pas cette fermeture.
+Aucune déviation du GR®95 ni du GR®965 n'est publiée : au 24/12/2026, la page des modifications d'itinéraires du comité FFRandonnée de la Drôme ne mentionne pas cette fermeture.
 
 ## Zone (détails)
 
@@ -107,6 +107,8 @@ MAJ 16/12 : le recueil des actes de la préfecture n°26-2026-409, publié le 14
 22/12/2026 : la préfecture ne publie aucun acte nouveau sur ces forêts (recueils n°417 à n°420, des 18 et 21/12/2026) ; la page de la mairie de Die présente toujours l'arrêté du 21/08/2026 comme en vigueur.
 
 23/12/2026 : la préfecture a publié la veille, au recueil spécial n°26-2026-423, un nouvel arrêté signé le 18/12/2026. Il abroge celui du 21/08/2026 et maintient l'interdiction jusqu'à nouvel ordre sur l'ensemble du massif délimité par la carte annexée. Il s'appuie sur l'étude des risques du service de restauration des terrains en montagne (RTM) de l'Isère, qui recommande de fermer au public les pistes et les sentiers traversant les secteurs incendiés ou situés à leur pied. L'arrêté ajoute que les risques constatés ne sont pas compatibles avec une fréquentation régulière par les promeneurs et les randonneurs, en particulier la première année après l'incendie. Il date l'extinction du feu au 20/08/2026. La carte annexée place le GR®95 et le GR®965 dans le périmètre interdit entre Die et le col du Royet, ce qui écarte le rattachement au GR®9 et au GR®93 envisagé jusqu'ici.
+
+24/12/2026 : aucun recueil préfectoral n'est publié après celui du 22/12/2026, et aucune déviation du GR®95 ni du GR®965 n'est annoncée par la FFRandonnée de la Drôme.
 
 ## Source
 

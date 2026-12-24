@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: 21/12/2026 → 15/01/2027, flux officiel id 2607750
 detection: 2026-12-22
 verif: 2026-12-22
-statut: ACTIF — NOUVEAU. Flux officiel du 22/12/2026 (05:36 GMT), id 2607750 créé et modifié le 21/12/2026, segments 1.6 et 55.5, validé, avec tracé de déviation. Source officielle unique ; recherche web sans relais de la commune ni du canton.
+statut: ACTIF. Flux officiel du 22/12/2026 (05:36 GMT), id 2607750 créé et modifié le 21/12/2026, segments 1.6 et 55.5, validé, avec tracé de déviation. Source officielle unique ; recherche web sans relais de la commune ni du canton.
 ordre: 295
 ---
 

@@ -10,14 +10,14 @@ validite: en vigueur jusqu'à nouvel ordre (arrêté préfectoral n°2026-2028 d
   (Saint-Louis) rouverte par l'arrêté du 05/11 ; sentier du Trou de Fer (Salazie) interdit
   du 23/11 au 24/12/2026 inclus pour travaux (décision ONF n°39/2026 du 15/12/2026, qui abroge la n°38/2026 du 07/12/2026 et prolonge une troisième fois la fermeture ouverte par la n°34/2026 du 16/11/2026) ; à Saint-Louis, sentier de la Onzième Ligne fermé du lundi au vendredi jusqu'au 31/12/2026 inclus, ouvert le week-end, et sentier de Montplaisir rouvert (décision ONF n°35/2026 du 19/11/2026)
 detection: 2026-07-04
-verif: 2026-12-23
-statut: ACTIF. 23/12 : page ONF « sentiers fermés » toujours en version 373, décision n°39/2026 du 15/12 toujours la dernière (pas de n°40). AP n°2026-2028 du 05/11 toujours le dernier arrêté préfectoral. Vigilance La Réunion non relue le 23/12 ; recherche sans alerte cyclonique. Trou de Fer à constater le 25/12.
+verif: 2026-12-24
+statut: ACTIF. 24/12 : page ONF « sentiers fermés » toujours en version 373, décision n°39/2026 du 15/12 toujours la dernière (pas de n°40). AP n°2026-2028 du 05/11 toujours le dernier arrêté préfectoral. Vigilance La Réunion du 24/12 (04h01) lue : jaune fortes chaleurs. Trou de Fer : dernier jour de fermeture annoncé le 24/12, à constater le 25/12.
 ordre: 16
 ---
 
 ## Portion concernée
 
-La Réunion : **sentier du Bras des Merles fermé entre Deux Bras et Aurère, dans le cirque de Mafate (communes de La Possession et Saint-Paul)**, ainsi que les autres sentiers listés à l'article 1 de l'arrêté préfectoral n°2026-2028 du 05/11/2026, texte en vigueur au 23/12/2026, qui abroge le n°2026-1811 du 13/10/2026. Dans Mafate, la liste ne change pas : restent interdits Maison Laclos ↔ Kerval, le Bras des Merles et La Nouvelle ↔ Maison Laclos (alternative par le PR25). Le sentier Roche Plate ↔ La Brèche, rouvert par l'arrêté du 13/10 après travaux de sécurisation et de réhabilitation, reste hors de la liste. Le nouvel arrêté rouvre en outre la Descente VTT de la Fenêtre (Saint-Louis), dont la réhabilitation est achevée. À Salazie, le sentier du Trou de Fer est interdit au public depuis le lundi 23 novembre et jusqu'au jeudi 24 décembre 2026 inclus, le temps d'achever la pose d'un platelage métallique : une décision de l'ONF du 15/12/2026 prolonge une troisième fois la fermeture, qui devait d'abord prendre fin le 3 décembre, puis le 11, puis le 18 décembre. À Saint-Louis, le sentier de la Onzième Ligne reste fermé du lundi au vendredi jusqu'au jeudi 31 décembre 2026 inclus, pour des travaux d'exploitation forestière, et ouvert les samedis et dimanches ; le sentier de Montplaisir est rouvert (décision de l'ONF du 19/11/2026). Le Bras des Merles correspond au tronçon emprunté par la première étape du GR® R2 entre Dos-d'Âne et Aurère. Raison : sécurité, selon les visas de l'arrêté (risques sur les sentiers du domaine forestier géré par l'ONF).
+La Réunion : **sentier du Bras des Merles fermé entre Deux Bras et Aurère, dans le cirque de Mafate (communes de La Possession et Saint-Paul)**, ainsi que les autres sentiers listés à l'article 1 de l'arrêté préfectoral n°2026-2028 du 05/11/2026, texte en vigueur au 24/12/2026, qui abroge le n°2026-1811 du 13/10/2026. Dans Mafate, la liste ne change pas : restent interdits Maison Laclos ↔ Kerval, le Bras des Merles et La Nouvelle ↔ Maison Laclos (alternative par le PR25). Le sentier Roche Plate ↔ La Brèche, rouvert par l'arrêté du 13/10 après travaux de sécurisation et de réhabilitation, reste hors de la liste. Le nouvel arrêté rouvre en outre la Descente VTT de la Fenêtre (Saint-Louis), dont la réhabilitation est achevée. À Salazie, le sentier du Trou de Fer est interdit au public depuis le lundi 23 novembre et jusqu'au jeudi 24 décembre 2026 inclus, le temps d'achever la pose d'un platelage métallique : une décision de l'ONF du 15/12/2026 prolonge une troisième fois la fermeture, qui devait d'abord prendre fin le 3 décembre, puis le 11, puis le 18 décembre. À Saint-Louis, le sentier de la Onzième Ligne reste fermé du lundi au vendredi jusqu'au jeudi 31 décembre 2026 inclus, pour des travaux d'exploitation forestière, et ouvert les samedis et dimanches ; le sentier de Montplaisir est rouvert (décision de l'ONF du 19/11/2026). Le Bras des Merles correspond au tronçon emprunté par la première étape du GR® R2 entre Dos-d'Âne et Aurère. Raison : sécurité, selon les visas de l'arrêté (risques sur les sentiers du domaine forestier géré par l'ONF).
 
 ## Alternative
 
@@ -92,6 +92,8 @@ MAJ 16/12 : l'ONF publie la décision n°39/2026 du 15/12/2026, qui abroge la n�
 22/12/2026 : l'ONF ne publie aucune nouvelle décision ; le sentier du Trou de Fer reste fermé jusqu'au 24/12 inclus et l'arrêté préfectoral du 05/11/2026 reste en vigueur.
 
 23/12/2026 : l'ONF ne publie aucune nouvelle décision ; le sentier du Trou de Fer reste fermé jusqu'au 24/12 inclus et l'arrêté préfectoral du 05/11/2026 reste en vigueur.
+
+24/12/2026 : l'ONF ne publie aucune nouvelle décision. La fermeture du sentier du Trou de Fer est annoncée jusqu'au 24/12/2026 inclus ; aucune réouverture n'est encore confirmée.
 
 ## Source
 

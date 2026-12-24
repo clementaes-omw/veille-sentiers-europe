@@ -3,10 +3,10 @@ cle: incendie|AT-Vorarlberg-Silvretta|coulee-boue-sentiers-fermes|2026-07-12
 type: terrain / fermeture
 itin: Aucun P1 identifié — sentier local de la vallée du Silvretta, à proximité de la Haute Route silvretta (côté suisse, hors périmètre)
 sev: MOYENNE
-validite: fermeture pérenne depuis l'éboulement de mi-juillet 2024, aggravée par de nouveaux glissements de terrain en été 2025, maintenue jusqu'à nouvel ordre : aucune source ne documente d'échéance de réouverture pour la rive ouest du tour du lac (Uferweg/Rundweg Silvrettasee), toujours affichée fermée par le gestionnaire (avis « August 2026 », relu le 17/12/2026), ni pour la liaison pédestre Partenen ↔ Bielerhöhe (dernière confirmation directe de sa fermeture : 13/08/2026) ; la Silvretta-Hochalpenstraße elle-même ne rouvrira pas avant l'été 2030 (travaux de sécurisation 2027-2029)
+validite: fermeture pérenne depuis l'éboulement de mi-juillet 2024, aggravée par de nouveaux glissements de terrain en été 2025, maintenue jusqu'à nouvel ordre : aucune source ne documente d'échéance de réouverture pour la rive ouest du tour du lac (Uferweg/Rundweg Silvrettasee), toujours affichée fermée par le gestionnaire (avis « August 2026 », relu le 24/12/2026), ni pour la liaison pédestre Partenen ↔ Bielerhöhe (dernière confirmation directe de sa fermeture : 13/08/2026) ; la Silvretta-Hochalpenstraße elle-même ne rouvrira pas avant l'été 2030 (travaux de sécurisation 2027-2029)
 detection: 2026-07-23
-verif: 2026-12-17
-statut: ACTIF : inchangé au 17/12. montafon.at « Bielerhöhe Seerundweg » relue : avis « Status: August 2026 » identique (rive ouest fermée à partir du Kunstraum2032silvretta), aucune date de réouverture. Recherche ORF : aucune fermeture de sentier ; risque d'avalanche fort (4) signalé le 11/12 sur Rätikon et Silvretta par une source secondaire, sans fermeture.
+verif: 2026-12-24
+statut: ACTIF : inchangé au 24/12. montafon.at « Bielerhöhe Seerundweg » relue : avis « Status: August 2026 » identique (rive ouest fermée à partir du Kunstraum2032silvretta), aucune date de réouverture. Recherche générale sur l'Autriche : aucune fermeture nouvelle datée.
 ordre: 44
 ---
 
@@ -27,6 +27,8 @@ Aucune alternative connue à ce jour pour le sentier du tour du lac ni pour la l
 12/11/2026 : la fiche montafon.at du sentier, dont l'avis est daté « August 2026 », indique toujours que la rive ouest du tour du lac est fermée pour risque de chutes de pierres. La fermeture commence juste après l'espace d'art Kunstraum2032silvretta, au-delà du barrage. La rive est reste praticable, sans tour complet possible. Aucune date de réouverture n'est publiée et la route alpine reste annoncée fermée jusqu'à l'été 2030.
 
 19/11/2026 : la fiche montafon.at, relue ce jour, porte toujours l'avis daté « August 2026 » : rive ouest du tour du lac fermée pour risque de chutes de pierres à partir du Kunstraum2032silvretta, sans date de réouverture.
+
+24/12/2026 : l'avis du gestionnaire, daté « August 2026 », est inchangé ; la rive ouest reste fermée, sans date de réouverture.
 
 ## Source
 
