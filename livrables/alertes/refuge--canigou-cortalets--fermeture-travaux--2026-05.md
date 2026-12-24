@@ -5,8 +5,8 @@ itin: GR®10
 sev: MOYENNE
 validite: fermeture durable pour travaux, jusqu'en 2029 ; accueil provisoire sous tente terminé (réservations acceptées jusqu'au 17/10/2026) ; refuge d'hiver fermé et inaccessible pendant les travaux
 detection: 2026-05-20
-verif: 2026-12-11
-statut: ACTIF. 11/12 : site du refuge relu (information du 01/10/2026 toujours la dernière : travaux 2026-2028 en cours depuis le 28/06, réservations closes au 17/10, refuge d'hiver fermé et inaccessible pendant les travaux). Rien de nouveau.
+verif: 2026-12-24
+statut: ACTIF. 24/12 (vérificateur) : site du refuge relu, information du 01/10/2026 toujours la dernière (travaux 2026-2028 en cours depuis le 28/06, réservations closes au 17/10, refuge d'hiver fermé). Rien de nouveau.
 ordre: 3
 ---
 
@@ -27,6 +27,8 @@ Refuge des Cortalets, Canigou (Mariailles↔Batère)
 Solution proposée jusqu'à la mi-octobre 2026 : Accueil provisoire sous tente (Barnum, 20 places) sur site jusqu'à fin septembre 2026, avec priorité aux randonneurs itinérants type Tour du Canigó. Pas de douches ni d'eau potable, demi-pension en bungalow. Conseil FFCAM/GR®10 : privilégier l'étape Mariailles → Saint-Guilhem → Batère pour éviter le passage par les Cortalets.
 
 13/11/2026 : le site du refuge (information datée du 01/10/2026) indique que les réservations de l'accueil sous tente étaient acceptées jusqu'au 17/10/2026 ; cette date est passée et aucun accueil n'est annoncé pour l'hiver. Le refuge d'hiver est fermé et inaccessible pendant les travaux, en cours depuis le 28/06/2026 et prévus sur 2026, 2027 et 2028. Un abri de 4 places se trouve plus bas, à la jasse des Cortalets. Le conseil pour le GR®10 reste de passer de Mariailles à Saint-Guilhem puis de rejoindre le sentier à Batère.
+
+24/12/2026 : le site du refuge, relu, affiche toujours l'information du 01/10/2026 : refuge d'hiver fermé et inaccessible pendant les travaux.
 
 ## Source
 

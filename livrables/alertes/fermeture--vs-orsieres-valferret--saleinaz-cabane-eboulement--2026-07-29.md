@@ -7,7 +7,7 @@ sev: MOYENNE
 validite: fermé depuis le 29/07/2026, sans échéance annoncée par la commune ; le flux officiel Suisse Rando affiche une validité du 01/09/2026 au 31/01/2027
 detection: 2026-09-08
 verif: 2026-12-22
-statut: ACTIF — CHANGÉ. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2601396 toujours présent, échéance 31/01/2027, inchangé. Alternative rectifiée par le vérificateur : le flux porte une ligne de déviation (2 041 m) que la fiche niait.
+statut: ACTIF. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2601396 toujours présent, échéance 31/01/2027, inchangé. Alternative rectifiée par le vérificateur : le flux porte une ligne de déviation (2 041 m) que la fiche niait.
 ordre: 222
 ---
 

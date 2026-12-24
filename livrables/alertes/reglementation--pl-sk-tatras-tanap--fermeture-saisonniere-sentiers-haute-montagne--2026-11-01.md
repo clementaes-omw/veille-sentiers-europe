@@ -5,8 +5,8 @@ itin: Tatranská magistrála (Sliezsky dom ↔ Batizovské pleso ↔ sedlo pod O
 sev: MOYENNE
 validite: du 01/11/2026 au 31/05/2027 (régime annuel du règlement de visite) ; Juráňova dolina du 01/11/2026 au 30/04/2027 ; sentier du Symbolický cintorín fermé depuis le 15/12/2026 et jusqu'au 30/04/2027
 detection: 2026-11-12
-verif: 2026-12-17
-statut: ACTIF. État au 17/12 : tanap.sk relu, actualités du 11/12 et du 14/12 sans rapport avec les fermetures ; l'annonce du 30/10 reste la référence (restrictions jusqu'au 31/05). Symbolický cintorín : fermeture au 15/12 tirée de l'annexe 3 du règlement de visite, aucune annonce sur l'accueil. Contradiction Predné Solisko / Baranec toujours non tranchée.
+verif: 2026-12-24
+statut: ACTIF. État au 24/12 : accueil tanap.sk relu, aucune actualité après le 14/12 ; l'annonce du 30/10 reste la référence (restrictions jusqu'au 31/05), rappelée par le communiqué du TPN du 24/12. Symbolický cintorín : fermeture au 15/12 tirée de l'annexe 3 du règlement de visite, aucune annonce sur l'accueil. Contradiction Predné Solisko / Baranec toujours non tranchée.
 ordre: 265
 ---
 
@@ -29,6 +29,8 @@ Restent ouverts en hiver selon le TANAP : la montée au Predné Solisko (Hautes 
 12/11/2026 : des articles de presse des hivers précédents donnent encore une fin de fermeture au 14 juin. Cette date ne vaut plus : le TANAP et le TPN indiquent tous deux le 31 mai.
 
 19/11/2026 : l'annexe 3 du règlement de visite du parc (arrêté n° 26/2023 du bureau de district de Prešov, publié le 20/11/2023) donne la liste nominative des tronçons fermés chaque année. Du 1er novembre au 31 mai, quarante entrées, dont : le sentier rouge du Rysy, du carrefour Nad Žabím potokom au sommet par la Chata pod Rysmi et le sedlo Váha, avec le sentier bleu vers Hincovo pleso et Vyšné Kôprovské sedlo et le sentier rouge du Kôprovský štít ; le Kriváň par le sentier bleu depuis le carrefour de Jamské pleso et par le sentier vert depuis Tri studničky ; la Tatranská magistrála sur trois tronçons (Sliezsky dom ↔ Batizovské pleso ↔ sedlo pod Ostrvou ↔ carrefour au-dessus de Popradské pleso, Trigan ↔ carrefour au-dessus de Popradské pleso, sedlo pod Svišťovkou des deux côtés, depuis Zelené pleso et depuis Skalnaté pleso) ; les cols Prielom, Sedielko, Priečne sedlo (Téryho chata ↔ Zbojnícka chata), Poľský hrebeň avec la Východná Vysoká, Bystrá lávka, Kopské sedlo ; le Jahňací štít depuis Zelené pleso ; le Slavkovský štít à partir de la Slavkovská vyhliadka ; la Kôprová dolina au-delà de la cascade Kmeťov vodopád ; la Tichá dolina au-delà de Liptovský košiar. Dans les Tatras occidentales : la crête principale de Hutianske sedlo à Pyšné sedlo (Sivý vrch, Brestová, Salatín, Baníkov, Plačlivé, Ostrý Roháč, Volovec), le Baranec depuis la Chata Orešnica, la Žiarska dolina au-dessus de Žiarska chata, les Roháčske plesá. Du 1er novembre au 30 avril : la Juráňova dolina. Du 15 décembre au 30 avril : le sentier jaune du Symbolický cintorín, entre Popradská poľana et Popradské pleso. La liste ferme aussi le sentier bleu Škutnastá poľana ↔ Chata pod Soliskom ↔ Štrbské pleso, alors que l'annonce du 30/10 donne le Predné Solisko ouvert : l'accès resté ouvert n'est pas précisé. Le communiqué du parc polonais du 18/11/2026 rappelle la règle sans changement.
+
+24/12/2026 : le communiqué touristique du parc polonais (TPN) rappelle la fermeture, du 1er novembre au 31 mai, des sentiers slovaques situés au-dessus des refuges.
 
 ## Source
 

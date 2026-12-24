@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: 08/12/2026 → 21/05/2027 dans le flux officiel (« jusqu'au début de l'été 2027 »), id 2607446
 detection: 2026-12-22
 verif: 2026-12-22
-statut: ACTIF — NOUVEAU. Flux officiel du 22/12/2026 (05:36 GMT), id 2607446, modifié le 09/12/2026, segment 1.12, type « fermeture » sans déviation, motif « structure démontée ou fermé ». Source officielle unique ; recherche web sans relais local. Fermeture hivernale repérée avec deux semaines de retard.
+statut: ACTIF. Flux officiel du 22/12/2026 (05:36 GMT), id 2607446, modifié le 09/12/2026, segment 1.12, type « fermeture » sans déviation, motif « structure démontée ou fermé ». Source officielle unique ; recherche web sans relais local. Fermeture hivernale repérée avec deux semaines de retard.
 ordre: 296
 ---
 

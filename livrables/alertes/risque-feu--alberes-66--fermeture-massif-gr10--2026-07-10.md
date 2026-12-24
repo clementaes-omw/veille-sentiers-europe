@@ -3,16 +3,16 @@ cle: risque-feu|Alberes-66|fermeture-massif-GR10|2026-07-10
 type: risque feu / fermeture massif
 itin: GR®10 (traversée du massif des Albères, Argelès-sur-Mer↔Banyuls-sur-Mer)
 sev: MOYENNE (dégradée HAUTE→MOYENNE le 05/09 : l'interdiction totale d'Argelès-sur-Mer est levée)
-validite: Villelongue-dels-Monts : arrêté municipal n°18-2026 du 15/07/2026, jusqu'à nouvel ordre, aucune levée publiée au 11/12/2026 ; Cerbère : arrêté municipal en vigueur depuis le 17/07/2026, numéro non isolé, aucune levée trouvée ; Argelès-sur-Mer : accès à pied rétabli depuis le 03/09/2026, interdiction des véhicules au hameau de Lavall échue le 30/09/2026 ; Sorède : arrêté n°26.216 échu le 13/09/2026
+validite: Villelongue-dels-Monts : arrêté municipal n°18-2026 du 15/07/2026, jusqu'à nouvel ordre, aucune levée publiée au 24/12/2026 ; Cerbère : arrêté municipal en vigueur depuis le 17/07/2026, numéro non isolé, aucune levée trouvée ; Argelès-sur-Mer : accès à pied rétabli depuis le 03/09/2026, interdiction des véhicules au hameau de Lavall échue le 30/09/2026 ; Sorède : arrêté n°26.216 échu le 13/09/2026
 detection: 2026-07-20
-verif: 2026-12-11
-statut: ACTIF 11/12 : villelongue-dels-monts.com relu le 11/12 : le n°18-2026 du 15/07/2026 reste le seul arrêté 2026 affiché, aucun acte de levée. Cerbère non relu. Recommandation du vérificateur (clôture ou recentrage sur Villelongue et Cerbère) non tranchée.
+verif: 2026-12-24
+statut: ACTIF. 24/12 (vérificateur) : villelongue-dels-monts.com relu, le n°18-2026 du 15/07/2026 reste le seul arrêté 2026 affiché, aucun acte de levée. Cerbère non relu. Recommandation (clôture ou recentrage sur Villelongue et Cerbère) non tranchée.
 ordre: 35
 ---
 
 ## Portion concernée
 
-Massif des Albères, traversé par le GR®10 entre Argelès-sur-Mer et Banyuls-sur-Mer : **à Villelongue-dels-Monts, l'arrêté municipal n°18-2026 du 15/07/2026 qui interdit l'accès au massif n'a fait l'objet d'aucune levée publiée au 11/12/2026.** Il reste le dernier arrêté de 2026 affiché sur le site de la mairie. À Cerbère, la fermeture par arrêté municipal en vigueur depuis le 17/07/2026 n'a pas non plus de levée publiée. Ces deux textes valent « jusqu'à nouvel ordre » : se renseigner en mairie avant de traverser ces deux communes. À Argelès-sur-Mer, l'accès à pied, à vélo et à cheval est rétabli depuis le 03/09/2026, et l'interdiction des véhicules au hameau de Lavall a pris fin le 30/09/2026. À Sorède, la restriction de l'arrêté n°26.216 (véhicules à moteur et VTT électriques, sans effet sur la marche) a pris fin le 13/09/2026. Raison : risque incendie estival.
+Massif des Albères, traversé par le GR®10 entre Argelès-sur-Mer et Banyuls-sur-Mer : **à Villelongue-dels-Monts, l'arrêté municipal n°18-2026 du 15/07/2026 qui interdit l'accès au massif n'a fait l'objet d'aucune levée publiée au 24/12/2026.** Il reste le dernier arrêté de 2026 affiché sur le site de la mairie. À Cerbère, la fermeture par arrêté municipal en vigueur depuis le 17/07/2026 n'a pas non plus de levée publiée. Ces deux textes valent « jusqu'à nouvel ordre » : se renseigner en mairie avant de traverser ces deux communes. À Argelès-sur-Mer, l'accès à pied, à vélo et à cheval est rétabli depuis le 03/09/2026, et l'interdiction des véhicules au hameau de Lavall a pris fin le 30/09/2026. À Sorède, la restriction de l'arrêté n°26.216 (véhicules à moteur et VTT électriques, sans effet sur la marche) a pris fin le 13/09/2026. Raison : risque incendie estival.
 
 ## Alternative
 
@@ -57,6 +57,8 @@ MAJ 11/09 : nuance apportée à la réouverture d'Argelès-sur-Mer du 03/09. [FA
 13/11/2026 : les deux échéances datées sont passées, celle de l'arrêté de Sorède (13/09/2026) et celle de l'interdiction des véhicules au hameau de Lavall à Argelès-sur-Mer (30/09/2026) ; aucune prolongation n'a été retrouvée. Le site de la mairie de Villelongue-dels-Monts, relu ce jour, affiche toujours l'arrêté n°18-2026 comme seul arrêté de 2026, sans texte postérieur qui le lève. Aucune levée n'a été retrouvée pour Cerbère.
 
 11/12/2026 : le site de la mairie de Villelongue-dels-Monts, relu ce jour, affiche toujours l'arrêté n°18-2026 du 15/07/2026 comme seul arrêté de 2026, sans acte de levée.
+
+24/12/2026 : la liste des arrêtés de la mairie de Villelongue-dels-Monts, relue ce jour, porte toujours en tête l'arrêté n°18-2026 du 15/07/2026, sans acte de levée.
 
 ## Source
 

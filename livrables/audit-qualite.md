@@ -1,4 +1,4 @@
-# Audit qualité du registre — 2026-12-23
+# Audit qualité du registre — 2026-12-24
 
 83 alertes actives · 0 fiches avec au moins un constat · **0 bloquant(s)**, 0 alerte(s), 0 info(s).
 
