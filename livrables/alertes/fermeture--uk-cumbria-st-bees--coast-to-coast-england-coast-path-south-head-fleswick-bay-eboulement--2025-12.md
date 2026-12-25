@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: fermé depuis décembre 2025 ; ordre du Cumberland Council en vigueur du 29/01/2026 au 29/01/2028 (échéance de l'ordre, pas une date de réouverture annoncée) ; itinéraire temporaire publié par la Wainwright Society
 detection: 2026-12-23
 verif: 2026-12-24
-statut: ACTIF — CHANGÉ. 24/12 (point n°1 du vérificateur du 23/12) : page du Cumberland Council, avis de prolongation et plan lus. L'avis dit qu'aucun itinéraire de remplacement adapté n'existe, la Wainwright Society en publie un : les deux sont dits au lecteur. Mention « très étroit, peut encore s'effondrer » retirée, non vérifiable (cumbriacrack.com en 403). La page dit fin au 29/01/2028, le nom du fichier 28.01.2028. MOYENNE maintenue : contournement publié.
+statut: ACTIF. 24/12 (point n°1 du vérificateur du 23/12) : page du Cumberland Council, avis de prolongation et plan lus. L'avis dit qu'aucun itinéraire de remplacement adapté n'existe, la Wainwright Society en publie un : les deux sont dits au lecteur. Mention « très étroit, peut encore s'effondrer » retirée, non vérifiable (cumbriacrack.com en 403). La page dit fin au 29/01/2028, le nom du fichier 28.01.2028. MOYENNE maintenue : contournement publié.
 ordre: 297
 ---
 

@@ -1,53 +1,71 @@
-# Verdict qualité du registre, 2026-12-24
+# Verdict qualité du registre, 2026-12-25
 
 Vérificateur : agents/verificateur-alertes.md. Je suis un agent distinct de l'agent de veille, et aucune des fiches contrôlées n'est de ma main.
 
-Le digest du jour annonce 1 changement (St Bees, Coast to Coast), aucune nouveauté et aucune levée, pour 83 alertes actives.
+Le digest du jour annonce 1 nouveauté (GR® de Pays de l'Hérault), 3 changements (La Réunion, Alpes-Maritimes, Aude) et aucune levée, pour 84 alertes actives.
 
-Entrées : livrables/audit-qualite.md du 24/12 (5 fiches à 13 jours, 0 bloquant), `git diff` du jour (17 fiches), verdict du 23/12, digest et liste à vérifier du 24/12.
+Entrées : livrables/audit-qualite.md du 25/12 (5 fiches à 13 jours, 0 bloquant), `git diff` du jour (13 fiches modifiées, 1 créée), verdict du 24/12, digest et liste à vérifier du 25/12.
 
-Fiches contrôlées : 22 (17 du diff, 5 de l'audit), plus le digest. Constat bloquant restant : aucun.
+Fiches contrôlées : 19 (14 du jour, 5 de l'audit), plus le digest. Pour quatre des cinq fiches de l'audit, je n'ai lu que la fiche, pas la source. Constat bloquant restant : aucun.
 
-Lectures web : 10 sur un budget de 10.
-1. Parc national des Écrins, article du 04/09 sur l'état des sentiers : inchangé.
-2. Refuge des Cortalets : information du 01/10/2026 toujours la dernière.
-3. Mairie de Villelongue-dels-Monts, arrêtés : n°18-2026 toujours en tête, aucune levée.
-4. aude.gouv.fr, page citée par la fiche Aude : erreur 404.
-5. Parc national du Mercantour, Info sentiers : toujours datée du 06/11/2026.
-6. Recherche web sur l'arrêté de Ribaute : aucun acte de levée trouvé.
-7. Recherche interne d'aude.gouv.fr : nouvelle adresse de la page trouvée.
-8. aude.gouv.fr, nouvelle page des arrêtés 2026 : mise à jour du 16/12/2026.
-9. Arrêté préfectoral AP-2026-024 (Ribaute) : les huit pages lues, carte annexée comprise.
-10. Vigilance Météo-France du 24/12, 06h00 : cartes générale, crues et vagues-submersion.
+Lectures web : 14, sur un budget d'environ 15.
+1. auderando.fr, alertes sentiers : réouverture du GR®367 et déviation de 2,140 km confirmées.
+2. ffrandonnee.fr, 18/05/2026, GR®367 : réouverture annoncée le 13/05/2026, conforme.
+3. ffrandonnee.fr, 23/12/2026, GR® de Pays de l'Hérault : conforme ; l'article cite une infolettre de novembre-décembre 2025.
+4. ffrandonnee.fr, 31/01/2020, même itinéraire : quatre boucles, plus de 300 km, conforme.
+5. onf.fr, sentiers fermés à La Réunion : erreur 503, page de maintenance.
+6. guide-reunion.fr, mise à jour du 17/12/2026 : Trou de Fer, Bras des Merles et Onzième Ligne conformes.
+7. FFRandonnée Alpes-Maritimes (navigateur) : mise à jour du 17/12/2026, toutes les sections comparées à la fiche.
+8. Carte de Séranon (navigateur) : lue à l'image.
+9. onf.fr, deuxième essai : 503.
+10. parcodiveio.it, avis du 30/01/2026 : inchangé.
+11. Vigilance Météo-France du 25/12, 06h01 (navigateur) : 16 départements en jaune sur la carte, aucun orange.
+12. FFRandonnée Indre-et-Loire, Montlouis (navigateur) : avis inchangé.
+13. parcodiveio.it, avis du 10/02/2026 sur Isola Farnese : voir le point 1 ci-dessous.
+14. onf.fr, troisième essai : 503.
 
-Copies de la veille relues par moi (hors budget) :
-- St Bees : liste du Cumberland Council, avis du 24/06/2026 et plan lus en entier. Dates, longueurs (2 210, 587 et 194 m), numéros de sentiers et absence d'itinéraire de remplacement conformes. Le plan confirme que la fermeture dépasse Fleswick Bay vers le nord-ouest.
-- Alertes HAUTE : Ault, Sancy, Ariège (liste des recueils, sommaire du n°195, Bordes-Uchentein, ADT), Drôme (recueils, mairie de Die, FFRandonnée), Bois Noir (liste des arrêtés), La Réunion (page ONF) : conformes, sauf corrections ci-dessous.
-- Glashütte, Silvretta, TPN, TANAP : conformes.
+Copies de la veille du jour relues par moi (hors budget) :
+- Ault : le n°262B/2026 est toujours en tête, aucune levée.
+- Ariège : page de décembre mise à jour le 24/12 ; site de Bordes-Uchentein, portion Cap des Lauzes à étang d'Ayes toujours exceptée de la réouverture.
+- Drôme : liste des recueils, objet des n°424 et n°425 (survol, interdictions diverses), page de la mairie de Die.
+- Bois Noir : aucun arrêté après A2026_12_12.
+- Sancy : page du 15/12/2026, deux interdictions jusqu'au 21/03/2027.
+- Écrins bivouac, La Mierla, préfecture de l'Aude (page du 16/12/2026), France 3 sur le GR®367, Saint-Quay-Portrieux, bulletin de Météo-France La Réunion du 25/12 : conformes.
 
 Non vérifié par moi :
-- la vigilance de La Réunion (04h01, fortes chaleurs) : la copie ne contient pas le niveau du jour ;
-- la carte de la Wainwright Society, non relue ce jour (contrôlée le 23/12) ;
-- le PDF du Club Vosgien sur Obersteinbach : seule la page d'accueil est dans les copies ;
-- les quatre fiches suisses et Chartreuse : seule l'étiquette NOUVEAU ou CHANGÉ du `statut:` y a été retirée, `verif:` inchangé, ce qui est correct.
+- les décisions de l'ONF à La Réunion postérieures au 17/12/2026 ;
+- le texte de l'arrêté préfectoral du 13/05/2026 (GR®367), connu par des relais seulement ;
+- Teide : l'article du Diario de Avisos n'a pas été rouvert ;
+- les sources des quatre fiches des Dolomites et du Frioul ;
+- St Bees : seule l'étiquette CHANGÉ du `statut:` y a été retirée, `verif:` inchangé, ce qui est correct.
 
 Je n'ai créé, supprimé, clôturé ni dégradé aucune fiche. Je n'ai modifié aucun code et je n'ai fait aucune opération git qui écrit.
 
 ## À traiter au prochain run (agent de veille)
 
-1. **Aude, Ribaute** `risque-feu|Aude-11|fermeture-5-massifs-saison|2026-07-03` : établir si le GR®367 suit une piste (autorisée) ou un sentier (interdit) dans la zone brûlée à l'est de Durban-Corbières, et chercher un avis de la FFRandonnée de l'Aude. Annoncer la correction au digest du 25/12 : elle n'est pas dans celui du 24/12. La recherche web cite aussi un arrêté du 21/08/2026 rouvrant 80 % d'un massif, sans territoire identifié : à élucider.
-2. **La Réunion** `fermetures-sentiers|Réunion-974|AP-2026-693|2026-05-21` : constater le 25/12 l'état du Trou de Fer ; le 01/01, celui de la Onzième Ligne.
-3. **Drôme** `incendie|Drome-Justin-Die|foret-fermee|2026-07-02` : carte dynamique de la préfecture et association « Sur les pas des Huguenots » pour une déviation du GR®95 et du GR®965.
-4. **Ariège** `incendie|Ariege-Bordes-Uchentein|GR10-ferme-Esbintz-Valier|2026-07-10` : confirmer la fermeture de la Massada auprès d'une autre source que l'ADT.
-5. **Chartreuse** `fermeture|FR-ALPES-N-Chartreuse|dent-de-crolles-trou-du-glaz-eboulement|2025-11-28` : trouver l'acte municipal de réouverture (V43/2025 non lu) et l'état du sentier des sources du Guiers Mort.
-6. **Obersteinbach** `fermeture|FR-EST-BasRhin-Obersteinbach|GR53-lavoir-gabelfels-tornade|2026-08-04` : rouvrir le PDF cité et interroger l'ONF ou la mairie.
-7. **Albères** `risque-feu|Alberes-66|fermeture-massif-GR10|2026-07-10` : relire Cerbère, non relu depuis plusieurs passages.
-8. **St Bees** : page du National Trail Coast to Coast à lire ; annonce de réouverture à suivre.
-9. **Saleinaz** `fermeture|VS-Orsieres-ValFerret|Saleinaz-cabane-eboulement|2026-07-29` : où passe la déviation d'environ 2 km, et pour quel public.
-10. **Lauterbrunnen** `fermeture|CH-EST-Lauterbrunnen|Via-Alpina-Lauterbrunnen-Murren-fermeture-hivernale|2026-12-08` : source locale sur l'ouvrage démonté.
-11. **Saint-Maurice** : échéance au 31/12/2026, à relire à partir du 01/01/2027. **Lancieux** : fin de chantier annoncée pour décembre, à relire début janvier.
-12. Chronologie du 23/12 absente : six fiches du South West Coast Path, Finistère érosion, rade de Brest.
-13. Points reportés du 21/12 :
+1. **Via Francigena, Parco di Veio** `reroutage|VF-Lazio-Prato-La-Corte|frana-deviation|2026-01-30` : un second avis du parc, daté du 10/02/2026, ferme la Via Francigena entre la Mola di Isola Farnese et la Villa Romana di Campetti après un glissement. Il était noté « non daté » dans le journal de novembre et n'a pas de fiche. Établir s'il est encore en vigueur et s'il touche l'alternative de la fiche, qui passe par la Riserva Campetti. [Avis du parc](https://parcodiveio.it/%e2%9a%a0%ef%b8%8f-avviso-al-pubblico-%e2%9a%a0%ef%b8%8f-%f0%9f%8c%bf-causa-smottamento-%f0%9f%9a%a7-chiuso-sentiero-via-francigena-a-isola-farnese/).
+2. **FRAÎCHEUR, quatre fiches à 13 jours (seuil 12), au lot du samedi 26/12** : chercher une levée ou une source postérieure à l'automne.
+   - `eboulement|IT-Dolomites-BorcaDiCadore|frana-passo-staulanza-route-rifugio-citta-di-fiume|2026-09-10`
+   - `eboulement|IT-Dolomites-Cortina|frana-tofana-di-dentro-sentier-401-val-travenanzes|2026-10-04`
+   - `fermeture|IT-Dolomites-Friuli-Montasio|via-ferrata-amalia-frana-tratti-9-10-11|2026-09-04`
+   - `fermeture|IT-Dolomites-Pelmo|frana-versante-nordovest-borca-di-cadore|2026-08-10`
+3. **La Réunion** `fermetures-sentiers|Réunion-974|AP-2026-693|2026-05-21` : relire la page de l'ONF dès la fin de la maintenance (décision n°40 éventuelle, Trou de Fer). randomafate.app affiche encore le sentier fermé, réouverture prévue le 25/12/2026. Le 01/01, constater l'état de la Onzième Ligne.
+4. **Alpes-Maritimes** `fermeture|FR-06-AlpesMaritimes|sentiers-gr-divers-ffrando06|2026-07-12` : arrêté, motif et limites de la fermeture à Séranon.
+5. **Aude** `risque-feu|Aude-11|fermeture-5-massifs-saison|2026-07-03` : début janvier, fin de la déviation de Villesèque-des-Corbières. Texte de l'arrêté du 13/05/2026 à trouver ; arrêté du 21/08/2026 rouvrant 80 % d'un massif, sans territoire identifié, toujours à élucider.
+6. **Hérault** `infrastructure|FR-34-11-Haut-Languedoc|GRP-Haut-Languedoc-et-Vignobles-balisage-retire|2026-12-23` : date du débalisage, à chercher dans l'infolettre du comité.
+7. **Journal de veille du 25/12** : remplacer le repère `@@VERIF@@` ; la vigilance de La Réunion y est dite non lisible, alors que le bulletin du 25/12 (10h locales) la donne jaune pour fortes chaleurs.
+8. **Drôme** `incendie|Drome-Justin-Die|foret-fermee|2026-07-02` : carte dynamique de la préfecture et association « Sur les pas des Huguenots » pour une déviation du GR®95 et du GR®965.
+9. **Ariège** `incendie|Ariege-Bordes-Uchentein|GR10-ferme-Esbintz-Valier|2026-07-10` : confirmer la fermeture de la Massada auprès d'une autre source que l'ADT.
+10. **Chartreuse** `fermeture|FR-ALPES-N-Chartreuse|dent-de-crolles-trou-du-glaz-eboulement|2025-11-28` : trouver l'acte municipal de réouverture (V43/2025 non lu) et l'état du sentier des sources du Guiers Mort.
+11. **Obersteinbach** `fermeture|FR-EST-BasRhin-Obersteinbach|GR53-lavoir-gabelfels-tornade|2026-08-04` : rouvrir le PDF cité et interroger l'ONF ou la mairie.
+12. **Albères** `risque-feu|Alberes-66|fermeture-massif-GR10|2026-07-10` : relire Cerbère, non relu depuis plusieurs passages.
+13. **St Bees** : page du National Trail Coast to Coast à lire ; annonce de réouverture à suivre.
+14. **Saleinaz** `fermeture|VS-Orsieres-ValFerret|Saleinaz-cabane-eboulement|2026-07-29` : où passe la déviation d'environ 2 km, et pour quel public.
+15. **Lauterbrunnen** `fermeture|CH-EST-Lauterbrunnen|Via-Alpina-Lauterbrunnen-Murren-fermeture-hivernale|2026-12-08` : source locale sur l'ouvrage démonté.
+16. **Saint-Maurice** : échéance au 31/12/2026, à relire à partir du 01/01/2027. **Lancieux** : fin de chantier annoncée pour décembre, à relire début janvier.
+17. **Fontainebleau** : page de l'ONF non relue le 25/12, même maintenance ; fiche laissée au 18/12.
+18. Chronologie du 23/12 absente : six fiches du South West Coast Path, Finistère érosion, rade de Brest.
+19. Points reportés du 21/12 :
     - Hautes-Pyrénées, interdiction du feu : parcourir le recueil des actes du 65 depuis août ;
     - chemin de la Mâture : sourcer « par arrêté municipal » ou écrire qu'aucun arrêté n'est publié en ligne ;
     - Moundelhs, Roncesvalles, baignade, Mâture, Hautes-Pyrénées : pas d'entrée de chronologie au 21/12 ;
@@ -55,40 +73,39 @@ Je n'ai créé, supprimé, clôturé ni dégradé aucune fiche. Je n'ai modifié
     - Biellese/Coggiola, Fontainebleau, Teide, TANAP (contradiction Predné Solisko et Baranec), Malerweg, Oppenau, et la liste du 15/12 ;
     - Cap Fréhel, Piriac, Amroth, Brière : mairies, cartes ou liste du Wales Coast Path toujours non lues.
 
-Point du 23/12 soldé : n°1 (St Bees, ordre officiel lu et cité, mention non vérifiable retirée).
+Point du 24/12 soldé : n°1, pour le GR®367 (rouvert, avis du comité de l'Aude lu, correction annoncée au digest). Le n°2 reste ouvert, faute d'accès à onf.fr.
 
 ## Recommandations (non appliquées)
 
-- **Aude, PERTINENCE** : recentrer la fiche sur Ribaute. Les six fermetures saisonnières sont échues depuis le 30/09/2026.
+- **Aude, PERTINENCE** : recentrer la fiche sur Ribaute et le GR®367. Les six fermetures saisonnières sont échues depuis le 30/09/2026.
+- **Hérault, GR® de Pays, PERTINENCE** : clôture après quelques semaines d'affichage, comme le prévoit la veille.
+- **Alpes-Maritimes, PERTINENCE** : retirer de la portion Beuil (GR®52A) et Roquefort-les-Pins si la page les enlève au prochain passage.
 - **Albères, PERTINENCE** : clôture ou recentrage sur Villelongue-dels-Monts et Cerbère (inchangé).
 - **Écrins GR®54, PERTINENCE** : passage en information ou suspension hivernale (inchangé).
-- **Chartreuse, SÉVÉRITÉ** : reporter au champ `sev:` le motif de la MOYENNE.
+- **Chartreuse, SÉVÉRITÉ** : reporter au champ `sev:` le motif de la MOYENNE (inchangé).
 - **Hautes-Pyrénées, interdiction du feu, et Moundelhs, PERTINENCE** : clôture à envisager (inchangé).
 - Recommandations antérieures, inchangées : Teide, Oppenau, Obersteinbach, Piriac, Finistère érosion.
 
 ## Corrections appliquées par le vérificateur
 
-- `risque-feu|Aude-11|fermeture-5-massifs-saison|2026-07-03` (SOURCE MORTE et CONCORDANCE avec l'acte) : adresse en 404 remplacée. L'arrêté date du 23/02/2026 ; le 02/07/2026 est sa mise en ligne. La fiche disait la zone interdite sans préciser que les routes et les pistes restent autorisées. Elle ne citait pas le GR®367, que la carte annexée montre dans la zone brûlée. Itinéraire, validité, portion, alternative, chronologie et sources corrigés.
-- `sentiers|Mercantour|etat-sentiers-2026|2026-05-15` : page relue ; col du Sabion fermé entre les balises 372 et 373 ; nouvelle adresse ajoutée.
-- `crue|Écrins-GR54|sentiers-refuges-endommages-crues-27-28-aout|2026-08-27`, `refuge|Canigou-Cortalets|fermeture-travaux|2026-05`, `risque-feu|Alberes-66|fermeture-massif-GR10|2026-07-10` : source relue, sans changement ; dates, `statut:` et chronologie à jour.
-- `incendie|Drome-Justin-Die|foret-fermee|2026-07-02` (CONCORDANCE INTERNE) : l'alternative était restée au 23/12.
-- `incendie|Ariege-Bordes-Uchentein|GR10-ferme-Esbintz-Valier|2026-07-10` (traçabilité) : recueil n°195 ajouté aux sources.
-- `reglementation|FR-MC-Sancy|GR4-GR30-puy-de-Sancy-cretes-acces-pietons-interdit-domaine-skiable|2026-12-19` et `fermetures-sentiers|Réunion-974|AP-2026-693|2026-05-21` (traçabilité) : entrée du 24/12 ajoutée.
-- `fermeture|FR-EST-BasRhin-Obersteinbach|GR53-lavoir-gabelfels-tornade|2026-08-04` : la chronologie parlait de tout le site du Club Vosgien, alors que seule sa page d'accueil a été relue.
-- Digest : date de l'avis de prolongation de St Bees (24/06/2026) ajoutée ; les crues en Gironde manquaient aux motifs de la vigilance jaune.
+- `fermeture|FR-06-AlpesMaritimes|sentiers-gr-divers-ffrando06|2026-07-12` (CONCORDANCE avec la source) : la fiche disait que la carte situait la section fermée. Son trait rouge suit le sentier au-delà de la balise 192 et de Curnier, sans marquer de limites : c'est écrit. L'alternative ignorait la déviation par affichage annoncée à Roure : ajoutée.
+- `infrastructure|FR-34-11-Haut-Languedoc|GRP-Haut-Languedoc-et-Vignobles-balisage-retire|2026-12-23` (HONNÊTETÉ) : l'infolettre de novembre-décembre 2025 et le nom exact donné par l'article n'étaient que dans `statut:` ; ils figurent maintenant dans la chronologie.
+- `reroutage|VF-Lazio-Prato-La-Corte|frana-deviation|2026-01-30` (FRAÎCHEUR) : source relue, sans changement ; `verif:`, `statut:`, portion et chronologie au 25/12.
+- `fermetures-sentiers|Réunion-974|AP-2026-693|2026-05-21` : `statut:` complété (onf.fr toujours en 503). Le texte public était juste, il n'a pas changé.
+- Digest : pour La Réunion, « les autres fermetures ne changent pas » était affirmé sans que la page de l'ONF ait pu être lue ; reformulé d'après le dernier arrêté connu. Précisions ajoutées sur la carte de Séranon, l'infolettre de l'Hérault et la vigilance jaune à La Réunion.
 
-`python3 site/verif_faits.py` : 15 signalements sur 22 fiches, tous examinés. Les ajouts viennent de la date du jour, de l'ordre de St Bees, du recueil n°195, de l'arrêté de Ribaute et de la page du Mercantour. Les pertes sont voulues : le 17/12 d'Obersteinbach, remplacé par le 24/12, et un mot de liaison à St Bees.
+`python3 site/verif_faits.py` : 12 signalements sur 14 fiches, tous examinés. Les ajouts viennent de la date du jour, de Séranon (balise 192, GR®406), des recueils n°424 et n°425 et de la déviation de 2,14 km. Les pertes sont voulues : le 18/12 du Teide, remplacé par le 25/12, et le mot « trois » des Alpes-Maritimes, où la Piste des Merveilles n'est plus listée.
 
-`python3 site/build_site.py` : OK (QA passée), 83 actives, 92 clôturées, 156 digests. `python3 site/audit_qualite.py --ecrire` : 0 constat registre, 0 constat carte, 0 bloquant.
+`python3 site/build_site.py` : OK (QA passée), 84 actives, 92 clôturées, 157 digests. `python3 site/audit_qualite.py --ecrire` : 4 constats registre, 0 constat carte, 0 bloquant.
 
 ## Résultat par contrôle
 
 | Contrôle | Résultat |
 | --- | --- |
-| 1. Fraîcheur | PASS : les 5 fiches à 13 jours ont été relues à la source le 24/12. |
-| 2. Concordance interne | 2 FAIL corrigés : Aude (date et portée de l'arrêté), Drôme (alternative). Les autres : PASS. |
-| 3. Honnêteté | PASS. St Bees donne au lecteur l'avis officiel et l'itinéraire associatif, qui se contredisent. |
-| 4. Pertinence | 3 recommandations sur les fiches de l'audit : Aude, Albères, Écrins. |
-| 5. Sévérité juste | PASS. Les HAUTE relues s'appuient sur une interdiction en vigueur. |
+| 1. Fraîcheur | 4 FAIL non bloquants : les fiches des Dolomites et du Frioul, au lot du 26/12. Via Francigena relue : PASS. Réserve : La Réunion, relue sur un relais seulement. |
+| 2. Concordance interne | 1 FAIL corrigé : Alpes-Maritimes (carte de Séranon, déviation de Roure). Les autres : PASS. |
+| 3. Honnêteté | 2 FAIL corrigés : Hérault (ancienneté possible du débalisage), digest pour La Réunion. |
+| 4. Pertinence | Recommandations : Aude, Hérault, Alpes-Maritimes. |
+| 5. Sévérité juste | PASS. Les six HAUTE du jour s'appuient sur une interdiction en vigueur. |
 | 6. Ton | PASS. Aucun tiret cadratin ni emoji au digest. |
-| 7. Source vivante | 1 FAIL corrigé : Aude (404). Sources des HAUTE : pages du jour lues dans les copies de la veille. Réserve : cumbriacrack.com refuse les lectures automatiques. |
+| 7. Source vivante | PASS avec réserve : onf.fr en maintenance sous une alerte HAUTE. La fiche cite un relais lisible et le digest prévient le lecteur. |

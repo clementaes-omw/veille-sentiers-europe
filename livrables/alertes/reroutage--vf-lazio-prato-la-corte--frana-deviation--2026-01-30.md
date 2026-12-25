@@ -5,14 +5,14 @@ itin: Via Francigena — tronçon italien (P1)
 sev: MOYENNE
 validite: temporaire, sans date de levée publiée
 detection: 2026-07-17 (avis du 30/01)
-verif: 2026-12-12
-statut: ACTIF. 12/12 : avis du 30/01/2026 relu sur parcodiveio.it, toujours en ligne, sans mise à jour.
+verif: 2026-12-25
+statut: ACTIF. 25/12 (vérificateur) : avis du 30/01/2026 relu sur parcodiveio.it, toujours en ligne, sans mise à jour. À traiter : un autre avis du parc, daté du 10/02/2026, ferme la Via Francigena entre la Mola di Isola Farnese et la Villa Romana di Campetti ; établir s'il est encore en vigueur et s'il touche l'alternative par la Riserva Campetti.
 ordre: 28
 ---
 
 ## Portion concernée
 
-Via Francigena italienne, tronçon Formello à La Storta (Parco di Veio, dernière étape avant Rome) : le sentier « Prato La Corte » est **fermé au transit**. En cause : un glissement de terrain. L'avis du 30/01/2026 est toujours en ligne sur le site du parc au 12/12/2026, sans mise à jour ni date de réouverture.
+Via Francigena italienne, tronçon Formello à La Storta (Parco di Veio, dernière étape avant Rome) : le sentier « Prato La Corte » est **fermé au transit**. En cause : un glissement de terrain. L'avis du 30/01/2026 est toujours en ligne sur le site du parc au 25/12/2026, sans mise à jour ni date de réouverture.
 
 ## Alternative
 
@@ -29,6 +29,8 @@ Parco di Veio (Latium) : fermeture « temporaire » sans date de réouverture. L
 21/11/2026 : l'avis du 30/01/2026 est toujours en ligne sur le site du parc, sans mise à jour ni date de réouverture.
 
 12/12/2026 : l'avis du 30/01/2026 est toujours en ligne sur le site du parc, sans mise à jour ni date de réouverture.
+
+25/12/2026 : l'avis du 30/01/2026 est toujours en ligne sur le site du parc, avec le même itinéraire de substitution et sans date de réouverture.
 
 ## Source
 

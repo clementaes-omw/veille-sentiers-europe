@@ -5,14 +5,14 @@ itin: GR®10 (Couserans, Ariège, tronçon Cap des Lauzes↔Étang d'Ayes, commu
 sev: HAUTE (fermeture confirmée par arrêté préfectoral du 31/08/2026, sans échéance)
 validite: fermé par arrêté préfectoral depuis le 07/08/2026 et jusqu'à nouvel ordre (Cap des Lauzes↔Étang d'Ayes) ; les tronçons de Seix (Faup↔Col de Pause) et d'Auzat (Marc↔étang d'Escalès), fermés par le même dispositif au plus fort de l'été, ont été rouverts par les arrêtés du 14/08 et du 31/08/2026 ; à Auzat, la fermeture du GR®10 depuis le parking de la Massada par arrêté municipal, annoncée par l'agence de développement touristique de l'Ariège, n'a pas de levée publiée
 detection: 2026-07-20
-verif: 2026-12-24
-statut: ACTIF. 24/12 : dernier acte préfectoral connu = AP du 31/08/2026 (RAA n°09-2026-134). Page RAA de décembre relue le 24/12 : un recueil nouveau, le n°09-2026-195 du 23/12, sommaire lu et texte parcouru, sans rapport avec le GR®10. Site de Bordes-Uchentein relu : Cap des Lauzes ↔ Étang d'Ayes toujours excepté de la réouverture. Page GR®10 de l'ADT inchangée ; arrêté municipal d'Auzat (Massada) introuvable en ligne, recherche du 24/12 sans autre source que l'ADT.
+verif: 2026-12-25
+statut: ACTIF. 25/12 : dernier acte préfectoral connu = AP du 31/08/2026 (RAA n°09-2026-134). Page RAA de décembre relue (MAJ 24/12) : aucun recueil après le n°09-2026-195 du 23/12. Site de Bordes-Uchentein relu : Cap des Lauzes ↔ Étang d'Ayes toujours excepté de la réouverture. Page GR®10 de l'ADT inchangée ; arrêté municipal d'Auzat (Massada) introuvable en ligne.
 ordre: 34
 ---
 
 ## Portion concernée
 
-**GR®10 fermé entre le Cap des Lauzes et l'étang d'Ayes**, sur les communes de Bordes-Uchentein, Arrien-en-Bethmale et Bethmale (Couserans, Ariège) ; aucune levée de cette fermeture n'a été trouvée au 24/12/2026. Raison : arrêté préfectoral du 31/08/2026, motivé par des chutes de pierres sur des versants déstabilisés par les incendies de juillet et août 2026 ; la fermeture court depuis le 7 août 2026 et reste sans échéance. Ce texte est publié au recueil des actes administratifs de la préfecture de l'Ariège (n°09-2026-134 du 31/08/2026) et repris sur le site de la mairie de Bordes-Uchentein. Les deux autres tronçons du GR®10 fermés cet été par la préfecture pour la même cause, entre le hameau de Faup et le col de Pause (Seix) et sous le pic de Sauve entre Marc et l'étang d'Escalès (Auzat), ont été rouverts par les arrêtés successifs des 14 et 31 août. À Auzat, l'agence de développement touristique de l'Ariège annonce toujours le GR®10 fermé depuis le parking de la Massada par un arrêté municipal pris en août. Sa page n'a pas été mise à jour depuis l'été : elle présente encore l'incendie comme actif et la portion Bassiès ↔ Marc comme fermée, alors que la préfecture l'a rouverte le 31/08. Au 24/12/2026, ni l'arrêté municipal ni une éventuelle levée n'ont été trouvés en ligne : se renseigner auprès de la mairie d'Auzat.
+**GR®10 fermé entre le Cap des Lauzes et l'étang d'Ayes**, sur les communes de Bordes-Uchentein, Arrien-en-Bethmale et Bethmale (Couserans, Ariège) ; aucune levée de cette fermeture n'a été trouvée au 25/12/2026. Raison : arrêté préfectoral du 31/08/2026, motivé par des chutes de pierres sur des versants déstabilisés par les incendies de juillet et août 2026 ; la fermeture court depuis le 7 août 2026 et reste sans échéance. Ce texte est publié au recueil des actes administratifs de la préfecture de l'Ariège (n°09-2026-134 du 31/08/2026) et repris sur le site de la mairie de Bordes-Uchentein. Les deux autres tronçons du GR®10 fermés cet été par la préfecture pour la même cause, entre le hameau de Faup et le col de Pause (Seix) et sous le pic de Sauve entre Marc et l'étang d'Escalès (Auzat), ont été rouverts par les arrêtés successifs des 14 et 31 août. À Auzat, l'agence de développement touristique de l'Ariège annonce toujours le GR®10 fermé depuis le parking de la Massada par un arrêté municipal pris en août. Sa page n'a pas été mise à jour depuis l'été : elle présente encore l'incendie comme actif et la portion Bassiès ↔ Marc comme fermée, alors que la préfecture l'a rouverte le 31/08. Au 25/12/2026, ni l'arrêté municipal ni une éventuelle levée n'ont été trouvés en ligne : se renseigner auprès de la mairie d'Auzat.
 
 ## Alternative
 
@@ -117,6 +117,8 @@ MAJ 16/12 : le recueil spécial n°09-2026-192, publié le 15/12/2026 et lu, ne 
 23/12/2026 : aucun acte de levée n'est publié par la préfecture. À Auzat, la page de l'agence touristique affiche toujours la fermeture depuis le parking de la Massada, mais son texte date de l'été et ne tient pas compte de l'arrêté du 31/08/2026.
 
 24/12/2026 : le recueil préfectoral n°09-2026-195, publié le 23/12/2026, ne contient aucun acte sur le GR®10. La mairie de Bordes-Uchentein indique toujours la portion Cap des Lauzes ↔ étang d'Ayes comme fermée.
+
+25/12/2026 : aucun recueil préfectoral n'est publié après celui du 23/12/2026. La mairie de Bordes-Uchentein indique toujours la portion Cap des Lauzes ↔ étang d'Ayes comme fermée.
 
 ## Source
 
