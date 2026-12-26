@@ -5,14 +5,14 @@ itin: GR®120 (sentier côtier de la côte picarde, Ault ↔ Bois de Cise, Somme
 sev: HAUTE (remontée le 18/12/2026 : interdiction d'accès par arrêté municipal n°276/2026 en vigueur, sans déviation publiée)
 validite: interdit depuis le 26/11/2026 jusqu'à nouvel ordre par l'arrêté municipal n°276/2026 ; aucune levée ni date de réouverture au 25/12/2026, les arrêtés pris ensuite par la commune (n°213A et n°277 à 281, du 30/11 au 14/12/2026, puis n°262B du 15/12/2026) portant sur le stationnement et des chantiers en ville
 detection: 2026-12-04
-verif: 2026-12-25
-statut: ACTIF. 25/12 : liste des arrêtés d'ault.fr relue, en tête toujours le n°262B/2026 du 15/12 puis le n°281/2026 du 14/12 ; aucun arrêté nouveau, le n°276/2026 reste en vigueur. HAUTE depuis le 18/12 (interdiction par acte officiel). Reste : déviation éventuelle du comité FFRandonnée de la Somme, non publiée.
+verif: 2026-12-26
+statut: ACTIF. 26/12 : liste des arrêtés d'ault.fr relue, en tête toujours le n°262B/2026 du 15/12 puis le n°281/2026 du 14/12 ; aucun arrêté nouveau, le n°276/2026 reste en vigueur. HAUTE depuis le 18/12 (interdiction par acte officiel). Reste : déviation éventuelle du comité FFRandonnée de la Somme, non publiée.
 ordre: 287
 ---
 
 ## Portion concernée
 
-**GR®120, chemin des douaniers en haut de falaise entre le centre-bourg d'Ault et le Bois de Cise (Somme) : accès interdit à toute personne depuis le 26/11/2026 et jusqu'à nouvel ordre (arrêté municipal n°276/2026).** L'arrêté vise le chemin des douaniers sans en fixer les limites et ne nomme ni le GR®120 ni le Bois de Cise : c'est la FFRandonnée qui situe la portion fermée entre le centre-bourg et le Bois de Cise. Raison : risque d'éboulement après le glissement du haut de falaise. Au 25/12/2026, l'interdiction est toujours en vigueur : les arrêtés pris ensuite par la commune, jusqu'au n°281/2026 du 14/12 et au n°262B/2026 du 15/12, portent sur le stationnement et des chantiers en ville et ne la lèvent pas.
+**GR®120, chemin des douaniers en haut de falaise entre le centre-bourg d'Ault et le Bois de Cise (Somme) : accès interdit à toute personne depuis le 26/11/2026 et jusqu'à nouvel ordre (arrêté municipal n°276/2026).** L'arrêté vise le chemin des douaniers sans en fixer les limites et ne nomme ni le GR®120 ni le Bois de Cise : c'est la FFRandonnée qui situe la portion fermée entre le centre-bourg et le Bois de Cise. Raison : risque d'éboulement après le glissement du haut de falaise. Au 26/12/2026, l'interdiction est toujours en vigueur : les arrêtés pris ensuite par la commune, jusqu'au n°281/2026 du 14/12 et au n°262B/2026 du 15/12, portent sur le stationnement et des chantiers en ville et ne la lèvent pas.
 
 ## Alternative
 
@@ -41,6 +41,8 @@ Aucune déviation balisée n'est publiée à ce jour. La FFRandonnée demande de
 24/12/2026 : la commune ne publie aucun arrêté nouveau ; l'interdiction du chemin des douaniers reste en vigueur, sans date de fin.
 
 25/12/2026 : la commune ne publie aucun arrêté nouveau ; l'interdiction du chemin des douaniers reste en vigueur, sans date de fin.
+
+26/12/2026 : la commune ne publie aucun arrêté nouveau ; l'interdiction du chemin des douaniers reste en vigueur, sans date de fin.
 
 ## Source
 

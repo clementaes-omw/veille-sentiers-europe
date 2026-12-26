@@ -3,7 +3,7 @@ cle: fermeture|FR-ALPES-N-Chartreuse|dent-de-crolles-trou-du-glaz-eboulement|202
 type: fermeture / éboulement
 itin: Sentier du Trou du Glaz (Dent de Crolles, Chartreuse) ; GR®9 [HYPOTHÈSE : aucun texte ne le nomme]
 sev: MOYENNE
-validite: sentier du Trou du Glaz interdit sans limite de durée entre le poteau « Alt. 1640 » et l'entrée du Trou du Glaz par arrêté municipal n° V14/2026 du 03/06/2026 de Saint-Pierre-de-Chartreuse ; premières fermetures le 28/11/2025 ; aucune date de réouverture annoncée au 23/12/2026
+validite: sentier du Trou du Glaz interdit jusqu'à nouvel ordre, sans limite de durée, entre le poteau « Alt. 1640 » et l'entrée du Trou du Glaz par arrêté municipal n° V14/2026 du 03/06/2026 de Saint-Pierre-de-Chartreuse ; premières fermetures le 28/11/2025 ; aucune date de réouverture annoncée au 23/12/2026
 detection: 2026-11-17
 verif: 2026-12-23
 statut: ACTIF. 23/12 (point n°6 du vérificateur du 22/12) : réouverture de Perquelin ↔ col des Ayes le 05/12/2025, décidée par la mairie après inspection de l'ONF, trouvée chez mon-sejour-en-montagne.com citant Le Dauphiné Libéré (source secondaire, acte municipal non lu). Trou du Glaz : V14/2026 toujours le dernier texte. MOYENNE maintenue : tronçon court, aucun GR® nommé.

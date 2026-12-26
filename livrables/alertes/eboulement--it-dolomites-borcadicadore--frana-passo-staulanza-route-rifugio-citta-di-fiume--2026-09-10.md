@@ -6,14 +6,14 @@ sev: MOYENNE
 validite: éboulement du 10/09/2026 ; route et parking restent fermés jusqu'à nouvel ordre, le
   temps des vérifications de sécurité, sans échéance de réouverture annoncée à ce jour
 detection: 2026-09-12
-verif: 2026-12-12
-statut: ACTIF. 12/12 : une recherche ciblée (Pelmo, Staulanza, ordinanza, revoca) : aucune révocation trouvée ; il nordest du 13/09/2026 reste la dernière source. Même ordonnance que la fiche Pelmo nord-ouest ; texte de l'ordonnance de Borca di Cadore toujours non lu.
+verif: 2026-12-26
+statut: ACTIF. 26/12 : ordonnance n°16 du 10/08 lue. Son plan ne comprend pas le parking (hors de la zone, à l'ouest, au-delà du sentier 472) : l'interdiction du parking repose sur les propos du maire (il nordest, 13/09), aucun autre acte trouvé. Aucune réouverture trouvée. État hivernal de la route inconnu.
 ordre: 227
 ---
 
 ## Portion concernée
 
-**Route et parking du Passo Staulanza, commune de Borca di Cadore (Belluno), au pied du Monte Pelmo.** Raison : un éboulement survenu le 10/09/2026 en fin d'après-midi a recouvert une partie du parking et de la route forestière menant au Rifugio Città di Fiume. Le 13/09/2026, le maire indique qu'une nouvelle coulée a atteint le parking et que celui-ci est compris dans la zone interdite par son ordonnance sur le versant nord-ouest du Pelmo, fermée par une barrière. Aucune réouverture n'est publiée à ce jour.
+**Route et parking du Passo Staulanza, commune de Borca di Cadore (Belluno), au pied du Monte Pelmo.** Raison : un éboulement survenu le 10/09/2026 en fin d'après-midi a recouvert une partie du parking et de la route forestière menant au Rifugio Città di Fiume. Le 13/09/2026, le maire indique qu'une nouvelle coulée a atteint le parking et que celui-ci est compris dans la zone interdite par son ordonnance sur le versant nord-ouest du Pelmo, fermée par une barrière. Aucune réouverture n'est publiée au 26/12/2026. Le plan de l'ordonnance du 10/08/2026 ne comprend pas le parking, et aucun acte ultérieur qui l'ajoute n'a été trouvé.
 
 ## Alternative
 
@@ -31,6 +31,8 @@ Aucune alternative connue à ce jour.
 
 12/12/2026 : aucune révocation de l'ordonnance et aucune annonce de réouverture de la route ou du parking n'ont été trouvées.
 
+26/12/2026 : aucune annonce de réouverture n'a été trouvée. L'ordonnance n°16 du 10/08/2026, lue ce jour, est antérieure à l'éboulement du 10/09 et son plan ne comprend pas le parking : la fermeture de celui-ci n'est connue que par les déclarations du maire du 13/09/2026.
+
 ## Source
 
-[la Dolomiti (ladige.it), 10/09/2026, frana a Passo Staulanza sulle Dolomiti](https://www.ladige.it/attualita/frana-a-passo-staulanza-sulle-dolomiti-k5r3ge7o) ; [Radio Cortina Notizie, 10/09/2026, Passo Staulanza, Borca di Cadore : frana sulla strada per il rifugio Città di Fiume, in corso le verifiche](https://www.radiocortina.com/2026/09/10/passo-staulanza-borca-di-cadore-frana-sulla-strada-per-il-rifugio-citta-di-fiume-in-corso-le-verifiche/) ; [il nordest, « Dolomiti, frane, crolli, sentieri chiusi e curiosi: multe e controlli », 13/09/2026, lu le 05/12/2026](https://www.ilnordest.it/societa/dolomiti-frane-crolli-sentieri-chiusi-curiosi-multe-controlli-u9ol5lhq)
+[la Dolomiti (ladige.it), 10/09/2026, frana a Passo Staulanza sulle Dolomiti](https://www.ladige.it/attualita/frana-a-passo-staulanza-sulle-dolomiti-k5r3ge7o) ; [Radio Cortina Notizie, 10/09/2026, Passo Staulanza, Borca di Cadore : frana sulla strada per il rifugio Città di Fiume, in corso le verifiche](https://www.radiocortina.com/2026/09/10/passo-staulanza-borca-di-cadore-frana-sulla-strada-per-il-rifugio-citta-di-fiume-in-corso-le-verifiche/) ; [il nordest, « Dolomiti, frane, crolli, sentieri chiusi e curiosi: multe e controlli », 13/09/2026, lu le 05/12/2026](https://www.ilnordest.it/societa/dolomiti-frane-crolli-sentieri-chiusi-curiosi-multe-controlli-u9ol5lhq) ; [Comune di Borca di Cadore, ordinanza n. 16/2026 du 10/08/2026 et plan annexé (lus le 26/12/2026)](https://www.comune.borcadicadore.bl.it/it/news/chiusura-sentieri-e-interdizione-area-interessata-da-frane-sul-versante-nord-ovest-del-monte-pelmo)

@@ -5,14 +5,14 @@ itin: GR®54A (fermeture attestée par le seul avis du parc national des Écrins
 sev: HAUTE (maintenue le 12/11/2026 : arrêté municipal n° A2026_08_12 du 15/08/2026 retrouvé en PDF et lu, sans échéance)
 validite: zone parcourue par l'incendie interdite d'accès par arrêté municipal n° A2026_08_12 du 15/08/2026, jusqu'à levée expresse par un nouvel arrêté ; aucune levée trouvée au 25/12/2026 ; incendie éteint ; RD38 rouverte depuis le 17/08/2026, RD138A et RD38B depuis le 06/08 ; parcours 22 et 23 et côte de Pallon rouverts depuis le 20/08/2026
 detection: 2026-07-22
-verif: 2026-12-25
-statut: ACTIF. État au 25/12 : HAUTE maintenue sur l'arrêté A2026_08_12 du 15/08/2026 (applicable jusqu'à levée expresse ; PDF en ligne mais absent de la liste communale, qui ne porte que l'arrêté du 20/07). Liste des arrêtés de ville-argentiere.fr relue le 25/12 : aucun dépôt après A2026_12_12, aucune levée sur le Bois Noir.
+verif: 2026-12-26
+statut: ACTIF. État au 26/12 : HAUTE maintenue sur l'arrêté A2026_08_12 du 15/08/2026 (applicable jusqu'à levée expresse ; PDF en ligne mais absent de la liste communale, qui ne porte que l'arrêté du 20/07). Liste des arrêtés de ville-argentiere.fr relue le 26/12 : aucun dépôt après A2026_12_12, aucune levée sur le Bois Noir.
 ordre: 41
 ---
 
 ## Portion concernée
 
-**Zone parcourue par l'incendie du Bois Noir, sur la commune de L'Argentière-la-Bessée (Hautes-Alpes), interdite d'accès.** L'arrêté municipal n° A2026_08_12, en vigueur depuis le 15/08/2026 et toujours en ligne sur le site de la mairie au 25/12/2026, interdit l'accès, la circulation et le stationnement à toute personne dans le périmètre tracé en rouge sur le plan annexé : piétons, randonneurs, traileurs, cyclistes, cavaliers et véhicules. Raison : risques de chutes d'arbres, de pierres et d'éboulements après l'incendie parti le 19/07/2026 (plus de 510 ha brûlés). Son article 4 le maintient jusqu'à sa levée expresse par un nouvel arrêté municipal ; aucun arrêté de levée ni aucune date de réouverture n'a été trouvé à ce jour, et la liste des arrêtés réglementaires de la commune, lue le 25/12/2026, n'en porte aucun : les derniers arrêtés, datés des 07/12 et 12/12/2026 et mis en ligne le 10/12/2026, portent sur les pistes de ski. L'arrêté ne nomme aucun sentier. La fermeture du GR®54A, avec l'accès au col de la Pousterle et au vallon du Fournel, n'est attestée que par l'avis du parc national des Écrins du 28/07/2026 : aucune source plus récente ne dit si ce tracé se trouve dans le périmètre interdit. Les parcours pédestres 2, 6, 7, 14 et 15, la via ferrata de la Grande Falaise et le kilomètre vertical de Freissinières étaient donnés fermés pour une durée indéterminée par l'office de tourisme du Pays des Écrins dans sa mise à jour du 24/08/2026, page retirée depuis ; les parcours 22 et 23, la côte de Pallon et les routes (RD38, RD138A, RD38B) ont rouvert en août.
+**Zone parcourue par l'incendie du Bois Noir, sur la commune de L'Argentière-la-Bessée (Hautes-Alpes), interdite d'accès.** L'arrêté municipal n° A2026_08_12, en vigueur depuis le 15/08/2026 et toujours en ligne sur le site de la mairie au 26/12/2026, interdit l'accès, la circulation et le stationnement à toute personne dans le périmètre tracé en rouge sur le plan annexé : piétons, randonneurs, traileurs, cyclistes, cavaliers et véhicules. Raison : risques de chutes d'arbres, de pierres et d'éboulements après l'incendie parti le 19/07/2026 (plus de 510 ha brûlés). Son article 4 le maintient jusqu'à sa levée expresse par un nouvel arrêté municipal ; aucun arrêté de levée ni aucune date de réouverture n'a été trouvé à ce jour, et la liste des arrêtés réglementaires de la commune, lue le 26/12/2026, n'en porte aucun : les derniers arrêtés, datés des 07/12 et 12/12/2026 et mis en ligne le 10/12/2026, portent sur les pistes de ski. L'arrêté ne nomme aucun sentier. La fermeture du GR®54A, avec l'accès au col de la Pousterle et au vallon du Fournel, n'est attestée que par l'avis du parc national des Écrins du 28/07/2026 : aucune source plus récente ne dit si ce tracé se trouve dans le périmètre interdit. Les parcours pédestres 2, 6, 7, 14 et 15, la via ferrata de la Grande Falaise et le kilomètre vertical de Freissinières étaient donnés fermés pour une durée indéterminée par l'office de tourisme du Pays des Écrins dans sa mise à jour du 24/08/2026, page retirée depuis ; les parcours 22 et 23, la côte de Pallon et les routes (RD38, RD138A, RD38B) ont rouvert en août.
 
 ## Alternative
 
@@ -123,6 +123,8 @@ MAJ 16/12 : la liste des arrêtés de la mairie, relue le 16/12/2026, ne porte a
 24/12/2026 : aucun arrêté nouveau ne figure sur la liste de la commune ; l'interdiction reste en vigueur.
 
 25/12/2026 : l'arrêté du 15/08/2026 est toujours en ligne sur le site de la mairie ; la liste des arrêtés de la commune ne porte aucune levée.
+
+26/12/2026 : l'arrêté du 15/08/2026 est toujours en ligne ; la liste des arrêtés de la commune ne porte aucune levée.
 
 ## Source
 

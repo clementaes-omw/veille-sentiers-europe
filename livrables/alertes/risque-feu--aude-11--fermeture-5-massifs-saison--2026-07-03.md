@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: espaces boisés brûlés par le feu de Ribaute interdits jusqu'à nouvel ordre par l'arrêté préfectoral n° DDTM-SAFEB-UFCB-2026-024 du 23/02/2026, hors routes et pistes, levée non publiée au 25/12/2026 ; GR®367 rouvert par arrêté préfectoral du 13/05/2026, déviation de chantier éolien à Villesèque-des-Corbières annoncée jusqu'au 31/12/2026 ; fermetures saisonnières (Fontfroide, Pinèdes de Crémade, la Clape, Pinède Lézignanaise, île Sainte-Lucie, lac de la Cavayère) échues le 30/09/2026, aucune prolongation publiée
 detection: 2026-07-06
 verif: 2026-12-25
-statut: ACTIF — CHANGÉ. 25/12 : le GR®367 est rouvert depuis l'arrêté préfectoral du 13/05/2026 (comité FFRandonnée de l'Aude, ffrandonnee.fr, France 3) ; la mention du 24/12 sur son passage dans la zone interdite était incomplète. Texte de l'arrêté du 13/05 non trouvé. Page aude.gouv.fr relue le 25/12, inchangée (MAJ 16/12). À relire début janvier : fin de la déviation de Villesèque-des-Corbières. Recentrage de la fiche sur Ribaute recommandé.
+statut: ACTIF. 25/12 : le GR®367 est rouvert depuis l'arrêté préfectoral du 13/05/2026 (comité FFRandonnée de l'Aude, ffrandonnee.fr, France 3) ; la mention du 24/12 sur son passage dans la zone interdite était incomplète. Texte de l'arrêté du 13/05 non trouvé. Page aude.gouv.fr relue le 25/12, inchangée (MAJ 16/12). À relire début janvier : fin de la déviation de Villesèque-des-Corbières. Recentrage de la fiche sur Ribaute recommandé.
 ordre: 17
 ---
 
