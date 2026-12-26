@@ -3,7 +3,7 @@ cle: infrastructure|FR-34-11-Haut-Languedoc|GRP-Haut-Languedoc-et-Vignobles-bali
 type: infrastructure / balisage retiré
 itin: GRP Haut-Languedoc et Vignobles (Hérault, boucles de Saint-Pons-de-Thomières, Olargues, Bédarieux et Lunas)
 sev: INFO (itinéraire supprimé et débalisé, aucune interdiction d'accès)
-validite: définitif : homologation retirée, balisage et signalétique enlevés (annonce publiée le 23/12/2026, date des travaux non précisée)
+validite: durable, retrait définitif : homologation retirée, balisage et signalétique enlevés (annonce publiée le 23/12/2026, date des travaux non précisée)
 detection: 2026-12-25
 verif: 2026-12-25
 statut: ACTIF. NOUVEAU le 25/12. Article ffrandonnee.fr du 23/12/2026 lu ; il cite en référence l'infolettre du comité 34 de novembre-décembre 2025 : le débalisage peut donc être antérieur à l'annonce. L'article écrit « Tours dans le Pays au Languedoc et Vignobles », rapproché du « Tours dans le pays Haut-Languedoc et vignobles » présenté par la fédération en 2020 (quatre boucles, 300 km). Site du comité 34 en 403. À clôturer après quelques semaines d'information.

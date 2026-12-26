@@ -5,18 +5,18 @@ itin: Via Francigena — tronçon italien (P1)
 sev: MOYENNE
 validite: temporaire, sans date de levée publiée
 detection: 2026-07-17 (avis du 30/01)
-verif: 2026-12-25
-statut: ACTIF. 25/12 (vérificateur) : avis du 30/01/2026 relu sur parcodiveio.it, toujours en ligne, sans mise à jour. À traiter : un autre avis du parc, daté du 10/02/2026, ferme la Via Francigena entre la Mola di Isola Farnese et la Villa Romana di Campetti ; établir s'il est encore en vigueur et s'il touche l'alternative par la Riserva Campetti.
+verif: 2026-12-26
+statut: ACTIF — CHANGÉ. 26/12 : l'alternative publiée par le parc aboutit à la portion fermée par le décret T00008 du 13/02/2026 (fiche fermeture|IT-Centre-Veio|via-francigena-campetti-mola-isola-farnese|2026-02-13) ; alternative récrite. Avis du 30/01 relu, inchangé. MOYENNE : avis du parc, aucun acte trouvé pour Prato La Corte ; le blocage de l'étape est porté par la fiche HAUTE.
 ordre: 28
 ---
 
 ## Portion concernée
 
-Via Francigena italienne, tronçon Formello à La Storta (Parco di Veio, dernière étape avant Rome) : le sentier « Prato La Corte » est **fermé au transit**. En cause : un glissement de terrain. L'avis du 30/01/2026 est toujours en ligne sur le site du parc au 25/12/2026, sans mise à jour ni date de réouverture.
+Via Francigena italienne, tronçon Formello à La Storta (Parco di Veio, avant-dernière étape vers Rome) : le sentier « Prato La Corte » est **fermé au transit**. En cause : un glissement de terrain. L'avis du 30/01/2026 est toujours en ligne sur le site du parc au 26/12/2026, sans mise à jour ni date de réouverture. L'autre tracé, par Campetti et la Mola di Isola Farnese, est interdit depuis le 13/02/2026.
 
 ## Alternative
 
-Itinéraire de substitution officiel indiqué par le parc : Via dell'Ara (Monte Michele) → Riserva Campetti.
+Aucune alternative praticable connue à ce jour. L'itinéraire de substitution indiqué par le parc en janvier, Via dell'Ara (Monte Michele) → Riserva Campetti, aboutit à un tronçon interdit depuis le 13/02/2026, entre Campetti et la Mola di Isola Farnese. Se renseigner auprès de l'Ente Parco di Veio.
 
 ## Zone (détails)
 
@@ -32,6 +32,8 @@ Parco di Veio (Latium) : fermeture « temporaire » sans date de réouverture. L
 
 25/12/2026 : l'avis du 30/01/2026 est toujours en ligne sur le site du parc, avec le même itinéraire de substitution et sans date de réouverture.
 
+26/12/2026 : l'avis du 30/01/2026 est toujours en ligne, sans date de réouverture. L'itinéraire de substitution qu'il indique mène à la Riserva Campetti, d'où la descente vers la Mola di Isola Farnese est interdite depuis le 13/02/2026 par un décret du parc : il ne permet plus de rejoindre Isola Farnese.
+
 ## Source
 
-[parcodiveio.it 30/01/2026](https://parcodiveio.it/%F0%9F%9A%A7%F0%9F%8C%A7%EF%B8%8F-avviso-importante-sentiero-via-francigena-prato-la-corte-chiuso-per-frana-%F0%9F%8C%A7%EF%B8%8F%F0%9F%9A%A7/)
+[parcodiveio.it 30/01/2026](https://parcodiveio.it/%F0%9F%9A%A7%F0%9F%8C%A7%EF%B8%8F-avviso-importante-sentiero-via-francigena-prato-la-corte-chiuso-per-frana-%F0%9F%8C%A7%EF%B8%8F%F0%9F%9A%A7/) ; [Ente Regionale Parco di Veio, Decreto del Presidente n. T00008 du 13/02/2026 (PDF, lu le 26/12/2026)](https://parcodiveio.it/wp-content/uploads/2026/02/Decreto-del-Presidente-n.-T00008-del-13.02.2026.pdf)

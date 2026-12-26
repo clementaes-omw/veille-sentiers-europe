@@ -5,8 +5,8 @@ itin: Aucun P1 confirmé ; via ferrata locale (secteur Alpi Giulie, CAI FVG), ho
 sev: MOYENNE (source unique à ce jour : il Dolomiti + relais CAI)
 validite: fermée depuis le 04/09/2026, jusqu'à nouvel ordre : le CAI n'annonce aucune échéance de réouverture
 detection: 2026-09-05
-verif: 2026-12-12
-statut: ACTIF. 12/12 : une recherche ciblée (via Amalia, frana, ripristino) : aucune réouverture ni remise en état annoncée ; il Dolomiti du 04/09/2026 reste la source de la fermeture.
+verif: 2026-12-26
+statut: ACTIF. 26/12 : une recherche ciblée, aucune réouverture ni remise en état annoncée ; il Dolomiti du 04/09/2026 reste la seule source de la fermeture.
 ordre: 219
 ---
 
@@ -29,6 +29,8 @@ MAJ 14/09 : nouvelle recherche dix jours après l'éboulement, sans publication 
 05/12/2026 : correction. La page de la Società Alpina delle Giulie (CAI Trieste) citée jusqu'ici, « Attenzione! Inagibile la via Amalia al Montasio », date du 10/08/2020 et décrit un éboulement plus ancien sur le même secteur ; elle ne confirme pas la fermeture de 2026. La fermeture actuelle repose sur l'article d'il Dolomiti du 04/09/2026, qui relaie l'appel du CAI. Aucune réouverture n'est publiée.
 
 12/12/2026 : aucune réouverture ni remise en état de la voie n'est annoncée. La fermeture repose toujours sur l'article d'il Dolomiti du 04/09/2026.
+
+26/12/2026 : aucune réouverture ni remise en état de la voie n'est annoncée.
 
 ## Source
 

@@ -5,8 +5,8 @@ itin: Sentiero 587 et sentiero 586 (Cinque Terre, Ligurie), liaison Corniglia �
 sev: MOYENNE
 validite: sentier 587 fermé depuis le 16/11/2026 pour environ trois mois (ordonnance n°19 du 02/11/2026 de la commune de Vernazza), soit jusqu'à mi-février 2027 environ, date de fin non fixée ; sentier 586 interrompu jusqu'à nouvel ordre, sans date de réouverture (avis du parc publié le 17/11/2026)
 detection: 2026-11-21
-verif: 2026-12-19
-statut: ACTIF. 19/12 : actualités du parc sur parks.it relues (ids 89173, 89212, 89252) : journée de la transparence, forum CETS, alerte météo jaune orages du 19/12 de 18h à 24h (le parc invite à ne pas parcourir les sentiers) ; aucun avis de réouverture des sentiers 586 et 587. Ordonnance de fermeture du 586 annoncée par le parc le 17/11 toujours non retrouvée. Fin des travaux du 587 à surveiller vers mi-février 2027.
+verif: 2026-12-26
+statut: ACTIF. 26/12 : actualités du parc sur parks.it relues jusqu'au 25/12, aucun avis sur les sentiers 586 et 587. Ordonnance de fermeture du 586 annoncée le 17/11 toujours non retrouvée. Fin des travaux du 587 à surveiller vers mi-février 2027.
 ordre: 280
 ---
 
@@ -31,6 +31,8 @@ Aucune alternative connue à ce jour. Les avis du parc n'indiquent aucun itinér
 20/11/2026 : dans un communiqué sur les suites des pluies, le parc confirme l'interruption du 586 entre Volastra et Case Pianca, sans date de réouverture, et indique que des barrières pare-pierres et des filets sont en cours de pose le long de ce sentier. Les travaux du 587 ont commencé près de Corniglia, et une deuxième phase est prévue. Le même communiqué indique que le Sentiero Verde Azzurro entre Corniglia et Vernazza reste ouvert, avec une zone délimitée à hauteur d'un mur effondré côté aval.
 
 12/12/2026 : le parc n'a publié aucun nouvel avis sur les sentiers 586 et 587. Aucune réouverture n'est annoncée.
+
+26/12/2026 : le parc n'a publié aucun nouvel avis sur les sentiers 586 et 587. Aucune réouverture n'est annoncée.
 
 ## Source
 

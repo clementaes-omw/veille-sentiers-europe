@@ -5,8 +5,8 @@ itin: GR®95 et GR®965 « Sur les pas des Huguenots » (Die ↔ col du Royet, D
 sev: HAUTE (interdiction d'accès par arrêté préfectoral du 18/12/2026, sans échéance)
 validite: interdit jusqu'à nouvel ordre par l'arrêté préfectoral n°26-2026-12-18-00016 du 18/12/2026, publié le 22/12/2026, qui abroge et remplace celui du 21/08/2026
 detection: 2026-07-18
-verif: 2026-12-25
-statut: ACTIF. 25/12 : recueils n°26-2026-424 et 425 du 24/12 lus, sans rapport (survol, mesures de fin d'année) : l'AP du 18/12/2026 reste le dernier acte. Page de la mairie de Die toujours sur l'arrêté abrogé du 21/08. Page des modifications d'itinéraires de la FFRandonnée Drôme relue : aucune déviation du GR®95 ni du GR®965. À chercher : carte dynamique de la préfecture.
+verif: 2026-12-26
+statut: ACTIF. 26/12 : aucun recueil préfectoral après le n°26-2026-425 du 24/12 : l'AP du 18/12/2026 reste le dernier acte. Page de la mairie de Die toujours sur l'arrêté abrogé du 21/08. À chercher : carte dynamique de la préfecture, déviation du GR®95 et du GR®965.
 ordre: 31
 ---
 
@@ -111,6 +111,8 @@ MAJ 16/12 : le recueil des actes de la préfecture n°26-2026-409, publié le 14
 24/12/2026 : aucun recueil préfectoral n'est publié après celui du 22/12/2026, et aucune déviation du GR®95 ni du GR®965 n'est annoncée par la FFRandonnée de la Drôme.
 
 25/12/2026 : les deux recueils préfectoraux publiés le 24/12/2026 (n°424 et n°425) ne concernent pas le massif ; l'interdiction reste en vigueur, sans déviation publiée.
+
+26/12/2026 : aucun nouveau recueil préfectoral n'est publié ; l'arrêté du 18/12/2026 reste en vigueur.
 
 ## Source
 

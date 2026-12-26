@@ -6,7 +6,7 @@ sev: MOYENNE
 validite: fermetures maintenues jusqu'à nouvel ordre pour la plupart des sections ; nouvelle fermeture du GR®406/GR®510 à Séranon signalée le 17/12/2026, jusqu'à nouvel ordre ; GR®5 à Beuil en fermeture annuelle du 31/10 au 30/04 ; échéances passées pour le GR®52A à Beuil (02/10/2026) et le GR®653A à Roquefort-les-Pins (27/11/2026), sans prolongation publiée ; page FFRando 06 mise à jour au 17/12/2026
 detection: 2026-08-01
 verif: 2026-12-25
-statut: ACTIF — CHANGÉ. 25/12 : page FFRando 06 lue via le navigateur, « Mise à jour : 17/12/2026 ». Ajout : GR®406/GR®510 à Séranon (balise 192 ↔ chemin de Curnier), carte lue (elle ne délimite pas la section), motif et arrêté non publiés, une recherche sans autre source. Retrait : Piste des Merveilles à Tende. Reste inchangé. À chercher : arrêté de la mairie de Séranon.
+statut: ACTIF. 25/12 : page FFRando 06 lue via le navigateur, « Mise à jour : 17/12/2026 ». Ajout : GR®406/GR®510 à Séranon (balise 192 ↔ chemin de Curnier), carte lue (elle ne délimite pas la section), motif et arrêté non publiés, une recherche sans autre source. Retrait : Piste des Merveilles à Tende. Reste inchangé. À chercher : arrêté de la mairie de Séranon.
 ordre: 64
 ---
 
