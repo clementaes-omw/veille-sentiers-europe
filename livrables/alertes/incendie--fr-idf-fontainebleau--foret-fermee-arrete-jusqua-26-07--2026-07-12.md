@@ -5,8 +5,8 @@ itin: GR®1, GR®2, GR®3, GR®11, GR®13, GR®655 : tous traversent le massif d
 sev: MOYENNE (dégradée 22/08 : 80 % du massif rouvre, la fermeture ne porte plus que sur les parcelles brûlées et leur périmètre de sécurité)
 validite: 80 % du massif (18 000 ha sur 22 000) restent ouverts au public depuis le samedi 22/08/2026, jusqu'à nouvel ordre, sans échéance de réouverture annoncée pour les parcelles incendiées et leur périmètre de sécurité, qui restent fermées
 detection: 2026-07-22 (feu du 12/07, détection tardive, 10 jours)
-verif: 2026-12-18
-statut: ACTIF. État au 18/12 : page ONF « Feux de forêt à Fontainebleau : faisons le point » relue le 18/12 : 10 % de la forêt encore fermée, zones brûlées et zone tampon interdites par arrêté préfectoral, diagnostic et sécurisation en cours ; aucune date de réouverture. MOYENNE depuis le 22/08.
+verif: 2026-12-27
+statut: ACTIF. 27/12 : page source relue, inchangée. État au 18/12 : page ONF « Feux de forêt à Fontainebleau : faisons le point » relue le 18/12 : 10 % de la forêt encore fermée, zones brûlées et zone tampon interdites par arrêté préfectoral, diagnostic et sécurisation en cours ; aucune date de réouverture. MOYENNE depuis le 22/08.
 ordre: 42
 ---
 

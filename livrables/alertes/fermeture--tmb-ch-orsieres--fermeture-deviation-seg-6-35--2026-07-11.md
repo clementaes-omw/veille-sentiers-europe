@@ -5,8 +5,8 @@ itin: TMB (variante suisse Champex/Orsières, Val Ferret) ; [HYPOTHÈSE] tronço
 sev: MOYENNE
 validite: 11/07/2026 → 07/07/2027
 detection: 2026-07-17
-verif: 2026-12-23
-statut: ACTIF. 23/12 : flux officiel relu, id 2599515 toujours présent, échéance 07/07/2027, inchangé. Longueur ramenée de 1,6 à 1,4 km, mesure du tracé fermé du flux (point n°3 du vérificateur du 22/12) ; l'origine du 1,6 km n'est pas retrouvée.
+verif: 2026-12-27
+statut: ACTIF. 27/12 : flux officiel relu (fichier du 27/12/2026, 05:36 GMT), avis toujours présent, inchangé. 23/12 : flux officiel relu, id 2599515 toujours présent, échéance 07/07/2027, inchangé. Longueur ramenée de 1,6 à 1,4 km, mesure du tracé fermé du flux (point n°3 du vérificateur du 22/12) ; l'origine du 1,6 km n'est pas retrouvée.
 ordre: 26
 ---
 
