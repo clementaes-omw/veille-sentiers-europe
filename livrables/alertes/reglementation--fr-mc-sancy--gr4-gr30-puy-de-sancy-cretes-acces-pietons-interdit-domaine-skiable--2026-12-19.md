@@ -5,8 +5,8 @@ itin: GR®4 et GR®30 (puy de Sancy et crêtes du Sancy, Le Mont-Dore)
 sev: HAUTE (interdiction d'accès à pied et en raquettes en vigueur sur tout le domaine skiable de Super-Besse depuis le 19/12/2026 et sur celui du Mont-Dore depuis son ouverture le 22/12/2026)
 validite: Super-Besse : du 19/12/2026 au 21/03/2027 sur tout le domaine skiable ; Mont-Dore : pendant l'ouverture du domaine skiable, ouvert depuis le 22/12/2026 et annoncé jusqu'au 21/03/2027 ; fréquentation des secteurs d'altitude fortement déconseillée sans crampons (plaques de neige verglacées, page de l'office du 15/12/2026)
 detection: 2026-12-08
-verif: 2026-12-27
-statut: ACTIF. 27/12 : page des chemins de l'office de tourisme relue, texte inchangé (mise à jour du 15/12) ; interdictions en vigueur au Mont-Dore (domaine ouvert depuis le 22/12) et à Super-Besse (depuis le 19/12).
+verif: 2026-12-28
+statut: ACTIF. 28/12 : page des chemins de l'office de tourisme relue, interdictions inchangées au Mont-Dore (domaine ouvert depuis le 22/12) et à Super-Besse (depuis le 19/12).
 ordre: 290
 ---
 

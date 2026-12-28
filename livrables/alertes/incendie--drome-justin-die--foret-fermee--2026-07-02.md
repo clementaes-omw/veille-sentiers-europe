@@ -5,8 +5,8 @@ itin: GR®95 et GR®965 « Sur les pas des Huguenots » (Die ↔ col du Royet, D
 sev: HAUTE (interdiction d'accès par arrêté préfectoral du 18/12/2026, sans échéance)
 validite: interdit jusqu'à nouvel ordre par l'arrêté préfectoral n°26-2026-12-18-00016 du 18/12/2026, publié le 22/12/2026, qui abroge et remplace celui du 21/08/2026
 detection: 2026-07-18
-verif: 2026-12-27
-statut: ACTIF. 27/12 : aucun recueil préfectoral après le n°26-2026-425 du 24/12 : l'AP du 18/12/2026 reste le dernier acte. Page de la mairie de Die toujours sur l'arrêté abrogé du 21/08. Page des modifications d'itinéraires du comité de la Drôme relue, rien sur Justin. À chercher : carte dynamique de la préfecture, déviation du GR®95 et du GR®965.
+verif: 2026-12-28
+statut: ACTIF. 28/12 : aucun recueil préfectoral après le n°26-2026-425 du 24/12 : l'AP du 18/12/2026 reste le dernier acte. Page de la mairie de Die toujours sur l'arrêté abrogé du 21/08. Comité de la Drôme : rien sur Justin. À chercher : carte dynamique de la préfecture, déviation du GR®95 et du GR®965.
 ordre: 31
 ---
 
@@ -16,7 +16,7 @@ ordre: 31
 
 ## Alternative
 
-Aucune déviation du GR®95 ni du GR®965 n'est publiée : au 27/12/2026, la page des modifications d'itinéraires du comité FFRandonnée de la Drôme ne mentionne pas cette fermeture.
+Aucune déviation du GR®95 ni du GR®965 n'est publiée : au 28/12/2026, la page des modifications d'itinéraires du comité FFRandonnée de la Drôme ne mentionne pas cette fermeture.
 
 ## Zone (détails)
 

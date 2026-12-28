@@ -5,8 +5,8 @@ itin: GR®10 / HRP / HRMP
 sev: MOYENNE
 validite: permanente (arrêté du directeur 2026-45 pour la baignade et les activités nautiques dans les lacs, 2026-112 pour la pêche)
 detection: 2026-07-02
-verif: 2026-12-21
-statut: ACTIF. 21/12 : liste des actualités du parc relue le 21/12 (dernière entrée du 18/12, « Quand un savon bio devient un geste pour la nature », sans rapport) : aucune modification ni abrogation de l'arrêté 2026-45 (signé le 02/06/2026, sans date de fin).
+verif: 2026-12-28
+statut: ACTIF. 28/12 : liste des actualités du parc relue (dernière entrée du 18/12, sans rapport) : aucune modification ni abrogation de l'arrêté 2026-45 (signé le 02/06/2026, sans date de fin).
 ordre: 11
 ---
 
