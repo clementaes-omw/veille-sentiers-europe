@@ -5,14 +5,14 @@ itin: GR®10 (vallée d'Aspe)
 sev: MOYENNE
 validite: depuis le 05/01/2026, jusqu'à nouvel ordre
 detection: 2026-07-20
-verif: 2026-12-21
-statut: ACTIF. État au 21/12 : refuges.info (point 6895) relu le 21/12, toujours « Fermé » (fermé depuis le 5 janvier 2026 et jusqu'à nouvel ordre), dernière modification le 03/02/2026. Recherche du 21/12 : aucune annonce de réouverture. Mairie d'Etsaut et arrêté municipal toujours non trouvés.
+verif: 2026-12-28
+statut: ACTIF. État au 28/12 : refuges.info (point 6895) relu, toujours « Fermé » (depuis le 5 janvier 2026 et jusqu'à nouvel ordre), dernière modification le 03/02/2026. Recherche : aucune annonce de réouverture. Mairie d'Etsaut et arrêté municipal toujours non trouvés. Page FFRandonnée sur la fermeture en erreur 404 le 28/12 : la déviation par le col d'Arras n'a plus de source en ligne vérifiable.
 ordre: 36
 ---
 
 ## Portion concernée
 
-Chemin de la Mâture (vallée d'Aspe, Pyrénées-Atlantiques), portion du GR®10 : **fermé depuis le 05/01/2026 par arrêté municipal, « jusqu'à nouvel ordre »**. Raison : éboulement. Dernière information datée : la fiche de refuges.info, mise à jour le 03/02/2026 et inchangée au 21/12/2026, porte toujours la mention « Fermé » ; aucune annonce de réouverture ni de travaux n'a été trouvée.
+Chemin de la Mâture (vallée d'Aspe, Pyrénées-Atlantiques), portion du GR®10 : **fermé depuis le 05/01/2026, « jusqu'à nouvel ordre »**. Aucun arrêté municipal n'est publié en ligne à notre connaissance. Raison : éboulement. Dernière information datée : la fiche de refuges.info, mise à jour le 03/02/2026 et inchangée au 28/12/2026, porte toujours la mention « Fermé » ; aucune annonce de réouverture ni de travaux n'a été trouvée.
 
 ## Alternative
 
@@ -36,6 +36,8 @@ MAJ 07/12 : la fiche de refuges.info, relue le 07/12/2026, porte toujours la men
 
 MAJ 15/12 : la fiche de refuges.info, relue le 15/12/2026, est inchangée : mention « Fermé », dernière mise à jour du 3 février 2026. Aucune annonce de réouverture n'a été trouvée ; l'arrêté municipal d'Etsaut n'est pas publié en ligne.
 
+MAJ 28/12 : la fiche de refuges.info porte toujours la mention « Fermé », sans mise à jour depuis le 3 février 2026. La page de la FFRandonnée qui annonçait la fermeture n'est plus en ligne.
+
 ## Source
 
-[refuges.info, point 6895, Chemin de la Mature, FERMÉ](https://www.refuges.info/point/6895) ; [pyrenees-bearnaises.com, avertissement de fermeture (plus aucune mention du Chemin de la Mâture au 07/12/2026)](https://www.pyrenees-bearnaises.com/) ; [FFRandonnée, Pyrénées-Atlantiques, chemin de la mature fermé](https://www.ffrandonnee.fr/s-informer/actualites/pyrenees-atlantiques-le-chemin-de-la-mature-ferme-apres-un-eboulement)
+[refuges.info, point 6895, Chemin de la Mature, FERMÉ](https://www.refuges.info/point/6895) ; [pyrenees-bearnaises.com, avertissement de fermeture (plus aucune mention du Chemin de la Mâture au 07/12/2026)](https://www.pyrenees-bearnaises.com/) ; [FFRandonnée, Pyrénées-Atlantiques, chemin de la mature fermé (page retirée, introuvable le 28/12/2026)](https://www.ffrandonnee.fr/s-informer/actualites/pyrenees-atlantiques-le-chemin-de-la-mature-ferme-apres-un-eboulement)

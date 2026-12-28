@@ -3,16 +3,16 @@ cle: fermeture|ES-NORTE-Bizkaia-Muskiz|GR123-Camino-Norte-Itsaslur-Pobena-Kobaro
 type: fermeture
 itin: Camino del Norte et GR®123 Bizkaiko Bira (Pobeña ↔ Kobaron, sentier côtier d'Itsaslur, Muskiz, Bizkaia)
 sev: MOYENNE
-validite: tronçon coupé depuis l'avis de la Diputación Foral de Bizkaia daté du 21/09/2026, jusqu'à nouvel ordre ; avis toujours affiché le 21/12/2026 ; déviation provisoire par Campomar
+validite: tronçon coupé depuis l'avis de la Diputación Foral de Bizkaia daté du 21/09/2026, jusqu'à nouvel ordre ; avis toujours affiché le 28/12/2026 ; déviation provisoire par Campomar
 detection: 2026-12-07
-verif: 2026-12-21
-statut: ACTIF. État au 21/12 : bandeau officiel relu le 21/12 sur la page de l'étape 15 Portugalete-Muskiz du GR®123 (bizkaia.eus), texte inchangé (corte Pobeña ↔ Kobaron, desvío provisional por Campomar), cause toujours non publiée. Recherche presse sans nouveauté.
+verif: 2026-12-28
+statut: ACTIF. État au 28/12 : bandeau officiel relu sur la page de l'étape 15 Portugalete-Muskiz du GR®123 (bizkaia.eus), texte inchangé (corte Pobeña ↔ Kobaron, desvío provisional por Campomar), cause toujours non publiée. Recherche web sans nouveauté.
 ordre: 289
 ---
 
 ## Portion concernée
 
-**Sentier côtier d'Itsaslur coupé entre Pobeña et Kobaron (Muskiz, Bizkaia)**, tronçon commun au GR®123 Bizkaiko Bira et au Camino del Norte entre Portugalete et Castro Urdiales. La Diputación Foral de Bizkaia annonce que le tracé habituel est interrompu temporairement dans ce secteur et demande de ne pas s'engager sur le tronçon fermé ; son avis est toujours affiché le 21 décembre 2026. Raison : non précisée dans l'avis. Aucune date de réouverture n'est donnée : la Diputación annoncera la réouverture quand les conditions de sécurité seront rétablies.
+**Sentier côtier d'Itsaslur coupé entre Pobeña et Kobaron (Muskiz, Bizkaia)**, tronçon commun au GR®123 Bizkaiko Bira et au Camino del Norte entre Portugalete et Castro Urdiales. La Diputación Foral de Bizkaia annonce que le tracé habituel est interrompu temporairement dans ce secteur et demande de ne pas s'engager sur le tronçon fermé ; son avis est toujours affiché le 28 décembre 2026. Raison : non précisée dans l'avis. Aucune date de réouverture n'est donnée : la Diputación annoncera la réouverture quand les conditions de sécurité seront rétablies.
 
 ## Alternative
 
