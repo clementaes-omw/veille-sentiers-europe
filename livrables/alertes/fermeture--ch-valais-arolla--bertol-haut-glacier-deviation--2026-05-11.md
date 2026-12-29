@@ -6,8 +6,8 @@ itin: Haute Route Chamonix-Zermatt (étape Arolla ↔ cabane de Bertol, via le h
 sev: MOYENNE
 validite: 11/05/2026 → 01/02/2027
 detection: 2026-09-08
-verif: 2026-12-27
-statut: ACTIF. 27/12 : flux officiel relu (fichier du 27/12/2026, 05:36 GMT), avis toujours présent, inchangé. 23/12 : flux officiel relu, id 2596615 toujours présent, échéance 01/02/2027. Date de création rectifiée d'après le champ created_date du flux (10/12/2024 ; point n°4 du vérificateur du 22/12).
+verif: 2026-12-29
+statut: ACTIF. 29/12 : flux officiel relu (fichier du 29/12/2026, 05:36 GMT), avis toujours présent, inchangé. 23/12 : flux officiel relu, id 2596615 toujours présent, échéance 01/02/2027. Date de création rectifiée d'après le champ created_date du flux (10/12/2024 ; point n°4 du vérificateur du 22/12).
 ordre: 224
 ---
 

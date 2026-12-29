@@ -5,8 +5,8 @@ itin: Kander Uferweg, Frutigen ↔ Reichenbach im Kandertal (Oberland bernois) ;
 sev: MOYENNE
 validite: du 01/10/2026 au 31/03/2027 (travaux de construction), flux officiel id 2602392
 detection: 2026-08-18
-verif: 2026-12-27
-statut: ACTIF. 27/12 : flux officiel relu (fichier du 27/12/2026, 05:36 GMT), avis toujours présent, inchangé. 22/12 : la fiche disait à tort qu'aucune déviation n'existait, l'avis (modifié le 11/11) en signale une. Flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2602392 toujours présent, échéance 31/03/2027 inchangée. Portion précisée par le vérificateur d'après le tracé du flux (910 m, à Reichenbach).
+verif: 2026-12-29
+statut: ACTIF. 29/12 : flux officiel relu (fichier du 29/12/2026, 05:36 GMT), avis toujours présent, inchangé. 22/12 : la fiche disait à tort qu'aucune déviation n'existait, l'avis (modifié le 11/11) en signale une. Flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2602392 toujours présent, échéance 31/03/2027 inchangée. Portion précisée par le vérificateur d'après le tracé du flux (910 m, à Reichenbach).
 ordre: 173
 ---
 

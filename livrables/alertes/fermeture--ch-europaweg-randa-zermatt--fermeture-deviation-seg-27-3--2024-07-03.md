@@ -5,8 +5,8 @@ itin: Haute Route Chamonix-Zermatt (Europaweg, tronçon suisse Randa/St-Niklaus 
 sev: MOYENNE
 validite: 03/07/2024 → jusqu'à nouvel ordre (échéance administrative au 28/07/2027)
 detection: 2026-08-11
-verif: 2026-12-27
-statut: ACTIF. 27/12 : flux officiel relu (fichier du 27/12/2026, 05:36 GMT), avis toujours présent, inchangé. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2596502 toujours présent, échéance 28/07/2027, inchangé.
+verif: 2026-12-29
+statut: ACTIF. 29/12 : flux officiel relu (fichier du 29/12/2026, 05:36 GMT), avis toujours présent, inchangé. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2596502 toujours présent, échéance 28/07/2027, inchangé.
 ordre: 106
 ---
 

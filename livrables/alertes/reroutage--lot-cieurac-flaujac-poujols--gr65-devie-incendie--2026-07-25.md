@@ -5,8 +5,8 @@ itin: GR®65 (Chemin de Saint-Jacques / Via Podiensis, Lot)
 sev: MOYENNE
 validite: déviation en vigueur jusqu'à nouvel ordre (durée indéterminée), mise en place le 25/07/2026 suite à l'incendie de mi-juillet 2026
 detection: 2026-07-28
-verif: 2026-12-28
-statut: ACTIF. État au 28/12 : avis FFRandonnée du 25/07/2026 relu, inchangé (accès interdit pour une durée indéterminée, déviation balisée de 4,5 km par la vallée du Tréboulou). Non consultés : mairies de Cieurac et de Flaujac-Poujols.
+verif: 2026-12-29
+statut: ACTIF. État au 29/12 : avis FFRandonnée du 25/07/2026 relu, inchangé (accès interdit pour une durée indéterminée, déviation balisée de 4,5 km par la vallée du Tréboulou). Non consultés : mairies de Cieurac et de Flaujac-Poujols.
 ordre: 57
 ---
 
