@@ -1,5 +1,7 @@
 ---
 cle: fermeture|Cotes-Armor-Plerin|GR34-Port-Martin-Les-Rosaires|2026-07-20
+titre: GR®34 à Plérin : fermé entre Port Martin et Les Rosaires
+sentiers: GR®34
 type: fermeture
 itin: GR®34 (Côtes-d'Armor, commune de Plérin)
 sev: MOYENNE

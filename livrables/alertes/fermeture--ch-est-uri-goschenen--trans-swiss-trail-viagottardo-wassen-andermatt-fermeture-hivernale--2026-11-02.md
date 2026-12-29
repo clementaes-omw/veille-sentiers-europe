@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-EST-Uri-Goschenen|Trans-Swiss-Trail-ViaGottardo-Wassen-Andermatt-fermeture-hivernale|2026-11-02
+titre: Gorges des Schöllenen : sentier Wassen-Andermatt fermé pour l'hiver
+sentiers: Trans Swiss Trail; ViaGottardo; ViaSuworow
 type: fermeture
 itin: Trans Swiss Trail (itinéraire suisse 2, tronçon 2.22), ViaGottardo (7.9) et ViaSuworow (55.3), étape Wassen ↔ Andermatt (Uri)
 sev: MOYENNE

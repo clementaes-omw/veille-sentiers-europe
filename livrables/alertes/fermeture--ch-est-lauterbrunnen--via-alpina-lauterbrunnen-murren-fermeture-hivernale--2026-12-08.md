@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-EST-Lauterbrunnen|Via-Alpina-Lauterbrunnen-Murren-fermeture-hivernale|2026-12-08
+titre: Via Alpina : sentier Lauterbrunnen-Mürren fermé jusqu'au 21 mai 2027
+sentiers: Via Alpina
 type: fermeture
 itin: Via Alpina (Suisse, tronçon 1.12, Lauterbrunnen ↔ Mürren, Oberland bernois)
 sev: MOYENNE

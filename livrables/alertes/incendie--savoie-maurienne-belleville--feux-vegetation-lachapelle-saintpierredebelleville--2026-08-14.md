@@ -1,5 +1,7 @@
 ---
 cle: incendie|Savoie-Maurienne-Belleville|feux-vegetation-lachapelle-saintpierredebelleville|2026-08-14
+titre: Maurienne et Belleville : feux de végétation d'août 2026
+sentiers: aucun
 type: incendie
 itin: GRP Tour de la Haute-Maurienne (secteur La Chapelle) [HYPOTHÈSE — proximité de zone, aucune source consultée ne documente de fermeture de sentier ou de route liée à ces deux feux]
 sev: INFO

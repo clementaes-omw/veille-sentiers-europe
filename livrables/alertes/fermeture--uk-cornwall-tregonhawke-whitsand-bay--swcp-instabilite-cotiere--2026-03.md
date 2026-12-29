@@ -1,5 +1,7 @@
 ---
 cle: fermeture|UK-Cornwall-Tregonhawke-Whitsand-Bay|SWCP-instabilite-cotiere|2026-03
+titre: South West Coast Path : fermé à Tregonhawke (Whitsand Bay)
+sentiers: South West Coast Path
 type: fermeture
 itin: South West Coast Path (Cornouailles Sud-Est, Tregonhawke, baie de Whitsand)
 sev: MOYENNE

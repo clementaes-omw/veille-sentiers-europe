@@ -1,5 +1,7 @@
 ---
 cle: incendie|Drome-Justin-Die|foret-fermee|2026-07-02
+titre: GR®95 et GR®965 coupés au sud-ouest de Die (massif de Justin)
+sentiers: GR®95; GR®965
 type: incendie / fermeture massif
 itin: GR®95 et GR®965 « Sur les pas des Huguenots » (Die ↔ col du Royet, Diois)
 sev: HAUTE (interdiction d'accès par arrêté préfectoral du 18/12/2026, sans échéance)

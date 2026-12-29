@@ -1,5 +1,7 @@
 ---
 cle: incendie|IT-ValGrande|interdiction-acces-sentiers-parc|2026-07-10
+titre: Val Grande (Piémont) : cinq fermetures de sentiers dans le parc
+sentiers: aucun
 type: incendie / interdiction d'accès
 itin: Aucun P1 ; [HYPOTHÈSE] Sentiero Italia CAI (P3, secteur VCO), à recouper
 sev: MOYENNE

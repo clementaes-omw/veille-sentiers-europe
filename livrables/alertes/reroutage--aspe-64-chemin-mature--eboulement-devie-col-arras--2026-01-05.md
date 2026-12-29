@@ -1,5 +1,7 @@
 ---
 cle: reroutage|Aspe-64-Chemin-Mature|eboulement-devie-col-Arras|2026-01-05
+titre: Chemin de la Mâture fermé sur le GR®10 (vallée d'Aspe)
+sentiers: GR®10
 type: reroutage / fermeture locale
 itin: GR®10 (vallée d'Aspe)
 sev: MOYENNE

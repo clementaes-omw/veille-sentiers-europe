@@ -1,5 +1,7 @@
 ---
 cle: fermeture|IT-Centre-Veio|via-francigena-campetti-mola-isola-farnese|2026-02-13
+titre: Via Francigena à Isola Farnese : passage interdit près de Rome
+sentiers: Via Francigena
 type: fermeture / éboulement
 itin: Via Francigena — tronçon italien (P1)
 sev: HAUTE (transit interdit par décret du parc, sans échéance, sur l'avant-dernière étape vers Rome ; l'autre tracé est fermé aussi)

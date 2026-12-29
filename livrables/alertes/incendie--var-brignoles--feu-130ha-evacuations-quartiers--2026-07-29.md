@@ -1,5 +1,7 @@
 ---
 cle: incendie|Var-Brignoles|feu-130ha-evacuations-quartiers|2026-07-29
+titre: Brignoles (Var) : incendie de 130 hectares et évacuations
+sentiers: aucun
 type: incendie / évacuations
 itin: GR®9 & GR®99 (Centre-Var, secteur Brignoles) — [HYPOTHÈSE] proximité de zone, aucune source ne documente de fermeture de sentier propre à ce feu
 sev: INFO (clôturée — feu maîtrisé depuis le 30/07, aucune source ne documente plus de coupure de route)

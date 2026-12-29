@@ -1,5 +1,7 @@
 ---
 cle: fermeture|PN-Pyrenees-Moundelhs|travaux-forestiers-cirque|2026-07-15
+titre: Cirque du Moundelhs : accès fermé pour chantier forestier
+sentiers: aucun
 type: fermeture / travaux
 itin: Aucun P1 identifié — sentier local du PN des Pyrénées, à recouper
 sev: INFO

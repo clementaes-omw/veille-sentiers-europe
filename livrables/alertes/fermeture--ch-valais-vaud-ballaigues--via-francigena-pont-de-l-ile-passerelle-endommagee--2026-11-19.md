@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-VALAIS-VAUD-Ballaigues|Via-Francigena-Pont-de-l-Ile-passerelle-endommagee|2026-11-19
+titre: Via Francigena à Ballaigues : passerelle du Pont de l'Ile fermée
+sentiers: Via Francigena
 type: fermeture
 itin: Via Francigena (tronçon suisse, étape 70.1, passerelle du Pont de l'Ile au sud de Ballaigues, Vaud) ; prolonge le GR®145
 sev: MOYENNE

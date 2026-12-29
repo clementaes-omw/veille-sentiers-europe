@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-Valais-Randa|Alte-Kantonsstrasse-Guggigrabe-Gross-Kastel-effondrement-glacier|2026-06-27
+titre: Randa : chemins de Gross-Kastel fermés sous le glacier
+sentiers: Europaweg
 type: fermeture
 itin: Europaweg (Randa, accès à Gross-Kastel, chemin d'accès de la vallée de Zermatt)
 sev: MOYENNE

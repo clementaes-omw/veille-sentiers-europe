@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-VALAIS-VAUD-Saint-Maurice|Via-Francigena-travaux-deviation|2026-10-16
+titre: Via Francigena à Saint-Maurice : chemin fermé et dévié (travaux)
+sentiers: Via Francigena
 type: fermeture / déviation
 itin: Via Francigena (tronçon suisse, Saint-Maurice, Valais) ; prolonge le GR®145
 sev: MOYENNE

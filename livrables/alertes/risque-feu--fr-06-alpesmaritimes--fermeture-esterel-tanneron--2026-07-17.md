@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|FR-06-AlpesMaritimes|fermeture-esterel-tanneron|2026-07-17
+titre: Esterel-Tanneron : fermetures du massif à l'été 2026
+sentiers: GR®51
 type: risque feu / fermeture massif (journalier)
 itin: GR®51 (Balcons de la Méditerranée, secteur Esterel-Tanneron)
 sev: MOYENNE (fermeture reconfirmée pour un 2e jour non consécutif, 31/08 ; source de presse unique, non recoupée par un communiqué officiel)

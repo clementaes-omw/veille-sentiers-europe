@@ -1,5 +1,7 @@
 ---
 cle: reroutage|VF-Lazio-Prato-La-Corte|frana-deviation|2026-01-30
+titre: Via Francigena : sentier Prato La Corte fermé (Formello-La Storta)
+sentiers: Via Francigena
 type: reroutage / fermeture locale
 itin: Via Francigena — tronçon italien (P1)
 sev: MOYENNE

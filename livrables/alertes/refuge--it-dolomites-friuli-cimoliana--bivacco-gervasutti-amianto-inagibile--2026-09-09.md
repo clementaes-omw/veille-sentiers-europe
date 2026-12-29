@@ -1,5 +1,7 @@
 ---
 cle: refuge|IT-Dolomites-Friuli-Cimoliana|bivacco-gervasutti-amianto-inagibile|2026-09-09
+titre: Bivacco Gervasutti (Frioul) : abri inutilisable, présence d'amiante
+sentiers: aucun
 type: refuge
 itin: Aucun P1 confirmé ; Bivacco Gervasutti (Forcella Spè, Dolomiti Friulane, val Cimoliana), hors tracé P1 de la zone IT-DOLOMITES
 sev: MOYENNE

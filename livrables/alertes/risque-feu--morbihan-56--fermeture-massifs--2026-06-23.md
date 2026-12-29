@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Morbihan-56|fermeture-massifs|2026-06-23
+titre: Morbihan : massifs forestiers fermés en juin 2026
+sentiers: aucun
 type: fermeture massif / risque feu
 itin: GR®34 (impact à confirmer — tracé littoral)
 sev: MOYENNE

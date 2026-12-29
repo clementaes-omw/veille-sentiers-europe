@@ -1,0 +1,35 @@
+# Sentiers qui ont leur propre page /sentiers/<slug>/ sur le site. Le nom doit être écrit exactement
+# comme dans le champ `sentiers:` des fiches de livrables/alertes/. Les autres sentiers cités par une
+# fiche apparaissent dans l'index /sentiers/ et renvoient directement vers leur alerte.
+# Le build signale (sans bloquer) tout sentier absent d'ici qui atteint deux alertes.
+# bivouac = libellés à chercher dans la colonne « sentiers » de bivouac.csv (séparés par « | »).
+# Colonnes : nom;slug;titre;descriptif;bivouac   (séparateur « ; »)
+nom;slug;titre;descriptif;bivouac
+GR®5;gr5;GR®5;Le GR®5 relie les Pays-Bas à Nice par les Vosges, le Jura et les Alpes.;GR®5
+GR®9;gr9;GR®9;Le GR®9 descend du Jura à la Méditerranée par le Vercors, les Baronnies et la Sainte-Victoire.;GR®9
+GR®10;gr10;GR®10, traversée des Pyrénées;Le GR®10 traverse les Pyrénées françaises, de Hendaye à Banyuls-sur-Mer.;GR®10
+GR®20;gr20;GR®20 en Corse;Le GR®20 traverse la montagne corse, de Calenzana à Conca.;GR®20
+GR®21;gr21;GR®21, côte d'Albâtre;Le GR®21 suit le littoral normand, du Havre au Tréport.;GR®21
+GR®34;gr34;GR®34, sentier des douaniers;Le GR®34 fait le tour de la Bretagne par la côte, sur l'ancien sentier des douaniers.;GR®34
+GR®51;gr51;GR®51, Balcons de la Méditerranée;Le GR®51 domine le littoral de Menton à Marseille.;GR®51
+GR®52;gr52;GR®52 dans le Mercantour;Le GR®52 relie Saint-Dalmas-Valdeblore à Menton par le Mercantour.;GR®52
+GR®54;gr54;GR®54, tour des Écrins;Le GR®54 fait le tour de l'Oisans et du massif des Écrins.;GR®54
+GR®65;gr65;GR®65, chemin du Puy;Le GR®65 est la voie du Puy-en-Velay vers Saint-Jacques-de-Compostelle (via Podiensis).;GR®65
+GR®70;gr70;GR®70, chemin de Stevenson;Le GR®70 suit le voyage de Stevenson, du Puy-en-Velay à Alès par les Cévennes.;GR®70 Stevenson
+GR®98;gr98-calanques;GR®98 et Calanques;Le GR®98 part de Marseille et rejoint la Sainte-Baume par les Calanques.;GR®98
+GR®367;gr367-sentier-cathare;GR®367, sentier cathare;Le GR®367 traverse les Corbières de château en château, depuis Port-la-Nouvelle.;GR®367
+Tour du Mont-Blanc;tour-du-mont-blanc;Tour du Mont-Blanc (TMB);Le TMB fait le tour du massif par la France, l'Italie et la Suisse.;TMB|TMB (variantes)|Tour du Mont-Blanc (variante lacs Jovet)
+Haute Route Chamonix-Zermatt;haute-route-chamonix-zermatt;Haute Route Chamonix-Zermatt;La Haute Route va de Chamonix à Zermatt par les cols du Valais et l'Europaweg.;HR-CHX-ZERMATT
+Europaweg;europaweg;Europaweg, de Grächen à Zermatt;L'Europaweg relie Grächen à Zermatt en balcon au-dessus de la vallée de Zermatt, par le pont suspendu de Randa.;
+Via Alpina;via-alpina;Via Alpina en Suisse;La Via Alpina est l'itinéraire suisse n°1, de Vaduz à Montreux par l'Oberland bernois.;VIA-ALPINA-CH
+Via Francigena;via-francigena;Via Francigena;La Via Francigena est le chemin de pèlerinage de Canterbury à Rome, par la France, la Suisse et l'Italie.;
+Stockalperweg;stockalperweg;Stockalperweg (Simplon);Le Stockalperweg suit l'ancienne route muletière de Brigue à Gondo par le col du Simplon.;
+Alta Via 1 des Dolomites;alta-via-1-dolomites;Alta Via 1 des Dolomites;L'Alta Via 1 traverse les Dolomites du lac de Braies à Belluno.;ALTA-VIA-1-DOLOMITI|Alta Via 1 Dolomiti (acces/traversee du centre-ville)
+Malerweg;malerweg;Malerweg en Suisse saxonne;Le Malerweg, ou chemin des peintres, parcourt les rochers de la Suisse saxonne, près de Dresde.;
+South West Coast Path;south-west-coast-path;South West Coast Path;Le South West Coast Path longe la côte du sud-ouest de l'Angleterre par le Devon et la Cornouailles.;
+Cinque Terre;cinque-terre;Cinque Terre;Les Cinque Terre ont un réseau de sentiers en terrasses au-dessus de la mer, dont le Sentiero Verde Azzurro.;
+Camino Francés;camino-frances;Camino Francés;Le Camino Francés va de Saint-Jean-Pied-de-Port à Saint-Jacques-de-Compostelle.;CAM-FRANCES
+Camino del Norte;camino-del-norte;Camino del Norte;Le Camino del Norte suit la côte basque et cantabrique, d'Irun à Saint-Jacques-de-Compostelle.;CAM-NORTE
+Camino Portugués;camino-portugues;Camino Portugués;Le Camino Portugués remonte de Porto à Saint-Jacques-de-Compostelle, par l'intérieur ou par la côte.;CAM-PORT-CENTRAL|CAM-PORT-COSTA
+Camino de Invierno;camino-de-invierno;Camino de Invierno;Le Camino de Invierno relie Ponferrada à Saint-Jacques-de-Compostelle par la vallée du Sil.;
+Fimmvörðuháls;fimmvorduhals;Fimmvörðuháls en Islande;Le Fimmvörðuháls relie Skógar à Þórsmörk entre deux glaciers et prolonge le Laugavegur.;

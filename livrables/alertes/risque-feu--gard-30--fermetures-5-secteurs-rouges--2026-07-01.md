@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Gard-30|fermetures-5-secteurs-rouges|2026-07-01
+titre: Gard : secteurs forestiers fermés à l'été 2026
+sentiers: GR®653
 type: risque feu / fermeture massifs
 itin: GR®653 (secteur Fourques/Beaucaire, Gard Rhodanien) ; GR®6 (corridor Pont-du-Gard/Remoulins/Uzès,
   secteur Garrigues) ; GR®70 (Cévennes) — hors zone rouge au classement du 22/09, était entré

@@ -1,5 +1,7 @@
 ---
 cle: incendie|IT-NO-Biellese|Monte-Barone-Valsessera-sentieri-chiusi-post-incendio|2026-08-03
+titre: Monte Barone (Piémont) : sentiers G04 et G07 fermés après l'incendie
+sentiers: aucun
 type: incendie / interdiction d'accès
 itin: Aucun P1 confirmé ; [HYPOTHÈSE] la GTA (Grande Traversata delle Alpi) traverse le Biellese
   et la Valsessera à proximité (secteur Bocchetto Sessera / Rifugio Rivetti) sans qu'un passage

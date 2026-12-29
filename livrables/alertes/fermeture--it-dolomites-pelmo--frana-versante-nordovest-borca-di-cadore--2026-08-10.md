@@ -1,5 +1,7 @@
 ---
 cle: fermeture|IT-Dolomites-Pelmo|frana-versante-nordovest-borca-di-cadore|2026-08-10
+titre: Monte Pelmo : sentiers interdits au pied de la paroi nord
+sentiers: Alta Via 1 des Dolomites
 type: fermeture / risque géologique
 itin: Alta Via 1 (P1) — les sentiers 472 et 480 (Rifugio Venezia ↔ Rifugio Città di Fiume), qui portent le tracé officiel de l'Alta Via 1 sur ce secteur, restent ouverts
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|Ille-et-Vilaine-Dinard|GR34-Port-Vicomte-Port-Bernard|2026-04-20
+titre: GR®34 à Dinard : fermé entre le Port de la Vicomté et le Port-Bernard
+sentiers: GR®34
 type: fermeture
 itin: GR®34
 sev: MOYENNE

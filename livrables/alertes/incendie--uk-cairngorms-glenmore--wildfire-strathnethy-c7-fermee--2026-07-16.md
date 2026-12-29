@@ -1,5 +1,7 @@
 ---
 cle: incendie|UK-Cairngorms-Glenmore|wildfire-Strathnethy-C7-fermee|2026-07-16
+titre: Cairngorms : sentiers de Glenmore fermés après le feu de forêt
+sentiers: aucun
 type: incendie / fermeture accès
 itin: Aucun P1 identifié — secteur de randonnée majeur des Cairngorms (Glenmore Forest, Ryvoan Bothy), hors GR®/National Trail référencés en base
 sev: INFO (dégradée MOYENNE→INFO le 11/11/2026 : le Ryvoan Trail et le sentier d'An Lochan Uaine ont rouvert, seules restent fermées des portions courtes autour d'Allt Mor)

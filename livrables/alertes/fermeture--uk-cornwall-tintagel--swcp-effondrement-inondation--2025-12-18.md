@@ -1,5 +1,7 @@
 ---
 cle: fermeture|UK-Cornwall-Tintagel|SWCP-effondrement-inondation|2025-12-18
+titre: South West Coast Path : sentier effondré au château de Tintagel
+sentiers: South West Coast Path
 type: fermeture
 itin: South West Coast Path (Cornouailles Nord, secteur du château de Tintagel)
 sev: MOYENNE

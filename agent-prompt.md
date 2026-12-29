@@ -209,6 +209,8 @@ Format exact d'un fichier :
 ```
 ---
 cle: incendie|Var-Gros-Bessillon|feu-actif-Ponteves|2026-07-22
+titre: Gros Bessillon (Var) : accès fermés par le feu à Pontevès
+sentiers: GR®9; GR®51
 type: incendie
 itin: GR®9/GR®51 (Haut-Var)
 sev: HAUTE
@@ -237,6 +239,20 @@ ordre: 55
 ```
 Règles de forme : front-matter entre `---`, un champ par ligne (`champ: valeur`) ; les 4
 sections `##` portent le texte long. PAS de pipe à échapper (le tableau markdown a disparu).
+- **titre** = le titre de la page de l'alerte, celui que Google affiche. Une ligne, 65 caractères
+  visés, 76 au plus. Le lieu ou le sentier d'abord, puis ce qui se passe : « GR®34 : sentier
+  dévié à Plougrescant », « Refuge des Cortalets : fermé pour travaux jusqu'en 2029 ». Écris le
+  nom que tape un marcheur, pas un numéro d'arrêté. Pas de date de vérification, pas de gravité
+  (elles sont affichées à côté), ni tiret cadratin ni emoji. RÉCRIS-LE quand l'alerte change de
+  nature (fermé → rouvert, dévié → fermé) : un titre « fermé » sur un sentier rouvert est faux.
+- **sentiers** = les itinéraires réellement touchés, séparés par « ; », écrits comme dans
+  `referentiel/sentiers-pages.csv` (`GR®10`, `Tour du Mont-Blanc`, `Camino Francés`). Ce champ
+  range l'alerte sur la page de chaque sentier : n'y mets pas un sentier voisin ou cité pour
+  dire qu'il n'est PAS touché. Aucun itinéraire balisé → `sentiers: aucun`.
+  Le build signale un sentier qui atteint deux alertes sans avoir de page : ajoute alors sa
+  ligne à `referentiel/sentiers-pages.csv`.
+- `cle:` donne l'ADRESSE de la page (`/alertes/<clé-slugifiée>/`). Ne la change jamais sur une
+  fiche existante : le lien partagé et la page connue de Google tomberaient en 404.
 `ordre` = position d'affichage à sévérité égale : reprends le plus grand `ordre` existant + 1
 pour une nouvelle alerte, et n'y touche jamais ensuite.
 Nom du fichier = clé en minuscules sans accents, chaque segment séparé par `--`, tout
@@ -397,8 +413,9 @@ mise à jour part dans `statut:` sans jamais atteindre le texte publié.
 
 APRÈS LE RUN — BOUCLE QUALITÉ OBLIGATOIRE : régénère le site :
   python3 site/build_site.py
-Le générateur fait son propre contrôle qualité (badges, portion/alternative vides, markdown
-non rendu, mentions OMW, structure des cartes) et sort en code 2 avec la liste des violations
+Il écrit dans `_site/` une page par alerte, par sentier et par région, la carte, le bivouac, les
+rapports et le sitemap (gabarits : `site/pages.py`). Il fait son propre contrôle qualité (badges,
+portion/alternative vides, markdown non rendu, mentions OMW, liens internes, titres en double) et sort en code 2 avec la liste des violations
 si le rendu n'est pas publiable. Dans ce cas : CORRIGE LA DONNÉE dans le ou les fichiers
 livrables/alertes/*.md visés par le message (ex. champ `itin:` qui ne commence pas par un nom
 de sentier, section vide, gras non fermé ; les violations `[intégrité]` nomment le fichier
@@ -408,8 +425,8 @@ Un site en échec QA ne doit JAMAIS être publié.
 
 EN ENVIRONNEMENT CLOUD/PLANIFIÉ (routine) : après un build « OK (QA passée) », publie via
 les OUTILS GITHUB MCP de la session (méthode validée le 18/07/2026, PR #1) : branche
-claude/veille-<date>, commit des fichiers modifiés (livrables/, site/index.html,
-referentiel/ si changé), PR vers main, fusion squash. Jamais de git push direct (le proxy
+claude/veille-<date>, commit des fichiers modifiés (livrables/ et
+referentiel/ si changé, jamais `_site/`), PR vers main, fusion squash. Jamais de git push direct (le proxy
 git refuse l'écriture aux sessions planifiées) ni de jeton. Fusion impossible → PR laissée
 ouverte et signalée. Le déploiement GitHub Pages part de la fusion (pages.yml re-vérifie la
 QA : un site cassé ne se déploie pas).

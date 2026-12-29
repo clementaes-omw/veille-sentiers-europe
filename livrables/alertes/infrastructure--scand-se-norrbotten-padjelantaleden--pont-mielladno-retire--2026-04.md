@@ -1,5 +1,7 @@
 ---
 cle: infrastructure|SCAND-SE-Norrbotten-Padjelantaleden|pont-Mielladno-retire|2026-04
+titre: Padjelantaleden : pont du Miellädno retiré vers Alkavare
+sentiers: Padjelantaleden
 type: infrastructure
 itin: Padjelantaleden (Laponie suédoise, embranchement vers la chapelle d'Alkavare)
 sev: INFO

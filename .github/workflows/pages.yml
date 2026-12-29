@@ -20,8 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # historique complet : le garde-fou d'intégrité du registre compare
-          # alertes-actives.md à sa version git précédente (détection d'effondrement).
+          # historique complet : le garde-fou d'intégrité compare chaque fiche à sa version
+          # git précédente (détection d'effondrement du registre).
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -32,7 +32,7 @@ jobs:
         run: python site/build_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
 
   deploy:
     needs: build
@@ -43,3 +43,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Bing et les moteurs qui lisent IndexNow apprennent les pages modifiées le jour même.
+  # Hors du job de déploiement et non bloquant : une panne chez eux ne concerne pas le site.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 site/indexnow.py

@@ -1,5 +1,7 @@
 ---
 cle: incendie|PT-CENTRO-SUL-Monchique-Marmelete|feu-actif-ViaAlgarviana-Setor11|2026-07-25
+titre: Monchique : incendie près de la Via Algarviana
+sentiers: Via Algarviana
 type: incendie
 itin: Via Algarviana (GR®13) Setor 11 [HYPOTHÈSE]
 sev: MOYENNE

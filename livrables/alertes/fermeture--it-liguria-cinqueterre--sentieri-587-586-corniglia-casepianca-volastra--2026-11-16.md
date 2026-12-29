@@ -1,5 +1,7 @@
 ---
 cle: fermeture|IT-Liguria-CinqueTerre|sentieri-587-586-Corniglia-CasePianca-Volastra|2026-11-16
+titre: Cinque Terre : sentiers 586 et 587 fermés entre Corniglia et Volastra
+sentiers: Cinque Terre
 type: fermeture / sentier
 itin: Sentiero 587 et sentiero 586 (Cinque Terre, Ligurie), liaison Corniglia ↔ Case Pianca ↔ Volastra ; sentiers locaux hors liste des itinéraires majeurs P1 de la zone IT-NO, mentionnés pour information
 sev: MOYENNE

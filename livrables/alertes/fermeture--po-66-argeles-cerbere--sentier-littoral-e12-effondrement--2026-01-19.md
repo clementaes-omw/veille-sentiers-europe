@@ -1,5 +1,7 @@
 ---
 cle: fermeture|PO-66-Argeles-Cerbere|sentier-littoral-E12-effondrement|2026-01-19
+titre: Sentier du littoral : fermé à Port-Vendres, de Bernardi à Paulilles
+sentiers: Sentier du littoral (66)
 type: fermeture / glissement de terrain
 itin: E12 Sentier littoral / Sentier des douaniers (Argelès-sur-Mer↔Cerbère) — hors GR® P1 référencé
 sev: MOYENNE

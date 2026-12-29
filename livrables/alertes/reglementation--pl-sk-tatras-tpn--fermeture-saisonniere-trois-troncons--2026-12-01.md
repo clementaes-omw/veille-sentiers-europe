@@ -1,5 +1,7 @@
 ---
 cle: reglementation|PL-SK-TATRAS-TPN|fermeture-saisonniere-trois-troncons|2026-12-01
+titre: Tatras polonaises : trois tronçons fermés jusqu'au 15 mai 2027
+sentiers: aucun
 type: réglementation / fermeture saisonnière
 itin: Sentiers du parc national des Tatras, versant polonais (TPN) : Przełęcz w Grzybowcu ↔ Wyżnia Kondracka Przełęcz ; Dolina Tomanowa ↔ Chuda Przełączka ; Dolina Pięciu Stawów Polskich ↔ Świstówka Roztocka ↔ Morskie Oko
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: incendie|Aude-Montseret-Corbieres|feu-fixe-100ha|2026-08-06
+titre: Montséret (Corbières) : incendie de 100 hectares
+sentiers: aucun
 type: incendie
 itin: GR®36 (traversée des Corbières) ; GR®367 Sentier Cathare (Corbières) — [HYPOTHÈSE] aucune source ne nomme un sentier, recoupement avec la commune de Montséret à confirmer
 sev: MOYENNE

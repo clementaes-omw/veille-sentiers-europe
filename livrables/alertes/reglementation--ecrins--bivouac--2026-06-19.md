@@ -1,5 +1,7 @@
 ---
 cle: réglementation|Écrins|bivouac|2026-06-19
+titre: Écrins : bivouac interdit autour des lacs Lauvitel et de la Muzelle
+sentiers: GR®54
 type: réglementation
 itin: GR®54 / Tour Oisans-Écrins
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-AND-Los-Gallardos|feu-record-extinguido-5200ha-14morts|2026-07-09
+titre: Los Gallardos et Bédar (Almería) : grand incendie de juillet 2026
+sentiers: aucun
 type: incendie / post-incendie
 itin: GR®7-ES/E4 Sendero Andorra–Estrecho de Gibraltar [HYPOTHÈSE] le tracé traverse la province d'Almería, recoupement précis avec le périmètre brûlé (Los Gallardos/Bédar/Antas/Lubrín/Sorbas) non sourcé ; GR®92-ES Sendero Mediterráneo (Portbou–Tarifa) [HYPOTHÈSE] idem ; sentiers locaux PR-A 370 (Turre–El Jalí), SL-A 76/77 (Bédar) [FAIT] situés dans la zone géographique directement affectée
 sev: MOYENNE

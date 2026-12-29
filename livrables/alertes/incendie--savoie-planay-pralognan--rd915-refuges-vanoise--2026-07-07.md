@@ -1,5 +1,7 @@
 ---
 cle: incendie|Savoie-Planay-Pralognan|RD915-refuges-Vanoise|2026-07-07
+titre: Pralognan-la-Vanoise : accès par la RD915 coupé ou alterné
+sentiers: GR®55
 type: incendie / accès refuges
 itin: GR®55 (Traversée de la Vanoise, via Pralognan/Col de la Vanoise) ; TGV (Tour des Glaciers de la Vanoise) — [HYPOTHÈSE] accès aux refuges impacté, fermeture du tracé GR® lui-même non confirmée
 sev: INFO (motif requalifié 01/09 : chantier routier programmé et borné, plus une

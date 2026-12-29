@@ -1,5 +1,7 @@
 ---
 cle: fermeture|IT-Liguria-CinqueTerre|SentieroVerdeAzzurro-Corniglia-Vernazza-Monterosso|2026-09-10
+titre: Cinque Terre : Sentiero Verde Azzurro, de Corniglia à Monterosso
+sentiers: Cinque Terre
 type: fermeture / sentier
 itin: Sentiero Verde Azzurro (Cinque Terre, Ligurie), tronçon Corniglia ↔ Vernazza ↔ Monterosso — sentier côtier hors liste des itinéraires majeurs P1 de la zone IT-NO, mentionné pour information
 sev: MOYENNE

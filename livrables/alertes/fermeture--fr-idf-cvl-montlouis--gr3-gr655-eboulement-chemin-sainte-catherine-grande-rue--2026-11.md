@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-IDF-CVL-Montlouis|GR3-GR655-eboulement-chemin-sainte-catherine-grande-rue|2026-11
+titre: GR®3 et GR®655 coupés à Montlouis-Husseau (éboulement)
+sentiers: GR®3; GR®655
 type: fermeture / éboulement
 itin: GR®3 (sentier de la Loire) et GR®655 (chemin de Tours vers Compostelle), Montlouis-Husseau (Indre-et-Loire)
 sev: MOYENNE

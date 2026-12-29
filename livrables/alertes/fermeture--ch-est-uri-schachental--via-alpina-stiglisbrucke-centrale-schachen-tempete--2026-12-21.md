@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-EST-Uri-Schachental|Via-Alpina-Stiglisbrucke-centrale-Schachen-tempete|2026-12-21
+titre: Via Alpina : chemin fermé en vallée de Schächen après une tempête
+sentiers: Via Alpina
 type: fermeture
 itin: Via Alpina (Suisse, tronçon 1.6, vallée de Schächen, Uri)
 sev: MOYENNE

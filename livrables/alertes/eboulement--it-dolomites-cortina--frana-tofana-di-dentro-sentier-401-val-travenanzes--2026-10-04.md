@@ -1,5 +1,7 @@
 ---
 cle: eboulement|IT-Dolomites-Cortina|frana-tofana-di-dentro-sentier-401-val-travenanzes|2026-10-04
+titre: Val Travenanzes (Cortina) : sentier 401 fermé après l'éboulement
+sentiers: aucun
 type: eboulement
 itin: Sentier CAI 401 (Val Travenanzes, Cortina d'Ampezzo, Dolomites), hors tracé des Alte Vie principales, à recouper avec l'Alta Via 1 vers Fanes et Lagazuoi
 sev: MOYENNE

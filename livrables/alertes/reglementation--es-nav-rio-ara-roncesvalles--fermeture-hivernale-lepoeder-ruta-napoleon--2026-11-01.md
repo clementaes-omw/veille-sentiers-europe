@@ -1,5 +1,7 @@
 ---
 cle: reglementation|ES-NAV-RIO-ARA-Roncesvalles|fermeture-hivernale-Lepoeder-Ruta-Napoleon|2026-11-01
+titre: Route Napoléon interdite de novembre à mars (Camino Francés)
+sentiers: Camino Francés
 type: réglementation / fermeture saisonnière
 itin: Camino Francés, variante Route Napoléon (Saint-Jean-Pied-de-Port ↔ Roncesvalles par le col de Lepoeder)
 sev: MOYENNE

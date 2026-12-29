@@ -1,5 +1,7 @@
 ---
 cle: sentiers|Mercantour|etat-sentiers-2026|2026-05-15
+titre: Mercantour : fermetures hivernales du GR®5 et du vallon de Vens
+sentiers: GR®5; GR®52; GR®56
 type: reroutage / info sentier
 itin: GR®56 / GR®52-GTM / GR®5
 sev: MOYENNE

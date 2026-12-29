@@ -1,5 +1,7 @@
 ---
 cle: incendie|GR34-CapFrehel|fermeture-lande-fort-la-latte|2026-07-15
+titre: GR®34 fermé entre le Cap Fréhel et le Fort La Latte (incendie)
+sentiers: GR®34
 type: incendie
 itin: GR®34
 sev: MOYENNE

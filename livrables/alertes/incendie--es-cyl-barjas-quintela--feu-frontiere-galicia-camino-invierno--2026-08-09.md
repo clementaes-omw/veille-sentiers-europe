@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-CYL-Barjas-Quintela|feu-frontiere-galicia-camino-invierno|2026-08-09
+titre: Barjas (Bierzo) : incendie sur le Camino de Invierno
+sentiers: Camino de Invierno
 type: incendie
 itin: Camino de Invierno [FAIT] la commune de Barjas est traversée par le tracé, à la frontière entre Castilla y León et Galice — [HYPOTHÈSE] aucune source ne documente explicitement d'impact sur le balisage ou de coupure du sentier
 sev: MOYENNE

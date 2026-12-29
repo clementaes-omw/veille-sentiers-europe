@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Morbihan-56|restrictions-80-communes|2026-07-07
+titre: Morbihan : accès aux massifs restreint dans 80 communes (juillet 2026)
+sentiers: aucun
 type: risque feu / restrictions accès massifs + canicule
 itin: GR®34 (56) — [HYPOTHÈSE] tracé littoral, restrictions sur massifs forestiers des communes traversées : portions boisées (Quiberon, Erdeven, Belle-Île, Groix) à recouper
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|Loire-Atlantique-Briere|GRP-Tour-de-Briere-travaux-passerelles|2026-06-24
+titre: GRP Tour de Brière : circuit fermé en partie, passerelles en travaux
+sentiers: Tour de Brière
 type: fermeture
 itin: GRP Tour de Brière (Loire-Atlantique, Parc naturel régional de Brière)
 sev: MOYENNE

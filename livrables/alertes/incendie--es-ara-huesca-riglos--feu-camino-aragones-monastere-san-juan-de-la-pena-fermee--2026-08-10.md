@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-ARA-Huesca-Riglos|feu-camino-aragones-monastere-san-juan-de-la-pena-fermee|2026-08-10
+titre: Camino Aragonés : San Juan de la Peña fermé après l'incendie
+sentiers: Camino Aragonés
 type: incendie
 itin: Camino Aragónés (Somport → Puente la Reina), tronçon Jaca ↔ Santa Cruz de la Serós /
   Arrés / Ena / Binacua, variante historique par le monastère de San Juan de la Peña ; GR®1-ES

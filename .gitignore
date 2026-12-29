@@ -6,8 +6,10 @@ __pycache__/
 courrier/*.eml
 courrier/*.mbox
 
-# Généré par site/build_site.py et régénéré par la CI à chaque fusion (pages.yml).
-# Le versionner ne sert à rien et crée des conflits à chaque run de veille.
+# Le site rendu : généré par site/build_site.py, régénéré par la CI à chaque fusion (pages.yml).
+_site/
+# Sorties de l'ancien générateur (page unique, jusqu'en décembre 2026) : si un clone en garde
+# une copie, elle ne doit pas revenir dans le dépôt.
 site/index.html
 site/robots.txt
 site/sitemap.xml

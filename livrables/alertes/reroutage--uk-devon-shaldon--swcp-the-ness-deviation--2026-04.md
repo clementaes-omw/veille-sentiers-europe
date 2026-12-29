@@ -1,5 +1,7 @@
 ---
 cle: reroutage|UK-Devon-Shaldon|SWCP-The-Ness-deviation|2026-04
+titre: South West Coast Path : dévié à The Ness (Shaldon)
+sentiers: South West Coast Path
 type: reroutage
 itin: South West Coast Path (Devon, The Ness, Shaldon)
 sev: MOYENNE

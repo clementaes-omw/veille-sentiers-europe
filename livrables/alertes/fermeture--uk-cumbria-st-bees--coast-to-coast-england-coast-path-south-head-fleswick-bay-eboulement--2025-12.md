@@ -1,5 +1,7 @@
 ---
 cle: fermeture|UK-Cumbria-St-Bees|Coast-to-Coast-England-Coast-Path-South-Head-Fleswick-Bay-eboulement|2025-12
+titre: Coast to Coast : falaise effondrée à St Bees, sentier interdit
+sentiers: Coast to Coast
 type: fermeture / éboulement
 itin: Coast to Coast (Angleterre), départ de St Bees ; King Charles III England Coast Path
 sev: MOYENNE

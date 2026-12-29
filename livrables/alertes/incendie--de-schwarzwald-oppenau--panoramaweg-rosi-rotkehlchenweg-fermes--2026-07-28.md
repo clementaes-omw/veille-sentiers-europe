@@ -1,5 +1,7 @@
 ---
 cle: incendie|DE-Schwarzwald-Oppenau|Panoramaweg-Rosi-Rotkehlchenweg-fermes|2026-07-28
+titre: Oppenau (Forêt-Noire) : Panoramaweg et sentiers fermés (incendie)
+sentiers: aucun
 type: incendie / fermeture sentiers locaux
 itin: sentiers locaux d'Oppenau (Forêt-Noire nord) — lien avec le Westweg (GR® Forêt-Noire) non confirmé
 sev: MOYENNE

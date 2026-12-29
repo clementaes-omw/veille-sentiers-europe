@@ -1,5 +1,7 @@
 ---
 cle: fermeture|IT-Dolomites-Friuli-Montasio|via-ferrata-amalia-frana-tratti-9-10-11|2026-09-04
+titre: Via ferrata Amalia (Jôf di Montasio) : fermée après un éboulement
+sentiers: aucun
 type: fermeture / risque géologique
 itin: Aucun P1 confirmé ; via ferrata locale (secteur Alpi Giulie, CAI FVG), hors tracé de l'Alpe-Adria-Trail et du Sentiero Italia CAI dans leur passage régional connu
 sev: MOYENNE (source unique à ce jour : il Dolomiti + relais CAI)

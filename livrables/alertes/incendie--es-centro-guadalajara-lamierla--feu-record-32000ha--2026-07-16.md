@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-CENTRO-Guadalajara-LaMierla|feu-record-32000ha|2026-07-16
+titre: GR®167 et GR®10 espagnols fermés en Sierra Norte de Guadalajara
+sentiers: GR®167; GR®10 (Espagne)
 itin: GR®167 Sierra Norte de Guadalajara, étape 1 (Majadas del Bornoba↔Pradena de Atienza↔Albendiego) et variante GR®167.1 : balisage détruit par l'incendie, fermeture officielle [FAIT] ; GR®10-ES, tronçon Cogolludo↔Muriel↔Tamajón, fermé depuis le 17/07/2026 pour le même incendie, sans mise à jour depuis [FAIT] ; Camino de Madrid/Vía de la Plata/Camino de Levante non concernés (hors secteur)
 type: incendie
 sev: MOYENNE (dégradée depuis HAUTE le 23/09/2026, faute de calendrier de réouverture publié)

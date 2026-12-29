@@ -1,5 +1,7 @@
 ---
 cle: reroutage|SK-Tatras-Krivan|fermeture-Tri-studnicky|2026
+titre: Kriváň (Tatras) : sentier de Tri studničky fermé pour travaux
+sentiers: aucun
 type: reroutage / fermeture
 itin: Kriváň (sommet emblématique des Tatras slovaques), à proximité de la Tatranská magistrála — aucun GR® référencé (P1) directement concerné
 sev: MOYENNE

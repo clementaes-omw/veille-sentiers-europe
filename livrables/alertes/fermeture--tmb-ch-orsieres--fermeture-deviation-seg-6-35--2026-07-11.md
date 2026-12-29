@@ -1,5 +1,7 @@
 ---
 cle: fermeture|TMB-CH-Orsieres|fermeture-deviation-seg-6.35|2026-07-11
+titre: TMB : sentier dévié entre Prayon et Branche (val Ferret suisse)
+sentiers: Tour du Mont-Blanc
 type: fermeture / déviation
 itin: TMB (variante suisse Champex/Orsières, Val Ferret) ; [HYPOTHÈSE] tronçon commun Tour des Combins
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: refuge|IT-Dolomites-Comelico|rifugio-De-Doo-chiuso-captazione-acqua|2026-11-27
+titre: Rifugio De Doo (Comelico) : refuge fermé tout l'hiver 2026-2027
+sentiers: aucun
 type: refuge
 itin: Aucun P1 ; Rifugio De Doo (San Nicolò di Comelico, Belluno), hors tracé de l'Alta Via 1, de l'Alta Via 2 et de l'Alpe-Adria
 sev: INFO

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-ALPES-N-Chartreuse|Aulp-du-Seuil-travaux-chutes-blocs|2026-08-17
+titre: Aulp du Seuil (Chartreuse) : sentier d'accès fermé pour travaux
+sentiers: aucun
 type: fermeture
 itin: Sentier d'accès à l'alpage de l'Aulp du Seuil (Réserve naturelle des hauts de Chartreuse, Isère), aucun GR principal identifié [HYPOTHÈSE]
 sev: INFO

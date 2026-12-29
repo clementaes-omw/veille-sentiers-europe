@@ -1,5 +1,7 @@
 ---
 cle: fermeture|IT-Centre-Carrara|via-francigena-nazzano-bonascola-frana|2024
+titre: Via Francigena à Carrara : tronçon Nazzano-Bonascola interrompu
+sentiers: Via Francigena
 type: fermeture / éboulement
 itin: Via Francigena — tronçon italien (P1)
 sev: INFO (dégradée MOYENNE → INFO le 30/11/2026 : aucune publication depuis le 10/06/2026, ni réouverture ni confirmation)

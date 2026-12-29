@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-ALPES-N-Chartreuse|dent-de-crolles-trou-du-glaz-eboulement|2025-11-28
+titre: Dent de Crolles : sentier du Trou du Glaz interdit (éboulement)
+sentiers: aucun
 type: fermeture / éboulement
 itin: Sentier du Trou du Glaz (Dent de Crolles, Chartreuse) ; GR®9 [HYPOTHÈSE : aucun texte ne le nomme]
 sev: MOYENNE

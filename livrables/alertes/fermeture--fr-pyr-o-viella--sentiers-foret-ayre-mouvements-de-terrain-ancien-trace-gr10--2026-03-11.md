@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-PYR-O-Viella|sentiers-foret-Ayre-mouvements-de-terrain-ancien-trace-GR10|2026-03-11
+titre: Viella : forêt de l'Ayré fermée sur l'ancien tracé du GR®10
+sentiers: GR®10
 type: fermeture / mouvement de terrain
 itin: GR®10 (ancien tracé Luz-Saint-Sauveur ↔ Barèges par la crête de Couret, encore décrit comme variante GR®10F ; le tracé par Viella, Viey et Sers n'est pas concerné)
 sev: MOYENNE (variante GR®10F encore publiée à travers la zone fermée ; le GR®10 par les villages l'évite)

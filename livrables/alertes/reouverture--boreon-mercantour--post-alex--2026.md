@@ -1,5 +1,7 @@
 ---
 cle: réouverture|Boréon-Mercantour|post-Alex|2026
+titre: GR®52 au Boréon : itinéraire rouvert par la vacherie des Erps
+sentiers: GR®52
 type: réouverture
 itin: GR®52 / GTM (Mercantour)
 sev: INFO

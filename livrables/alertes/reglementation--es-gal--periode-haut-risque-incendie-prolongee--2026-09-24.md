@@ -1,5 +1,7 @@
 ---
 cle: reglementation|ES-GAL|periode-haut-risque-incendie-prolongee|2026-09-24
+titre: Galice : période à haut risque d'incendie (automne 2026)
+sentiers: aucun
 type: risque feu / réglementation saisonnière
 itin: Camino Francés (fin), Portugués, Inglés, Finisterre-Muxía, Invierno (fin), Sanabrés (fin),
   Norte (fin), Primitivo (fin) — ensemble des caminos traversant la Galice

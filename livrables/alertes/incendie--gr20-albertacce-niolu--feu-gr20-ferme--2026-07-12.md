@@ -1,5 +1,7 @@
 ---
 cle: incendie|GR20-Albertacce-Niolu|feu-GR20-fermé|2026-07-12
+titre: GR®20 fermé entre Ciottulu di i Mori et Asco (incendie)
+sentiers: GR®20
 type: incendie / fermeture sentier
 itin: **GR®20 FERMÉ : Ciottulu di i Mori ↔ Asco + Tighjettu ↔ bergeries de Ballone** (étapes Ascu→Ciottulu, 4-5 N→S) — feu d'Albertacce réactivé localement la nuit du 21-22/07, tronçons toujours fermés, AP accès/circulation GR®20 + forêt communale d'Albertacce maintenu
 sev: HAUTE

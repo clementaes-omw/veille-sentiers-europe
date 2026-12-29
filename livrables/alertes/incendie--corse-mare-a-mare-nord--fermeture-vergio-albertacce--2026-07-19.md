@@ -1,5 +1,7 @@
 ---
 cle: incendie|Corse-Mare-a-Mare-Nord|fermeture-Vergio-Albertacce|2026-07-19
+titre: Mare a Mare Nord : fermé par le feu de la Restonica
+sentiers: Mare a Mare Nord
 type: incendie / fermeture sentier
 itin: Mare a Mare Nord (GRP)
 sev: MOYENNE

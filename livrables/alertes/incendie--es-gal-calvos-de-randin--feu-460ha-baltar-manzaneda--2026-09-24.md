@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-GAL-Calvos-de-Randin|feu-460ha-baltar-manzaneda|2026-09-24
+titre: Calvos de Randín (Galice) : incendie de septembre 2026
+sentiers: aucun
 type: incendie
 itin: Camino Sanabrés [HYPOTHÈSE] la comarca de A Limia (Verín, Xinzo de Limia) est
   traversée par le tracé, mais la commune de Calvos de Randín, à l'extrême sud de la

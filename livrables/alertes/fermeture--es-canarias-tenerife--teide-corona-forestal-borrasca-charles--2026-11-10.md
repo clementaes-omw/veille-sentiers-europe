@@ -1,5 +1,7 @@
 ---
 cle: fermeture|ES-CANARIAS-Tenerife|teide-corona-forestal-borrasca-charles|2026-11-10
+titre: Tenerife : sentiers et barranco de Masca fermés (tempête Charles)
+sentiers: aucun
 type: fermeture / tempête
 itin: GR®131 Tenerife (traversée de la Corona Forestal et du parc national du Teide) [HYPOTHÈSE : la source ne nomme aucun sentier], sentiers du parc national du Teide, barranco de Masca, barranco del Infierno
 sev: INFO (dégradée depuis MOYENNE le 20/11/2026 ; le 27/11/2026, levée de la fermeture générale du 12/11 retrouvée, seul le barranco de Masca reste concerné)

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-06-AlpesMaritimes|sentiers-gr-divers-ffrando06|2026-07-12
+titre: Alpes-Maritimes : tronçons fermés sur les GR®5, 52, 52A, 406 et 510
+sentiers: GR®5; GR®52; GR®52A; GR®406; GR®510
 type: fermeture
 itin: GR®510 (Séranon, Rigaud, Massoins) ; GR®406 (Séranon) ; GR®52-GTM (Entraunes, portion balises 35-36) ; GR®52A (Entraunes ravin du Brec, Tende baisse de la Lagouna) ; GR®653A (Roquefort-les-Pins, balises 264-267) ; GR®5 (Levens, Beuil, Roure)
 sev: MOYENNE

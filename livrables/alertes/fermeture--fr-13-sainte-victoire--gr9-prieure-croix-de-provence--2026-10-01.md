@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-13-Sainte-Victoire|gr9-prieure-croix-de-provence|2026-10-01
+titre: GR®9 à la Sainte-Victoire : tronçon du Prieuré à la Croix de Provence
+sentiers: GR®9
 type: fermeture
 itin: GR®9 (Sainte-Victoire, secteur Prieuré↔Croix de Provence)
 sev: MOYENNE

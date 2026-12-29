@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-Valais-Arolla|Bertol-Haut-Glacier-deviation|2026-05-11
+titre: Cabane de Bertol : accès par le haut glacier d'Arolla fermé
+sentiers: Haute Route Chamonix-Zermatt
 type: fermeture / déviation
 itin: Haute Route Chamonix-Zermatt (étape Arolla ↔ cabane de Bertol, via le haut glacier
   d'Arolla)

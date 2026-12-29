@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-Baronnies-GR9|arretes-municipaux|2026-07-07
+titre: GR®9 dans les Baronnies : accès aux massifs réglementé (été 2026)
+sentiers: GR®9
 type: fermeture / risque feu
 itin: GR®9 (Baronnies, secteur Nyons/Beaufort-sur-Gervanne/Vinsobres)
 sev: MOYENNE (dégradée HAUTE→MOYENNE le 06/10/2026 : le régime saisonnier courait jusqu'au 30/09, aucune prolongation ni arrêté de levée publié depuis)

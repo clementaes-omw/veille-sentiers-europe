@@ -1,5 +1,7 @@
 ---
 cle: incendie|PT-CENTRO-SUL-Odemira-Saboia|feu-nave-redonda|2026-09-24
+titre: Sabóia (Odemira, Alentejo) : incendie de septembre 2026
+sentiers: aucun
 type: incendie
 itin: Rota Vicentina, Caminho Histórico [HYPOTHÈSE] (étape Sabóia ↔ Odemira) ; Via Algarviana
   (GR®13), secteur 8 São Bartolomeu de Messines ↔ São Marcos da Serra [HYPOTHÈSE]

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-Valais-Arolla|Pas-de-Chevre-chemin-impraticable|2026-08-24
+titre: Pas de Chèvre (Arolla) : chemin impraticable sur la Haute Route
+sentiers: Haute Route Chamonix-Zermatt
 type: fermeture
 itin: Haute Route Chamonix-Zermatt (variante Cabane de Prafleuri ↔ Arolla via le Pas de
   Chèvre et le glacier de Cheilon)

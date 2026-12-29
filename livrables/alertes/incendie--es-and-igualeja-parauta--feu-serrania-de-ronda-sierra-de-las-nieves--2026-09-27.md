@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-AND-Igualeja-Parauta|feu-Serrania-de-Ronda-Sierra-de-las-Nieves|2026-09-27
+titre: Igualeja et Parauta (Serranía de Ronda) : incendie
+sentiers: aucun
 type: incendie
 itin: GR®249 Gran Senda de Málaga [HYPOTHÈSE] étape Benalauría↔Genalguacil, vallée du Genal,
   proximité géographique non confirmée par une source dédiée ; sentier local balisé PR-A 226

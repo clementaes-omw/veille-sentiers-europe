@@ -1,5 +1,7 @@
 ---
 cle: reroutage|SI-Julijske-Alpe|deviation-Trnovo-Srpenica|2025-10
+titre: Juliana Trail : passage coupé entre Trnovo et Srpenica (Soča)
+sentiers: Juliana Trail; Alpe-Adria Trail
 type: reroutage pérenne
 itin: Juliana Trail, Alpe-Adria Trail
 sev: MOYENNE

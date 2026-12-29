@@ -47,7 +47,8 @@ défini dans agent-prompt.md, à la lettre :
    et « bivouac : N fiches » si un lot a été traité).
 8. Boucle qualité : `python3 site/build_site.py` — corrige les DONNÉES jusqu'à
    « OK (QA passée) ». Jamais de publication en échec ; bug du générateur → signale-le
-   sans le modifier.
+   sans le modifier. L'avertissement « titres » ne bloque pas, mais traite-le sur les fiches
+   du jour : le champ `titre:` est le titre de la page dans Google.
 9. PUBLICATION — via les outils GitHub MCP de la session (l'intégration officielle scopée
    sur ce dépôt ; méthode validée le 18/07 par la PR #1). Pas de git push, aucun jeton :
    a. Crée la branche `claude/veille-<date>` depuis main (outil MCP create branch).
@@ -55,7 +56,7 @@ défini dans agent-prompt.md, à la lettre :
       les fichiers livrables/alertes/*.md touchés, livrables/_veille-log.md,
       livrables/audit-qualite.md, livrables/verdict-qualite.md et
       livrables/verdict-carte.md s'il a été régénéré, et
-      referentiel/* si modifié — PAS site/index.html, qui est régénéré par la CI) — commit « veille: digest du <date> » (outil MCP push files /
+      referentiel/* si modifié — PAS le dossier _site/, régénéré par la CI) — commit « veille: digest du <date> » (outil MCP push files /
       create or update file).
    c. Ouvre la PR vers main (« veille: digest du <date> », body = résumé en 2 lignes) puis
       fusionne-la en squash (outils MCP create/merge pull request).

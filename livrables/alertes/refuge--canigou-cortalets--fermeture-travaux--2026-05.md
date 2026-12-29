@@ -1,5 +1,7 @@
 ---
 cle: refuge|Canigou-Cortalets|fermeture-travaux|2026-05
+titre: Refuge des Cortalets (Canigou) : fermé pour travaux jusqu'en 2029
+sentiers: GR®10
 type: refuge / reroutage
 itin: GR®10
 sev: MOYENNE

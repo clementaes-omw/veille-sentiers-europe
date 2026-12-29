@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Herault-34|fermetures-massifs-quotidiennes|2026-07-02
+titre: Hérault : secteurs forestiers fermés au jour le jour (été 2026)
+sentiers: aucun
 type: risque feu / fermeture massifs (journalier)
 itin: GR®653 (34) — **recoupement RÉSOLU 22/07 : le GR®653 (tronçon Montpellier→Montarnaud via Grabels) est géographiquement distinct de Carlencas-et-Levas (secteur Bédarieux/Faugères, nord du département) — aucun impact confirmé**
 sev: MOYENNE

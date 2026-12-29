@@ -1,5 +1,7 @@
 ---
 cle: fermeture|IT-DOLOMITES-Brenta|Cima-Falkner-Bocchette-sentieri-chiusi|2025-07
+titre: Bocchette del Brenta : sentiers fermés sous la Cima Falkner
+sentiers: aucun
 type: fermeture / risque géologique
 itin: Réseau Bocchette (hors P1)
 sev: MOYENNE

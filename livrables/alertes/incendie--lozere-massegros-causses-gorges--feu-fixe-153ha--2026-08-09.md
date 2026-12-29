@@ -1,5 +1,7 @@
 ---
 cle: incendie|Lozere-Massegros-Causses-Gorges|feu-fixe-153ha|2026-08-09
+titre: Massegros (Lozère) : incendie sur le causse de Sauveterre
+sentiers: aucun
 type: incendie
 itin: GR®736 Sentier des gorges et de la vallée du Tarn ; GRP Tour du Causse de Sauveterre — [HYPOTHÈSE] aucune source ne nomme un sentier, recoupement à confirmer
 sev: MOYENNE

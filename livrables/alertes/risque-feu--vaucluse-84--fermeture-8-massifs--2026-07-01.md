@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Vaucluse-84|fermeture-8-massifs|2026-07-01
+titre: Vaucluse : huit massifs interdits d'accès (été 2026)
+sentiers: GR®9
 type: risque feu / fermeture massif
 itin: GR®9 (Dentelles de Montmirail) ; GR®4/GR®91 (Monts de Vaucluse, Petit Luberon, Grand Luberon) ; Vallée du Rhône : période d'accès réglementé close depuis le 15/09/2026, plus aucun massif interdit
 sev: HAUTE

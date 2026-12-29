@@ -1,5 +1,7 @@
 ---
 cle: incendie|PO-66-Trévillach|feu-4900ha-zone-interdite|2026-07-04
+titre: Trévillach (Fenouillèdes) : zone brûlée traversée par le GR®36
+sentiers: GR®36
 type: incendie / fermetures post-incendie
 itin: GR®36 (66, traversée Fenouillèdes/basse Têt) ; GR®10 NON concerné (Canigou/Albères, au sud)
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: incendie|PO-66-Thues-entre-Valls|feu-Caranca-acces-interdit|2026-07-24
+titre: Gorges de la Caranca : accès interdit pendant l'incendie de Thuès
+sentiers: aucun
 type: incendie / interdiction d'accès
 itin: GRT75 (Refuge du Ras de la Caranà ↔ Coll de Caranca) ; GR®10 (Thuès-Entre-Valls, village-étape) et GR®36 (Conflent) — [HYPOTHÈSE] portion exacte à recouper, aucune source ne nomme explicitement ces sentiers
 sev: INFO (dégradée MOYENNE → INFO le 23/11/2026 : aucune publication depuis le 31/07/2026, ni levée ni confirmation)

@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-CYL-Bierzo|feux-veguellina-valdelaloba-san-tirso-vega-de-valcarce|2026-07-29
+titre: Camino Francés : incendies autour de Villafranca del Bierzo
+sentiers: Camino Francés
 type: incendie
 itin: Camino Francés [FAIT] le tracé traverse nommément Villafranca del Bierzo et Vega de Valcarce, deux étapes majeures entre Ponferrada et O Cebreiro — [HYPOTHÈSE] aucune source consultée ne documente de fermeture ou de déviation du balisage lui-même, seules la proximité géographique directe et les coupures routières/évacuations sont confirmées ; Camino de Invierno (Ponferrada → Santiago) [HYPOTHÈSE] secteur du Bierzo à proximité, impact non confirmé
 sev: INFO (clôturée — extinction officielle du foyer principal)

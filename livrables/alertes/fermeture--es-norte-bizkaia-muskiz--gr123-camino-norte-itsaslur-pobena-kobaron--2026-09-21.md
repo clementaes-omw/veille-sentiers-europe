@@ -1,5 +1,7 @@
 ---
 cle: fermeture|ES-NORTE-Bizkaia-Muskiz|GR123-Camino-Norte-Itsaslur-Pobena-Kobaron|2026-09-21
+titre: Camino del Norte : sentier d'Itsaslur coupé entre Pobeña et Kobaron
+sentiers: Camino del Norte; GR®123
 type: fermeture
 itin: Camino del Norte et GR®123 Bizkaiko Bira (Pobeña ↔ Kobaron, sentier côtier d'Itsaslur, Muskiz, Bizkaia)
 sev: MOYENNE

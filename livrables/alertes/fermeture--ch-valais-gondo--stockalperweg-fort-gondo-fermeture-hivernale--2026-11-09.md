@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-Valais-Gondo|stockalperweg-fort-gondo-fermeture-hivernale|2026-11-09
+titre: Stockalperweg fermé au Fort Gondo jusqu'au 31 mai 2027
+sentiers: Stockalperweg
 type: fermeture
 itin: Stockalperweg (ViaStockalper, Brigue ↔ col du Simplon ↔ Gondo), tronçon Alte Kaserne ↔ Fort Gondo ↔ Ramserna
 sev: MOYENNE

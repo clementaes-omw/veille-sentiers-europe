@@ -1,5 +1,7 @@
 ---
 cle: infrastructure|FR-34-11-Haut-Languedoc|GRP-Haut-Languedoc-et-Vignobles-balisage-retire|2026-12-23
+titre: GRP Haut-Languedoc et Vignobles : balisage retiré, parcours supprimé
+sentiers: GRP Haut-Languedoc
 type: infrastructure / balisage retiré
 itin: GRP Haut-Languedoc et Vignobles (Hérault, boucles de Saint-Pons-de-Thomières, Olargues, Bédarieux et Lunas)
 sev: INFO (itinéraire supprimé et débalisé, aucune interdiction d'accès)
