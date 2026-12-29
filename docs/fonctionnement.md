@@ -45,6 +45,11 @@ avec deux différences structurantes :
   image de partage. `site/indexnow.py` — signale les pages du jour à Bing après la mise en ligne.
 - `referentiel/sentiers-pages.csv` et `referentiel/regions.csv` — les sentiers et les régions qui
   ont leur page.
+- `referentiel/sentiers-reperes.csv` — la partie « Avant de partir » d'une page de sentier : qui
+  décide et balise, où lire l'état du jour, périodes à surveiller. Une ligne vaut un fait lu sur
+  une page, avec son adresse, sa date et le jour de lecture. Elle ne dit jamais qu'un sentier est
+  ouvert ou fermé aujourd'hui : c'est le rôle d'une fiche d'alerte. Une ligne mal formée est
+  écartée ; une ligne relue il y a plus de 200 jours est signalée par le build, sans le bloquer.
 - `site/audit_qualite.py` — **audit de fraîcheur du registre** (déterministe, hors ligne,
   sans clé d'API). Le build contrôle la forme de ce qui est publié ; l'audit contrôle sa
   vérité dans le temps : fiches périmées au regard de leur propre validité, descriptions

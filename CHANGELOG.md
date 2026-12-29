@@ -7,6 +7,19 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2026-12-29 — Onze pages de sentier étoffées par des faits sourcés
+
+Onze pages de sentier tenaient en 130 à 249 mots, parfois sans aucune alerte active. Un
+randonneur y lisait « aucune alerte » et rien d'autre. Elles ont maintenant une partie « Avant de
+partir » : qui décide et balise, où lire l'état du jour, quelles périodes surveiller. Les 40 faits
+viennent de `referentiel/sentiers-reperes.csv`, chacun avec sa source et sa date.
+
+Ces lignes ne disent jamais si un sentier est ouvert aujourd'hui : une phrase durable qui le
+dirait finirait par mentir. Le build signale celles qui n'ont pas été relues depuis 200 jours.
+
+Au passage, le titre d'une source du GR®20 affichait une note de veille (« page de nouveau
+accessible ce run ») sur trois pages publiques. Le générateur la retire.
+
 ## 2026-12-29 — Une adresse par alerte : le site passe d'une page à 415
 
 Tout le site tenait dans un seul `index.html` de 3,66 Mo : 183 alertes, 161 rapports et 98
@@ -16,7 +29,7 @@ ni envoyer le lien d'une alerte à quelqu'un. Et un téléphone chargeait six mo
 pour lire l'état du jour.
 
 **Ce qui change.** Chaque alerte, chaque sentier (28) et chaque région (33) a sa page, son
-titre et sa date de vérification. L'accueil pèse 165 Ko et ne porte que les alertes actives. La
+titre et sa date de vérification. L'accueil pèse 189 Ko et ne porte que les alertes actives. La
 carte, le bivouac, les rapports et « À propos » ont leur adresse ; les anciens liens (`#carte`,
 `#rapport-2026-08-06`, `#a-…`) y conduisent. Une page nouvelle, « Comment savoir si un sentier
 est fermé ? », dit qui ferme un sentier et où le vérifier.
