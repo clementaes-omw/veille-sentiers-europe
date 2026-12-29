@@ -1,5 +1,7 @@
 ---
 cle: conditions|IS-Hautes-Terres|traversee-deconseillee-fimmvorduhals-glacier|2026-08-25
+titre: Fimmvörðuháls : traversée déconseillée entre les deux refuges
+sentiers: Fimmvörðuháls
 type: info sentier / conditions
 itin: Fimmvörðuháls (traversée Skógar ↔ Þorsmörk), secteur Baldvinsskáli ↔ Fimmvörðuhálsskáli
 sev: MOYENNE

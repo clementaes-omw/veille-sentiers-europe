@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-EST-HautRhin-GrandBallon|triangle-bleu-glashutte-col-du-judenhut-passerelle|2026-12-02
+titre: Judenhut (Haut-Rhin) : sentier triangle bleu coupé, passerelle effondrée
+sentiers: aucun
 type: fermeture
 itin: Sentier balisé triangle bleu du Club Vosgien (Glashütte ↔ col du Judenhut, Haut-Rhin)
 sev: MOYENNE

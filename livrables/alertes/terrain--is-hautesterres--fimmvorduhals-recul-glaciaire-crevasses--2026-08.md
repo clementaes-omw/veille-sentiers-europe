@@ -1,5 +1,7 @@
 ---
 cle: terrain|IS-HautesTerres|Fimmvorduhals-recul-glaciaire-crevasses|2026-08
+titre: Fimmvörðuháls : ravines et crevasses entre Skógar et Þórsmörk
+sentiers: Fimmvörðuháls
 type: terrain / conditions dangereuses
 itin: Fimmvörðuháls (liaison Skógar ↔ Þórsmörk, jonction classique avec le Laugavegur)
 sev: MOYENNE

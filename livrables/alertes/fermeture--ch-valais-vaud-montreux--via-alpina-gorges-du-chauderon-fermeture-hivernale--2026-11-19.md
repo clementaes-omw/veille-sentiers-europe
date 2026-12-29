@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-VALAIS-VAUD-Montreux|Via-Alpina-Gorges-du-Chauderon-fermeture-hivernale|2026-11-19
+titre: Gorges du Chauderon (Montreux) : chemin fermé jusqu'au 30 avril 2027
+sentiers: Via Alpina
 type: fermeture
 itin: Via Alpina (Suisse, tronçon 1.20, dernière étape vers Montreux, gorges du Chauderon, Vaud)
 sev: MOYENNE

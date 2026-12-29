@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-GAL-Quiroga|feu-pacios-da-serra-420ha|2026-09-15
+titre: Camino de Invierno : incendie à Quiroga (Galice)
+sentiers: Camino de Invierno
 type: incendie
 itin: Camino de Invierno (étape A Rúa ↔ Quiroga puis Quiroga ↔ Monforte de Lemos) [FAIT] la commune de Quiroga et la paroisse de Pacios da Serra sont sur le tracé de l'étape, à l'entrée de la Serra do Courel — [HYPOTHÈSE] aucune source ne documente de fermeture ou de dégradation du balisage lui-même
 sev: MOYENNE

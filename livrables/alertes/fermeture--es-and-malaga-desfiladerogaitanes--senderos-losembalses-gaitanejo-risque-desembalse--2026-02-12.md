@@ -1,5 +1,7 @@
 ---
 cle: fermeture|ES-AND-Malaga-DesfiladeroGaitanes|senderos-Los-Embalses-Gaitanejo-fermes-risque-desembalse|2026-02-12
+titre: Gaitanes (Málaga) : sentiers Los Embalses et Gaitanejo fermés
+sentiers: aucun
 type: fermeture
 itin: Caminito del Rey [HYPOTHÈSE] les deux sentiers fermés (« Los Embalses » et
   « Gaitanejo ») sont des itinéraires secondaires du même espace naturel (Desfiladero de

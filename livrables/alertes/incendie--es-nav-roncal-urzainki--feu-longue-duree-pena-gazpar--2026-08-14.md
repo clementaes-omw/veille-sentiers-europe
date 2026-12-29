@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-NAV-Roncal-Urzainki|feu-longue-duree-Pena-Gazpar|2026-08-14
+titre: Urzainki (vallée du Roncal) : incendie de Peña Gazpar
+sentiers: aucun
 type: incendie
 itin: Aucun P1 identifié traversant directement Urzainki ; le GR®11 (Senda Transpirenaica,
   étape Isaba↔Zuriza) et le GR®13-ES (Cañada Real de los Roncaleses) passent dans la vallée

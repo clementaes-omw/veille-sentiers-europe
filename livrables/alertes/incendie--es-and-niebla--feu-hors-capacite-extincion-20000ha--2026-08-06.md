@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-AND-Niebla|feu-hors-capacite-extincion-20000ha|2026-08-06
+titre: Niebla (Huelva) : grand incendie d'août 2026
+sentiers: aucun
 type: incendie
 itin: GR®48-ES Sierra Morena [HYPOTHÈSE] passe par le nord de la province de Huelva
   (Encinasola, Cumbres de San Bartolomé, Cumbres Mayores) ; recoupement précis avec le

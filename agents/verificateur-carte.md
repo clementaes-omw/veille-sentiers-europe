@@ -68,7 +68,7 @@ c'est un jugement géographique, et c'est le tien.
    continent : signale le centroïde douteux en verdict, avec le repère attendu. Tu ne corriges
    PAS d'autorité une entrée existante (voir Périmètre).
 3. **COMPTE DE MARQUEURS** — vérifie que le nombre de marqueurs annoncé sur le site
-   (`site/index.html`, ligne « N zones en alerte active », ou la sortie de `zones_carte`)
+   (`_site/carte/index.html` après un build, ligne « N zones en alerte active », ou la sortie de `zones_carte`)
    correspond au nombre de zones uniques actives résolues. L'audit le contrôle déjà ; tu
    confirmes que le compte affiché au public est le bon.
 4. **PAS DE FOND** — tu ne corriges pas les alertes, tu ne cherches pas d'événement nouveau, tu

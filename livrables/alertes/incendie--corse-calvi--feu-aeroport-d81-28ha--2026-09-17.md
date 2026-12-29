@@ -1,5 +1,7 @@
 ---
 cle: incendie|Corse-Calvi|feu-aeroport-D81-28ha|2026-09-17
+titre: Calvi : feu de végétation sur la route de l'aéroport
+sentiers: aucun
 type: incendie
 itin: Mare e Monti Nord (GRP, secteur Calvi↔Calenzana) ; GR®20 (terminus nord à Calenzana, à
   proximité) [HYPOTHÈSE — aucune source ne documente de fermeture de sentier, le feu a touché

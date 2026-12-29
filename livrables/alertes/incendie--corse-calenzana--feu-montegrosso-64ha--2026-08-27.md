@@ -1,5 +1,7 @@
 ---
 cle: incendie|Corse-Calenzana|feu-Montegrosso-64ha|2026-08-27
+titre: Calenzana : feu de maquis en contrebas du départ du GR®20
+sentiers: GR®20
 type: incendie
 itin: GR®20 (départ de Calenzana, étape 1 Calenzana↔Ortu di u Piobbu) [HYPOTHÈSE — aucune source ne confirme de fermeture du sentier lui-même, le feu a touché la plaine et le lotissement de Pantanacce à Montegrosso, en contrebas du village de départ]
 sev: MOYENNE

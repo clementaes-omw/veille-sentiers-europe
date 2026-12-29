@@ -1,5 +1,7 @@
 ---
 cle: incendie|Var-Gros-Bessillon|feu-actif-Ponteves-Cotignac-Correns|2026-07-22
+titre: Gros Bessillon (Var) : incendie de 6 300 hectares
+sentiers: aucun
 type: incendie
 itin: GR®9/GR®51 (Haut-Var/Centre-Var) [HYPOTHÈSE]
 sev: INFO (clôturée — extinction officielle confirmée le 19/08/2026 après un mois de lutte)

@@ -1,5 +1,7 @@
 ---
 cle: reroutage|GR21-Loges-Bénouville|glissement-fermeture|2026-02-17
+titre: GR®21 coupé entre la valleuse des Loges et Bénouville
+sentiers: GR®21
 type: reroutage / fermeture locale
 itin: GR®21
 sev: MOYENNE

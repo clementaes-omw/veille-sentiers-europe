@@ -1,5 +1,7 @@
 ---
 cle: eboulement|IT-NO-Cuneo-Monviso|frana-versante-nordest-sentiero-V13-Colle-di-Viso|2026-09-01
+titre: Colle di Viso (Monviso) : sentier V13 fermé après un éboulement
+sentiers: aucun
 type: eboulement
 itin: Aucun P1 confirmé ; [HYPOTHÈSE] le sentier CNAV013 (Colle di Viso) est un tronçon classique du tour du Monviso, à proximité de la GTA (Grande Traversata delle Alpi, P2), lien direct non confirmé
 sev: MOYENNE (résolu en moins de 48h)

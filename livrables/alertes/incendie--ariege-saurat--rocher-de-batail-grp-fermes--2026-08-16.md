@@ -1,5 +1,7 @@
 ---
 cle: incendie|Ariege-Saurat|Rocher-de-Batail-GRP-fermes|2026-08-16
+titre: Rocher de Batail (Ariège) : chemin entre les cols de Cabus et de Port
+sentiers: Tour des Trois Seigneurs
 type: incendie
 itin: GRP Tour de la Barguillère, GRP Tour du Pic des Trois Seigneurs, GRP Le Picou (au départ de Brassac)
 sev: MOYENNE

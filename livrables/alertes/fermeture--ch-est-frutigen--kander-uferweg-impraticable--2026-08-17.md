@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-EST-Frutigen|Kander-Uferweg-impraticable|2026-08-17
+titre: Kander Uferweg : chemin fermé à Reichenbach jusqu'au 31 mars 2027
+sentiers: aucun
 type: fermeture
 itin: Kander Uferweg, Frutigen ↔ Reichenbach im Kandertal (Oberland bernois) ; [HYPOTHÈSE] lien avec un itinéraire de grande randonnée non confirmé, réseau local le long de la Kander
 sev: MOYENNE

@@ -1,0 +1,459 @@
+@font-face { font-family: "Roboto"; src: url(/fonts/Roboto-var.woff2) format("woff2");
+  font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Roboto Mono"; src: url(/fonts/RobotoMono-var.woff2) format("woff2");
+  font-weight: 100 700; font-display: swap; }
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff; --panel: #f1efe8; --ink: #20261f; --ink-2: #545a4f;
+  --line: #ddd9cc; --pine: #2f5d45; --pine-soft: #e4ece6;
+  --haute: #a83227; --haute-bg: #f6e7e4; --moy: #8a5715; --moy-bg: #f4ecdd;
+  --info: #45607a; --info-bg: #e7edf1; --clos: #5e635b; --clos-bg: #e8e7e0;
+  --surface-invert: #20261f; --on-invert: #f1efe8; --on-accent: #ffffff;
+  --sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* échelle typo : 7 crans au lieu de 26 tailles voisines */
+  --t-xs: .6875rem; --t-sm: .8125rem; --t-md: .9375rem; --t-base: 1rem;
+  --t-lg: 1.125rem; --t-xl: 1.5rem; --t-2xl: 2.25rem;
+  /* espacement : grille de 4 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --rythme: 160ms cubic-bezier(.2, 0, .2, 1);
+  --topbar-h: 48px;
+  /* posés sur --surface-invert, qui est sombre dans les deux thèmes.
+     -3 est l'étiquette de groupe du header : plus effacée que les onglets, mais
+     c'est du texte, donc elle reste au-dessus de 4.5:1 sur le fond le plus clair
+     des deux thèmes (#20261f). */
+  --on-invert-2: #a9ada1;
+  --on-invert-3: #8f9489;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark;
+  --paper: #1a1e1a; --panel: #22271f; --ink: #e6e4da; --ink-2: #a7ab9e;
+  --line: #3a4036; --pine: #7fb598; --pine-soft: #26332b;
+  --haute: #e07a6e; --haute-bg: #392420; --moy: #d8a35c; --moy-bg: #362c1c;
+  --info: #93b0c4; --info-bg: #232d34; --clos: #9ba196; --clos-bg: #262a24;
+  --surface-invert: #10130f; --on-invert: #e6e4da; --on-accent: #14211a; }
+}
+:root[data-theme="dark"] { color-scheme: dark;
+  --paper: #1a1e1a; --panel: #22271f; --ink: #e6e4da; --ink-2: #a7ab9e;
+  --line: #3a4036; --pine: #7fb598; --pine-soft: #26332b;
+  --haute: #e07a6e; --haute-bg: #392420; --moy: #d8a35c; --moy-bg: #362c1c;
+  --info: #93b0c4; --info-bg: #232d34; --clos: #9ba196; --clos-bg: #262a24;
+  --surface-invert: #10130f; --on-invert: #e6e4da; --on-accent: #14211a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.55 var(--sans); }
+a { color: var(--pine); }
+code { font-family: var(--mono); font-size: .85em; background: var(--panel);
+  padding: 1px 5px; border-radius: 4px; }
+del { color: var(--ink-2); }
+/* 1080 et non 1180 : c'est ici que se règle la longueur de ligne. À 1180, la
+   colonne principale faisait 860px et une ligne d'alerte dépassait 90 caractères,
+   au-delà du confortable. Resserrer le conteneur tient la mesure autour de 82
+   caractères sans avoir à brider le texte à l'intérieur des cartes. */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+
+.skip { position: absolute; left: -9999px; top: 0; z-index: 10; background: var(--pine);
+  color: var(--on-accent); font-family: var(--mono); font-size: var(--t-sm);
+  padding: var(--s-3) var(--s-4); border-radius: 0 0 8px 0; }
+.skip:focus { left: 0; }
+main:focus { outline: none; }
+/* Bouton « remonter en haut » : masqué par défaut, réservé au mobile (où le
+   pouce n'atteint pas la barre du haut). */
+.to-top { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.topnav { background: var(--surface-invert); }
+/* Deux blocs : les vues du corpus à gauche, « À propos » à droite. */
+.topnav .nav-in { max-width: 1080px; margin: 0 auto; padding: 0 20px;
+  display: flex; justify-content: space-between;
+  align-items: stretch; gap: var(--s-5); overflow-x: auto; }
+.topnav .navlink { display: inline-flex; align-items: center; justify-content: center;
+  padding: var(--s-3) 0; min-height: 44px; min-width: 44px; border-left: 0; border-radius: 0;
+  border-bottom: 2px solid transparent; white-space: nowrap; color: var(--on-invert-2); }
+.topnav .navlink:hover { background: none; color: var(--on-invert); }
+.topnav .navlink.active { color: var(--on-invert); border-bottom-color: var(--haute); background: none; }
+.topnav .navlink:focus-visible { outline: 2px solid var(--on-invert); outline-offset: -2px; }
+.navgroup { display: inline-flex; align-items: stretch; gap: var(--s-2); }
+.navgroup-label, .navgroup-sep { display: inline-flex; align-items: center;
+  font-family: var(--mono); font-size: var(--t-sm); letter-spacing: .02em;
+  text-transform: uppercase; white-space: nowrap; color: var(--on-invert-3); }
+.navgroup-sep { font-size: var(--t-xs); }
+.rail { position: sticky; top: 16px; align-self: start; display: flex;
+  flex-direction: column; gap: 3px; max-height: calc(100vh - 40px); overflow: auto; }
+.rail-label { font-family: var(--mono); font-weight: 700; font-size: .64rem;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2);
+  margin: var(--s-4) 0 var(--s-1); padding-left: 13px; }
+.navlink { text-decoration: none; display: flex; justify-content: space-between; align-items: center;
+  gap: var(--s-2); text-align: left; border: 0; background: none; cursor: pointer;
+  font-family: var(--mono); font-size: var(--t-sm); letter-spacing: .02em;
+  text-transform: uppercase; color: var(--ink-2); padding: var(--s-3);
+  min-height: 44px; border-left: 3px solid transparent; border-radius: 0 6px 6px 0;
+  transition: color var(--rythme), background-color var(--rythme),
+              border-color var(--rythme); }
+.navlink:hover { color: var(--ink); background: var(--panel); }
+.navlink.active { color: var(--ink); font-weight: 500; border-left-color: var(--haute); }
+.navlink.tous { color: var(--pine); }
+.navlink .yr { font-size: var(--t-xs); color: var(--ink-2); }
+.navlink:focus-visible { outline: 2px solid var(--pine); outline-offset: 1px; }
+
+header.mast { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+  padding: 20px 0; }
+.marque { font-weight: 700; font-size: clamp(2.3rem, 6.5vw, 4rem); letter-spacing: -.055em;
+  margin: 0; line-height: 1.02; }
+.marque a { color: inherit; text-decoration: none; }
+.marque a:hover { color: var(--pine); }
+.marque a:focus-visible { outline: 2px solid var(--pine); outline-offset: 4px; }
+/* Hors accueil, la marque s'efface devant le titre de la page. */
+.mast.compact { padding-bottom: 0; }
+.mast.compact .marque { font-size: var(--t-xl); letter-spacing: -.04em; }
+h1.page { font-weight: 800; font-size: clamp(1.6rem, 4.2vw, 2.15rem); letter-spacing: -.03em;
+  line-height: 1.15; margin: 0 0 var(--s-3); text-wrap: balance; }
+h1 sup, h2 sup, h3 sup { font-size: .55em; line-height: 0; font-weight: 500; }
+p sup, li sup, dd sup { font-size: .7em; line-height: 0; }
+.chapo { font-size: var(--t-lg); line-height: 1.5; margin: 0 0 var(--s-4); max-width: 68ch; }
+.note { color: var(--ink-2); font-size: var(--t-md); margin: 0 0 var(--s-3); max-width: 74ch; }
+main > p:not(.legende), main section > p { max-width: 74ch; }
+
+.fil ol { list-style: none; display: flex; flex-wrap: wrap; margin: 0 0 var(--s-3); padding: 0;
+  font-family: var(--mono); font-size: var(--t-sm); color: var(--ink-2); }
+.fil li { display: inline-flex; align-items: center; min-width: 0; }
+.fil li + li::before { content: "/"; margin: 0 var(--s-2); color: var(--line); }
+.fil a { padding: var(--s-1) 0; }
+
+/* Le mono va bien aux dates, aux compteurs et aux étiquettes. Sur six lignes de
+   prose, il ralentit la lecture : l'accroche repasse en sans. */
+.tagline { margin: var(--s-3) 0 0; color: var(--ink); font-family: var(--sans);
+  font-weight: 400; font-size: var(--t-lg); line-height: 1.5; max-width: 62ch; }
+.mast-stats { margin-left: auto; display: flex; gap: var(--s-5); }
+.stat { text-align: right; }
+.stat b { display: block; font-family: var(--mono); font-weight: 700; font-size: var(--t-2xl);
+  letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.stat.warn b { color: var(--haute); }
+.stat span { font-family: var(--mono); font-size: var(--t-xs); text-transform: uppercase;
+  color: var(--ink-2); }
+
+/* 248px et non 220 : la recherche est passée à 16px (zoom iOS) et son texte
+   d'invite ne tenait plus dans la colonne. */
+.layout { display: grid; grid-template-columns: 248px 1fr; gap: var(--s-6); padding-top: var(--s-5); }
+main { min-width: 0; }
+.digest h2 { font-size: var(--t-xl); letter-spacing: -.02em; margin: var(--s-6) 0 var(--s-2); }
+.digest > p, .digest li, .guide > p, .guide li { max-width: 74ch; }
+.guide li { margin: var(--s-2) 0; }
+.digest h3 { font-size: 1.06rem; margin: 26px 0 8px; padding-left: 10px;
+  border-left: 4px solid var(--line); line-height: 1.35; }
+.digest h3.sev-haute { border-left-color: var(--haute); }
+.digest h3.sev-moyenne { border-left-color: var(--moy); }
+blockquote { margin: 12px 0; padding: 8px 14px; background: var(--panel);
+  border-radius: 6px; color: var(--ink-2); font-size: .92rem; }
+blockquote p { margin: 0; }
+hr { border: none; border-top: 1px solid var(--line); margin: 22px 0; }
+.table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; font-size: .85rem; min-width: 700px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line);
+  text-align: left; vertical-align: top; }
+th { background: var(--panel); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; }
+
+.tag { display: inline-block; font-size: .66rem; font-weight: 700; letter-spacing: .05em;
+  padding: 1px 6px; border-radius: 4px; vertical-align: 1px; }
+.tag.fait { background: var(--pine-soft); color: var(--pine); }
+.tag.hypo { background: var(--moy-bg); color: var(--moy); }
+.tag.verif { background: var(--info-bg); color: var(--info); }
+.tag.clos { background: var(--clos-bg); color: var(--clos); }
+
+.rail .search { margin: 0 0 var(--s-3); }
+/* 16px obligatoire : en dessous, Safari iOS zoome à la prise de focus et ne
+   revient pas. C'est le geste principal du site, sur son appareil principal. */
+.search input { width: 100%; font-family: var(--sans); font-size: 16px; color: var(--ink);
+  background: none; border: 1.5px solid var(--ink); border-radius: 8px;
+  min-height: 44px; padding: var(--s-2) var(--s-3);
+  transition: border-color var(--rythme), box-shadow var(--rythme); }
+.search input:focus { outline: none; border-color: var(--pine);
+  box-shadow: 0 0 0 3px var(--pine-soft); }
+.search input::placeholder { color: var(--ink-2); }
+.noresult { color: var(--ink-2); font-style: italic; }
+.cats { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-3) 0 var(--s-1); }
+.cat { display: inline-flex; align-items: center; gap: var(--s-1);
+  font-family: var(--mono); font-size: var(--t-sm); color: var(--ink); background: var(--paper);
+  border: 1px solid var(--ink); border-radius: 999px; padding: var(--s-2) var(--s-4);
+  min-height: 44px; cursor: pointer;
+  transition: color var(--rythme), background-color var(--rythme), border-color var(--rythme); }
+.cat span { color: inherit; opacity: .7; font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
+.cat:hover { border-color: var(--pine); color: var(--pine); }
+.cat[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: var(--on-accent); }
+.cat[aria-pressed="true"] span { color: var(--on-accent); opacity: .85; }
+.cat:focus-visible { outline: 2px solid var(--pine); outline-offset: 1px; }
+
+/* Légende de gravité : elle n'existait que dans l'attribut title des 71 pastilles,
+   donc invisible au tactile et au clavier. C'était la clé de lecture du site. */
+.legende { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4);
+  margin: var(--s-3) 0 var(--s-5); padding: var(--s-3) var(--s-4);
+  background: var(--panel); border-radius: 8px;
+  font-size: var(--t-sm); color: var(--ink-2); }
+.legende b { font-family: var(--mono); font-size: var(--t-xs); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px;
+  border-radius: 5px; margin-right: var(--s-1); }
+.legende .l-haute b { background: var(--haute-bg); color: var(--haute); }
+.legende .l-moyenne b { background: var(--moy-bg); color: var(--moy); }
+.legende .l-info b { background: var(--info-bg); color: var(--info); }
+.legende > span { display: inline-flex; align-items: baseline; }
+.about p { max-width: none; font-size: .97rem; line-height: 1.6; }
+.about p.disclaimer { margin-top: 22px; }
+
+.contact { margin-top: 36px; padding-top: 22px; border-top: 1.5px solid var(--ink); }
+.contact form { display: grid; gap: 14px; max-width: 640px; margin-top: 14px; }
+.contact label { display: block; margin-bottom: 5px; font-family: var(--mono);
+  font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+.contact input, .contact textarea { width: 100%; font: inherit; font-size: 16px;
+  color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink);
+  border-radius: 8px; padding: 9px 12px; }
+.contact textarea { min-height: 150px; resize: vertical; }
+.contact input:focus, .contact textarea:focus { outline: none; border-color: var(--pine);
+  box-shadow: 0 0 0 3px var(--pine-soft); }
+.contact button { justify-self: start; font-family: var(--mono); font-size: .76rem;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--paper);
+  background: var(--pine); border: 0; border-radius: 8px; padding: 11px 24px; cursor: pointer; }
+.contact button:hover { background: var(--ink); }
+.contact button:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+.contact input.hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.contact .note { font-size: .84rem; color: var(--ink-2); max-width: 70ch; }
+.contact .statut { font-family: var(--mono); font-size: .8rem; line-height: 1.5;
+  padding: 10px 14px; border-radius: 8px; margin: 0; }
+.contact .statut.ok { background: var(--pine-soft); color: var(--pine); }
+.contact .statut.ko { background: var(--haute-bg); color: var(--haute); }
+.cards { display: flex; flex-direction: column; gap: var(--s-4); margin: var(--s-4) 0 var(--s-6); }
+/* Les cartes hors écran ne sont mises en page qu'à leur approche. */
+.cards > .card { content-visibility: auto; contain-intrinsic-size: auto 240px; }
+.card[hidden], .groupe[hidden], .noresult[hidden] { display: none; }
+.card { border: 1px solid var(--clos); border-left-width: 5px;
+  border-radius: 8px; padding: var(--s-4); background: var(--paper); }
+.card.haute { border-color: var(--haute); }
+.card.moyenne { border-color: var(--moy); }
+.card.info { border-color: var(--info); }
+/* Pas d'opacity sur une carte clôturée : elle rabotait le contraste de tout ce
+   qu'elle contenait, pastille comprise (2.1:1 mesuré). L'atténuation passe par la
+   bordure et le fond, qui ne touchent pas au texte. */
+.card.clos { border-color: var(--line); background: var(--clos-bg); }
+.card.ok { border-color: var(--pine); }
+.badge.sev-ok { background: var(--pine-soft); color: var(--pine); }
+.disclaimer { color: var(--ink-2); font-size: .85rem; font-style: italic; max-width: 80ch; }
+.card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.titre { font-size: var(--t-lg); font-weight: 700; line-height: 1.3; letter-spacing: -.01em;
+  margin: 0 0 var(--s-2); text-wrap: balance; }
+.titre a { color: var(--ink); text-decoration: none; }
+.titre a:hover { color: var(--pine); text-decoration: underline; }
+.titre a:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; border-radius: 2px; }
+.badge { display: inline-block; font-family: var(--mono); font-size: .69rem; font-weight: 700;
+  padding: 3px 8px; border-radius: 5px; }
+.badge.itin { background: var(--ink); color: var(--paper); text-decoration: none; }
+a.badge.itin:hover { background: var(--pine); color: var(--on-accent); }
+a.badge.itin:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+/* Le ® des badges sentier en exposant. `line-height: 0` l'empêche d'agrandir la
+   boîte de ligne : sans lui, les badges portant un ® seraient plus hauts que les
+   autres et la rangée de tête se désaligneraient. */
+.badge sup { font-size: .72em; line-height: 0; vertical-align: super; }
+.badge.sev-haute { background: var(--haute-bg); color: var(--haute); }
+.badge.sev-moyenne { background: var(--moy-bg); color: var(--moy); }
+.badge.sev-info { background: var(--info-bg); color: var(--info); }
+.badge.sev-clos { background: var(--clos-bg); color: var(--clos); }
+.chip.changed { font-family: var(--mono); font-size: .69rem; font-weight: 600;
+  color: var(--pine); background: var(--pine-soft); padding: 3px 8px; border-radius: 5px; }
+.card-top .type { font-family: var(--mono); color: var(--ink-2); font-size: var(--t-sm); }
+/* Pas de max-width sur le contenu d'une carte : la carte est un cadre fermé, du
+   texte qui s'arrête 160px avant sa bordure se lit comme un défaut de rendu — et
+   le bloc Alternative, qui a un fond, laissait carrément une boîte inachevée.
+   La longueur de ligne est tenue par la largeur de la colonne (voir .wrap), pas
+   en rognant le texte à l'intérieur du cadre. */
+.card .portion { margin: 0 0 var(--s-3); font-size: var(--t-base); letter-spacing: .01em;
+  line-height: 1.55; }
+.card .alt { margin: 0 0 var(--s-3); font-size: var(--t-md);
+  padding: var(--s-2) var(--s-3); background: var(--pine-soft); color: var(--ink); border-radius: 6px; }
+.card .alt a { color: var(--pine); }
+.card .alt-label { display: inline-block; font-family: var(--mono); font-size: .64rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--pine);
+  margin-right: 8px; vertical-align: 1px; }
+.card.clos .alt { background: var(--clos-bg); color: var(--ink); }
+.card.clos .alt a { color: var(--pine); }
+.card.clos .alt-label { color: var(--clos); }
+.card .meta { margin: 0; color: var(--ink-2); font-size: var(--t-sm); }
+.card .meta.dates { margin-top: var(--s-3); padding-top: var(--s-2); border-top: 1px solid var(--line); }
+.card .meta.sources { margin-top: var(--s-1); }
+.card .meta .sep { margin: 0 6px; }
+details { margin-top: var(--s-3); font-size: var(--t-md); }
+summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer;
+  color: var(--pine); font-family: var(--mono); font-weight: 600; font-size: var(--t-sm);
+  list-style: none; transition: color var(--rythme); }
+summary:hover { color: var(--ink); }
+summary:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "> "; white-space: pre; }
+details[open] > summary::before { content: "v "; }
+
+/* Page d'une alerte : le même ordre que la carte, sans cadre, texte entier. */
+.fiche > p, .fiche li, .fiche .alt p, .fiche .suivi p { max-width: 74ch; }
+.fiche .alt { padding: var(--s-3) var(--s-4); background: var(--pine-soft); border-radius: 6px;
+  margin: var(--s-2) 0 var(--s-3); }
+.fiche .alt p { margin: 0; }
+.fiche .alt p + p { margin-top: var(--s-2); }
+.fiche .suivi { overflow-wrap: anywhere; }
+.etat { margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4); border-left: 5px solid var(--clos);
+  border-radius: 6px; background: var(--clos-bg); }
+.etat.haute { border-color: var(--haute); background: var(--haute-bg); }
+.etat.moyenne { border-color: var(--moy); background: var(--moy-bg); }
+.etat.info { border-color: var(--info); background: var(--info-bg); }
+dl.dates { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin: var(--s-4) 0;
+  padding: var(--s-3) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+dl.dates > div { max-width: 60ch; }
+dl.dates dt { font-family: var(--mono); font-size: var(--t-xs); text-transform: uppercase;
+  letter-spacing: .05em; color: var(--ink-2); }
+dl.dates dd { margin: 2px 0 0; font-size: var(--t-md); }
+.sources, .suites ul { margin: var(--s-2) 0; padding-left: 1.2em; font-size: var(--t-md); }
+.sources li, .suites li { margin: var(--s-2) 0; overflow-wrap: anywhere; }
+.suites { margin-top: var(--s-6); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+
+/* Listes de liens : index, alertes liées, zones de la carte. */
+.liste, .zones { list-style: none; margin: var(--s-2) 0 var(--s-4); padding: 0; }
+.liste li { padding: var(--s-2) 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.liste .badge { margin-right: var(--s-1); }
+.zones > li { margin-top: var(--s-4); }
+.quand { color: var(--ink-2); font-size: var(--t-sm); }
+.puces { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2);
+  margin: var(--s-3) 0 var(--s-4); padding: 0; }
+.puces a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px;
+  padding: var(--s-1) var(--s-3); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: var(--t-md);
+  transition: border-color var(--rythme), color var(--rythme); }
+.puces a:hover { border-color: var(--pine); color: var(--pine); }
+.puces a:focus-visible { outline: 2px solid var(--pine); outline-offset: 1px; }
+.puces a b { font-family: var(--mono); font-size: var(--t-xs); font-weight: 700;
+  color: var(--haute); font-variant-numeric: tabular-nums; }
+.puces.neutre a b { color: var(--ink-2); }
+
+h2.bloc, h3.bloc { font-family: var(--sans); font-weight: 800; letter-spacing: -.02em;
+  margin: var(--s-6) 0 var(--s-1); text-wrap: balance; }
+h2.bloc { font-size: 1.3rem; }
+h3.bloc { font-size: var(--t-lg); margin-top: var(--s-5); }
+.fiche h2.bloc { font-size: var(--t-lg); margin-top: var(--s-5); }
+
+footer { margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1.5px solid var(--ink);
+  color: var(--ink-2); font-family: var(--mono); font-size: var(--t-xs);
+  text-transform: uppercase; display: flex; gap: var(--s-2); flex-wrap: wrap;
+  justify-content: center; text-align: center; align-items: center; }
+footer a { color: inherit; padding: var(--s-2) 0; }
+footer a:hover { color: var(--pine); }
+
+@media (max-width: 760px) {
+  /* Sous 760px les trois blocs ne tiennent pas côte à côte : la grille laisse la
+     place à une file qui défile, comme le reste des barres d'onglets du site. */
+  .topnav .nav-in { display: flex; justify-content: flex-start;
+    gap: var(--s-4); padding: 0 var(--s-4); }
+  /* Fixe au scroll : sur un long registre d'alertes, la barre de navigation
+     (Alertes/Bivouac/À propos) reste à portée de pouce plutôt que de défiler
+     hors champ. Le padding-top du body compense la perte du flux normal. */
+  .topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--topbar-h); }
+  .topnav .nav-in { height: 100%; }
+  body { padding-top: var(--topbar-h); }
+  .to-top { display: flex; align-items: center; justify-content: center;
+    position: fixed; right: var(--s-4); bottom: var(--s-4); width: 44px; height: 44px;
+    border: 0; border-radius: 50%; background: var(--surface-invert); color: var(--on-invert);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .25); cursor: pointer; z-index: 90;
+    opacity: 0; pointer-events: none; transform: translateY(6px);
+    transition: opacity var(--rythme), transform var(--rythme); }
+  .to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .to-top:focus-visible { outline: 2px solid var(--on-invert); outline-offset: 2px; }
+  .layout { display: block; }
+  header.mast { padding: var(--s-4) 0 var(--s-2); gap: var(--s-3); }
+  .tagline { font-size: var(--t-base); }
+  .mast-stats { width: 100%; margin-left: 0; justify-content: flex-start; gap: var(--s-6); }
+  .stat { text-align: left; }
+  .stat b { font-size: var(--t-xl); }
+  .rail { position: static; flex-direction: row; align-items: center; gap: 0;
+    max-height: none; overflow-x: auto; padding-bottom: var(--s-2); margin-bottom: var(--s-4);
+    border-bottom: 1.5px solid var(--ink); }
+  .rail-nav { display: flex; }
+  .rail-label { display: none; }
+  .rail .search { flex: none; width: 230px; margin: 0 var(--s-2) 0 0; }
+  .navlink { flex: none; border-left: 0; border-bottom: 2px solid transparent;
+    border-radius: 0; white-space: nowrap; }
+  .navlink.active { border-bottom-color: var(--haute); }
+  /* Une rangée de filtres qui défile : empilés, ils repoussaient la première alerte
+     hors de l'écran d'un petit téléphone. */
+  .cats { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity;
+    padding-bottom: var(--s-1); margin-bottom: var(--s-2);
+    -webkit-overflow-scrolling: touch; }
+  .cat { flex: none; scroll-snap-align: start; }
+  .legende { flex-direction: column; gap: var(--s-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* On prépare son étape chez soi et on marche sans réseau : la page doit sortir
+   correctement sur papier, volets ouverts et URL des sources visibles. */
+@media print {
+  :root { color-scheme: light; }
+  .topnav, .rail, .cats, .skip, .contact, .search, .to-top, .puces, .suites { display: none !important; }
+  /* Une carte à tuiles ne s'imprime pas : sur papier c'est un rectangle vide, et le
+     lecteur n'a de toute façon besoin que du registre, qui porte le détail des zones. */
+  .carte-map { display: none !important; }
+  .layout { display: block; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .wrap { max-width: none; padding: 0; }
+  .card { break-inside: avoid; border: 1px solid #999; border-left-width: 4px;
+    background: #fff; margin-bottom: 8pt; }
+  .cards > .card { content-visibility: visible; }
+  summary { min-height: 0; }   /* les volets sont ouverts par beforeprint */
+  .card .alt { background: #f2f2f2; }
+  a { color: #000; text-decoration: underline; }
+  .sources a::after { content: " (" attr(href) ")"; font-size: 8pt;
+    word-break: break-all; }
+  footer { border-top: 1px solid #000; }
+}
+
+/* --- vue Carte (Leaflet) --- */
+.carte-map { height: 55vh; min-height: 320px; width: 100%; z-index: 0;
+  border: 1px solid var(--line); border-radius: 8px; margin: var(--s-4) 0 var(--s-3);
+  background: var(--panel); }
+.leaflet-container { background: var(--panel); font: inherit; }
+.carte-compte { font-family: var(--mono); font-size: var(--t-sm); color: var(--ink-2);
+  margin: 0 0 var(--s-3); }
+/* Le marqueur visible reste une pastille de 18 px, mais sa CIBLE fait 44 px : la règle
+   maison de taille tactile (audit du 08/08) vaut aussi sur la carte, où l'on vise au
+   pouce en marchant. La pastille est centrée dans une boîte transparente. */
+.marqueur-cible { display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; }
+.marqueur-zone { display: block; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--paper); box-shadow: 0 0 0 1px rgba(0, 0, 0, .3); }
+.marqueur-zone.m-haute { background: var(--haute); }
+.marqueur-zone.m-moyenne { background: var(--moy); }
+.marqueur-zone.m-info { background: var(--info); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--paper);
+  color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.leaflet-popup-content { font: var(--t-sm)/1.5 var(--sans); margin: var(--s-3) var(--s-4);
+  color: var(--ink); }
+.leaflet-popup-content a { color: var(--pine); }
+.carte-pop .pop-zone { margin: 0 0 var(--s-2); font-size: var(--t-md); font-weight: 700; }
+.carte-pop ul { list-style: none; margin: 0; padding: 0; }
+.carte-pop li { margin: var(--s-1) 0; line-height: 1.4; }
+.carte-pop .pop-lien { display: flex; align-items: flex-start; gap: var(--s-2);
+  min-height: 44px; padding: var(--s-1) 0; text-decoration: none; color: var(--ink); }
+.carte-pop .pop-lien:hover .pop-titre { color: var(--pine); text-decoration: underline; }
+.carte-pop .pop-lien:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; border-radius: 4px; }
+.carte-pop .badge { flex: none; }
+/* Préfixés par .carte-map : Leaflet vise ses propres contrôles avec deux classes
+   (.leaflet-touch .leaflet-bar a, .leaflet-container .leaflet-control-attribution).
+   À une seule classe nos règles perdaient sur la spécificité, quel que soit l'ordre des
+   feuilles — les boutons restaient à 30 px et l'attribution sur fond blanc. */
+.carte-map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px;
+  background: var(--paper); color: var(--ink); border-bottom-color: var(--line); }
+.carte-map .leaflet-bar a:hover { background: var(--panel); }
+.carte-map .leaflet-control-attribution { background: var(--paper); color: var(--ink-2); }
+.carte-map .leaflet-control-attribution a { color: var(--pine); }
+/* En thème sombre, les tuiles OSM (raster, claires) sont assombries pour rester lisibles. */
+:root[data-theme="dark"] .leaflet-tile {
+  filter: brightness(.6) invert(1) contrast(.95) hue-rotate(180deg) saturate(.5) brightness(.9); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-tile {
+    filter: brightness(.6) invert(1) contrast(.95) hue-rotate(180deg) saturate(.5) brightness(.9); } }

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|Cotes-Armor-Lancieux|GR34-digue-La-Roche-travaux|2026-10-29
+titre: GR®34 à Lancieux : digue de La Roche interdite, sentier dévié
+sentiers: GR®34
 type: fermeture
 itin: GR®34 (Côtes-d'Armor, commune de Lancieux)
 sev: MOYENNE

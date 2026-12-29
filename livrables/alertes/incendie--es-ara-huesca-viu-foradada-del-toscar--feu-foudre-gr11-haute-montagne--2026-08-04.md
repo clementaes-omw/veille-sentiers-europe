@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-ARA-Huesca-Viu-Foradada-del-Toscar|feu-foudre-GR11-haute-montagne|2026-08-04
+titre: GR®11 espagnol à Foradada del Toscar : feu de haute montagne
+sentiers: GR®11 (Espagne)
 type: incendie
 itin: GR®11 (Senda Transpirenaica, secteur Huesca) — [FAIT] le tracé passe par la zone de Foradada del Toscar, commune de Viu
 sev: MOYENNE

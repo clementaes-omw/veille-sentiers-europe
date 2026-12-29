@@ -1,5 +1,7 @@
 ---
 cle: conditions|ES-CANARIAS-Tenerife|teide-sept-sentiers-pic-neige-glace|2026-11-01
+titre: Teide (Tenerife) : sept sentiers du pic réservés aux montagnards équipés
+sentiers: aucun
 type: conditions / restriction d'accès
 itin: Sentiers du pic du Teide au-dessus de 2 700 m (PNT 07 Montaña Blanca ↔ La Rambleta, PNT 10 Telesforo Bravo, PNT 09, PNT 11, PNT 12, PNT 23, PNT 28)
 sev: MOYENNE

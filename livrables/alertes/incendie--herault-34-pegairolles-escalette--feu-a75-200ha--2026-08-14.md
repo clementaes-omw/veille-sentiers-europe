@@ -1,5 +1,7 @@
 ---
 cle: incendie|Herault-34-Pegairolles-Escalette|feu-A75-200ha|2026-08-14
+titre: Pégairolles-de-l'Escalette (Hérault) : incendie au pied du Larzac
+sentiers: aucun
 type: incendie
 itin: GR®7 (secteur Lodève, causse du Larzac) — [HYPOTHÈSE] aucune source ne nomme un sentier,
   le GR®7 traverse le Lodévois-Larzac mais le recoupement précis avec le secteur brûlé du pas

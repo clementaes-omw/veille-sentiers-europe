@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-EST-Trubbach|fermeture-deviation-seg-1.1|2026-05-26
+titre: Via Alpina à Trübbach : Alte Schollbergstrasse fermée et déviée
+sentiers: Via Alpina
 type: fermeture / déviation
 itin: Via Alpina (Suisse, tronçon 1.1, secteur Trübbach/Sargans, frontière SG/GR)
 sev: MOYENNE

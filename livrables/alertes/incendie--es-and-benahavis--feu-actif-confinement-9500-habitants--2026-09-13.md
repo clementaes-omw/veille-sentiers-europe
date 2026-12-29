@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-AND-Benahavis|feu-actif-confinement-9500-habitants|2026-09-13
+titre: Benahavís (Málaga) : incendie et confinement
+sentiers: aucun
 type: incendie
 itin: GR®249 Gran Senda de Málaga [HYPOTHÈSE] le feu progresse vers Pujerra, dans la vallée
   du Genal/Sierra Bermeja, secteur traversé par l'étape 28 (Genalguacil↔Casares) du

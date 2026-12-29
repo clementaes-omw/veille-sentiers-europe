@@ -1,5 +1,7 @@
 ---
 cle: fermeture|DE-Sachsen-SaechsischeSchweiz|Malerweg-Kohlichtgraben-Bergsteig-scolytes|2026-08-18
+titre: Malerweg : Kohlichtgraben et bas du Bergsteig impraticables
+sentiers: Malerweg
 type: fermeture
 itin: Malerweg (Suisse Saxonne) — étape 3 (Kohlichtgraben, et Schindergraben↔Halbenweg) et étape 5 (Bergsteig, partie basse)
 sev: MOYENNE

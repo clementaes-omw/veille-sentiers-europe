@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Corse-Bavella-Illarata|fermeture-preventive|2026-07-18
+titre: Bavella et Illarata : massifs fermés à l'été 2026
+sentiers: GR®20
 type: risque feu / fermeture massif (préventive)
 itin: GR®20 (secteur sud, col de Bavella — **rouvert Asinau↔Paliri**)
 sev: INFO (dégradée MOYENNE → INFO le 23/11/2026 : mesure d'été sans publication depuis le 01/08/2026, aucun acte de levée publié)

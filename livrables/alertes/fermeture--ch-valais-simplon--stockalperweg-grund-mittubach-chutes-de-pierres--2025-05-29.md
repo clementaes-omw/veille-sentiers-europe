@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-Valais-Simplon|Stockalperweg-Grund-Mittubach-chutes-de-pierres|2025-05-29
+titre: Stockalperweg fermé entre Brigue et le Simplon (chutes de pierres)
+sentiers: Stockalperweg
 type: fermeture
 itin: Stockalperweg (ViaStockalper, itinéraire suisse 90), étape 1, Brigue ↔ col du Simplon
 sev: MOYENNE

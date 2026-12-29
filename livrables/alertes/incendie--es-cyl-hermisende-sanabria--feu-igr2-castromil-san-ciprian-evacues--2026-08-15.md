@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-CYL-Hermisende-Sanabria|feu-igr2-castromil-san-ciprian-evacues|2026-08-15
+titre: Hermisende (Sanabria) : incendie à la frontière portugaise
+sentiers: aucun
 type: incendie
 itin: Camino Sanabrés [HYPOTHÈSE] Hermisende n'est pas une commune traversée par le tracé,
   qui passe par Puebla de Sanabria, Requejo, Padornelo et Lubián avant d'entrer en Galice,

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-BRE-Ille-et-Vilaine-Saint-Just|GR39-landes-megalithes-incendie|2026-08-15
+titre: GR®39 à Saint-Just : landes et mégalithes interdits après l'incendie
+sentiers: GR®39
 type: fermeture / incendie
 itin: GR®39 (Mont-Saint-Michel ↔ Guérande, traversée de Saint-Just, Ille-et-Vilaine)
 sev: MOYENNE

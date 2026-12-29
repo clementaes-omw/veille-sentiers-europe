@@ -1,5 +1,7 @@
 ---
 cle: fermeture|ES-AND-SierraNevada-Sulayr|GR240-tramos-2-13-14-17-fermes|2026-09-16
+titre: GR®240 Sulayr : trois tronçons fermés en Sierra Nevada
+sentiers: GR®240
 type: fermeture
 itin: GR®240 Sulayr (Sierra Nevada, provinces de Grenade et Almería)
 sev: MOYENNE

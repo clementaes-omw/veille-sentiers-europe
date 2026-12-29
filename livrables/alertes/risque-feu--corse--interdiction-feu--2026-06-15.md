@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Corse|interdiction-feu|2026-06-15
+titre: GR®20 : interdiction du feu en Corse (été 2026)
+sentiers: GR®20
 type: risque feu / accès
 itin: GR®20
 sev: MOYENNE

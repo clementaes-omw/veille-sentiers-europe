@@ -1,0 +1,39 @@
+# Regroupements géographiques des pages /regions/<slug>/ du site.
+# codes = codes de referentiel/zones-coords.csv (un code couvre aussi ses sous-codes : CH-Valais
+# couvre CH-Valais-Arolla). Un code n'appartient qu'à une seule région. L'ordre est celui du site.
+# Colonnes : slug;nom;lieu;pays;codes   (séparateur « ; », codes séparés par « | »)
+slug;nom;lieu;pays;codes
+corse;Corse;en Corse;France;FR-CORSE|GR20|Corse|Cap-Corse
+bouches-du-rhone;Bouches-du-Rhône;dans les Calanques et à la Sainte-Victoire;France;FR-13
+var;Var;dans le Var;France;FR-83|Var
+alpes-maritimes-mercantour;Alpes-Maritimes et Mercantour;dans les Alpes-Maritimes et le Mercantour;France;FR-06
+ecrins-hautes-alpes;Écrins et Alpes du Sud;dans les Écrins et les Alpes du Sud;France;FR-04-05
+alpes-du-nord;Alpes du Nord;dans les Alpes du Nord;France;FR-ALPES-N
+drome-ardeche-vaucluse;Drôme, Ardèche et Vaucluse;en Drôme, Ardèche et Vaucluse;France;FR-84-26-07
+gard-lozere-cevennes;Gard, Lozère et Cévennes;dans le Gard, la Lozère et les Cévennes;France;FR-30-48
+aude-herault;Aude et Hérault;dans l'Aude et l'Hérault;France;FR-34-11|Herault-34
+pyrenees-orientales;Pyrénées-Orientales;dans les Pyrénées-Orientales;France;FR-66
+pyrenees;Pyrénées;dans les Pyrénées, du Pays basque à l'Ariège;France;FR-PYR-O
+massif-central;Massif central;dans le Massif central;France;FR-MC
+sud-ouest;Sud-Ouest;dans le Sud-Ouest;France;FR-SO
+bretagne;Bretagne et Loire-Atlantique;en Bretagne et Loire-Atlantique;France;FR-BRE|Loire-Atlantique-Briere|Cotes-Armor|Morbihan-56
+normandie-picardie;Normandie et côte picarde;en Normandie et sur la côte picarde;France;FR-NOR|FR-EST-Somme-Ault
+vosges-alsace;Vosges et Alsace;dans les Vosges et en Alsace;France;FR-EST
+ile-de-france-val-de-loire;Île-de-France et Val de Loire;en Île-de-France et Val de Loire;France;FR-IDF-CVL
+la-reunion;La Réunion;à La Réunion;France;FR-974
+suisse;Suisse;en Suisse;Suisse;CH|VS
+dolomites-frioul;Dolomites et Frioul;dans les Dolomites et le Frioul;Italie;IT-DOLOMITES
+italie;Italie;en Italie, hors Dolomites;Italie;IT-NO|IT-Liguria|IT-CENTRE
+espagne;Espagne;en Espagne et sur les chemins de Compostelle;Espagne;ES-GAL|ES-CYL|ES-NAV-RIO-ARA|ES-ARA|ES-NORTE|ES-CAT|ES-AND|ES-CENTRO|ES-LEVANTE
+canaries;Canaries;aux Canaries;Espagne;ES-CANARIAS
+majorque-baleares;Majorque et Baléares;à Majorque et aux Baléares;Espagne;ES-BALEARES
+portugal;Portugal;au Portugal;Portugal;PT-NORTE|PT-CENTRO-SUL
+royaume-uni-irlande;Royaume-Uni et Irlande;au Royaume-Uni et en Irlande;Royaume-Uni;UK|UK-IE
+allemagne;Allemagne;en Allemagne;Allemagne;DE
+autriche;Autriche;en Autriche;Autriche;AT
+benelux;Benelux;au Benelux;Benelux;BENELUX
+tatras;Tatras;dans les Tatras;Pologne et Slovaquie;PL-SK-TATRAS
+slovenie-croatie;Slovénie et Croatie;en Slovénie et Croatie;Slovénie et Croatie;SI-HR
+crete-grece;Crète et Grèce;en Crète et en Grèce;Grèce;GR-E4
+islande;Islande;en Islande;Islande;IS
+norvege-suede;Norvège et Suède;en Norvège et en Suède;Scandinavie;SCAND

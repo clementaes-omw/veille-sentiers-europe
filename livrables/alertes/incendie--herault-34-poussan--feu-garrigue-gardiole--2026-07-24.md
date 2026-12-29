@@ -1,5 +1,7 @@
 ---
 cle: incendie|Herault-34-Poussan|feu-garrigue-Gardiole|2026-07-24
+titre: Massif de la Gardiole (Hérault) : incendie de 150 hectares
+sentiers: aucun
 type: incendie
 itin: GR®51 [HYPOTHÈSE]
 sev: MOYENNE

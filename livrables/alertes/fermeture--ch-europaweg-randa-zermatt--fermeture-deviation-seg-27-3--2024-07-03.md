@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-Europaweg-Randa-Zermatt|fermeture-deviation-seg-27.3|2024-07-03
+titre: Europaweg fermé entre Randa et Zermatt (chutes de pierres)
+sentiers: Haute Route Chamonix-Zermatt; Europaweg
 type: fermeture / déviation
 itin: Haute Route Chamonix-Zermatt (Europaweg, tronçon suisse Randa/St-Niklaus ↔ Zermatt)
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|PL-Tatras-Pusta-Dolinka|szlak-jaune-Kozia-Przelecz|2026-07-30
+titre: Orla Perć (Tatras) : accès par Pusta Dolinka fermé pour travaux
+sentiers: Orla Perć
 type: fermeture / travaux
 itin: Orla Perć (Tatras polonais) — tronçon d'accès Pusta Dolinka ↔ Kozia Przełęcz, sentier balisé jaune
 sev: MOYENNE

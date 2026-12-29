@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-BRE-Finistere-Douarnenez|GR34-Passage-de-l-Armen-passerelle|2026-11-26
+titre: GR®34 à Douarnenez : passage de l'Armen interdit (glissement)
+sentiers: GR®34; GRP du Cap Sizun
 type: fermeture / éboulement
 itin: GR®34 (Finistère, Douarnenez, passage de l'Armen) + GRP du Cap Sizun et PR des Roches Blanches
 sev: MOYENNE

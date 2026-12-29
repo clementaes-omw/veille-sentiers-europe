@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-CYL-Fermoselle-Sayago|feu-record-11000ha-800evacues|2026-07-29
+titre: Fermoselle (Zamora) : grand incendie du Sayago
+sentiers: aucun
 type: incendie
 itin: Vía de la Plata / Camino Sanabrés [HYPOTHÈSE] aucun tracé nommé ne traverse directement Fermoselle ou la comarca de Sayago selon referentiel/sentiers-db.csv (la Vía de la Plata passe par Zamora ville, le Sanabrés par Tábara/Puebla de Sanabria, plus au nord) — zone ES-CYL sans recoupement sourcé
 sev: MOYENNE

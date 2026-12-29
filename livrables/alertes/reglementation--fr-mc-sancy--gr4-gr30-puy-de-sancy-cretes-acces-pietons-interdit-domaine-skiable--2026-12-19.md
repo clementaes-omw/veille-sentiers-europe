@@ -1,5 +1,7 @@
 ---
 cle: reglementation|FR-MC-Sancy|GR4-GR30-puy-de-Sancy-cretes-acces-pietons-interdit-domaine-skiable|2026-12-19
+titre: Puy de Sancy : domaines skiables interdits aux piétons cet hiver
+sentiers: GR®4; GR®30
 type: réglementation / fermeture saisonnière
 itin: GR®4 et GR®30 (puy de Sancy et crêtes du Sancy, Le Mont-Dore)
 sev: HAUTE (interdiction d'accès à pied et en raquettes en vigueur sur tout le domaine skiable de Super-Besse depuis le 19/12/2026 et sur celui du Mont-Dore depuis son ouverture le 22/12/2026)

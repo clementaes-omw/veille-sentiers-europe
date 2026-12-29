@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Aude-11|fermeture-5-massifs-saison|2026-07-03
+titre: Corbières : zone brûlée de Ribaute interdite, GR®367 dévié
+sentiers: GR®367
 type: risque feu / fermeture massifs saisonnière
 itin: GR®367 Sentier Cathare (rouvert depuis le 13/05/2026, dévié à Villesèque-des-Corbières jusqu'au 31/12/2026) ; GR®36 & GR®78 : [HYPOTHÈSE] massifs saisonniers a priori hors tracé (côté littoral)
 sev: MOYENNE

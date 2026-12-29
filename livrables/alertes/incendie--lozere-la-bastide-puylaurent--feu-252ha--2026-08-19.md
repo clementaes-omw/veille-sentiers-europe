@@ -1,5 +1,7 @@
 ---
 cle: incendie|Lozere-La-Bastide-Puylaurent|feu-252ha|2026-08-19
+titre: Chemin de Stevenson : incendie à La Bastide-Puylaurent
+sentiers: GR®70
 type: incendie
 itin: GR®70 (Chemin de Stevenson, étape de La Bastide-Puylaurent) — [HYPOTHÈSE] aucune source consultée ne nomme le GR® nommément, la commune est une étape classique du tracé
 sev: MOYENNE

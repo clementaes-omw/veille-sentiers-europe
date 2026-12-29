@@ -1,5 +1,7 @@
 ---
 cle: incendie|FR-IDF-Fontainebleau|foret-fermee-arrete-jusqua-26-07|2026-07-12
+titre: Forêt de Fontainebleau : parcelles brûlées toujours interdites
+sentiers: GR®1; GR®11; GR®13
 type: incendie / fermeture massif
 itin: GR®1, GR®2, GR®3, GR®11, GR®13, GR®655 : tous traversent le massif de Fontainebleau, fermeture de facto par arrêté de massif (détail tronçon par tronçon non publié)
 sev: MOYENNE (dégradée 22/08 : 80 % du massif rouvre, la fermeture ne porte plus que sur les parcelles brûlées et leur périmètre de sécurité)

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-Valais-Arolla|chemin-des-cols-alpins-Arolla-Lac-bleu-passerelles-demontees|2026-11-26
+titre: Arolla-lac Bleu : sentier fermé tout l'hiver, passerelles démontées
+sentiers: Chemin des cols alpins
 type: fermeture
 itin: Chemin des cols alpins (itinéraire suisse 6, Alpenpässe-Weg), étape Evolène ↔ Arolla (Valais)
 sev: MOYENNE

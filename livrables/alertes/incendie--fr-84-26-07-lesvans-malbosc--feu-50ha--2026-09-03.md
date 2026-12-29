@@ -1,5 +1,7 @@
 ---
 cle: incendie|FR-84-26-07-LesVans-Malbosc|feu-50ha|2026-09-03
+titre: Les Vans et Malbosc (Ardèche) : incendies de septembre 2026
+sentiers: aucun
 type: incendie
 itin: GR®44 (Des Vans à Champerboux, départ Les Vans) ; GRP de la Haute Cévenne d'Ardèche — [HYPOTHÈSE] aucune source ne nomme un sentier, recoupement géographique
 sev: MOYENNE

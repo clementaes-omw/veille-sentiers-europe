@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Alberes-66|fermeture-massif-GR10|2026-07-10
+titre: Massif des Albères : accès interdit à Villelongue-dels-Monts
+sentiers: GR®10
 type: risque feu / fermeture massif
 itin: GR®10 (traversée du massif des Albères, Argelès-sur-Mer↔Banyuls-sur-Mer)
 sev: MOYENNE (dégradée HAUTE→MOYENNE le 05/09 : l'interdiction totale d'Argelès-sur-Mer est levée)

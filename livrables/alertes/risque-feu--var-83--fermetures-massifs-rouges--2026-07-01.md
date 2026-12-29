@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Var-83|fermetures-massifs-rouges|2026-07-01
+titre: Var : Maures, Estérel, Sainte-Baume fermés les 1er et 2 juillet 2026
+sentiers: GR®51
 type: fermeture massif / risque feu
 itin: GR®51 & GR®98 (Estérel, Maures traversés)
 sev: HAUTE

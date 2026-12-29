@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-AND-Archez-Competa|feu-actif-confinement-Competa|2026-07-17
+titre: Árchez et Cómpeta (Málaga) : incendie et confinement
+sentiers: aucun
 type: incendie / évacuations
 itin: GR®249 Gran Senda de Málaga (étapes Cómpeta–Canillas) — [HYPOTHÈSE] impact non confirmé par une source ; GR®242 Sierra Tejeda-Almijara (Árchez/Cómpeta) — [HYPOTHÈSE] idem
 sev: MOYENNE

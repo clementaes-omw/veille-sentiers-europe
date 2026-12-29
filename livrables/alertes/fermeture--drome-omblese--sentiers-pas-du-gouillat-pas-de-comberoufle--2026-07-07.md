@@ -1,5 +1,7 @@
 ---
 cle: fermeture|Drome-Omblese|sentiers-pas-du-gouillat-pas-de-comberoufle|2026-07-07
+titre: Omblèze (Drôme) : sentiers du plateau d'Ambel interdits d'accès
+sentiers: Tour de la Gervanne
 type: fermeture
 itin: GRP Grand Tour de la Gervanne, secteur Plateau d'Ambel
 sev: MOYENNE ([HYPOTHÈSE] source unique, non officielle gouv.fr, mais arrêté municipal

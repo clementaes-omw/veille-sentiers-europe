@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-ALPES-N-HauteSavoie|massif-Vuache-risque-feu|2026-07-20
+titre: Vuache (Haute-Savoie) : massif fermé pour risque d'incendie
+sentiers: Tour du Vuache
 type: risque feu / fermeture massif
 itin: Tour du Vuache (GRP local, Haute-Savoie) — [HYPOTHÈSE] aucun itinéraire P1 identifié dans referentiel/sentiers-db.csv pour ce massif
 sev: MOYENNE

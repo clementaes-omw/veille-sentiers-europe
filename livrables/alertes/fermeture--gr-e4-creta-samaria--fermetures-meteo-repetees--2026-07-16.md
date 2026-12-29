@@ -1,5 +1,7 @@
 ---
 cle: fermeture|GR-E4-Creta-Samaria|fermetures-meteo-repetees|2026-07-16
+titre: Gorges de Samaria (Crète) : fermetures météo de l'été 2026
+sentiers: E4 en Crète
 type: fermeture / conditions météo (vent, canicule)
 itin: E4 Crète (Samaria, Lefka Ori, tronçons côtiers de La Canea : Balos, Krios-Elafonissi, Sougia-Agia Roumeli)
 sev: MOYENNE

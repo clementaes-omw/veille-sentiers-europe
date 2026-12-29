@@ -1,5 +1,7 @@
 ---
 cle: incendie|AT-Vorarlberg-Silvretta|coulee-boue-sentiers-fermes|2026-07-12
+titre: Lac de Silvretta (Vorarlberg) : rive ouest du sentier fermée
+sentiers: aucun
 type: terrain / fermeture
 itin: Aucun P1 identifié — sentier local de la vallée du Silvretta, à proximité de la Haute Route silvretta (côté suisse, hors périmètre)
 sev: MOYENNE

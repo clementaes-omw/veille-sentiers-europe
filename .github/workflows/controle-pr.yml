@@ -1,0 +1,24 @@
+name: Contrôle d'une PR
+
+# Construit le site sans le déployer, pour que toute PR dise avant la fusion si elle passe la
+# boucle qualité. Workflow séparé de pages.yml : son groupe de concurrence annulerait un
+# déploiement en cours.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python site/build_site.py
+      - run: python site/audit_qualite.py

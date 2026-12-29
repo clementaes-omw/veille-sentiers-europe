@@ -1,5 +1,7 @@
 ---
 cle: reroutage|UK-Cornwall-St-Martins-Millendreath|SWCP-deviation-glissement|2026-02
+titre: South West Coast Path : dévié entre Millendreath et Seaton
+sentiers: South West Coast Path
 type: reroutage
 itin: South West Coast Path (Cornouailles Sud-Est, entre Millendreath et Seaton, près de St Martins)
 sev: MOYENNE

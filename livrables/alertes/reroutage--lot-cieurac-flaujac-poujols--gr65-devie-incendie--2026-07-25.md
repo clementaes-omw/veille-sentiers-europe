@@ -1,5 +1,7 @@
 ---
 cle: reroutage|Lot-Cieurac-Flaujac-Poujols|GR65-devie-incendie|2026-07-25
+titre: GR®65 interdit à Cieurac et Flaujac-Poujols (Lot) après l'incendie
+sentiers: GR®65
 type: reroutage / fermeture locale
 itin: GR®65 (Chemin de Saint-Jacques / Via Podiensis, Lot)
 sev: MOYENNE

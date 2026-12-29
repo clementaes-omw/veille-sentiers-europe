@@ -1,5 +1,7 @@
 ---
 cle: fermeture|Ille-et-Vilaine-Saint-Briac-sur-Mer|GR34-Petite-Salinette-Grande-Salinette|2026-02-09
+titre: GR®34 à Saint-Briac-sur-Mer : fermé entre les plages de la Salinette
+sentiers: GR®34
 type: fermeture
 itin: GR®34
 sev: MOYENNE

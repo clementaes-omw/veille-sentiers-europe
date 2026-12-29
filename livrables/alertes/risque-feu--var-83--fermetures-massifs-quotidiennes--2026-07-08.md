@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|Var-83|fermetures-massifs-quotidiennes|2026-07-08
+titre: Var : fermetures quotidiennes des massifs (été 2026)
+sentiers: GR®51; GR®9
 type: risque feu / fermeture massifs (journalier)
 itin: GR®51 & GR®98 (Estérel) ; GR®51 & GR®90 (Maures) ; GR®9/GR®51 (Sainte-Baume) ; GR®9/GR®99 (Centre-Var) ; Monts Toulonnais/Haut-Var ; GRP Tour de l'Artuby (plateau de Canjuers) : saison 2026 close depuis le 30/09, aucun massif fermé
 sev: MOYENNE (aucun massif fermé depuis le 19/08)

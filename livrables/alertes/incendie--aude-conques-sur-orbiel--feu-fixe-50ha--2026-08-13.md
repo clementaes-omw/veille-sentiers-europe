@@ -1,5 +1,7 @@
 ---
 cle: incendie|Aude-Conques-sur-Orbiel|feu-fixe-50ha|2026-08-13
+titre: Conques-sur-Orbiel (Aude) : incendie de 50 hectares
+sentiers: aucun
 type: incendie
 itin: GR®36 (traversée Montagne Noire↔Canal du Midi, via Sallèles-Cabardès, Villegly,
   Conques-sur-Orbiel puis Villedubert et Carcassonne)

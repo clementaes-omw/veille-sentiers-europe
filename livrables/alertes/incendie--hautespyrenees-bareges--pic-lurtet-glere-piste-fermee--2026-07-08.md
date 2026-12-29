@@ -1,5 +1,7 @@
 ---
 cle: incendie|HautesPyrenees-Bareges|Pic-Lurtet-Glere-piste-fermee|2026-07-08
+titre: Barèges : feu du Pic de Lurtet et piste de la Glère
+sentiers: aucun
 type: incendie / fermeture piste
 itin: GR®10 (Barèges, village-étape) ; HRP (vallée de la Glère, refuge de la Glère) — [HYPOTHÈSE] portion exacte du sentier HRP vs piste de la Glère à recouper
 sev: MOYENNE (feu éteint selon deux sources recoupées le 31/08 ; piste de la Glère toujours non confirmée rouverte)

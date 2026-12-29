@@ -1,5 +1,7 @@
 ---
 cle: incendie|Pyrenees-Atlantiques-Etsaut|feu-pas-ourtasse-gr10-evacuation|2026-09-02
+titre: GR®10 en vallée d'Aspe : incendie du Pas d'Ourtasse
+sentiers: GR®10
 type: incendie
 itin: GR®10 (vallée d'Aspe, étape Cette-Eygun ↔ Etsaut)
 sev: MOYENNE (dégradée de HAUTE le 12/11/2026 : l'interdiction d'accès ne repose plus que sur un article de presse du 10/09/2026, aucun arrêté consultable)

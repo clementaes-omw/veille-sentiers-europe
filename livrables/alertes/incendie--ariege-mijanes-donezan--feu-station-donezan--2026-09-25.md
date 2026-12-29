@@ -1,5 +1,7 @@
 ---
 cle: incendie|Ariege-Mijanes-Donezan|feu-station-Donezan|2026-09-25
+titre: Donezan (Ariège) : incendie près de la station de Mijanès
+sentiers: aucun
 type: incendie
 itin: [HYPOTHÈSE] secteur du Donezan, rattachement à un GR® référencé non confirmé par une
   source consultée

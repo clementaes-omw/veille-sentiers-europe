@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-Vaud-Venoge|Via-Francigena-Cossonay-Penthalaz-chemin-de-la-Venoge-deviations|2024-02-22
+titre: Via Francigena : chemin dévié le long de la Venoge (Vaud)
+sentiers: Via Francigena
 type: fermeture
 itin: Via Francigena (tronçon suisse, itinéraire 70, étapes Orbe ↔ Cossonay et Cossonay ↔ Lausanne, Vaud) ; prolonge le GR®145
 sev: INFO (déviations officielles courtes, aucun blocage du parcours)

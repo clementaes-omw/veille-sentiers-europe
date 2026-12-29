@@ -1,5 +1,7 @@
 ---
 cle: fermeture|Finistere-Plomodiern|GR34-Ty-Mark-Kervijen|2026-09-18
+titre: GR®34 à Plomodiern : fermé entre Ty Mark et Kervijen
+sentiers: GR®34
 type: fermeture
 itin: GR®34 (Finistère, commune de Plomodiern)
 sev: MOYENNE

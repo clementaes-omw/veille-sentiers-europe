@@ -1,5 +1,7 @@
 ---
 cle: eboulement|IT-Dolomites-BorcaDiCadore|frana-passo-staulanza-route-rifugio-citta-di-fiume|2026-09-10
+titre: Passo Staulanza : éboulement sur l'accès au Rifugio Città di Fiume
+sentiers: Alta Via 1 des Dolomites
 type: eboulement
 itin: Alta Via 1 (Dolomites), segment Rifugio Città di Fiume ↔ Palafavera, au niveau du Passo Staulanza — la route d'accès et le parking sont touchés, aucun signalement de coupure du sentier de randonnée lui-même
 sev: MOYENNE

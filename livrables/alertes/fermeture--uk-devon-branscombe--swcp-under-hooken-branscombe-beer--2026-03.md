@@ -1,5 +1,7 @@
 ---
 cle: fermeture|UK-Devon-Branscombe|SWCP-Under-Hooken-Branscombe-Beer|2026-03
+titre: South West Coast Path : Under Hooken fermé entre Branscombe et Beer
+sentiers: South West Coast Path
 type: fermeture
 itin: South West Coast Path (Devon, secteur Branscombe ↔ Beer)
 sev: MOYENNE

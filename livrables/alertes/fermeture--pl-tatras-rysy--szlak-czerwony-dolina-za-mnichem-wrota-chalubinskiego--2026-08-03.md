@@ -1,5 +1,7 @@
 ---
 cle: fermeture|PL-Tatras-Rysy|szlak-czerwony-Dolina-za-Mnichem-Wrota-Chalubinskiego|2026-08-03
+titre: Tatras : sentier rouge de Wrota Chałubińskiego fermé pour travaux
+sentiers: aucun
 type: fermeture / travaux
 itin: Tatranská magistrála / secteur Rysy (Tatras polonais) — sentier rouge vers Wrota Chałubińskiego
 sev: MOYENNE

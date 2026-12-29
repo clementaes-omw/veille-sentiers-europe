@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|ES-CANARIAS-GranCanaria-Tenerife|interdiction-pistes-sentiers-forestiers|2026-07-05
+titre: Gran Canaria et Tenerife : sentiers forestiers interdits (été 2026)
+sentiers: aucun
 type: risque feu / réglementation accès
 itin: GR®131 (toutes les îles) — [HYPOTHÈSE] portée exacte non nommée par les sources, restriction généraliste au-dessus de 400 m (Gran Canaria) et par zones/degrés (Tenerife, La Palma, La Gomera, El Hierro)
 sev: MOYENNE

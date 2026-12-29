@@ -1,5 +1,7 @@
 ---
 cle: refuge|GR221-222-Mallorca|refuges-Consell-fermes|2026-08-01
+titre: GR®221 (Majorque) : refuges fermés du 1er au 15 août 2026
+sentiers: GR®221; GR®222
 type: refuge
 itin: GR®221, GR®222
 sev: MOYENNE

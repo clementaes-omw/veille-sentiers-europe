@@ -7,6 +7,42 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2026-12-29 — Une adresse par alerte : le site passe d'une page à 415
+
+Tout le site tenait dans un seul `index.html` de 3,66 Mo : 183 alertes, 161 rapports et 98
+fiches bivouac derrière des onglets en JavaScript. Pour un moteur de recherche, c'était une
+seule page avec un seul titre. Personne ne pouvait trouver « GR®10 fermé Ariège » dans Google,
+ni envoyer le lien d'une alerte à quelqu'un. Et un téléphone chargeait six mois d'archives
+pour lire l'état du jour.
+
+**Ce qui change.** Chaque alerte, chaque sentier (28) et chaque région (33) a sa page, son
+titre et sa date de vérification. L'accueil pèse 165 Ko et ne porte que les alertes actives. La
+carte, le bivouac, les rapports et « À propos » ont leur adresse ; les anciens liens (`#carte`,
+`#rapport-2026-08-06`, `#a-…`) y conduisent. Une page nouvelle, « Comment savoir si un sentier
+est fermé ? », dit qui ferme un sentier et où le vérifier.
+
+**Deux champs de plus dans les fiches**, `titre:` et `sentiers:`, écrits pour les 183
+existantes. Les badges se déduisaient du texte de `itin:` : une alerte « hors tracé du GR®5 »
+portait le badge GR®5. Le champ `sentiers:` tranche, et range l'alerte sur la bonne page.
+
+**La carte d'une alerte** garde l'ordre fixé le 17/07 (sentiers, portion, alternative, détails,
+dates). La date de vérification y revient : le 22/08 l'avait retirée avec la validité, alors
+qu'elle dit si l'information est encore bonne. Le détail et toutes les sources sont sur la page
+de l'alerte.
+
+**Trois défauts trouvés en chemin.** Le lecteur de fiches perdait les champs écrits sur
+plusieurs lignes : 227 lignes manquaient, surtout des validités. Le déploiement envoyait tout
+le dossier `site/`, scripts Python compris : le rendu va maintenant dans `_site/`. La page
+bivouac publiait le journal de vérification (« proxy », « WebFetch ») : seules les phrases utiles
+au marcheur sortent, et 63 lignes du CSV ont retrouvé leurs accents.
+
+**Ce que le build contrôle en plus** : liens internes et ancres, adresse canonique, sitemap
+cohérent avec `noindex`, données structurées lisibles, une page par fiche. Un titre en double
+avertit sans bloquer : ce n'est pas une raison pour retenir les alertes du jour.
+
+Les rapports quotidiens restent lisibles mais hors des moteurs (`noindex`) : 161 pages datées et
+très proches auraient concurrencé les pages d'alerte.
+
 ## 2026-08-16 — Le header regroupe les trois vues du corpus
 
 Quatre onglets de même rang, dont « Carte » séparé d'« Alertes actives » par « Bivouac » :

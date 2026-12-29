@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|HauteGaronne-31|vigilance-rouge-camping-sauvage-interdit|2026-07-09
+titre: Haute-Garonne : camping sauvage interdit en forêt (été 2026)
+sentiers: aucun
 type: risque-feu
 itin: GR®10 (secteur Luchon-Superbagnères), HRP
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: incendie|Ardeche-Dompnac|feu-40ha-Valgorge|2026-09-26
+titre: Dompnac (Ardèche) : feu de forêt en vallée de Valgorge
+sentiers: aucun
 type: incendie
 itin: [HYPOTHÈSE] secteur des Cévennes ardéchoises, potentiellement traversé par le GR®4 ou
   le GR®7 ; aucune source consultée ne nomme un itinéraire balisé ni n'annonce de fermeture

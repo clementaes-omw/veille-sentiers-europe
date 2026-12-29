@@ -1,5 +1,7 @@
 ---
 cle: fermeture|Loire-Atlantique-Piriac-sur-Mer|GR34-Pointe-du-Castelli|2026-02-22
+titre: GR®34 à Piriac-sur-Mer : éboulement à la pointe du Castelli
+sentiers: GR®34
 type: fermeture
 itin: GR®34
 sev: MOYENNE

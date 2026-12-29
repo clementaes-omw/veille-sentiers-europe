@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|HautesPyrenees-65|interdiction-feu-massifs-forestiers|2026-07-27
+titre: Hautes-Pyrénées : interdiction du feu en forêt (été 2026)
+sentiers: aucun
 type: risque-feu
 itin: GR®10, HRP, HRMP, GR®101
 sev: MOYENNE

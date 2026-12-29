@@ -1,5 +1,7 @@
 ---
 cle: incendie|Var-Ginasservis|feu-30ha-RD30-coupee|2026-08-14
+titre: Ginasservis (Var) : incendie le long de la RD30
+sentiers: aucun
 type: incendie
 itin: GR®99 (nord Var, secteur Rians/Verdon) [HYPOTHÈSE — proximité de zone, aucune source ne confirme de fermeture de sentier propre à ce feu]
 sev: INFO

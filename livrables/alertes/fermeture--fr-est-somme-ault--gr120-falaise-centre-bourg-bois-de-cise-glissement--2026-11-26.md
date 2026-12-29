@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-EST-Somme-Ault|GR120-falaise-centre-bourg-bois-de-cise-glissement|2026-11-26
+titre: GR®120 à Ault : chemin des douaniers interdit vers le Bois de Cise
+sentiers: GR®120
 type: fermeture / éboulement
 itin: GR®120 (sentier côtier de la côte picarde, Ault ↔ Bois de Cise, Somme)
 sev: HAUTE (remontée le 18/12/2026 : interdiction d'accès par arrêté municipal n°276/2026 en vigueur, sans déviation publiée)

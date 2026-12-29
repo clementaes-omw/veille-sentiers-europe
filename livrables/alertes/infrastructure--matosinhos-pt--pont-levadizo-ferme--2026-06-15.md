@@ -1,5 +1,7 @@
 ---
 cle: infrastructure|Matosinhos-PT|pont-levadiço-fermé|2026-06-15
+titre: Camino Portugués da Costa : pont de Matosinhos fermé pour travaux
+sentiers: Camino Portugués
 type: infrastructure / traversée coupée
 itin: Camino Portugués da Costa (Central non concerné)
 sev: INFO

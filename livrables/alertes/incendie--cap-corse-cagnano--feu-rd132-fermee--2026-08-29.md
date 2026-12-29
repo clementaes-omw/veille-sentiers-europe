@@ -1,5 +1,7 @@
 ---
 cle: incendie|Cap-Corse-Cagnano|feu-RD132-fermee|2026-08-29
+titre: Cagnano (Cap Corse) : incendie le long de la RD132
+sentiers: aucun
 type: incendie
 itin: sentier littoral du Cap Corse (secteur Cagnano ↔ Pietracorbara) — aucun GR®/GRP répertorié
   dans la base sentiers-db.csv pour ce secteur, [à vérifier] pour tout itinéraire local balisé

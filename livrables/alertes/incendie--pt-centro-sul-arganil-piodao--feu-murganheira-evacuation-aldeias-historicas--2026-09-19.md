@@ -1,5 +1,7 @@
 ---
 cle: incendie|PT-CENTRO-SUL-Arganil-Piodao|feu-murganheira-evacuation-aldeias-historicas|2026-09-19
+titre: GR®22 portugais : incendie à Piódão (Serra do Açor)
+sentiers: GR®22 (Portugal)
 type: incendie
 itin: GR®22 (tronçon Piódão ↔ Castelo Novo, aldeias históricas, Serra do Açor)
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-CYL-Murias-de-Ponjos|feu-IGR2-proximite-Torre-del-Bierzo|2026-07-22
+titre: Murias de Ponjos (León) : grand incendie de juillet 2026
+sentiers: aucun
 type: incendie
 itin: Camino de Invierno [HYPOTHÈSE]
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|PO-66|vigilance-rouge-fermeture-tous-massifs|2026-07-26
+titre: Pyrénées-Orientales : accès aux massifs réglementé (été 2026)
+sentiers: aucun
 type: risque feu / fermeture massifs
 itin: GR®10 (Vallespir, Conflent, Capcir, Cerdagne — tronçons hors Albères) ; HRP — [HYPOTHÈSE] recoupement tronçon par tronçon non fait
 sev: MOYENNE (source de presse unique pour le retour en vigilance rouge du 14/09 ; une seconde source ou un acte officiel serait nécessaire pour repasser en HAUTE)

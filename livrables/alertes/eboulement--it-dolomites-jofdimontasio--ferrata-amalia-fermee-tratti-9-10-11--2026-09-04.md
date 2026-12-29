@@ -1,5 +1,7 @@
 ---
 cle: eboulement|IT-Dolomites-JofDiMontasio|ferrata-amalia-fermee-tratti-9-10-11|2026-09-04
+titre: Via ferrata Amalia (Jôf di Montasio) : tronçons 9 à 11 détruits
+sentiers: aucun
 type: eboulement
 itin: Via ferrata Amalia Zuani Bornettini (Jôf di Montasio, Alpes Juliennes, Frioul), entre le Bivacco Suringar et le Bivacco Stuparich — hors liste des itinéraires majeurs P1 de la zone IT-DOLOMITES, mentionnée pour information
 sev: MOYENNE

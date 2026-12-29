@@ -1,5 +1,7 @@
 ---
 cle: incendie|Ariege-Orlu-PerlesEtCastelet|feux-multiples-Ax-les-Thermes|2026-09-14
+titre: Haute-Ariège : incendies d'Orlu et de Perles-et-Castelet
+sentiers: aucun
 type: incendie
 itin: [HYPOTHÈSE] secteur d'Ax-les-Thermes/Mérens-les-Vals, à proximité du GR®10 et de la HRP ;
   aucune source consultée ne nomme un itinéraire balisé ni n'annonce de fermeture de sentier

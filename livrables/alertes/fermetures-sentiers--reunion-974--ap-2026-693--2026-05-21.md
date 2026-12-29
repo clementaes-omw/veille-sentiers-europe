@@ -1,5 +1,7 @@
 ---
 cle: fermetures-sentiers|Réunion-974|AP-2026-693|2026-05-21
+titre: La Réunion : Bras des Merles (GR®R2) et sentier Fleurs Jaunes fermés
+sentiers: GR®R2
 type: fermetures sentiers
 itin: GR® R2 (fermeture confirmée sur le tronçon Deux Bras ↔ Aurère, cirque de Mafate, secteur du Bras des Merles) ; sentier Grand Sable ↔ col de Fourche (Salazie), voisin du GR® R1
 sev: HAUTE

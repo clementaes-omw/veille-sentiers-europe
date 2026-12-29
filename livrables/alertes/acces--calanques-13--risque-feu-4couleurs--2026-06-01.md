@@ -1,5 +1,7 @@
 ---
 cle: accès|Calanques-13|risque-feu-4couleurs|2026-06-01
+titre: Calanques, Côte Bleue, Sainte-Victoire : accès réglementé (été 2026)
+sentiers: GR®98; GR®51; GR®9
 type: accès / risque feu
 itin: GR®98 (Calanques Marseille-Cassis) — refemeé (rouge) le 17/08, après 9 jours en vert/jaune ; GR®51 (Côte Bleue) également rouge ce jour ; GR®9 (Sainte-Victoire) reste accessible en orange. **GR®9 [FAIT, confirmé 03/08] traverse Sainte-Victoire (voie d'accès principale à la Croix de Provence, source ffrandonnee.fr)**
 sev: MOYENNE (source unique non recoupée, sans confirmation officielle)

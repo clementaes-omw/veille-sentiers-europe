@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-EST-Kandersteg|Spitze-Stei-deviation-seg-1.13|2023-05-08
+titre: Via Alpina à Kandersteg : déviation au Spitze Stei jusqu'en octobre 2027
+sentiers: Via Alpina
 type: fermeture / déviation
 itin: Via Alpina (Suisse, tronçon 1.13, secteur de Kandersteg, Oberland bernois)
 sev: INFO (déviation stable et balisée depuis plus de trois ans, aucun blocage réel du

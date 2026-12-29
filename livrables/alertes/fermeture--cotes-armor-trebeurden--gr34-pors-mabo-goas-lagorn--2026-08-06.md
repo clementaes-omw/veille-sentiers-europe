@@ -1,5 +1,7 @@
 ---
 cle: fermeture|Cotes-Armor-Trebeurden|GR34-Pors-Mabo-Goas-Lagorn|2026-08-06
+titre: GR®34 à Trébeurden : déviation entre Pors Mabo et Goas Lagorn
+sentiers: GR®34
 type: fermeture
 itin: GR®34
 sev: MOYENNE

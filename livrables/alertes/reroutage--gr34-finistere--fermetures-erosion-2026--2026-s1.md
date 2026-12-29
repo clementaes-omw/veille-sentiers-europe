@@ -1,5 +1,7 @@
 ---
 cle: reroutage|GR34-Finistère|fermetures-érosion-2026|2026-S1
+titre: GR®34 dans le Finistère : fermetures et déviations locales
+sentiers: GR®34
 type: reroutage / fermetures locales
 itin: GR®34
 sev: MOYENNE

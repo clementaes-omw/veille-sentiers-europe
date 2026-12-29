@@ -1,5 +1,7 @@
 ---
 cle: incendie|FR-34-11-Puilaurens-Axat|feu-150ha-Camperie|2026-09-04
+titre: Puilaurens et Axat (Aude) : incendie du col de Camperie
+sentiers: aucun
 type: incendie
 itin: GR®367 (Sentier Cathare, château de Puilaurens) ; GR®36 (gorges de l'Aude, secteur Axat) — [HYPOTHÈSE] aucune source ne nomme un GR® précis ; une source spécialisée randonnée (05/09) recommande d'éviter les sentiers d'Axat, Lapradelle-Puilaurens et Salvezines sans les nommer individuellement
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-Vaud-Sainte-Croix-Baulmes|Gorges-Covatannaz-travaux|2026-08-17
+titre: Gorges de Covatannaz : déviation entre Sainte-Croix et Baulmes
+sentiers: aucun
 type: fermeture / travaux
 itin: Chemin des Gorges de Covatannaz (itinéraire n°107 La Suisse à pied, Sainte-Croix ↔ Baulmes/Vuiteboeuf, Vaud)
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: incendie|ES-CYL-Castropodame-La-Bana|feux-IGR2-Castropodame-Encinedo|2026-07-22
+titre: Castropodame et La Baña (León) : incendies de juillet 2026
+sentiers: aucun
 type: incendie
 itin: Camino Francés [HYPOTHÈSE] impact non confirmé — secteur de la Cabrera/Bierzo, à l'écart du tracé principal Astorga–Ponferrada–Villafranca del Bierzo ; Camino de Santiago de Levante (GR®239-ES) [HYPOTHÈSE] recoupement non sourcé
 sev: MOYENNE

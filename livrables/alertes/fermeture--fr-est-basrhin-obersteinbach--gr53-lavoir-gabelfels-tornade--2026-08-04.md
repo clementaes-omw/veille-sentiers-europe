@@ -1,5 +1,7 @@
 ---
 cle: fermeture|FR-EST-BasRhin-Obersteinbach|GR53-lavoir-gabelfels-tornade|2026-08-04
+titre: GR®53 fermé entre Obersteinbach et le Gabelfels (tornade)
+sentiers: GR®53
 type: fermeture
 itin: GR®53 (Wissembourg ↔ Donon), étape Obersteinbach ↔ Niederbronn-les-Bains ; Chemin des Châteaux Forts d'Alsace
 sev: MOYENNE

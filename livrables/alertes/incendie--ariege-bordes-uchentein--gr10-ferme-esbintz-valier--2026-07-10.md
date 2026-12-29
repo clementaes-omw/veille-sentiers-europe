@@ -1,5 +1,7 @@
 ---
 cle: incendie|Ariege-Bordes-Uchentein|GR10-ferme-Esbintz-Valier|2026-07-10
+titre: GR®10 fermé entre le Cap des Lauzes et l'étang d'Ayes (Ariège)
+sentiers: GR®10
 type: incendie / fermeture sentier
 itin: GR®10 (Couserans, Ariège, tronçon Cap des Lauzes↔Étang d'Ayes, communes de Bordes-Uchentein, Arrien-en-Bethmale et Bethmale)
 sev: HAUTE (fermeture confirmée par arrêté préfectoral du 31/08/2026, sans échéance)

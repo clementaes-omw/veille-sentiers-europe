@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|FR-EST-Vosges-88|interdiction-feu-vigilance-severe|2026-07-28
+titre: Vosges : interdiction du feu en forêt (été 2026)
+sentiers: aucun
 type: risque feu / réglementation accès
 itin: GR®5 & GR®53 (massif des Vosges) ; GR®531, GR®532, GR®533 (Vosges) — département 88, zone FR-EST
 sev: MOYENNE

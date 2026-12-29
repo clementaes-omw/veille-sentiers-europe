@@ -1,5 +1,7 @@
 ---
 cle: risque-feu|FR-Landes-Gironde|vigilance-rouge-bivouac-interdit|2026-07-21
+titre: Landes de Gascogne : accès et bivouac restreints (été 2026)
+sentiers: aucun
 type: risque feu / réglementation accès
 itin: GR®65 (traversée des Landes), GR®8, GR®654 — impact direct sur les randonneurs itinérants prévoyant un bivouac en forêt landaise/girondine
 sev: MOYENNE (vigilance revenue au vert : Landes le 17/10/2026, Gironde le 20/10/2026)

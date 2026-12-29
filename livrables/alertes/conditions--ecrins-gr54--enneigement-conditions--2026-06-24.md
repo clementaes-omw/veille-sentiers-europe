@@ -1,5 +1,7 @@
 ---
 cle: conditions|Écrins-GR54|enneigement-conditions|2026-06-24
+titre: GR®54 : cols enneigés et passages délicats en début de saison 2026
+sentiers: GR®54
 type: info sentier / conditions
 itin: GR®54
 sev: MOYENNE

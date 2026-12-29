@@ -1,5 +1,7 @@
 ---
 cle: fermeture|UK-Cornwall-Newquay|SWCP-North-Pier-glissement|2026-02
+titre: South West Coast Path : fermé au North Pier de Newquay
+sentiers: South West Coast Path
 type: fermeture
 itin: South West Coast Path (Cornouailles Ouest, Newquay, secteur du North Pier)
 sev: MOYENNE

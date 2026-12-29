@@ -1,5 +1,7 @@
 ---
 cle: fermeture|SI-Julijske-Alpe|severni-pristop-Bavski-Grintavec-Kanja-podor|2026-09-17
+titre: Bavški Grintavec : voie nord par le col de Kanja fermée (éboulement)
+sentiers: aucun
 type: fermeture / éboulement
 itin: aucun GR®/sentier longue distance P1 du référentiel — massif isolé des Alpes Juliennes, secteur Trenta-Bovec (Slovénie)
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: fermeture|DE-Sachsen-SaechsischeSchweiz|Malerweg-Bastei-Rathen-Hohnstein-Polenztal-Sturmschaeden|2026-08-01
+titre: Malerweg : sentiers encore fermés autour de Rathen après la tempête
+sentiers: Malerweg
 type: fermeture / dégâts tempête
 itin: Malerweg (Suisse Saxonne) — secteur Bastei ↔ Rathen ↔ Hohnstein ↔ vallée de la Polenz
 sev: MOYENNE

@@ -1,5 +1,7 @@
 ---
 cle: réglementation|PN-Pyrénées|baignade-lacs-interdite|2026-06-15
+titre: Parc national des Pyrénées : baignade interdite dans les lacs
+sentiers: GR®10; HRP
 type: réglementation
 itin: GR®10 / HRP / HRMP
 sev: MOYENNE

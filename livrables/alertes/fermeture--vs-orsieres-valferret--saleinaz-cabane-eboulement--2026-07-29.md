@@ -1,5 +1,7 @@
 ---
 cle: fermeture|VS-Orsieres-ValFerret|Saleinaz-cabane-eboulement|2026-07-29
+titre: Cabane de Saleinaz : chemin fermé depuis Praz-de-Fort (éboulement)
+sentiers: Tour du Mont-Blanc
 type: fermeture / éboulement
 itin: TMB (val Ferret, secteur Praz-de-Fort) ; [HYPOTHÈSE] chemin d'accès à un refuge CAS
   (cabane de Saleinaz), hors tracé balisé principal du TMB

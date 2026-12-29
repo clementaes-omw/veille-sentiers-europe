@@ -1,5 +1,7 @@
 ---
 cle: reroutage|GR10-Luchon-Superbagnères|nouveau-tracé-pérenne|2024-05-30
+titre: GR®10 à Luchon : nouveau tracé par le bassin d'Arbesquens
+sentiers: GR®10
 type: reroutage pérenne
 itin: GR®10
 sev: INFO (haute si la trace utilisée est l'ancien tracé)

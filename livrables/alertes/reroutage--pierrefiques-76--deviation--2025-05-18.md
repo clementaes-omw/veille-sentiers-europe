@@ -1,5 +1,7 @@
 ---
 cle: reroutage|Pierrefiques-76|déviation|2025-05-18
+titre: GR®21 à Pierrefiques : déviation du chemin de la Dragonnerie
+sentiers: GR®21
 type: reroutage
 itin: GR®21
 sev: MOYENNE

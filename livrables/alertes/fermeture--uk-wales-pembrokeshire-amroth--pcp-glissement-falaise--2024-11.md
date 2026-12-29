@@ -1,5 +1,7 @@
 ---
 cle: fermeture|UK-Wales-Pembrokeshire-Amroth|PCP-glissement-falaise|2024-11
+titre: Pembrokeshire Coast Path : sentier emporté et fermé à Amroth
+sentiers: Pembrokeshire Coast Path
 type: fermeture sentier / glissement de terrain
 itin: Pembrokeshire Coast Path et Wales Coast Path (Amroth, Pembrokeshire)
 sev: MOYENNE

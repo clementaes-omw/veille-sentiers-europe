@@ -1,5 +1,7 @@
 ---
 cle: fermeture|CH-VALAIS-VAUD-Gryon|Tour-des-Alpes-vaudoises-sentier-de-Sorepont-glissement|2026-12-23
+titre: Tour des Alpes vaudoises : sentier de Sorepont fermé (glissement)
+sentiers: Tour des Alpes vaudoises
 type: fermeture / glissement de terrain
 itin: Tour des Alpes vaudoises (Suisse, itinéraire 46, étape 7, Villars-sur-Ollon ↔ Gryon, Vaud)
 sev: MOYENNE

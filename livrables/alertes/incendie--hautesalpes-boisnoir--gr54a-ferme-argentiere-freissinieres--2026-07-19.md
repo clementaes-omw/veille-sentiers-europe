@@ -1,5 +1,7 @@
 ---
 cle: incendie|HautesAlpes-BoisNoir|GR54A-ferme-Argentiere-Freissinieres|2026-07-19
+titre: GR®54A fermé à L'Argentière-la-Bessée (incendie du Bois Noir)
+sentiers: GR®54A; GR®54
 type: incendie / fermeture massif
 itin: GR®54A (fermeture attestée par le seul avis du parc national des Écrins du 28/07/2026, l'arrêté municipal ne nommant aucun sentier) ; GR®54 (itinéraire de repli, praticable)
 sev: HAUTE (maintenue le 12/11/2026 : arrêté municipal n° A2026_08_12 du 15/08/2026 retrouvé en PDF et lu, sans échéance)

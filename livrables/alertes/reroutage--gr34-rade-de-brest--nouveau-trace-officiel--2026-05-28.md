@@ -1,5 +1,7 @@
 ---
 cle: reroutage|GR34-rade-de-Brest|nouveau-tracé-officiel|2026-05-28
+titre: GR®34, rade de Brest : nouveau tracé à Daoulas et Logonna
+sentiers: GR®34
 type: reroutage pérenne
 itin: GR®34
 sev: MOYENNE (haute pour la trace)

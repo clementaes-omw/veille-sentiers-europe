@@ -1,5 +1,7 @@
 ---
 cle: reglementation|PL-SK-TATRAS-TANAP|fermeture-saisonniere-sentiers-haute-montagne|2026-11-01
+titre: Tatras slovaques : sentiers de haute montagne fermés jusqu'au 31 mai
+sentiers: Tatranská magistrála
 type: réglementation / fermeture saisonnière
 itin: Tatranská magistrála (Sliezsky dom ↔ Batizovské pleso ↔ sedlo pod Ostrvou ↔ Popradské pleso ; Trigan ↔ Popradské pleso ; sedlo pod Svišťovkou) ; sentiers du Rysy et du Kriváň ; cols et crêtes de haute montagne des Tatras slovaques (TANAP)
 sev: MOYENNE

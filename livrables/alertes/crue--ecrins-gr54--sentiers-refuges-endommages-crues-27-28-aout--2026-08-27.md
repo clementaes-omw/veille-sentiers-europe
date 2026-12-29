@@ -1,5 +1,7 @@
 ---
 cle: crue|Écrins-GR54|sentiers-refuges-endommages-crues-27-28-aout|2026-08-27
+titre: GR®54 : passerelles emportées et sentiers endommagés par les crues
+sentiers: GR®54
 type: crue / conditions sentiers
 itin: GR®54 (Tour de l'Oisans et des Écrins) — plusieurs tronçons endommagés, praticables avec
   déviation ou passage à gué ; GR®54B (variante col de Romeïou) remise en état
