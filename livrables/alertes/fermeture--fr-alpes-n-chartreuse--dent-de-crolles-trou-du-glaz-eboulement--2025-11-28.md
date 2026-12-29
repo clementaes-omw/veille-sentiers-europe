@@ -3,20 +3,20 @@ cle: fermeture|FR-ALPES-N-Chartreuse|dent-de-crolles-trou-du-glaz-eboulement|202
 type: fermeture / éboulement
 itin: Sentier du Trou du Glaz (Dent de Crolles, Chartreuse) ; GR®9 [HYPOTHÈSE : aucun texte ne le nomme]
 sev: MOYENNE
-validite: sentier du Trou du Glaz interdit jusqu'à nouvel ordre, sans limite de durée, entre le poteau « Alt. 1640 » et l'entrée du Trou du Glaz par arrêté municipal n° V14/2026 du 03/06/2026 de Saint-Pierre-de-Chartreuse ; premières fermetures le 28/11/2025 ; aucune date de réouverture annoncée au 23/12/2026
+validite: sentier du Trou du Glaz interdit jusqu'à nouvel ordre, sans limite de durée, entre le poteau « Alt. 1640 » et l'entrée du Trou du Glaz par arrêté municipal n° V14/2026 du 03/06/2026 de Saint-Pierre-de-Chartreuse ; premières fermetures le 28/11/2025 ; aucune date de réouverture annoncée au 29/12/2026
 detection: 2026-11-17
-verif: 2026-12-23
-statut: ACTIF. 23/12 (point n°6 du vérificateur du 22/12) : réouverture de Perquelin ↔ col des Ayes le 05/12/2025, décidée par la mairie après inspection de l'ONF, trouvée chez mon-sejour-en-montagne.com citant Le Dauphiné Libéré (source secondaire, acte municipal non lu). Trou du Glaz : V14/2026 toujours le dernier texte. MOYENNE maintenue : tronçon court, aucun GR® nommé.
+verif: 2026-12-29
+statut: ACTIF. 29/12 : page de la mairie relue, inchangée, V14/2026 toujours le dernier texte. Perquelin ↔ col des Ayes rouvert le 05/12/2025 selon la presse (source secondaire, acte municipal V43/2025 non lu). MOYENNE maintenue : tronçon court, aucun GR® nommé.
 ordre: 272
 ---
 
 ## Portion concernée
 
-**Dent de Crolles (Chartreuse, Isère), commune de Saint-Pierre-de-Chartreuse : sentier du Trou du Glaz interdit à tout public entre le poteau « Alt. 1640 » et l'entrée du Trou du Glaz.** L'arrêté municipal n° V14/2026 du 3 juin 2026 l'interdit sans limite de durée ; aucune réouverture n'est annoncée au 23/12/2026. Raison : un éboulement survenu dans la nuit du 27 au 28 novembre 2025 a enseveli le sentier sous 10 000 m³ de matériaux, et le risque de chute de blocs reste élevé d'après le rapport du service RTM de l'Isère du 11 mai 2026. Le sentier entre Perquelin et le col des Ayes, sur le GR® de Pays Tour de Chartreuse, fermé par l'arrêté initial du 28 novembre 2025 (n° V41/2025), a rouvert le 5 décembre 2025 selon la presse, après une inspection de l'ONF ; l'arrêté de réouverture n'a pas été trouvé en ligne. À cette date, le sentier des sources du Guiers Mort jusqu'au col des Ayes restait fermé, et aucune réouverture n'en a été trouvée depuis.
+**Dent de Crolles (Chartreuse, Isère), commune de Saint-Pierre-de-Chartreuse : sentier du Trou du Glaz interdit à tout public entre le poteau « Alt. 1640 » et l'entrée du Trou du Glaz.** L'arrêté municipal n° V14/2026 du 3 juin 2026 l'interdit sans limite de durée ; aucune réouverture n'est annoncée au 29/12/2026. Raison : un éboulement survenu dans la nuit du 27 au 28 novembre 2025 a enseveli le sentier sous 10 000 m³ de matériaux, et le risque de chute de blocs reste élevé d'après le rapport du service RTM de l'Isère du 11 mai 2026. Le sentier entre Perquelin et le col des Ayes, sur le GR® de Pays Tour de Chartreuse, fermé par l'arrêté initial du 28 novembre 2025 (n° V41/2025), a rouvert le 5 décembre 2025 selon la presse, après une inspection de l'ONF ; l'arrêté de réouverture n'a pas été trouvé en ligne. À cette date, le sentier des sources du Guiers Mort jusqu'au col des Ayes restait fermé, et aucune réouverture n'en a été trouvée depuis.
 
 ## Alternative
 
-Aucune déviation officielle n'est publiée. Pour monter à la Dent de Crolles, la fiche de Chartreuse Tourisme (mise à jour le 23/06/2026) fait passer par le Pas de l'Oeille, à l'aller comme au retour, au départ du col du Coq : itinéraire raide et technique, classé très difficile, proposé du 1er mai au 30 novembre, donc hors période au 23/12/2026. Le parc naturel régional de Chartreuse recommande d'éviter le secteur de l'éboulement.
+Aucune déviation officielle n'est publiée. Pour monter à la Dent de Crolles, la fiche de Chartreuse Tourisme (mise à jour le 23/06/2026) fait passer par le Pas de l'Oeille, à l'aller comme au retour, au départ du col du Coq : itinéraire raide et technique, classé très difficile, proposé du 1er mai au 30 novembre, donc hors période au 29/12/2026. Le parc naturel régional de Chartreuse recommande d'éviter le secteur de l'éboulement.
 
 ## Zone (détails)
 

@@ -5,8 +5,8 @@ itin: Tour des Alpes vaudoises (Suisse, itinéraire 46, étape 7, Villars-sur-Ol
 sev: MOYENNE
 validite: depuis le 23/12/2026, jusqu'à nouvel ordre (échéance administrative au 23/10/2027 dans le flux officiel, id 2607804)
 detection: 2026-12-27
-verif: 2026-12-27
-statut: ACTIF. NOUVEAU le 27/12. Flux officiel data.geo.admin.ch, id 2607804 créé le 23/12, modifié le 25/12/2026, segment 46.7, validé, avec tracé de déviation. Étape identifiée par la couche ch.astra.wanderland de geo.admin.ch. Source officielle unique ; recherche web sans relais de Gryon, d'Ollon ni du canton.
+verif: 2026-12-29
+statut: ACTIF. 29/12 : flux officiel relu (fichier du 29/12/2026, 05:36 GMT), avis toujours présent, inchangé. Flux officiel data.geo.admin.ch, id 2607804 créé le 23/12, modifié le 25/12/2026, segment 46.7, validé, avec tracé de déviation. Étape identifiée par la couche ch.astra.wanderland de geo.admin.ch. Source officielle unique ; recherche web sans relais de Gryon, d'Ollon ni du canton.
 ordre: 300
 ---
 

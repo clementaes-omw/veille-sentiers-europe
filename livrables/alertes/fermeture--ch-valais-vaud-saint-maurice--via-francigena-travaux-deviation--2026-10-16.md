@@ -5,8 +5,8 @@ itin: Via Francigena (tronçon suisse, Saint-Maurice, Valais) ; prolonge le GR®
 sev: MOYENNE
 validite: 16/10/2026 → 31/12/2026 (travaux), flux officiel id 2603430
 detection: 2026-11-24
-verif: 2026-12-27
-statut: ACTIF. 27/12 : flux officiel relu (fichier du 27/12/2026, 05:36 GMT), avis toujours présent, inchangé. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2603430 toujours présent, échéance 31/12/2026, inchangé. Échéance à relire à partir du 01/01/2027.
+verif: 2026-12-29
+statut: ACTIF. 29/12 : flux officiel relu (fichier du 29/12/2026, 05:36 GMT), avis toujours présent, inchangé. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2603430 toujours présent, échéance 31/12/2026, inchangé. Échéance à relire à partir du 01/01/2027.
 ordre: 283
 ---
 
