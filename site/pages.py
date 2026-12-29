@@ -129,6 +129,10 @@ class Contexte:
         self.pages_sentiers = [s for s in b.load_sentiers_pages() if par_sentier.get(s["nom"])]
         self.url_sentier = {s["nom"]: f"/sentiers/{s['slug']}/" for s in self.pages_sentiers}
 
+        self.reperes = {}
+        for r in b.load_reperes():
+            self.reperes.setdefault(r["slug"], []).append(r)
+
         par_region = {}
         for c in self.actives + self.closes:
             r = b.region_de(c)
@@ -146,6 +150,12 @@ def modif(cards, defaut: str) -> str:
     (jamais la date de construction du site)."""
     dates = [c["verif"][:10] for c in cards if re.match(r"\d{4}-\d{2}-\d{2}", c["verif"])]
     return max(dates) if dates else defaut
+
+
+def modif_sentier(ctx, s) -> str:
+    """Fiches du sentier et repères : la page change aussi quand un repère est ajouté ou relu."""
+    return modif(ctx.par_sentier[s["nom"]]
+                 + [{"verif": r["lu"]} for r in ctx.reperes.get(s["slug"], [])], ctx.latest)
 
 
 # ---------------------------------------------------------------- squelette
@@ -366,9 +376,15 @@ def puces_regions(ctx, regions=None) -> str:
                   for r in (regions or ctx.pages_regions)])
 
 
+# Une parenthèse écrite pour la veille (« page de nouveau accessible ce run ») n'a pas sa
+# place dans le titre d'un lien.
+NOTE_DE_VEILLE = re.compile(r"\s*\([^()]*\b(?:ce|dernier|prochain) run\b[^()]*\)")
+
+
 def liens_sources(c) -> list:
     """[(titre, url)…] des sources d'une fiche."""
-    return [(m.group(1).strip(), m.group(2).strip()) for m in b.LINK_RE.finditer(c["source"])
+    return [(NOTE_DE_VEILLE.sub("", m.group(1)).strip(), m.group(2).strip())
+            for m in b.LINK_RE.finditer(c["source"])
             if m.group(2).strip().startswith("http")]
 
 
@@ -385,7 +401,7 @@ SITE_OFFICIEL = re.compile(
     r"cg13\.eway|comunidad\.madrid|granadilladeabona\.org|cairngorms\.co\.uk|levaudoue|bouzigues\.fr")
 
 
-def bloc_sources(cards, n=6) -> str:
+def bloc_sources(cards, n=6, intitule="Où vérifier avant de partir") -> str:
     """Pages officielles déjà citées par ces alertes, une par site : le lecteur y vérifie
     l'état du jour. Tiré du registre, donc à jour sans entretien."""
     vus = OrderedDict()
@@ -399,9 +415,35 @@ def bloc_sources(cards, n=6) -> str:
     li = "".join(f'<li><a href="{e(url)}" target="_blank" rel="noopener">{t(texte_nu(titre))}</a> '
                  f'<span class="quand">{e(hote)}</span></li>'
                  for hote, (titre, url) in list(vus.items())[:n])
-    return ('<section><h2 class="bloc">Où vérifier avant de partir</h2>'
+    return (f'<section><h2 class="bloc">{intitule}</h2>'
             '<p class="note">Sites officiels et fédérations consultés pour ces alertes.</p>'
             f'<ul class="liste">{li}</ul></section>')
+
+
+RUBRIQUES = OrderedDict([("qui", "Qui décide et qui balise"), ("ou", "Où lire l'état du jour"),
+                         ("quand", "Périodes et passages à surveiller")])
+
+
+def bloc_reperes(reperes) -> str:
+    """Repères durables d'un sentier : qui ferme, où c'est publié, quand se méfier. Chaque fait
+    porte sa source et la date de cette source, ou le jour où nous l'avons lue."""
+    if not reperes:
+        return ""
+    corps = ""
+    for cle, titre in RUBRIQUES.items():
+        li = ""
+        for r in (x for x in reperes if x["rubrique"] == cle):
+            lien = ""
+            if r["lien"]:
+                libelle, _, url = r["lien"].partition("|")
+                lien = f" {lien_ext(url, libelle)}."
+            quand = (balise_date(r["date"]) if r["date"]
+                     else f"page sans date, lue le {balise_date(r['lu'])}")
+            li += (f'<li>{t(r["texte"])}{lien} <span class="quand">Source : '
+                   f'{lien_ext(r["url"], r["source"])}, {quand}</span></li>')
+        if li:
+            corps += f'<h3 class="bloc">{titre}</h3><ul class="liste">{li}</ul>'
+    return f'<section class="reperes"><h2 class="bloc">Avant de partir</h2>{corps}</section>\n'
 
 
 def liste_sources(champ: str) -> list:
@@ -525,7 +567,7 @@ def page_alerte(ctx, c) -> str:
         dates.append(("Vérifiée le", balise_date(c["verif"])))
     dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in dates)
 
-    li = [f"<li>{b.inline(p)}</li>" for p in liste_sources(c["source"])]
+    li = [f"<li>{b.inline(p)}</li>" for p in liste_sources(NOTE_DE_VEILLE.sub("", c["source"]))]
     sources = f'<ul class="sources">{"".join(li[:6])}</ul>'
     if len(li) > 6:
         sources += (f'<details><summary>{nombre(len(li) - 6, "autre source", "autres sources")}'
@@ -607,7 +649,7 @@ def etat_chiffre(ctx, cards, sujet: str) -> str:
             f"{balise_date(modif(act, ctx.latest))}.")
 
 
-def corps_dossier(ctx, h1, etat, texte, cards, bivouac, liens) -> str:
+def corps_dossier(ctx, h1, etat, texte, cards, bivouac, liens, reperes=()) -> str:
     """Corps commun d'une page de sentier ou de région."""
     act = tri_sev([c for c in cards if not b.est_close(c)])
     clo = [c for c in cards if b.est_close(c)]
@@ -616,11 +658,13 @@ def corps_dossier(ctx, h1, etat, texte, cards, bivouac, liens) -> str:
     if act:
         corps += ('<section><h2 class="bloc">Alertes actives</h2><div class="cards">'
                   + "\n".join(carte_alerte(ctx, c) for c in act) + "</div></section>\n")
+    corps += bloc_reperes(reperes)
     if clo:
         corps += ('<section><h2 class="bloc">Alertes closes</h2><p class="note">Gardées pour '
                   "l'historique. Une alerte close ne prouve pas que le sentier est ouvert "
                   f"aujourd'hui.</p>{liste_alertes(clo)}</section>\n")
-    corps += bloc_sources(act + clo)
+    corps += (bloc_sources(act + clo, intitule="Sites officiels cités par ces alertes") if reperes
+              else bloc_sources(act + clo))
     if bivouac:
         corps += ('<section><h2 class="bloc">Bivouac : la règle</h2>'
                   f"{lignes_bivouac(bivouac)}</section>\n")
@@ -660,7 +704,7 @@ def page_sentier(ctx, s) -> str:
     chemin = f"/sentiers/{s['slug']}/"
     corps = corps_dossier(ctx, f"{s['titre']} : sentiers fermés et déviations",
                           etat_chiffre(ctx, cards, s["nom"]), t(s["descriptif"]), cards, biv,
-                          liens)
+                          liens, ctx.reperes.get(s["slug"], []))
     return squelette(
         ctx, chemin=chemin, titre=titre_dossier(f"{s['nom']} : sentiers fermés et déviations", n),
         description=resume_dossier(ctx, s["nom"], n, len(cards)),
@@ -668,7 +712,7 @@ def page_sentier(ctx, s) -> str:
         etapes=[("Alertes", "/"), ("Sentiers", "/sentiers/"), (s["nom"], chemin)],
         graphe=[{"@type": "CollectionPage", "name": f"{s['titre']} : sentiers fermés et déviations",
                  "url": SITE + chemin, "inLanguage": "fr", "isAccessibleForFree": True,
-                 "dateModified": modif(cards, ctx.latest)}])
+                 "dateModified": modif_sentier(ctx, s)}])
 
 
 def page_region(ctx, r) -> str:
@@ -1095,7 +1139,7 @@ def construire(ctx) -> tuple:
     pose("/sentiers/", page_index_sentiers(ctx), ctx.latest)
     for s in ctx.pages_sentiers:
         pose(f"/sentiers/{s['slug']}/", page_sentier(ctx, s),
-             modif(ctx.par_sentier[s["nom"]], ctx.latest))
+             modif_sentier(ctx, s))
     pose("/regions/", page_index_regions(ctx), ctx.latest)
     for r in ctx.pages_regions:
         pose(f"/regions/{r['slug']}/", page_region(ctx, r),

@@ -623,6 +623,8 @@ def slug_texte(s: str) -> str:
 
 REGIONS_CSV = HERE.parent / "referentiel" / "regions.csv"
 SENTIERS_PAGES_CSV = HERE.parent / "referentiel" / "sentiers-pages.csv"
+REPERES_CSV = HERE.parent / "referentiel" / "sentiers-reperes.csv"
+REPERES_RUBRIQUES = ("qui", "ou", "quand")
 
 
 def _table(chemin: Path) -> list:
@@ -631,7 +633,7 @@ def _table(chemin: Path) -> list:
         return []
     lignes = [ligne for ligne in chemin.read_text(encoding="utf-8").splitlines()
               if ligne.strip() and not ligne.startswith("#")]
-    return [{k: (v or "").strip() for k, v in r.items()}
+    return [{k: (v if isinstance(v, str) else " ".join(v or [])).strip() for k, v in r.items()}
             for r in csv.DictReader(lignes, delimiter=";")]
 
 
@@ -649,6 +651,44 @@ def load_regions() -> list:
 
 def load_sentiers_pages() -> list:
     return _table(SENTIERS_PAGES_CSV)
+
+
+def load_reperes() -> list:
+    """Repères durables par sentier. Une ligne mal formée est écartée et signalée par
+    `reperes_warnings` : elle ne retient pas les alertes du jour."""
+    return [r for r in _table(REPERES_CSV) if not defaut_repere(r)]
+
+
+def defaut_repere(r: dict) -> str:
+    jour = r"\d{4}-\d{2}-\d{2}"
+    if None in r:
+        return "nombre de colonnes faux (un « ; » dans le texte ?)"
+    if r["rubrique"] not in REPERES_RUBRIQUES:
+        return f"rubrique inconnue « {r['rubrique']} »"
+    if not r["texte"] or not r["source"] or not r["url"].startswith("https://"):
+        return "texte, source ou adresse https manquant"
+    if r["lien"] and not re.fullmatch(r"[^|]+\|https://\S+", r["lien"]):
+        return "lien attendu sous la forme « libellé|https://… »"
+    if not re.fullmatch(jour, r["lu"]) or not re.fullmatch(rf"({jour}|\d{{4}}-\d{{2}})?", r["date"]):
+        return "date illisible"
+    return ""
+
+
+def reperes_warnings(aujourdhui: str) -> list:
+    """Repères écartés, orphelins ou relus il y a trop longtemps. Non bloquant."""
+    slugs, out = {s["slug"] for s in load_sentiers_pages()}, []
+    for r in _table(REPERES_CSV):
+        nom, defaut = f"{r.get('slug')} / {(r.get('texte') or '')[:50]}", defaut_repere(r)
+        if defaut:
+            out.append(f"{nom} : écarté, {defaut}")
+        elif r["slug"] not in slugs:
+            out.append(f"{nom} : aucun sentier de ce nom dans sentiers-pages.csv")
+        elif (date.fromisoformat(aujourdhui) - date.fromisoformat(r["lu"])).days > REPERE_PERIME:
+            out.append(f"{nom} : relu le {r['lu']}, à relire")
+    return out
+
+
+REPERE_PERIME = 200            # jours : deux saisons, le temps qu'une règle d'accès change
 
 
 def region_du_code(code: str):
@@ -1150,6 +1190,8 @@ def build():
         "l'état du terrain (non bloquant, à nettoyer au prochain passage sur la fiche) :")
     liste_avertissements("titres", titres_warnings(cards) + doublons,
                          "point(s) à reprendre pour les pages (non bloquant) :")
+    liste_avertissements("repères", reperes_warnings(latest_iso),
+                         "ligne(s) de referentiel/sentiers-reperes.csv à reprendre (non bloquant) :")
     if errs:
         print(f"QA ÉCHEC — {len(errs)} violation(s), site NON écrit :", file=sys.stderr)
         for e in errs:
