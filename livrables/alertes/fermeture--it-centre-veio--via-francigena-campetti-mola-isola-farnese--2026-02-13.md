@@ -7,14 +7,14 @@ itin: Via Francigena — tronçon italien (P1)
 sev: HAUTE (transit interdit par décret du parc, sans échéance, sur l'avant-dernière étape vers Rome ; l'autre tracé est fermé aussi)
 validite: jusqu'à nouvel ordre, interdit depuis le 13/02/2026 par décret du parc, jusqu'à la mise en sécurité par les propriétaires ou la fin du danger ; aucune date annoncée
 detection: 2026-12-26
-verif: 2026-12-29
-statut: ACTIF. 29/12 : aucune publication du parc après le 11/12/2026 (interface du site). Décret T00008 lu en entier le 26/12 ; HAUTE confirmée par le vérificateur le 26/12. Reste : déviation officielle, albo pretorio du parc, page des alertes de viefrancigene.org (vide au navigateur le 27/12).
+verif: 2026-12-30
+statut: ACTIF. 30/12 : site du parc injoignable (503) ; page du musée étrusque lue, le site archéologique est toujours fermé parce que ce tronçon, son seul accès, est interdit par l'ordonnance T00008. HAUTE confirmée par le vérificateur le 26/12. Reste : déviation officielle, albo pretorio du parc, page des alertes de viefrancigene.org.
 ordre: 299
 ---
 
 ## Portion concernée
 
-**Via Francigena entre la villa romaine de Campetti et la Mola di Isola Farnese (Parco di Veio, Rome), sur l'étape Formello ↔ La Storta : passage interdit depuis le 13/02/2026.** Raison : arbres tombés en travers du sentier après la tempête de février 2026, constatés par les gardes du parc ; un avis du 10/02/2026 signalait déjà un glissement de terrain au même endroit. Le décret du parc reste en vigueur jusqu'à la mise en sécurité ou la disparition du danger, et aucune levée n'est publiée au 29/12/2026. L'autre tracé de la Via Francigena, par Prato La Corte, que suivent les traces GPS officielles d'après le guide du parc, est lui aussi annoncé fermé.
+**Via Francigena entre la villa romaine de Campetti et la Mola di Isola Farnese (Parco di Veio, Rome), sur l'étape Formello ↔ La Storta : passage interdit depuis le 13/02/2026.** Raison : arbres tombés en travers du sentier après la tempête de février 2026, constatés par les gardes du parc ; un avis du 10/02/2026 signalait déjà un glissement de terrain au même endroit. Le décret du parc reste en vigueur jusqu'à la mise en sécurité ou la disparition du danger, et aucune levée n'est publiée au 30/12/2026. L'autre tracé de la Via Francigena, par Prato La Corte, que suivent les traces GPS officielles d'après le guide du parc, est lui aussi annoncé fermé.
 
 ## Alternative
 

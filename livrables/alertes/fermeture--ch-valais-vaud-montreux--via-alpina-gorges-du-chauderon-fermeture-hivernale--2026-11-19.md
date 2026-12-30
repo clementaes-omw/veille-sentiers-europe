@@ -7,8 +7,8 @@ itin: Via Alpina (Suisse, tronçon 1.20, dernière étape vers Montreux, gorges 
 sev: MOYENNE
 validite: 19/11/2026 → 30/04/2027 (fermeture hivernale, réouverture « lorsque les conditions le permettront »), flux officiel id 2606736 et 2606744
 detection: 2026-11-24
-verif: 2026-12-29
-statut: ACTIF. 29/12 : flux officiel relu (fichier du 29/12/2026, 05:36 GMT), avis toujours présent, inchangé. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2606736 et 2606744 toujours présent, échéance 30/04/2027, inchangé.
+verif: 2026-12-30
+statut: ACTIF. 30/12 : flux officiel relu (fichier du 30/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 281
 ---
 

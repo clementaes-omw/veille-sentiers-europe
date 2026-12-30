@@ -51,7 +51,11 @@ UK-SCOTLAND;Écosse (Highlands, Cairngorms);57.00;-4.00
 UK-Devon;Devon (South West Coast Path, Branscombe, Shaldon);50.60;-3.30
 UK-Cornwall;Cornouailles (South West Coast Path);50.45;-4.65
 UK-Wales-Pembrokeshire;Pays de Galles (Pembrokeshire Coast Path, Amroth);51.73;-4.66
+UK-Wales-Anglesey;Anglesey, Llanfaethlu (Wales Coast Path);53.36;-4.56
+UK-Wales-Gwynedd;Porthdinllaen & péninsule de Llŷn (Wales Coast Path);52.94;-4.56
+UK-Wales-Cardiff;Cardiff, Rover Way (Wales Coast Path);51.48;-3.13
 UK-Cumbria;Cumbria (Coast to Coast, St Bees);54.50;-3.62
+UK-Cumbria-Flimby;Flimby & Maryport (England Coast Path);54.69;-3.52
 IS;Islande (Hautes Terres);64.30;-19.00
 # --- ALPES & Europe du Nord-Ouest ---
 CH-VALAIS-VAUD;Valais & Vaud (TMB, Chamonix-Zermatt);46.15;7.30
@@ -60,6 +64,8 @@ CH-Valais-Randa;Randa & vallée de Zermatt (Europaweg);46.10;7.78
 CH-Valais-Gondo;Gondo & versant sud du Simplon (Stockalperweg);46.20;8.14
 CH-Valais-Simplon;Ried-Brig & versant nord du Simplon (Stockalperweg);46.28;8.03
 CH-Vaud-Venoge;Vallée de la Venoge, Cossonay (Via Francigena);46.58;6.53
+CH-Vaud-Bretonnieres;Bretonnières & Orbe (Via Francigena);46.72;6.49
+CH-Valais-Vernayaz;Vernayaz & bas Valais (Via Francigena);46.14;7.03
 VS-Orsieres-ValFerret;Val Ferret & Orsières (TMB, Valais);45.90;7.15
 CH-EST;Oberland, Grisons & Tessin;46.60;8.90
 IT-NO;Val d'Aoste, Piémont & Ligurie;45.70;7.40

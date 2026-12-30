@@ -1,24 +1,24 @@
 ---
 cle: fermeture|UK-Wales-Pembrokeshire-Amroth|PCP-glissement-falaise|2024-11
-titre: Pembrokeshire Coast Path : sentier emporté et fermé à Amroth
-sentiers: Pembrokeshire Coast Path
+titre: Pembrokeshire Coast Path : nouveau tracé annoncé ouvert à Amroth
+sentiers: Pembrokeshire Coast Path; Wales Coast Path
 type: fermeture sentier / glissement de terrain
 itin: Pembrokeshire Coast Path et Wales Coast Path (Amroth, Pembrokeshire)
 sev: MOYENNE
-validite: fermé depuis novembre 2024, en attente d'un nouveau tracé ; aucune date de réouverture annoncée ; déviation balisée par la route
+validite: ancien tracé fermé depuis novembre 2024, sans date de fin ; nouveau tracé annoncé en place et ouvert par le Wales Coast Path en novembre 2026, sans confirmation du parc national au 30/12/2026
 detection: 2026-12-16
-verif: 2026-12-23
-statut: ACTIF. Page « Trail News » du parc national relue le 23/12 : avis « November 2024 – Amroth » toujours affiché, texte inchangé. Liste des déviations du Wales Coast Path toujours inaccessible (connexion refusée les 16 et 23/12). Pembrokeshire County Council non consulté.
+verif: 2026-12-30
+statut: ACTIF — CHANGÉ. 30/12 : liste du Wales Coast Path lue pour la première fois (note du 04/11/2026 : tracé réaligné en place et ouvert) ; Trail News du parc national relue, avis de novembre 2024 inchangé (« closed pending realignment », suivre la route). Les deux sources divergent : aucun acte de réouverture trouvé, fiche gardée active. À trancher auprès du Pembrokeshire County Council.
 ordre: 294
 ---
 
 ## Portion concernée
 
-**Pembrokeshire Coast Path fermé à Amroth, à l'extrémité est du sentier (Pembrokeshire, pays de Galles)**, là où il rejoint aussi le Wales Coast Path. Raison : un glissement de terrain a emporté le chemin le long du bord de la falaise ; le sentier reste fermé en attendant un nouveau tracé. Le parc national de la côte du Pembrokeshire affiche toujours au 23/12/2026 cet avis, daté de novembre 2024, sans date de réouverture.
+**Pembrokeshire Coast Path à Amroth, à l'extrémité est du sentier (Pembrokeshire, pays de Galles), sur un tronçon commun avec le Wales Coast Path : l'ancien chemin en bord de falaise est fermé.** Raison : un glissement de terrain l'a emporté. Les deux sources officielles divergent sur la suite. Le Wales Coast Path annonce, dans une note du 04/11/2026, un tracé réaligné en place et ouvert au public. Le parc national de la côte du Pembrokeshire affiche toujours au 30/12/2026 son avis de novembre 2024 : sentier fermé en attendant un nouveau tracé.
 
 ## Alternative
 
-Suivre la déviation balisée par la route, signalée sur place, selon l'avis du parc national. Le conseil du comté de Pembrokeshire renseigne sur la déviation à son centre d'appels (01437 764551).
+Suivre le balisage et les panneaux sur place, comme le demande le Wales Coast Path : les cartes ne montrent pas encore le nouveau tracé. L'avis du parc national renvoie à une déviation balisée par la route. Le conseil du comté de Pembrokeshire renseigne à son centre d'appels (01437 764551).
 
 ## Zone (détails)
 
@@ -28,6 +28,8 @@ Novembre 2024 : le parc national de la côte du Pembrokeshire annonce la fermetu
 
 23/12/2026 : l'avis est toujours affiché, texte inchangé.
 
+30/12/2026 : la page des déviations du Wales Coast Path indique, dans une note du 04/11/2026, qu'un tracé réaligné est en place et ouvert au public à Amroth, et que les cartes ne sont pas encore à jour. Son tableau, mis à jour le 19/11/2026, garde pourtant Amroth parmi les déviations en cours. L'avis du parc national n'a pas changé.
+
 ## Source
 
-[Pembrokeshire Coast National Park, Trail News, « November 2024 – Amroth: Coast Path closed » (page lue le 16/12/2026)](https://www.pembrokeshirecoast.wales/coast-path/trail-news/)
+[Pembrokeshire Coast National Park, Trail News, « November 2024 – Amroth: Coast Path closed » (page lue le 16/12/2026, relue le 30/12/2026)](https://www.pembrokeshirecoast.wales/coast-path/trail-news/) ; [Wales Coast Path, Temporary Path Diversions, note du 04/11/2026 sur Amroth (page lue le 30/12/2026)](https://walescoastpath.gov.uk/plan-your-visit/temporary-path-diversions/?lang=en)

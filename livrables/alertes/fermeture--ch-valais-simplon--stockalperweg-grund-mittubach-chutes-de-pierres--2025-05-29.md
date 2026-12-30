@@ -7,8 +7,8 @@ itin: Stockalperweg (ViaStockalper, itinéraire suisse 90), étape 1, Brigue ↔
 sev: MOYENNE
 validite: depuis le 29/05/2025, jusqu'à nouvel ordre (échéances administratives au 30/04/2027 et au 26/12/2027 dans le flux officiel, id 2596425 et 2607862)
 detection: 2026-12-29
-verif: 2026-12-29
-statut: ACTIF. NOUVEAU le 29/12. Flux officiel : id 2596425 (segment 90.1, validé, avec déviation) et id 2607862 (statut provisoire, modifié le 27/12/2026, sans déviation ni segment). Page de Brig Simplon Tourismus concordante. Repérée avec dix-neuf mois de retard : le premier avis n'avait pas été relevé.
+verif: 2026-12-30
+statut: ACTIF. 30/12 : flux officiel relu (fichier du 30/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 302
 ---
 

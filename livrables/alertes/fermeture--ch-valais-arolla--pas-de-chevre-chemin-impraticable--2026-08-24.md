@@ -8,8 +8,8 @@ itin: Haute Route Chamonix-Zermatt (variante Cabane de Prafleuri ↔ Arolla via 
 sev: MOYENNE
 validite: 24/08/2026 → 07/03/2027
 detection: 2026-09-08
-verif: 2026-12-29
-statut: ACTIF. 29/12 : flux officiel relu (fichier du 29/12/2026, 05:36 GMT), avis toujours présent, inchangé. 22/12 : flux officiel data.geo.admin.ch (fichier du 22/12/2026, 05:36 GMT) relu, id 2601065 toujours présent, échéance 07/03/2027, inchangé.
+verif: 2026-12-30
+statut: ACTIF. 30/12 : flux officiel relu (fichier du 30/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 223
 ---
 

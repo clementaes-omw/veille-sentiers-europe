@@ -7,8 +7,8 @@ itin: GR®34 (Finistère, commune de Plomodiern)
 sev: MOYENNE
 validite: fermé jusqu'à nouvel ordre depuis le 18/09/2026, par arrêté municipal
 detection: 2026-09-23
-verif: 2026-12-23
-statut: ACTIF. Pages Actualités et Actualités des sentiers du comité FFRandonnée 29 relues le 23/12 : aucune entrée nouvelle depuis le 14/12. Aucune réouverture à Plomodiern ; l'avis du 18/09 (arrêté municipal n°2026-119, PDF non lu) est aux archives, non relues ce jour. Site de la mairie non lu.
+verif: 2026-12-30
+statut: ACTIF. Pages Actualités et Actualités des sentiers du comité FFRandonnée 29 relues le 30/12 : aucune entrée nouvelle depuis le 14/12. Aucune réouverture à Plomodiern ; arrêté municipal n°2026-119 (PDF) toujours non lu, archives non relues ce jour.
 ordre: 242
 ---
 
