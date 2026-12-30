@@ -7,8 +7,8 @@ itin: GR®34 (Finistère, Douarnenez, passage de l'Armen) + GRP du Cap Sizun et 
 sev: MOYENNE
 validite: interdit jusqu'à nouvel ordre par arrêté municipal (durée indéterminée, en vigueur depuis le 26/11/2026) ; déviation temporaire en place
 detection: 2026-12-09
-verif: 2026-12-23
-statut: ACTIF. Pages Actualités et Actualités des sentiers du comité FFRandonnée 29 relues le 23/12 : aucune entrée nouvelle depuis le 14/12. Avis du 08/12 (arrêté G-2026-113 du 26/11/2026) toujours affiché. Aucune date de réouverture.
+verif: 2026-12-30
+statut: ACTIF. Pages Actualités et Actualités des sentiers du comité FFRandonnée 29 relues le 30/12 : aucune entrée nouvelle depuis le 14/12. Avis du 08/12 (arrêté G-2026-113 du 26/11/2026) toujours affiché. Aucune date de réouverture.
 ordre: 291
 ---
 

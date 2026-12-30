@@ -7,8 +7,8 @@ itin: GR®39 (Mont-Saint-Michel ↔ Guérande, traversée de Saint-Just, Ille-et
 sev: MOYENNE
 validite: espace naturel interdit au public jusqu'à nouvel ordre depuis l'incendie du 12 au 15/08/2026 ; GR®39 dévié
 detection: 2026-12-09
-verif: 2026-12-23
-statut: ACTIF. Page d'accueil du comité FFRandonnée 35 relue le 23/12 via le navigateur : alerte du 30/09/2026 (déviation du GR®39) toujours listée, aucune alerte plus récente. Page du Département non relue ce jour. Acte d'interdiction non lu.
+verif: 2026-12-30
+statut: ACTIF. 30/12 : page du Département relue, « L'espace naturel interdit d'accès suite à un incendie », jusqu'à nouvel ordre. Page du comité 35 non lisible ce jour (403). Acte d'interdiction non lu.
 ordre: 292
 ---
 

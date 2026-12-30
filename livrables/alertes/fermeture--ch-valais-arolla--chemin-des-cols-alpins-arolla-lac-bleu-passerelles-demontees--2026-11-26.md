@@ -7,8 +7,8 @@ itin: Chemin des cols alpins (itinéraire suisse 6, Alpenpässe-Weg), étape Evo
 sev: MOYENNE
 validite: 26/11/2026 → 30/05/2027 (fermeture hivernale), flux officiel id 2607009
 detection: 2026-12-29
-verif: 2026-12-29
-statut: ACTIF. NOUVEAU le 29/12. Flux officiel, id 2607009, segment 6.26, validé, sans déviation. Source officielle unique. Notée en piste le 22/12 ; passage commun avec la Haute Route Chamonix-Zermatt non vérifié.
+verif: 2026-12-30
+statut: ACTIF. 30/12 : flux officiel relu (fichier du 30/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 304
 ---
 

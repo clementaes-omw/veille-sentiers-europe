@@ -7,14 +7,14 @@ itin: Coast to Coast (Angleterre), départ de St Bees ; King Charles III England
 sev: MOYENNE
 validite: fermé depuis décembre 2025 ; ordre du Cumberland Council en vigueur du 29/01/2026 au 29/01/2028 (échéance de l'ordre, pas une date de réouverture annoncée) ; itinéraire temporaire publié par la Wainwright Society
 detection: 2026-12-23
-verif: 2026-12-24
-statut: ACTIF. 24/12 (point n°1 du vérificateur du 23/12) : page du Cumberland Council, avis de prolongation et plan lus. L'avis dit qu'aucun itinéraire de remplacement adapté n'existe, la Wainwright Society en publie un : les deux sont dits au lecteur. Mention « très étroit, peut encore s'effondrer » retirée, non vérifiable (cumbriacrack.com en 403). La page dit fin au 29/01/2028, le nom du fichier 28.01.2028. MOYENNE maintenue : contournement publié.
+verif: 2026-12-30
+statut: ACTIF. 30/12 : ordre du Cumberland Council toujours affiché (29/01/2026 au 29/01/2028) ; page Navigation News relue, dernier avis de juillet 2026. MOYENNE maintenue : contournement publié par la Wainwright Society.
 ordre: 297
 ---
 
 ## Portion concernée
 
-**St Bees (Cumbria, Angleterre), entre St Bees et Fleswick Bay par South Head : environ 3 km de sentier de falaise interdits aux piétons, au tout début du Coast to Coast.** Le même tronçon appartient au King Charles III England Coast Path. Raison : une falaise s'est effondrée en décembre 2025 et un second glissement a été signalé plus loin. L'ordre du conseil de Cumberland, en vigueur depuis le 29/01/2026 et prolongé jusqu'au 29/01/2028, interdit trois sections de sentier public (n° 422003, 422008 et 422013), de la sortie de St Bees jusqu'au-delà de Fleswick Bay. Cette échéance est celle de l'ordre : aucune date de réouverture n'est annoncée. Le conseil affiche toujours l'ordre sur sa liste des fermetures au 24/12/2026.
+**St Bees (Cumbria, Angleterre), entre St Bees et Fleswick Bay par South Head : environ 3 km de sentier de falaise interdits aux piétons, au tout début du Coast to Coast.** Le même tronçon appartient au King Charles III England Coast Path. Raison : une falaise s'est effondrée en décembre 2025 et un second glissement a été signalé plus loin. L'ordre du conseil de Cumberland, en vigueur depuis le 29/01/2026 et prolongé jusqu'au 29/01/2028, interdit trois sections de sentier public (n° 422003, 422008 et 422013), de la sortie de St Bees jusqu'au-delà de Fleswick Bay. Cette échéance est celle de l'ordre : aucune date de réouverture n'est annoncée. Le conseil affiche toujours l'ordre sur sa liste des fermetures au 30/12/2026.
 
 ## Alternative
 

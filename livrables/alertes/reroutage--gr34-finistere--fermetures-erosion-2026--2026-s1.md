@@ -7,8 +7,8 @@ itin: GR®34
 sev: MOYENNE
 validite: variable (arrêtés jusqu'à nouvel ordre pour la plupart)
 detection: 2026-07-03
-verif: 2026-12-23
-statut: ACTIF. Pages Actualités et Actualités des sentiers du comité FFRandonnée 29 relues le 23/12 : aucune entrée nouvelle depuis le 14/12. Roscanvel toujours affiché (16/11/2026 au 30/06/2027) ; Douarnenez, Plomodiern et Rosmellec suivis dans leurs propres fiches.
+verif: 2026-12-30
+statut: ACTIF. Pages Actualités et Actualités des sentiers du comité FFRandonnée 29 relues le 30/12 : aucune entrée nouvelle depuis le 14/12. Roscanvel (16/11/2026 au 30/06/2027), Millier, Crozon, Concarneau, Kerlouan, Loctudy et Guilvinec toujours affichés.
 ordre: 9
 ---
 

@@ -7,8 +7,8 @@ itin: GR® R2 (fermeture confirmée sur le tronçon Deux Bras ↔ Aurère, cirqu
 sev: HAUTE
 validite: en vigueur jusqu'à nouvel ordre (arrêté préfectoral n°2026-2580 du 29/12/2026, qui abroge l'arrêté n°2026-2028 du 05/11/2026) ; sur le tracé du GR® R2, le Bras des Merles reste fermé entre Deux Bras et Aurère (Mafate) ; à Salazie, sentier Grand Sable ↔ col de Fourche (sentier Fleurs Jaunes) fermé pour glissement de terrain, et deux portions du sentier du Trou de Fer fermées ; à Sainte-Rose, sentier des Laves rouvert ; à Saint-Louis, sentier de la Onzième Ligne fermé du lundi au vendredi jusqu'au 31/12/2026 inclus, ouvert le week-end (décision ONF n°35/2026 du 19/11/2026)
 detection: 2026-07-04
-verif: 2026-12-29
-statut: ACTIF. CHANGÉ le 29/12. 29/12 : AP n°2026-2580 lu en entier (PDF numérisé, page ONF v376), daté à la main du 29/12/2026 alors que l'ONF le titre « du 26 décembre 2026 ». Décision n°39/2026 (Trou de Fer) retirée de la page. GR® R1 : tracé OpenStreetMap par Le Bélier, hors du sentier fermé ; à recouper avec une carte FFRandonnée/IGN. Aucune vigilance en cours (Météo-France, 29/12, 04h03). Onzième Ligne : échéance le 31/12.
+verif: 2026-12-30
+statut: ACTIF. 30/12 : page ONF relue, AP n°2026-2580 et décision n°35/2026 (Onzième Ligne, échéance 31/12) toujours en tête, rien de plus récent. RandoMafate (liste du 29/12) : Trou de Fer annoncé pour le 15/01/2027. GR® R1 : tracé OpenStreetMap par Le Bélier, hors du sentier fermé ; à recouper avec une carte FFRandonnée/IGN.
 ordre: 16
 ---
 
