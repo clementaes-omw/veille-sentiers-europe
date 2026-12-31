@@ -371,7 +371,7 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 .carte-pop .pop-lien { display: flex; align-items: baseline; gap: 10px; min-height: var(--cible); padding: 8px 0; color: var(--texte); } .carte-pop .pop-lien:hover .pop-titre { text-decoration: underline; }
 .carte-map .leaflet-bar { border: 0; } .carte-map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; background: #17251C; color: #fff; border: 0; font-size: 1.5rem; }
 .carte-map .leaflet-bar a:first-child { border-radius: 16px 16px 0 0; } .carte-map .leaflet-bar a:last-child { border-radius: 0 0 16px 16px; } .carte-map .leaflet-bar a:hover { background: #2C4A34; }
-.carte-map .leaflet-control-attribution { background: var(--panneau); color: var(--texte); } .carte-map .leaflet-control-attribution a { color: var(--texte); text-decoration: underline; }
+.carte-map .leaflet-control-attribution { background: var(--panneau); color: var(--texte); font-size: .8125rem; margin: 0 22px 10px 0; padding: 3px 10px; border-radius: 12px; } .carte-map .leaflet-control-attribution a { color: var(--texte); text-decoration: underline; }
 
 /* ---------- impression ---------- */
 @media print {
