@@ -7,6 +7,14 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2026-12-31 — La routine cloud publie par `git push`
+
+La consigne imposait les outils GitHub MCP et interdisait `git push`. La routine n'a pas ce
+connecteur : du 23 au 29/12, le filet local a publié à sa place. Les 30 et 31/12, elle a publié par
+`git push` de sa branche et `gh`. C'est maintenant la méthode écrite, dans `ROUTINE-PROMPT.md` et
+`agent-prompt.md`. La routine cloud renvoie à `ROUTINE-PROMPT.md` au lieu d'en porter une copie,
+restée à `alertes-actives.md` et sans les deux vérificateurs.
+
 ## 2026-12-29 — Onze pages de sentier étoffées par des faits sourcés
 
 Onze pages de sentier tenaient en 130 à 249 mots, parfois sans aucune alerte active. Un
