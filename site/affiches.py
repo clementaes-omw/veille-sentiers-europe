@@ -36,6 +36,9 @@ def rouge(c) -> bool:
 
 # ---------------------------------------------------------------- où placer une alerte
 
+# L'en-tête d'ordinateur : le nom du site à gauche, la navigation à droite. Le sentier passe entre.
+EN_TETE = ((0, 0, 330, 84), (880, 0, 1440, 84))
+
 _PLACES = {}
 _CARTES = [True]
 
@@ -244,7 +247,7 @@ def une_accueil(ctx, intro) -> tuple:
     lt = 2 + int(len(titre) / 13.2)
     lo = 1 + int(len(titre) / 27)
     cote = (1028, 868 - 58 * min(4, len(cards)) - (0 if len(cards) > 1 else 90), 1420, 880)
-    boites_o = [(0, 0, 1440, 84), (30, 620, 480, 880), cote, (620, 512, 1212, 528 + 41 * lo)]
+    boites_o = [*EN_TETE, (30, 620, 480, 880), cote, (620, 512, 1212, 528 + 41 * lo)]
     ens, bt, bo = enseigne(sentier, (112, 92, 124), (392, 236, 330)) if sentier else ("", (0,) * 4, (0,) * 4)
     boites_t = [bt, (190, 202, 384, 212 + 27 * lt), _boite_galet("gomera", 12, 364, 104), (-60, -500, d.TEL_LARGE, 0)]
     boites_o.append(bo)
@@ -456,7 +459,7 @@ def une_sentier(ctx, s, act, h1, etat) -> tuple:
                 return d.encombre(vue, [x]) + sort * 50 + sur * 5000
             return min(xs, key=note)
         ens, bt, bo = enseigne(nom, (*libre(vt, ou_t, 1, 112), 108), (*libre(vo, ou_o, 2), 330))
-    boites_o = [(0, 0, 1440, 84), (30, 600, 480, 880), bo]
+    boites_o = [*EN_TETE, (30, 600, 480, 880), bo]
     bt2 = (bt[0], bt[1] - 112, bt[2], bt[3] - 112)
     gt = meilleure_place(vt, "reunion", 118, [(214, 78), (258, -92), (14, 150), (250, 150), (130, 150), (14, -90), (150, -60)], [bt2])
     go = meilleure_place(vo, "reunion", 236, [(1130, 356), (1160, 110), (1170, 640), (760, 620), (560, 110), (60, 330), (900, 330)], boites_o)
@@ -518,8 +521,8 @@ def une_alerte(c, champ, niveau, titre) -> tuple:
     vo = None
     for hx in (40, 700):
         for go in ((40 if hx == 40 else 60, 430), (1180, 420), (1190, 110), (60, 120), (620, 440)):
-            bx = [(0, 0, 1440, 84), (hx - 14, 122, hx + 670, 138 + 68 * lo), _boite_galet(ile, *go, 214)]
-            if not (bx[1][2] < bx[2][0] or bx[2][2] < bx[1][0] or bx[1][3] < bx[2][1]):
+            bx = [*EN_TETE, (hx - 14, 122, hx + 670, 138 + 68 * lo), _boite_galet(ile, *go, 214)]
+            if not (bx[2][2] < bx[3][0] or bx[3][2] < bx[2][0] or bx[2][3] < bx[3][1]):
                 continue
             v = d.cadre_autour(s, q, 1440, 680, eo, [(x, y) for x in (260, 480, 820, 1000, 1160) for y in (240, 340, 440, 540)], bx)
             if v:
