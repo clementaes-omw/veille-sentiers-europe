@@ -7,8 +7,8 @@ itin: Trans Swiss Trail (itinéraire suisse 2, tronçon 2.22), ViaGottardo (7.9)
 sev: MOYENNE
 validite: 02/11/2026 → 14/05/2027 (fermeture hivernale), flux officiel id 2605451 et 2605271
 detection: 2026-12-29
-verif: 2026-12-30
-statut: ACTIF. 30/12 : flux officiel relu (fichier du 30/12/2026), avis de la fiche toujours présents, dates inchangées.
+verif: 2026-12-31
+statut: ACTIF. 31/12 : flux officiel relu (fichier du 31/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 303
 ---
 

@@ -5,10 +5,10 @@ sentiers: aucun
 type: terrain / fermeture
 itin: Aucun P1 identifié — sentier local de la vallée du Silvretta, à proximité de la Haute Route silvretta (côté suisse, hors périmètre)
 sev: MOYENNE
-validite: fermeture pérenne depuis l'éboulement de mi-juillet 2024, aggravée par de nouveaux glissements de terrain en été 2025, maintenue jusqu'à nouvel ordre : aucune source ne documente d'échéance de réouverture pour la rive ouest du tour du lac (Uferweg/Rundweg Silvrettasee), toujours affichée fermée par le gestionnaire (avis « August 2026 », relu le 24/12/2026), ni pour la liaison pédestre Partenen ↔ Bielerhöhe (dernière confirmation directe de sa fermeture : 13/08/2026) ; la Silvretta-Hochalpenstraße elle-même ne rouvrira pas avant l'été 2030 (travaux de sécurisation 2027-2029)
+validite: fermeture pérenne depuis l'éboulement de mi-juillet 2024, aggravée par de nouveaux glissements de terrain en été 2025, maintenue jusqu'à nouvel ordre : aucune source ne documente d'échéance de réouverture pour la rive ouest du tour du lac (Uferweg/Rundweg Silvrettasee), toujours affichée fermée par le gestionnaire (avis « August 2026 », relu le 31/12/2026), ni pour la liaison pédestre Partenen ↔ Bielerhöhe (dernière confirmation directe de sa fermeture : 13/08/2026) ; la Silvretta-Hochalpenstraße elle-même ne rouvrira pas avant l'été 2030 (travaux de sécurisation 2027-2029)
 detection: 2026-07-23
-verif: 2026-12-24
-statut: ACTIF : inchangé au 24/12. montafon.at « Bielerhöhe Seerundweg » relue : avis « Status: August 2026 » identique (rive ouest fermée à partir du Kunstraum2032silvretta), aucune date de réouverture. Recherche générale sur l'Autriche : aucune fermeture nouvelle datée.
+verif: 2026-12-31
+statut: ACTIF : inchangé au 31/12. montafon.at « Bielerhöhe Seerundweg » relue : avis « Status: August 2026 » identique (rive ouest fermée à partir du Kunstraum2032silvretta), aucune date de réouverture. Recherche générale sur l'Autriche : aucune fermeture nouvelle datée.
 ordre: 44
 ---
 

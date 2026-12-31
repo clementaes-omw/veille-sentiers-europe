@@ -7,8 +7,8 @@ itin: Tour des Alpes vaudoises (Suisse, itinéraire 46, étape 7, Villars-sur-Ol
 sev: MOYENNE
 validite: depuis le 23/12/2026, jusqu'à nouvel ordre (échéance administrative au 23/10/2027 dans le flux officiel, id 2607804)
 detection: 2026-12-27
-verif: 2026-12-30
-statut: ACTIF. 30/12 : flux officiel relu (fichier du 30/12/2026), avis de la fiche toujours présents, dates inchangées.
+verif: 2026-12-31
+statut: ACTIF. 31/12 : flux officiel relu (fichier du 31/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 300
 ---
 
