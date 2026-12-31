@@ -7,8 +7,8 @@ itin: Sentier balisé triangle bleu du Club Vosgien (Glashütte ↔ col du Juden
 sev: MOYENNE
 validite: fermeture provisoire depuis le 02/12/2026, jusqu'à nouvel ordre (l'avis ne donne aucune date de réouverture) ; déviation balisée en place
 detection: 2026-12-03
-verif: 2026-12-24
-statut: ACTIF. Avis du Club Vosgien du 02/12/2026 relu le 24/12 : toujours en ligne, texte inchangé (déviation par l'anneau vert), sans date de réouverture. Commune non nommée dans l'avis : Rimbach-près-Guebwiller tirée de fiches Visorando. Source unique.
+verif: 2026-12-31
+statut: ACTIF. Avis du Club Vosgien du 02/12/2026 relu le 31/12 : toujours en ligne, texte inchangé (déviation par l'anneau vert), sans date de réouverture. Commune non nommée dans l'avis : Rimbach-près-Guebwiller tirée de fiches Visorando. Source unique.
 ordre: 286
 ---
 

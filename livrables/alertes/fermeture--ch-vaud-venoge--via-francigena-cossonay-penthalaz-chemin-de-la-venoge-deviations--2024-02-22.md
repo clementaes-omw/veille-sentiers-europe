@@ -7,8 +7,8 @@ itin: Via Francigena (tronçon suisse, itinéraire 70, étapes Orbe ↔ Cossonay
 sev: INFO (déviations officielles courtes, aucun blocage du parcours)
 validite: Cossonay ↔ Penthalaz depuis le 22/02/2024, jusqu'à nouvel ordre (échéance administrative au 30/04/2027) ; chemin de la Venoge depuis le 14/11/2025, durée indéterminée (échéance au 31/03/2027) ; rives de la Venoge du 07/09/2026 au 11/01/2027
 detection: 2026-12-29
-verif: 2026-12-30
-statut: ACTIF. 30/12 : flux officiel relu (fichier du 30/12/2026), avis de la fiche toujours présents, dates inchangées.
+verif: 2026-12-31
+statut: ACTIF. 31/12 : flux officiel relu (fichier du 31/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 305
 ---
 

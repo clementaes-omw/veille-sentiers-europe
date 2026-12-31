@@ -7,18 +7,18 @@ itin: GR®95 et GR®965 « Sur les pas des Huguenots » (Die ↔ col du Royet, D
 sev: HAUTE (interdiction d'accès par arrêté préfectoral du 18/12/2026, sans échéance)
 validite: interdit jusqu'à nouvel ordre par l'arrêté préfectoral n°26-2026-12-18-00016 du 18/12/2026, publié le 22/12/2026, qui abroge et remplace celui du 21/08/2026
 detection: 2026-07-18
-verif: 2026-12-30
-statut: ACTIF. 30/12 : aucun recueil après le n°26-2026-428 du 29/12 : l'AP du 18/12/2026 reste le dernier acte connu. Page de la mairie de Die toujours sur l'arrêté abrogé du 21/08. Comité de la Drôme relu : rien sur Justin. À chercher : carte dynamique de la préfecture, déviation du GR®95 et du GR®965.
+verif: 2026-12-31
+statut: ACTIF. 31/12 : recueil n°26-2026-429 du 30/12 parcouru, sans rapport ; aucun plus récent : l'AP du 18/12/2026 reste le dernier acte connu. Page de la mairie de Die toujours sur l'arrêté abrogé du 21/08. Comité de la Drôme relu : rien sur Justin. À chercher : carte dynamique de la préfecture, déviation du GR®95 et du GR®965.
 ordre: 31
 ---
 
 ## Portion concernée
 
-**Massif forestier du Diois au sud-ouest de Die (Drôme) : le GR®95 et le GR®965 « Sur les pas des Huguenots » sont coupés entre la sortie de Die et le col du Royet, par la Croix de Justin, le col de Beaufayn et le secteur de Solaure.** L'arrêté préfectoral du 18/12/2026, publié le 22/12/2026, interdit jusqu'à nouvel ordre l'accès, la circulation et la présence de toute personne et de tout véhicule dans le périmètre de sa carte annexée. Il ne nomme aucun GR® : c'est cette carte qui montre les deux GR® à l'intérieur du périmètre. Raison : chutes de blocs, d'arbres et de branches, ravinement et crues torrentielles après l'incendie de l'été 2026 (4 400 ha). Au 30/12/2026, aucune levée n'est publiée au recueil de la préfecture. L'infraction est punie d'une amende de 150 €. Ce texte remplace l'arrêté du 21/08/2026, qui visait les forêts domaniales de Justin, de Laup et de Solaure-en-Diois et la forêt communale de Solaure-en-Diois. Les dérogations concernent l'ONF, le Centre national de la propriété forestière, les propriétaires forestiers, les gestionnaires de réseaux et les chasseurs qui récupèrent leurs chiens, jamais les randonneurs.
+**Massif forestier du Diois au sud-ouest de Die (Drôme) : le GR®95 et le GR®965 « Sur les pas des Huguenots » sont coupés entre la sortie de Die et le col du Royet, par la Croix de Justin, le col de Beaufayn et le secteur de Solaure.** L'arrêté préfectoral du 18/12/2026, publié le 22/12/2026, interdit jusqu'à nouvel ordre l'accès, la circulation et la présence de toute personne et de tout véhicule dans le périmètre de sa carte annexée. Il ne nomme aucun GR® : c'est cette carte qui montre les deux GR® à l'intérieur du périmètre. Raison : chutes de blocs, d'arbres et de branches, ravinement et crues torrentielles après l'incendie de l'été 2026 (4 400 ha). Au 31/12/2026, aucune levée n'est publiée au recueil de la préfecture. L'infraction est punie d'une amende de 150 €. Ce texte remplace l'arrêté du 21/08/2026, qui visait les forêts domaniales de Justin, de Laup et de Solaure-en-Diois et la forêt communale de Solaure-en-Diois. Les dérogations concernent l'ONF, le Centre national de la propriété forestière, les propriétaires forestiers, les gestionnaires de réseaux et les chasseurs qui récupèrent leurs chiens, jamais les randonneurs.
 
 ## Alternative
 
-Aucune déviation du GR®95 ni du GR®965 n'est publiée : au 30/12/2026, la page des modifications d'itinéraires du comité FFRandonnée de la Drôme ne mentionne pas cette fermeture.
+Aucune déviation du GR®95 ni du GR®965 n'est publiée : au 31/12/2026, la page des modifications d'itinéraires du comité FFRandonnée de la Drôme ne mentionne pas cette fermeture.
 
 ## Zone (détails)
 
