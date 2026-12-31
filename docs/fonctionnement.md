@@ -43,6 +43,13 @@ avec deux différences structurantes :
   région, plus la carte, le bivouac, les rapports, le guide et le sitemap.
 - `site/pages.py` — les gabarits HTML. `site/statique/` — feuille de style, scripts, icônes et
   image de partage. `site/indexnow.py` — signale les pages du jour à Bing après la mise en ligne.
+- `site/affiches.py`, `site/dessin.py` et `site/mots.py` — les tuiles illustrées. À chaque build, le
+  registre décide quelle fermeture ouvre l'accueil, quelle carte la montre et où tient le texte.
+  `mots.py` tire du titre et des dates le lieu, la phrase courte et les grands chiffres. Un dessin
+  qui échoue est remplacé par la même tuile sans carte : il ne bloque jamais la mise à jour.
+- `referentiel/lieux-cote.csv` — les communes et lieux-dits que ces cartes savent placer.
+  `referentiel/photos.csv` et `site/photos/` — la photo d'un sentier, avec sa légende.
+  `site/dessin/LISEZMOI.md` — provenance et licences des dessins.
 - `referentiel/sentiers-pages.csv` et `referentiel/regions.csv` — les sentiers et les régions qui
   ont leur page.
 - `referentiel/sentiers-reperes.csv` — la partie « Avant de partir » d'une page de sentier : qui

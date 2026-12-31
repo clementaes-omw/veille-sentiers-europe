@@ -1,6 +1,10 @@
 """
 Gabarits du site : chaque fonction `page_*` rend une page HTML complète.
 
+Une page est une pile de tuiles de couleur sur un fond sable : une tête (affiche ou titre), les
+alertes rangées par gravité, puis des textes à même le sable. Les affiches sont dans affiches.py,
+les formes dans dessin.py, les phrases courtes dans mots.py.
+
 Appelé par build_site.build(), qui fournit les données dans un `Contexte`. Rien ici ne lit
 le registre ni ne décide de la qualité : ce module met en forme, build_site contrôle.
 """
@@ -9,9 +13,13 @@ import html
 import json
 import re
 from collections import OrderedDict
+from datetime import date
 from pathlib import Path
 
+import affiches as a
 import build_site as b
+import dessin as d
+import mots as m
 
 SITE = "https://www.alertes-rando.info"
 NOM = "Alertes-Rando.info"
@@ -19,7 +27,6 @@ STATIQUE = Path(__file__).resolve().parent / "statique"
 SEV_LABEL = {"haute": "Alerte rouge", "moyenne": "Alerte orange", "info": "Info",
              "clos": "Alerte close"}
 SEV_ORDRE = {"haute": 0, "moyenne": 1, "info": 2, "clos": 3}
-N_RAPPORTS_RAIL = 8
 # Au-delà, un titre de résultat Google est coupé : on n'y ajoute pas le nom du site.
 TITRE_MAX = 62
 
@@ -37,10 +44,15 @@ def t(s: str) -> str:
 
 def typo(corps: str) -> str:
     """Typographie française du texte affiché, balises et attributs exclus : espace insécable
-    avant « : ; ? ! » et ® en exposant."""
+    avant « : ; ? ! » et les unités, apostrophe courbe, ® en exposant."""
     morceaux = re.split(r"(<script\b.*?</script>|<[^>]+>)", corps, flags=re.S)
     for i in range(0, len(morceaux), 2):
-        x = re.sub(r" (?=[:;?!»](?:\s|$|[.,)]))|(?<=«) ", "\u00a0", morceaux[i])
+        x = morceaux[i]
+        if not x or x.isspace():
+            continue
+        x = re.sub(r" (?=[:;?!»](?:\s|$|[.,)]))|(?<=«) |(?<=\d) (?=(?:h|km|m|€|%)(?![\w'’]))", "\u00a0", x)
+        x = re.sub(r"(?<=\w)'(?=[\w«]|$)", "’", x)
+        x = re.sub(r"(\w+-ils?\b|Alertes-Rando\.info|\w+(?:-(?:sur|sous|de|du|des|la|le|les|en|aux?))+-\w+)", r'<span class="ar-uni">\1</span>', x)
         morceaux[i] = x.replace("®", "<sup>®</sup>")
     return "".join(morceaux)
 
@@ -141,6 +153,11 @@ class Contexte:
         self.par_region = par_region
         self.pages_regions = [r for r in b.load_regions() if par_region.get(r["slug"])]
 
+        n = len(self.actives)
+        self.resume_sans_rouge = (
+            f"{nombre(n, 'alerte active', 'alertes actives')}, aucune n'est rouge. Cela ne garantit pas "
+            f"que tout est ouvert : vérifiez l'arrêté ou la page du parc avant de partir.")
+
     def etat_au(self) -> str:
         return b.fr_date(self.latest)
 
@@ -160,26 +177,26 @@ def modif_sentier(ctx, s) -> str:
 
 # ---------------------------------------------------------------- squelette
 
-FLECHE_HAUT = ('<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" '
-               'focusable="false"><path d="M10 15V5M10 5l-5 5M10 5l5 5" stroke="currentColor" '
-               'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+FLECHE_HAUT = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V4M5 11l7-7l7 7" '
+               'fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" '
+               'stroke-linejoin="round"/></svg>')
 
 ORGANISATION = {"@type": "Organization", "@id": f"{SITE}/#organisation", "name": NOM,
                 "url": f"{SITE}/", "logo": f"{SITE}/icone-512.png"}
 
 
-def navigation(actif: str, avec_bivouac: bool) -> str:
-    def lien(cle, href, texte):
-        etat = ' class="navlink active" aria-current="page"' if cle == actif else ' class="navlink"'
-        return f'<a{etat} href="{href}">{texte}</a>'
-    puce = '<span class="navgroup-sep" aria-hidden="true">•</span>'
-    liens = [lien("carte", "/carte/", "Carte"), lien("liste", "/", "Liste"),
-             lien("sentiers", "/sentiers/", "Par sentier")]
-    if avec_bivouac:
-        liens.append(lien("bivouac", "/bivouac/", "Réglementation bivouac"))
-    return (f'<nav class="topnav" aria-label="Navigation"><div class="nav-in">'
-            f'<div class="navgroup"><span class="navgroup-label">Alertes actives&nbsp;:</span>'
-            f'{puce.join(liens)}</div>{lien("apropos", "/a-propos/", "À propos")}</div></nav>')
+def tete(champ: str, actif: str = "") -> str:
+    """Le nom du site et les cinq entrées. L'en-tête est posé sur la première tuile, dont il
+    prend les couleurs (`champ`)."""
+    liens = "".join(
+        f'<a{" class=ar-apropos" if cle == "apropos" else ""} href="{href}"'
+        f'{" aria-current=page" if cle == actif else ""}>{texte}</a>'
+        for cle, href, texte in (("carte", "/carte/", "Carte"), ("liste", "/", "Liste"),
+                                 ("sentiers", "/sentiers/", "Par sentier"),
+                                 ("bivouac", "/bivouac/", "Bivouac"),
+                                 ("apropos", "/a-propos/", "À propos")))
+    return (f'<header class="ar-tete {champ}"><a class="ar-marque" href="/">{NOM}</a>'
+            f'<nav class="ar-nav" aria-label="Navigation">{liens}</nav></header>')
 
 
 def fil_ariane(etapes) -> str:
@@ -187,9 +204,59 @@ def fil_ariane(etapes) -> str:
     if not etapes:
         return ""
     li = "".join(f'<li><a href="{u}">{t(n)}</a></li>' for n, u in etapes[:-1])
-    if len(etapes[-1][0]) <= 40:        # au-delà, le fil répéterait le titre juste au-dessus de lui
+    if len(etapes[-1][0]) <= 40:        # au-delà, le fil répéterait le titre de la page
         li += f'<li aria-current="page">{t(etapes[-1][0])}</li>'
-    return f'<nav class="fil" aria-label="Fil d\'Ariane"><ol>{li}</ol></nav>'
+    return f'<nav class="ar-fil" aria-label="Fil d\'Ariane"><ol>{li}</ol></nav>'
+
+
+def recherche(bivouac=False) -> str:
+    libelle = ("Rechercher une règle de bivouac par parc ou par pays" if bivouac else
+               "Rechercher les alertes par sentier ou par commune")
+    invite = "Vanoise, Espagne…" if bivouac else "GR®34, Compostelle…"
+    return (f'<form class="ar-cherche" role="search" action="/" method="get">'
+            f'<input type="search" id="q" name="q" placeholder="{invite}" aria-label="{libelle}">'
+            f'<button aria-label="Chercher">{d.LOUPE}</button></form>')
+
+
+def tuile_titre(champ, titre, texte="", signe="", plus="") -> str:
+    """Tête d'une page sans carte : un titre géant, une phrase, un galet."""
+    return (f'<section class="ar-bande {champ} ar-plate">{d.roches(("minorque", "guernesey", "reunion"))}'
+            f'<div class="ar-plate-in"><div class="ar-intro"><h1 class="ar-titre ar-titre--h1">{t(titre)}</h1>'
+            f'{f"<p class={chr(34)}ar-texte{chr(34)}>{texte}</p>" if texte else ""}{plus}</div>'
+            f'{f"<div class={chr(34)}ar-signe{chr(34)}>{signe}</div>" if signe else ""}</div></section>')
+
+
+def sable(contenu, cls="") -> str:
+    """Du texte à même le fond."""
+    return f'<div class="ar-sable{" " + cls if cls else ""}">{contenu}</div>' if contenu.strip() else ""
+
+
+CREDITS = ('<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">'
+           "Traits de côte © les contributeurs d'OpenStreetMap</a>")
+PRUDENCE_COURTE = ("Gratuit, sans compte ni publicité. L'arrêté, la page du parc ou la carte de la "
+                   "préfecture font foi : vérifiez-les avant de partir.")
+LIENS_PIED = (("/comment-savoir-si-un-sentier-est-ferme/", "Savoir si un sentier est fermé"),
+              ("/alertes/", "Toutes les alertes"), ("/rapports/", "Rapports quotidiens"),
+              ("/a-propos/", "À propos"), ("/a-propos/#contact", "Contact"))
+
+
+def liens_pied() -> str:
+    return '<ul class="ar-liens">' + "".join(f'<li><a href="{u}">{x}</a></li>' for u, x in LIENS_PIED) + "</ul>"
+
+
+def pied(haut="", carte=False, chercher="") -> str:
+    """La dernière tuile de toutes les pages sauf l'accueil."""
+    note = f'<p class="ar-texte ar-source">{CREDITS}. Le tracé est indicatif.</p>' if carte else ""
+    return (f'<footer class="ar-bande ar-pied f-petrole">{d.roches()}{haut}'
+            f'{chercher}<p class="ar-texte">{PRUDENCE_COURTE}</p>{note}{liens_pied()}</footer>')
+
+
+def pied_photo() -> str:
+    """La fin de l'accueil : la photo, et son premier plan en aplat."""
+    return (f'<footer class="ar-bande ar-fin f-sable">{d.photo_de_fin()}<div class="ar-mot">'
+            f"<h2 class=\"ar-titre\">Allez voir<br>avant d'y aller.</h2><div><p class=\"ar-texte\">{PRUDENCE_COURTE}</p>"
+            f'{liens_pied()}<p class="ar-texte ar-source">{CREDITS}. Le tracé est indicatif. {t(d.FIN["legende"])}</p>'
+            f'</div></div></footer>')
 
 
 def fil_ld(etapes) -> dict:
@@ -198,9 +265,11 @@ def fil_ld(etapes) -> dict:
         for i, (n, u) in enumerate(etapes, 1)]}
 
 
-def squelette(ctx, *, chemin, titre, description, corps, actif="", etapes=None, graphe=None,
-              noindex=False, og_type="website", scripts=(), tete="", recherche="/", mast=""):
-    """Assemble une page. `chemin` = URL canonique relative à la racine, « / » compris."""
+def squelette(ctx, *, chemin, titre, description, corps, etapes=None, graphe=None, noindex=False,
+              og_type="website", scripts=(), tete_html="", fin=None, affiche=False,
+              champ="f-jaune", actif=""):
+    """Assemble une page. `chemin` = URL canonique relative à la racine, « / » compris.
+    `affiche` : la page porte une composition à l'échelle, qui se réduit sous 1440 px."""
     complet = titre if len(titre) > TITRE_MAX - 16 else f"{titre} | Alertes-Rando"
     canon = SITE + chemin
     robots = '<meta name="robots" content="noindex, follow">\n' if noindex else ""
@@ -210,16 +279,10 @@ def squelette(ctx, *, chemin, titre, description, corps, actif="", etapes=None, 
     donnees = ld({"@context": "https://schema.org", "@graph": noeuds}) if noeuds else ""
     analytics = (f'<script defer src="https://cloud.umami.is/script.js" '
                  f'data-website-id="{b.UMAMI_WEBSITE_ID}"></script>' if b.UMAMI_WEBSITE_ID else "")
-    rapports = "".join(
-        f'<a class="navlink" href="/rapports/{iso}/">{b.fr_date(iso, court=True)}'
-        f'<span class="yr">{iso[:4]}</span></a>' for iso, _ in ctx.digests[:N_RAPPORTS_RAIL])
     js = "".join(f'<script defer src="{ctx.assets[s]}"></script>' for s in ("site.js", *scripts))
-    corps = typo(corps)
-    entete = typo(mast) or (f'<header class="mast compact"><p class="marque"><a href="/">{NOM}</a></p>'
-                      f'</header>')
-    libelle = ("Rechercher une règle de bivouac" if recherche == "#" else
-               "Rechercher les alertes par sentier ou par commune")
-    invite = "Rechercher un parc…" if recherche == "#" else "Rechercher un sentier…"
+    corps = typo(corps + (f'<div class="ar-sable ar-sable--fil">{fil_ariane(etapes)}</div>' if etapes else ""))
+    recherche_cible = "" if 'id="q"' in corps else recherche()
+    fin = typo(fin if fin is not None else pied(chercher=recherche_cible))
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -228,8 +291,8 @@ def squelette(ctx, *, chemin, titre, description, corps, actif="", etapes=None, 
 <title>{e(complet)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{canon}">
-{robots}<meta name="theme-color" content="#20261f" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a1e1a" media="(prefers-color-scheme: dark)">
+{robots}<meta name="theme-color" content="#ddd9c1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1510" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{NOM}">
 <meta property="og:title" content="{e(titre)}">
@@ -244,41 +307,22 @@ def squelette(ctx, *, chemin, titre, description, corps, actif="", etapes=None, 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="preload" href="/fonts/YoungSerif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Roboto-var.woff2" as="font" type="font/woff2" crossorigin>
-{tete}<style>{ctx.css}</style>
+{tete_html}<style>{ctx.css}</style>
 {analytics}
 {donnees}
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
-{navigation(actif, bool(ctx.bivouac))}
-<div class="wrap">
-{entete}
-<div class="layout">
-<div class="rail">
-  <form class="search" role="search" action="/" method="get" data-cible="{recherche}">
-    <input type="search" id="q" name="q" placeholder="{invite}" aria-label="{libelle}">
-  </form>
-  <nav class="rail-nav" aria-label="Rapports quotidiens">
-  <p class="rail-label">Rapports quotidiens</p>
-  {rapports}
-  <a class="navlink tous" href="/rapports/">Tous les rapports</a>
-  </nav>
-</div>
+<a class="ar-saut" href="#main">Aller au contenu</a>
+<div class="ar-page{' ar-page--affiche' if affiche else ''}">
+{tete(champ, actif)}
 <main id="main" tabindex="-1">
-{typo(fil_ariane(etapes))}
 {corps}
 </main>
+{fin}
 </div>
-<footer>
-  <span>État au {ctx.etat_au()}</span><span aria-hidden="true">·</span>
-  <span>Gratuit, sans compte ni publicité</span><span aria-hidden="true">·</span>
-  <a href="/comment-savoir-si-un-sentier-est-ferme/">Savoir si un sentier est fermé</a><span aria-hidden="true">·</span>
-  <a href="/alertes/">Toutes les alertes</a><span aria-hidden="true">·</span>
-  <a href="/a-propos/#contact">Contact</a>
-</footer>
-</div>
-<button type="button" id="totop" class="to-top" aria-label="Remonter en haut de la page">{FLECHE_HAUT}</button>
+<button type="button" id="totop" class="ar-haut-page" aria-label="Remonter en haut de la page">{FLECHE_HAUT}</button>
 {js}
 </body>
 </html>
@@ -287,29 +331,20 @@ def squelette(ctx, *, chemin, titre, description, corps, actif="", etapes=None, 
 
 # ---------------------------------------------------------------- morceaux partagés
 
-LEGENDE = """<p class="legende">
-  <span class="l-haute"><b>Alerte rouge</b> étape bloquée ou interdiction</span>
-  <span class="l-moyenne"><b>Orange</b> impact réel, sans blocage</span>
-  <span class="l-info"><b>Info</b> bon à savoir avant de partir</span>
-</p>"""
+LEGENDE = """<ul class="ar-legende">
+<li><span class="ar-niveau n-haute">Alerte rouge</span> étape bloquée ou interdiction</li>
+<li><span class="ar-niveau n-moyenne">Alerte orange</span> impact réel, sans blocage</li>
+<li><span class="ar-niveau n-info">Info</span> bon à savoir avant de partir</li>
+</ul>"""
 
 PRUDENCE = ("Une fermeture peut avoir été décidée ce matin, ou nous avoir échappé. "
             "L'arrêté, la page du parc ou la carte de la préfecture font foi : "
             "vérifiez-les avant de partir.")
+CHAMP = {"haute": "f-rouge", "moyenne": "f-orange", "info": "f-petrole", "clos": "f-clos"}
 
 
-def badges(ctx, c, liens=False) -> str:
-    out = []
-    for s in b.itin_badges(c):
-        u = ctx.url_sentier.get(s) if liens else None
-        out.append(f'<a class="badge itin" href="{u}">{t(s)}</a>' if u
-                   else f'<span class="badge itin">{t(s)}</span>')
-    sev = sev_de(c)
-    out.append(f'<span class="badge sev-{sev}">{SEV_LABEL[sev]}</span>')
-    if c["cle"] in b.cles_du_jour() and sev != "clos":
-        out.append('<span class="chip changed">changé</span>')
-    out.append(f'<span class="type">{b.inline(c["type"])}</span>')
-    return "\n".join(out)
+def niveau(sev: str) -> str:
+    return f'<span class="ar-niveau n-{sev}">{SEV_LABEL[sev]}</span>'
 
 
 def est_compostelle(c) -> bool:
@@ -317,37 +352,64 @@ def est_compostelle(c) -> bool:
                for s in b.sentiers_de(c))
 
 
-def carte_alerte(ctx, c, niveau=3) -> str:
-    """Carte résumée d'une alerte. Ordre fixé le 17/07/2026 : sentiers, portion, alternative,
-    détails, dates. Le texte complet et toutes les sources sont sur la page de l'alerte."""
+def carte_alerte(ctx, c) -> str:
+    """Une alerte dans la liste de l'accueil. Ordre fixé le 17/07/2026 : sentiers, portion,
+    alternative, détails, dates. Le texte complet et les sources sont sur la page de l'alerte."""
     r = b.region_de(c)
     portion = texte_nu(c["portion"] or c["zone"])
-    affiche = coupe(portion, 250)
+    affiche = coupe(portion, 210)
     # Ce que la carte n'affiche pas reste trouvable par la recherche (une commune citée
     # en fin de portion, la région, le tracé complet).
     cache = b.fold_txt(" ".join([texte_nu(c["itin"]), r["nom"] if r else "",
                                  "Compostelle" if est_compostelle(c) else "",
                                  portion[len(affiche) - 1:] if affiche != portion else ""]))
     cat = b.categorize(c)
-    alt = c["alternative"] or "Aucune alternative connue à ce jour."
+    change = ' <span class="ar-change">changé</span>' if c["cle"] in b.cles_du_jour() else ""
     return f"""<article class="card {sev_de(c)}" data-cat="{cat['slug'] if cat else ''}" data-r="{e(cache)}">
-<div class="card-top">{badges(ctx, c)}</div>
-<h{niveau} class="titre"><a href="{url_alerte(c)}">{t(b.titre_de(c))}</a></h{niveau}>
-<p class="portion">{b.inline(affiche)}</p>
-<p class="alt"><span class="alt-label">Alternative</span> {extrait(alt, 170)}</p>
-<p class="meta dates">Vérifiée le {balise_date(c['verif'])}<span class="sep">·</span><a href="{url_alerte(c)}">Détails et sources</a></p>
+<p class="ar-sentiers">{" ".join(t(x) for x in b.itin_badges(c))}{change}</p>
+<h4><a href="{url_alerte(c)}">{t(b.titre_de(c))}</a></h4>
+<p>{b.inline(affiche)}</p>
+<p class="ar-alt">{t(a.alternative_courte(c, 120))}</p>
+<p class="ar-verif">Vérifiée le {balise_date(c['verif'])}</p>
 </article>"""
+
+
+def plaque(ctx, c, sentier="") -> str:
+    """Une alerte sur la page de son sentier ou de sa région : le lieu en grand, puis la portion,
+    l'alternative et les dates."""
+    lieu, phrase = m.decoupe(b.titre_de(c), b.sentiers_de(c))
+    noms = "" if sentier else f'<span class="ar-sentiers">{" ".join(t(x) for x in b.itin_badges(c))}</span>'
+    q = m.quand(c, date.fromisoformat(ctx.latest), repli=False)
+    long = " class=ar-long" if len(lieu) > 26 else ""
+    change = '<span class="ar-change">changé</span> ' if c["cle"] in b.cles_du_jour() else ""
+    return (f'<li><a href="{url_alerte(c)}">{noms}<b{long}>{t(lieu)}</b>'
+            + (f"<span>{t(phrase)}</span>" if phrase else "")
+            + f'<span class="ar-alt">{t(a.alternative_courte(c, 100))}</span>'
+            f'<span class="ar-verif">{change}{t(m.maj(q)) + ". " if q else ""}Vérifiée le {balise_date(c["verif"])}.</span></a></li>')
+
+
+def tuile_plaques(ctx, cards, sev, sentier="", suite="") -> str:
+    if not cards:
+        return ""
+    ile = {"haute": "belleile", "moyenne": "ouessant", "info": "guernesey"}[sev]
+    n = len(cards)
+    ile = "wight" if n > 9 else ile
+    noms = {"haute": ("alerte rouge", "alertes rouges"), "moyenne": ("alerte orange", "alertes orange"),
+            "info": ("info à savoir", "infos à savoir")}[sev]
+    return (f'<section class="ar-bande {CHAMP[sev]}"><div class="ar-compte">{d.galet(ile, str(n))}'
+            f'<h2 class="ar-titre">{noms[n > 1]}{suite}</h2></div><ul class="ar-plaques">'
+            + "".join(plaque(ctx, c, sentier) for c in cards) + "</ul></section>\n")
 
 
 def ligne_alerte(c, avec_date=True) -> str:
     sev = sev_de(c)
     if sev == "clos":
-        d = b.date_cloture(c)
-        quand = f"close le {date_longue(d)}" if d else "close"
+        jour = b.date_cloture(c)
+        quand = f"close le {date_longue(jour)}" if jour else "close"
     else:
         quand = f"vérifiée le {date_longue(c['verif'])}"
     fin = f'<span class="quand">{quand}</span>' if avec_date else ""
-    pastille = "" if sev == "clos" else f'<span class="badge sev-{sev}">{SEV_LABEL[sev]}</span> '
+    pastille = "" if sev == "clos" else niveau(sev) + " "
     return (f'<li>{pastille}<a href="{url_alerte(c)}">{t(b.titre_de(c))}</a> {fin}</li>')
 
 
@@ -415,8 +477,8 @@ def bloc_sources(cards, n=6, intitule="Où vérifier avant de partir") -> str:
     li = "".join(f'<li><a href="{e(url)}" target="_blank" rel="noopener">{t(texte_nu(titre))}</a> '
                  f'<span class="quand">{e(hote)}</span></li>'
                  for hote, (titre, url) in list(vus.items())[:n])
-    return (f'<section><h2 class="bloc">{intitule}</h2>'
-            '<p class="note">Sites officiels et fédérations consultés pour ces alertes.</p>'
+    return (f'<section><h2 class="ar-titre">{intitule}</h2>'
+            '<p class="ar-note">Sites officiels et fédérations consultés pour ces alertes.</p>'
             f'<ul class="liste">{li}</ul></section>')
 
 
@@ -442,8 +504,8 @@ def bloc_reperes(reperes) -> str:
             li += (f'<li>{t(r["texte"])}{lien} <span class="quand">Source : '
                    f'{lien_ext(r["url"], r["source"])}, {quand}</span></li>')
         if li:
-            corps += f'<h3 class="bloc">{titre}</h3><ul class="liste">{li}</ul>'
-    return f'<section class="reperes"><h2 class="bloc">Avant de partir</h2>{corps}</section>\n'
+            corps += f'<h3 class="ar-titre">{titre}</h3><ul class="liste">{li}</ul>'
+    return f'<section class="reperes"><h2 class="ar-titre">Avant de partir</h2>{corps}</section>\n'
 
 
 def liste_sources(champ: str) -> list:
@@ -466,7 +528,7 @@ def lignes_bivouac(fiches) -> str:
     out = []
     for f in fiches:
         label, cls = b.REGLE_META.get(f["regle"], (f["regle"], "info"))
-        out.append(f'<li><span class="badge sev-{classe_regle(cls)}">{label}</span> '
+        out.append(f'<li><span class="ar-niveau n-{classe_regle(cls)}">{label}</span> '
                    f'<a href="/bivouac/#{f["ancre"]}">{t(f["nom"])}</a></li>')
     return f'<ul class="liste">{"".join(out)}</ul>'
 
@@ -475,6 +537,7 @@ def lignes_bivouac(fiches) -> str:
 
 def page_accueil(ctx) -> str:
     n, nr = len(ctx.actives), len(ctx.rouges)
+    ref = date.fromisoformat(ctx.latest)
     compte = {}
     for c in ctx.actives:
         cat = b.categorize(c)
@@ -486,37 +549,41 @@ def page_accueil(ctx) -> str:
         f'<button type="button" class="cat" data-cat="{cat["slug"]}" aria-pressed="false">'
         f'{e(cat["label"])} <span>{compte[cat["slug"]]}</span></button>'
         for cat in b.CATEGORIES if compte.get(cat["slug"]))
-    rouges = "\n".join(carte_alerte(ctx, c) for c in ctx.rouges)
-    autres = "\n".join(carte_alerte(ctx, c) for c in ctx.actives if c not in ctx.rouges)
-    bloc_rouge = (f'<section class="groupe"><h2 class="bloc">Alertes rouges : étapes bloquées et '
-                  f'interdictions</h2><div class="cards">{rouges}</div></section>' if nr else "")
-    mast = f"""<header class="mast">
-  <div>
-    <p class="marque"><a href="/">{NOM}</a></p>
-    <p class="tagline">Fermetures, déviations et réglementations sur les GR®, les chemins de Compostelle et les grands itinéraires d'Europe. Veille quotidienne : chaque alerte est datée, localisée et sourcée.</p>
-  </div>
-  <div class="mast-stats">
-    <div class="stat warn"><b>{nr}</b><span>{'alertes rouges' if nr > 1 else 'alerte rouge'}</span></div>
-    <div class="stat"><b>{n}</b><span>alertes actives</span></div>
-  </div>
-</header>"""
-    corps = f"""<h1 class="page">Alertes rando : sentiers fermés et déviations au {ctx.etat_au()}</h1>
-<p class="chapo">{nombre(n, 'alerte active', 'alertes actives')}, dont {nombre(nr, 'rouge')}. Pour chacune : la portion fermée, l'alternative publiée, la date de vérification et la source. Gratuit, sans compte ni publicité.</p>
+    intro = (f'<div class="ar-intro"><h1 class="ar-titre">Alertes rando : sentiers fermés et déviations '
+             f'au {ctx.etat_au()}</h1>{recherche()}</div>')
+    une, montrees = a.une_accueil(ctx, intro)
+    reste = [c for c in ctx.rouges if c not in montrees]
+    reste.sort(key=lambda c: 0 if a.place(c) else 1 if (b.sentiers_de(c) or [""])[0] in d.photos() else 2)
+    paire, autres = reste[:2], reste[2:]
+    tuiles = "".join(a.tuile_rouge(c, ref, "f-foret" if i else "f-rouge") for i, c in enumerate(paire))
+    montre = (b.sentiers_de(montrees[0]) or [""])[0] if montrees else ""
+    infos = [c for c in ctx.actives if sev_de(c) == "info"]
+    listes = ""
+    for sev, ancre, titre in (("haute", "rouges", "Alertes rouges"), ("moyenne", "orange", "Alertes orange"),
+                              ("info", "infos", "Infos à savoir avant de partir")):
+        lot = [c for c in ctx.actives if sev_de(c) == sev]
+        if lot:
+            listes += (f'<section class="ar-bande {CHAMP[sev]} groupe" id="{ancre}"><h3 class="ar-titre">{titre}</h3>'
+                       '<div class="ar-fiches">' + "\n".join(carte_alerte(ctx, c) for c in lot)
+                       + "</div></section>\n")
+    corps = f"""{une}
+<div class="ar-hors-liste ar-pile">{f'<div class="ar-paire">{tuiles}</div>' if tuiles else ''}{a.autres_rouges(autres)}{a.tuile_orange(ctx, montre)}{a.tuile_infos(len(infos))}</div>
+<details class="ar-toutes" id="toutes"><summary><span class="ar-titre">Toutes les alertes actives</span><b>{n}</b></summary>
 <div class="cats" role="group" aria-label="Filtrer par catégorie">{filtres}</div>
-{LEGENDE}
-<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+<p id="live" class="ar-cache" role="status" aria-live="polite"></p>
 <div id="noresult" class="noresult" hidden><p>Aucune alerte active ne correspond à cette recherche. Cela ne garantit pas que le sentier est ouvert.</p><p id="suggestions"></p></div>
-{bloc_rouge}
-<section class="groupe"><h2 class="bloc">Alertes orange et informations</h2><div class="cards">{autres}</div></section>
-<section id="par-sentier"><h2 class="bloc">État des sentiers, itinéraire par itinéraire</h2>
-<p class="note">Le chiffre est le nombre d'alertes actives. Chaque page garde aussi les alertes closes. <a href="/sentiers/">Tous les sentiers suivis</a>.</p>
+{listes}</details>
+<div class="ar-sable ar-hors-liste">
+<section id="par-sentier"><h2 class="ar-titre">État des sentiers, itinéraire par itinéraire</h2>
+<p class="ar-note">Le chiffre est le nombre d'alertes actives. Chaque page garde aussi les alertes closes. <a href="/sentiers/">Tous les sentiers suivis</a>.</p>
 {puces_sentiers(ctx)}</section>
-<section id="par-region"><h2 class="bloc">Sentiers fermés par région et par pays</h2>
+<section id="par-region"><h2 class="ar-titre">Sentiers fermés par région et par pays</h2>
 {puces_regions(ctx)}</section>
-<section><h2 class="bloc">D'où viennent les alertes</h2>
-<p>Une veille automatisée lit chaque jour les arrêtés des préfectures et des mairies, les pages des parcs, de l'ONF et des comités de la FFRandonnée, et la presse locale. Elle date ce qu'elle trouve et garde le lien vers la source. <a href="/a-propos/">Comment le site fonctionne</a>, <a href="/comment-savoir-si-un-sentier-est-ferme/">comment vérifier soi-même qu'un sentier est ouvert</a>.</p></section>
-<section><h2 class="bloc">Bivouac et anciennes alertes</h2>
-<p><a href="/bivouac/">Les règles de bivouac de {len(ctx.bivouac)} parcs, réserves et pays</a> sont réunies sur une page. Les alertes closes restent consultables dans <a href="/alertes/">la liste complète</a>, et <a href="/rapports/">les rapports quotidiens</a> gardent ce qui a changé jour par jour.</p></section>"""
+<div class="ar-cote-a-cote"><section><h2 class="ar-titre">D'où viennent les alertes</h2>
+<p>Une veille automatisée lit chaque jour les arrêtés des préfectures et des mairies, les pages des parcs, de l'ONF et des comités de la FFRandonnée, et la presse locale. Elle date ce qu'elle trouve et garde le lien vers la source. <a href="/a-propos/">Comment le site fonctionne</a>, <a href="/comment-savoir-si-un-sentier-est-ferme/">comment vérifier soi-même qu'un sentier est ouvert</a>.</p>
+{LEGENDE}</section>
+<section><h2 class="ar-titre">Bivouac et anciennes alertes</h2>
+<p><a href="/bivouac/">Les règles de bivouac de {len(ctx.bivouac)} parcs, réserves et pays</a> sont réunies sur une page. Les alertes closes restent consultables dans <a href="/alertes/">la liste complète</a>, et <a href="/rapports/">les rapports quotidiens</a> gardent ce qui a changé jour par jour.</p></section></div></div>"""
     graphe = [
         {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": NOM,
          "alternateName": ["Alertes Rando", "alertes-rando.info"], "inLanguage": "fr",
@@ -533,8 +600,8 @@ def page_accueil(ctx) -> str:
         description=(f"{n} alertes actives au {ctx.etat_au()} : sentiers fermés, déviations et "
                      f"interdictions sur les GR®, Compostelle et les grands sentiers d'Europe. "
                      f"Gratuit."),
-        corps=corps, actif="liste", graphe=graphe, mast=mast,
-        tete=f'<script>{REDIRECTIONS}</script>\n')
+        corps=corps, actif="liste", graphe=graphe, affiche=True, fin=pied_photo(),
+        tete_html=f'<script>{REDIRECTIONS}</script>\n')
 
 
 # Les vues de l'ancien site vivaient derrière un fragment : ces liens circulent encore.
@@ -546,17 +613,47 @@ REDIRECTIONS = ("(function(){var h=location.hash.slice(1),m;if(!h)return;"
                 "if(v)location.replace(v)})();")
 
 
+SUIVI = re.compile(r"^(?:MAJ |[-*] )?\**(\d{1,2})/(\d{2})(?:/(\d{4}))?\**\s*:\s*(.+)$", re.S)
+
+
+def suivi(c) -> str:
+    """Le suivi daté, le plus récent d'abord. Trois entrées visibles, les autres repliées. Un texte
+    qui n'est pas une suite de dates s'affiche tel quel."""
+    morceaux = [x.strip() for x in re.split(r"\n\s*\n", c["zone"]) if x.strip()]
+    lus = [SUIVI.match(x) for x in morceaux]
+    tete_libre = "" if lus and lus[0] else (morceaux[0] if morceaux else "")
+    if tete_libre:
+        morceaux, lus = morceaux[1:], lus[1:]
+    if not lus or not all(lus):
+        contenu = b.md_to_html(c["zone"])
+        if len(c["zone"]) > 900:
+            return f'<details class="ar-plus"><summary>Lire le détail</summary><div class="ar-prose">{contenu}</div></details>'
+        return f'<div class="ar-prose">{contenu}</div>'
+    li = []
+    for x in reversed(lus):
+        j, mo, an = int(x[1]), int(x[2]), x[3]
+        quand = f"{'1er' if j == 1 else j} {b.MOIS[mo - 1]}{' ' + an if an else ''}" if 0 < mo < 13 else x[1]
+        li.append(f"<li><b>{quand}</b>{b.inline(x[4][:1].upper() + x[4][1:])}</li>")
+    out = f'<ul class="ar-suivi">{"".join(li[:3])}</ul>'
+    if len(li) > 3:
+        out += (f'<details class="ar-plus"><summary>{nombre(len(li) - 3, "entrée plus ancienne", "entrées plus anciennes")}'
+                f'</summary><ul class="ar-suivi">{"".join(li[3:])}</ul></details>')
+    if tete_libre:
+        out = f'<div class="ar-prose">{b.md_to_html(tete_libre)}</div>{out}'
+    return out
+
+
 def page_alerte(ctx, c) -> str:
     close, sev, titre = b.est_close(c), sev_de(c), b.titre_de(c)
     region, sentiers = b.region_de(c), b.sentiers_de(c)
+    champ = CHAMP[sev]
     if close:
-        d = b.date_cloture(c)
-        quand = f"Alerte close le {balise_date(d)}." if d else "Alerte close."
-        etat = (f"<strong>{quand}</strong> Cette fiche reste en ligne pour l'historique. Elle ne "
-                f"dit pas l'état du sentier aujourd'hui.")
+        jour = b.date_cloture(c)
+        quand = f"Alerte close le {balise_date(jour)}." if jour else "Alerte close."
+        etat = (f'<p class="ar-texte"><strong>{quand}</strong> Cette fiche reste en ligne pour l\'historique. '
+                f"Elle ne dit pas l'état du sentier aujourd'hui.</p>")
     else:
-        etat = (f"<strong>{SEV_LABEL[sev]} active.</strong> Dernière vérification le "
-                f"{balise_date(c['verif'])}.")
+        etat = ""
     dates = []
     if c["validite"]:
         v = c["validite"].replace("[CLÔTURÉ]", "").strip()
@@ -566,12 +663,16 @@ def page_alerte(ctx, c) -> str:
     if balise_date(c["verif"]):
         dates.append(("Vérifiée le", balise_date(c["verif"])))
     dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in dates)
+    grandes = "" if close else "".join(
+        f"<div><span>{x}</span><b>{y}</b></div>"
+        for x, y in m.dates_geantes(c, date.fromisoformat(ctx.latest)))
+    grandes = f'<div class="ar-dates">{grandes}</div>' if grandes else ""
 
     li = [f"<li>{b.inline(p)}</li>" for p in liste_sources(NOTE_DE_VEILLE.sub("", c["source"]))]
-    sources = f'<ul class="sources">{"".join(li[:6])}</ul>'
+    sources = f'<ul class="ar-sources">{"".join(li[:6])}</ul>'
     if len(li) > 6:
-        sources += (f'<details><summary>{nombre(len(li) - 6, "autre source", "autres sources")}'
-                    f'</summary><ul class="sources">{"".join(li[6:])}</ul></details>')
+        sources += (f'<details class="ar-plus"><summary>{nombre(len(li) - 6, "autre source", "autres sources")}'
+                    f'</summary><ul class="ar-sources">{"".join(li[6:])}</ul></details>')
 
     voisines, vues = [], {c["cle"]}
     for s in sentiers:
@@ -585,30 +686,42 @@ def page_alerte(ctx, c) -> str:
         lieu = region["nom"]
     bloc = ""
     if voisines:
-        bloc = (f'<section><h2 class="bloc">Autres alertes actives : {t(lieu)}</h2>'
+        bloc = (f'<section><h2 class="ar-titre">Autres alertes actives : {t(lieu)}</h2>'
                 f'{liste_alertes(voisines[:6])}</section>')
-    suites = [f'<a href="{ctx.url_sentier[s]}">État du sentier : {t(s)}</a>'
-              for s in sentiers if s in ctx.url_sentier]
-    if region:
-        suites.append(f'<a href="/regions/{region["slug"]}/">Sentiers fermés {region["lieu"]}</a>')
-    suites.append('<a href="/a-propos/#contact">Signaler une erreur ou une réouverture</a>')
 
-    corps = f"""<article class="fiche {sev}">
-<div class="card-top">{badges(ctx, c, liens=True)}</div>
-<h1 class="page">{t(titre)}</h1>
-<p class="etat {sev}">{etat}</p>
-<h2 class="bloc">Portion concernée</h2>
-{b.md_to_html(c["portion"] or c["zone"])}
-<h2 class="bloc">Alternative</h2>
-<div class="alt">{b.md_to_html(c["alternative"] or "Aucune alternative connue à ce jour.")}</div>
-<details><summary>Détails et suivi daté</summary><div class="suivi">{b.md_to_html(c["zone"])}</div></details>
-<dl class="dates">{dl}</dl>
-<h2 class="bloc">Sources</h2>
-{sources}
-<p class="disclaimer">{PRUDENCE}</p>
+    alt_nu = texte_nu(c["alternative"])
+    alt_titre, alt_suite = m.alternative_titre(alt_nu)
+    if alt_titre == "Alternative" or not alt_suite:      # le texte entier garde ses liens et ses gras
+        alt_corps = b.md_to_html(c["alternative"]) if alt_titre == "Alternative" else ""
+    else:
+        alt_corps = f"<p>{b.inline(alt_suite)}</p>"
+        if b.LINK_RE.search(c["alternative"]):
+            alt_titre, alt_corps = ("Alternative : aucune connue" if m.sans_alternative(c) else "Alternative"), b.md_to_html(c["alternative"])
+    champ_alt = "f-clos" if close else "f-encre" if m.sans_alternative(c) else "f-citron"
+    galet = ("Alerte<br>" + {"haute": "rouge", "moyenne": "orange", "clos": "close"}[sev]) if sev != "info" else "Info"
+
+    actions = d.action("/carte/", "Voir la carte") if not close else ""
+    for s in sentiers[:3]:
+        if s in ctx.url_sentier:
+            actions += d.action(ctx.url_sentier[s], t(f"Tout le {s}" if s.startswith("GR") else s))
+    if region:
+        actions += d.action(f'/regions/{region["slug"]}/', t(f"Sentiers fermés {region['lieu']}"))
+    actions += d.action("/a-propos/#contact", "Signaler une erreur ou une réouverture")
+
+    une, carte = a.une_alerte(c, champ, galet, titre)
+    pastilles = "".join(f'<a href="{ctx.url_sentier[x]}">{t(x)}</a>' if x in ctx.url_sentier else f"<span>{t(x)}</span>"
+                        for x in b.itin_badges(c))
+    corps = f"""<article class="ar-pile">
+{une}
+<div class="ar-deux"><section class="ar-bande {champ} ar-portion"><h2 class="ar-cache">Portion concernée</h2>{etat}{grandes}<div class="ar-prose">{b.md_to_html(c["portion"] or c["zone"])}</div>
+<p class="ar-pastilles">{pastilles}</p></section>
+<section class="ar-bande {champ_alt} ar-portion"><h2 class="ar-titre">{t(alt_titre)}</h2><div class="ar-prose">{alt_corps}</div></section></div>
+<div class="ar-sable"><div class="ar-trio"><section><h2 class="ar-titre">Suivi</h2>{suivi(c)}</section>
+<section><h2 class="ar-titre">Sources</h2>{sources}<dl class="ar-dl">{dl}</dl></section>
+<nav class="ar-actions" aria-label="Pages liées">{actions}</nav></div>
+<p class="ar-note">{"Le trait sur la carte situe la fermeture, il n'en donne pas les limites exactes. " if carte and not close and a.fermee(c) else ""}{PRUDENCE}</p></div>
 </article>
-{bloc}
-<nav class="suites" aria-label="Pages liées"><ul>{"".join(f"<li>{s}</li>" for s in suites)}</ul></nav>"""
+{sable(bloc)}"""
     etapes = [("Alertes", "/")]
     page = next((s for s in ctx.pages_sentiers if s["nom"] in sentiers), None)
     if page:
@@ -617,23 +730,23 @@ def page_alerte(ctx, c) -> str:
         etapes.append((region["nom"], f"/regions/{region['slug']}/"))
     etapes.append((titre, url_alerte(c)))
     verif = f"Vérifiée le {date_longue(c['verif'])}." if date_longue(c["verif"]) else ""
-    tete = "Alerte close. " if close else ""
-    resume = coupe(texte_nu(c["portion"]), 155 - len(verif) - len(tete) - 1)
+    tete_desc = "Alerte close. " if close else ""
+    resume = coupe(texte_nu(c["portion"]), 155 - len(verif) - len(tete_desc) - 1)
     article = {"@type": "Article", "headline": titre, "inLanguage": "fr",
                "url": SITE + url_alerte(c), "mainEntityOfPage": SITE + url_alerte(c),
                "image": f"{SITE}/partage.png", "isAccessibleForFree": True,
                "author": ORGANISATION, "publisher": {"@id": f"{SITE}/#organisation"}}
-    for champ, cle in (("datePublished", "detection"), ("dateModified", "verif")):
-        m = re.match(r"\d{4}-\d{2}(-\d{2})?", c[cle])
-        if m:
-            article[champ] = m.group(0)
+    for nom, cle in (("datePublished", "detection"), ("dateModified", "verif")):
+        x = re.match(r"\d{4}-\d{2}(-\d{2})?", c[cle])
+        if x:
+            article[nom] = x.group(0)
     if region:
         article["contentLocation"] = {"@type": "Place", "name": region["nom"]}
     return squelette(ctx, chemin=url_alerte(c),
                      titre=f"Alerte close | {titre}" if close else titre,
-                     description=f"{tete}{resume} {verif}".strip(), corps=corps, actif="",
-                     etapes=etapes, graphe=[article], og_type="article",
-                     noindex=b.est_doublon(c))
+                     description=f"{tete_desc}{resume} {verif}".strip(), corps=corps,
+                     etapes=etapes, graphe=[article], og_type="article", champ=champ,
+                     noindex=b.est_doublon(c), affiche=carte, fin=pied(carte=carte, chercher=recherche()))
 
 
 def etat_chiffre(ctx, cards, sujet: str) -> str:
@@ -649,26 +762,32 @@ def etat_chiffre(ctx, cards, sujet: str) -> str:
             f"{balise_date(modif(act, ctx.latest))}.")
 
 
-def corps_dossier(ctx, h1, etat, texte, cards, bivouac, liens, reperes=()) -> str:
-    """Corps commun d'une page de sentier ou de région."""
+def corps_dossier(ctx, texte, cards, bivouac, liens, reperes=(), sentier="") -> str:
+    """Tout ce qui suit la tête d'une page de sentier ou de région."""
     act = tri_sev([c for c in cards if not b.est_close(c)])
     clo = [c for c in cards if b.est_close(c)]
-    corps = (f'<h1 class="page">{t(h1)}</h1>\n<p class="chapo">{etat}</p>\n'
-             f'<p>{texte}</p>\n')
-    if act:
-        corps += ('<section><h2 class="bloc">Alertes actives</h2><div class="cards">'
-                  + "\n".join(carte_alerte(ctx, c) for c in act) + "</div></section>\n")
-    corps += bloc_reperes(reperes)
+    cote = sentier in d.COTES
+    corps = ""
+    for sev in ("haute", "moyenne", "info"):
+        lot = [c for c in act if sev_de(c) == sev]
+        suite = ""
+        if cote and len(lot) > 1:
+            lot = a.ordre_du_sentier(lot, sentier)
+            suite = ",<br>dans l'ordre du sentier" if sum(1 for c in lot if a.place(c, sentier)) > 2 else ""
+        corps += tuile_plaques(ctx, lot, sev, sentier, suite)
+    texte = f"<p class='ar-chapo'>{texte}</p>".replace("'", '"', 2)
+    corps += sable(texte + bloc_reperes(reperes))
+    fin = ""
     if clo:
-        corps += ('<section><h2 class="bloc">Alertes closes</h2><p class="note">Gardées pour '
-                  "l'historique. Une alerte close ne prouve pas que le sentier est ouvert "
-                  f"aujourd'hui.</p>{liste_alertes(clo)}</section>\n")
-    corps += (bloc_sources(act + clo, intitule="Sites officiels cités par ces alertes") if reperes
-              else bloc_sources(act + clo))
+        fin += ('<section><h2 class="ar-titre">Alertes closes</h2><p class="ar-note">Gardées pour '
+                "l'historique. Une alerte close ne prouve pas que le sentier est ouvert "
+                f"aujourd'hui.</p>{liste_alertes(clo)}</section>\n")
+    fin += (bloc_sources(act + clo, intitule="Sites officiels cités par ces alertes") if reperes
+            else bloc_sources(act + clo))
     if bivouac:
-        corps += ('<section><h2 class="bloc">Bivouac : la règle</h2>'
-                  f"{lignes_bivouac(bivouac)}</section>\n")
-    return corps + liens + f'<p class="disclaimer">{PRUDENCE}</p>'
+        fin += ('<section><h2 class="ar-titre">Bivouac : la règle</h2>'
+                f"{lignes_bivouac(bivouac)}</section>\n")
+    return corps + sable(fin + liens + f'<p class="ar-note">{PRUDENCE}</p>')
 
 
 def titre_dossier(base: str, n: int) -> str:
@@ -699,20 +818,27 @@ def page_sentier(ctx, s) -> str:
     regions = [r for r in ctx.pages_regions if any(c in ctx.par_region[r["slug"]] for c in cards)]
     liens = ""
     if regions:
-        liens = ('<section><h2 class="bloc">Par région traversée</h2>'
+        liens = ('<section><h2 class="ar-titre">Par région traversée</h2>'
                  f"{puces_regions(ctx, regions)}</section>\n")
     chemin = f"/sentiers/{s['slug']}/"
-    corps = corps_dossier(ctx, f"{s['titre']} : sentiers fermés et déviations",
-                          etat_chiffre(ctx, cards, s["nom"]), t(s["descriptif"]), cards, biv,
-                          liens, ctx.reperes.get(s["slug"], []))
+    une, carte = a.une_sentier(ctx, s, [c for c in cards if not b.est_close(c)],
+                               t(f"{s['titre']} : sentiers fermés et déviations"),
+                               f'<p class="ar-texte">{etat_chiffre(ctx, cards, s["nom"])}</p>')
+    corps = une + corps_dossier(ctx, t(s["descriptif"]), cards, biv, liens,
+                                ctx.reperes.get(s["slug"], []), s["nom"])
     return squelette(
         ctx, chemin=chemin, titre=titre_dossier(f"{s['nom']} : sentiers fermés et déviations", n),
         description=resume_dossier(ctx, s["nom"], n, len(cards)),
-        corps=corps, actif="sentiers",
+        corps=corps, actif="sentiers", affiche=carte,
+        fin=pied(d.action("/carte/", "Voir la carte des alertes"), carte, recherche()),
         etapes=[("Alertes", "/"), ("Sentiers", "/sentiers/"), (s["nom"], chemin)],
         graphe=[{"@type": "CollectionPage", "name": f"{s['titre']} : sentiers fermés et déviations",
                  "url": SITE + chemin, "inLanguage": "fr", "isAccessibleForFree": True,
                  "dateModified": modif_sentier(ctx, s)}])
+
+
+def galet_compte(n: int, ile="reunion") -> str:
+    return d.galet(ile, f"<b>{n}</b>{'alertes' if n > 1 else 'alerte'}", "ar-galet--nb")
 
 
 def page_region(ctx, r) -> str:
@@ -726,19 +852,19 @@ def page_region(ctx, r) -> str:
                 noms.append(s)
     liens = ""
     if noms:
-        liens = ('<section><h2 class="bloc">Itinéraires suivis</h2>'
+        liens = ('<section><h2 class="ar-titre">Itinéraires suivis</h2>'
                  + puces([(s, ctx.url_sentier[s], compte_actives(ctx.par_sentier[s]))
                           for s in noms]) + "</section>\n")
     chemin = f"/regions/{r['slug']}/"
     h1 = f"Sentiers fermés et déviations {r['lieu']}"
-    corps = corps_dossier(ctx, h1, etat_chiffre(ctx, cards, r["nom"]),
-                          "Fermetures, déviations et règles d'accès relevées sur les itinéraires "
-                          "suivis, avec la date de vérification et la source de chaque alerte.",
-                          cards, biv, liens)
+    corps = (tuile_titre("f-jaune", h1, etat_chiffre(ctx, cards, r["nom"]), galet_compte(n))
+             + corps_dossier(ctx, "Fermetures, déviations et règles d'accès relevées sur les itinéraires "
+                             "suivis, avec la date de vérification et la source de chaque alerte.",
+                             cards, biv, liens))
     return squelette(
         ctx, chemin=chemin, titre=titre_dossier(f"Sentiers fermés {r['lieu']}", n),
         description=resume_dossier(ctx, f"Sentiers fermés {r['lieu']}", n, len(cards)),
-        corps=corps, actif="",
+        corps=corps, fin=pied(d.action("/carte/", "Voir la carte des alertes"), False, recherche()),
         etapes=[("Alertes", "/"), ("Régions", "/regions/"), (r["nom"], chemin)],
         graphe=[{"@type": "CollectionPage", "name": h1, "url": SITE + chemin, "inLanguage": "fr",
                  "isAccessibleForFree": True, "dateModified": modif(cards, ctx.latest)}])
@@ -752,12 +878,17 @@ def page_index_sentiers(ctx) -> str:
         + ", ".join(f'<a href="{url_alerte(c)}">{t(b.titre_de(c))}</a>'
                     + (" (close)" if b.est_close(c) else "") for c in cs) + "</li>"
         for s, cs in autres)
-    corps = f"""<h1 class="page">État des sentiers : GR®, Compostelle et grands itinéraires</h1>
-<p class="chapo">Choisissez un itinéraire pour voir ses portions fermées, ses déviations et les alertes passées. Le chiffre est le nombre d'alertes actives au {ctx.etat_au()}.</p>
-{puces_sentiers(ctx)}
-<p class="note">Un itinéraire absent de cette page n'a pas d'alerte au registre. Cela ne garantit pas qu'il est ouvert.</p>
-<section><h2 class="bloc">Autres itinéraires touchés par une alerte</h2><ul class="liste">{li}</ul></section>
-<section><h2 class="bloc">Par région et par pays</h2>{puces_regions(ctx)}</section>"""
+    tuile = tuile_titre("f-jaune", "État des sentiers : GR®, Compostelle et grands itinéraires",
+                        "Choisissez un itinéraire pour voir ses portions fermées, ses déviations et les alertes "
+                        f"passées. Le chiffre est le nombre d'alertes actives au {ctx.etat_au()}.",
+                        d.galet("majorque", f"<b>{len(ctx.pages_sentiers)}</b>sentiers", "ar-galet--nb"))
+    lignes = "".join(f'<li><a href="{ctx.url_sentier[s["nom"]]}"><span>{t(s["nom"])}</span>'
+                     f'<span>{compte_actives(ctx.par_sentier[s["nom"]])}</span></a></li>' for s in ctx.pages_sentiers)
+    corps = f"""{tuile}<section class="ar-bande f-foret ar-portion"><h2 class="ar-cache">Les sentiers suivis</h2><ul class="ar-comptes ar-comptes--3">{lignes}</ul></section>
+<div class="ar-sable">
+<p class="ar-note">Un itinéraire absent de cette page n'a pas d'alerte au registre. Cela ne garantit pas qu'il est ouvert.</p>
+<section><h2 class="ar-titre">Autres itinéraires touchés par une alerte</h2><ul class="liste">{li}</ul></section>
+<section><h2 class="ar-titre">Par région et par pays</h2>{puces_regions(ctx)}</section></div>"""
     return squelette(ctx, chemin="/sentiers/", titre="État des sentiers : GR®, Compostelle, Europe",
                      description=("GR®10, GR®20, GR®34, Tour du Mont-Blanc, Compostelle : l'état des "
                                   "grands sentiers, itinéraire par itinéraire, avec les portions "
@@ -770,11 +901,12 @@ def page_index_regions(ctx) -> str:
     pays = OrderedDict()
     for r in ctx.pages_regions:
         pays.setdefault("France" if r["pays"] == "France" else "Europe", []).append(r)
-    blocs = "".join(f'<section><h2 class="bloc">{p}</h2>{puces_regions(ctx, rs)}</section>'
+    blocs = "".join(f'<section><h2 class="ar-titre">{p}</h2>{puces_regions(ctx, rs)}</section>'
                     for p, rs in pays.items())
-    corps = f"""<h1 class="page">Sentiers fermés par région et par pays</h1>
-<p class="chapo">Le chiffre est le nombre d'alertes actives au {ctx.etat_au()}. La <a href="/carte/">carte</a> montre les mêmes alertes zone par zone.</p>
-{blocs}"""
+    corps = tuile_titre("f-jaune", "Sentiers fermés par région et par pays",
+                        f"Le chiffre est le nombre d'alertes actives au {ctx.etat_au()}. La "
+                        '<a href="/carte/">carte</a> montre les mêmes alertes zone par zone.',
+                        d.galet("tenerife", f"<b>{len(ctx.pages_regions)}</b>régions<br>et pays", "ar-galet--nb")) + sable(blocs)
     return squelette(ctx, chemin="/regions/", titre="Sentiers fermés par région et par pays",
                      description=("Bretagne, Pyrénées, Écrins, Corse, La Réunion, Suisse, Dolomites, "
                                   "Espagne : les sentiers fermés et les déviations, région par région."),
@@ -786,17 +918,18 @@ def page_index_alertes(ctx) -> str:
     for r in ctx.pages_regions:
         act = tri_sev([c for c in ctx.par_region[r["slug"]] if not b.est_close(c)])
         if act:
-            blocs.append(f'<h3 class="bloc">{t(r["nom"])}</h3>{liste_alertes(act)}')
+            blocs.append(f'<h3 class="ar-titre">{t(r["nom"])}</h3>{liste_alertes(act)}')
     mois = OrderedDict()
     for c in ctx.closes:
         iso = b.date_cloture(c) or c["verif"][:10]
         mois.setdefault(iso[:7], []).append(c)
-    closes = "".join(f'<h3 class="bloc">Closes en {date_longue(m)}</h3>{liste_alertes(cs)}'
+    closes = "".join(f'<h3 class="ar-titre">Closes en {date_longue(m)}</h3>{liste_alertes(cs)}'
                      for m, cs in mois.items())
-    corps = f"""<h1 class="page">Toutes les alertes, actives et closes</h1>
-<p class="chapo">{len(ctx.actives)} alertes actives et {len(ctx.closes)} alertes closes au {ctx.etat_au()}. La veille a commencé en juillet 2026.</p>
-<section><h2 class="bloc">Alertes actives, par région</h2>{"".join(blocs)}</section>
-<section><h2 class="bloc">Alertes closes</h2>{closes}</section>"""
+    tuile = tuile_titre("f-jaune", "Toutes les alertes, actives et closes",
+                        f"{len(ctx.actives)} alertes actives et {len(ctx.closes)} alertes closes au "
+                        f"{ctx.etat_au()}. La veille a commencé en juillet 2026.", galet_compte(len(ctx.actives) + len(ctx.closes)))
+    corps = f"""{tuile}<div class="ar-sable"><section><h2 class="ar-titre">Alertes actives, par région</h2>{"".join(blocs)}</section>
+<section><h2 class="ar-titre">Alertes closes</h2>{closes}</section></div>"""
     return squelette(ctx, chemin="/alertes/", titre="Toutes les alertes rando, actives et closes",
                      description=(f"La liste complète : {len(ctx.actives)} alertes actives par région et "
                                   f"{len(ctx.closes)} alertes closes depuis juillet 2026, avec leur date "
@@ -811,21 +944,23 @@ def page_carte(ctx) -> str:
         f'<li><strong>{t(z["nom"])}</strong><ul class="liste">'
         + "".join(ligne_alerte(ctx.par_cle[a["cle"]], avec_date=False) for a in z["alertes"])
         + "</ul></li>" for z in ctx.zones)
-    corps = f"""<h1 class="page">Carte des sentiers fermés et des alertes rando</h1>
-<p class="chapo">Un repère par zone touchée par au moins une alerte active. Il marque le centre indicatif de la zone (département, massif ou région), pas le point exact de l'incident.</p>
-<div id="carte-map" class="carte-map" role="application" aria-label="Carte des zones en alerte active"></div>
-<p class="carte-compte" id="carte-compte">{nombre(len(ctx.zones), 'zone')} en alerte active.</p>
+    tuile = tuile_titre("f-foret", "Carte des sentiers fermés et des alertes rando",
+                        "Un repère par zone touchée par au moins une alerte active. Il marque le centre "
+                        "indicatif de la zone (département, massif ou région), pas le point exact de l'incident.",
+                        d.galet("wight", f"<b>{len(ctx.zones)}</b>{'zones' if len(ctx.zones) > 1 else 'zone'}", "ar-galet--nb"))
+    corps = f"""{tuile}<div id="carte-map" class="carte-map" role="application" aria-label="Carte des zones en alerte active"></div>
+<div class="ar-sable"><p class="carte-compte" id="carte-compte">{nombre(len(ctx.zones), 'zone')} en alerte active.</p>
 {LEGENDE}
-<section><h2 class="bloc">Les mêmes alertes, en liste</h2><ul class="zones">{li}</ul></section>
-<p class="disclaimer">Fond cartographique &copy; les contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+<section><h2 class="ar-titre">Les mêmes alertes, en liste</h2><ul class="zones">{li}</ul></section>
+<p class="ar-note">Fond cartographique &copy; les contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p></div>
 <script type="application/json" id="zones">{donnees}</script>"""
     return squelette(
         ctx, chemin="/carte/", titre="Carte des sentiers fermés en France et en Europe",
         description=(f"{len(ctx.zones)} zones en alerte active au {ctx.etat_au()} sur la carte : "
                      f"sentiers fermés, déviations et interdictions d'accès, avec le lien vers "
                      f"chaque alerte."),
-        corps=corps, actif="carte", scripts=("carte.js",),
-        tete=(f'<link rel="stylesheet" href="{b.LEAFLET_CSS_URL}" '
+        corps=corps, actif="carte", champ="f-foret", scripts=("carte.js",),
+        tete_html=(f'<link rel="stylesheet" href="{b.LEAFLET_CSS_URL}" '
               f'integrity="{b.LEAFLET_CSS_SRI}" crossorigin="">\n'
               f'<script defer src="{b.LEAFLET_JS_URL}" integrity="{b.LEAFLET_JS_SRI}" '
               f'crossorigin=""></script>\n'),
@@ -869,16 +1004,15 @@ def fiche_bivouac(f) -> str:
     src = f["source_url"]
     hote = src.split("/")[2] if "://" in src else src
     notes = note_publique(f["notes"])
-    notes = f'<p class="meta">{b.inline(notes)}</p>' if notes else ""
-    sentiers = (f'{b.inline(f["sentiers"])}<span class="sep">·</span>' if f["sentiers"] else "")
-    return f"""<article class="card bcard {cls}" id="{f['ancre']}" data-r="{e(cle)}" data-regle="{f['regle']}">
-<div class="card-top"><span class="badge sev-{classe_regle(cls)}">{label}</span><span class="type">{t(TYPES_BIVOUAC.get(f["type"], f["type"]))}</span></div>
-<h3 class="titre">{b.inline(f["nom"])}</h3>
-<p class="portion">{hyp}{b.inline(f["conditions"])}</p>
-<p class="alt"><span class="alt-label">Feux</span> {b.inline(f["feu"] or "non précisé")}</p>
+    notes = f"<p>{b.inline(notes)}</p>" if notes else ""
+    sentiers = (f'{b.inline(f["sentiers"])}. ' if f["sentiers"] else "")
+    return f"""<article class="card bcard" id="{f['ancre']}" data-r="{e(cle)}" data-regle="{f['regle']}">
+<p class="ar-sentiers"><span class="ar-niveau n-{classe_regle(cls)}">{label}</span> {t(TYPES_BIVOUAC.get(f["type"], f["type"]))}</p>
+<h3>{b.inline(f["nom"])}</h3>
+<p>{hyp}{b.inline(f["conditions"])}</p>
+<p><b>Feux :</b> {b.inline(f["feu"] or "non précisé")}</p>
 {notes}
-<p class="meta dates">{sentiers}vérifié le {balise_date(f["date_verif"])}</p>
-<p class="meta sources">Source : <a href="{e(src)}" target="_blank" rel="noopener">{e(hote)}</a></p>
+<p class="ar-verif">{sentiers}Vérifié le {balise_date(f["date_verif"])}. Source : <a href="{e(src)}" target="_blank" rel="noopener">{e(hote)}</a></p>
 </article>"""
 
 
@@ -896,26 +1030,31 @@ def page_bivouac(ctx) -> str:
     for f in ctx.bivouac:
         pays.setdefault(f["pays"], []).append(f)
     sommaire = puces([(PAYS_NOMS.get(p, p), f"#pays-{p.lower()}", len(fs)) for p, fs in pays.items()],
-                     "puces neutre")
+                     "puces")
     blocs = "".join(
-        f'<section class="groupe" id="pays-{p.lower()}"><h2 class="bloc">Bivouac : '
-        f'{PAYS_NOMS.get(p, p)}</h2><div class="cards">'
+        f'<section class="groupe" id="pays-{p.lower()}"><h2 class="ar-titre">Bivouac : '
+        f'{PAYS_NOMS.get(p, p)}</h2><div class="ar-fiches">'
         + "\n".join(fiche_bivouac(f) for f in fs) + "</div></section>" for p, fs in pays.items())
     n, dernier = len(ctx.bivouac), max(f["date_verif"] for f in ctx.bivouac)
-    corps = f"""<h1 class="page">Bivouac : où est-il autorisé ? Règles par parc et par pays</h1>
-<p class="chapo">{n} parcs, réserves et pays, avec la règle, les horaires, les feux et la source officielle. {compte.get('interdit', 0)} fiches indiquent une interdiction, {compte.get('tolere', 0)} une tolérance sous conditions, {compte.get('autorise', 0)} une autorisation.</p>
-<p class="note">Les règles changent par arrêté : la source officielle fait foi. Une alerte active peut durcir une règle pour quelques semaines, voir <a href="/">la liste des alertes</a>.</p>
+    tuile = tuile_titre(
+        "f-foret", "Bivouac : où est-il autorisé ? Règles par parc et par pays",
+        f"{n} parcs, réserves et pays, avec la règle, les horaires, les feux et la source officielle. "
+        f"{compte.get('interdit', 0)} fiches indiquent une interdiction, {compte.get('tolere', 0)} une "
+        f"tolérance sous conditions, {compte.get('autorise', 0)} une autorisation.",
+        d.galet("gomera", f"<b>{n}</b>règles", "ar-galet--nb"), recherche(bivouac=True))
+    corps = f"""{tuile}<div class="ar-sable">
+<p class="ar-note">Les règles changent par arrêté : la source officielle fait foi. Une alerte active peut durcir une règle pour quelques semaines, voir <a href="/">la liste des alertes</a>.</p>
 {sommaire}
 <div class="cats" role="group" aria-label="Filtrer par règle">{filtres}</div>
-<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+<p id="live" class="ar-cache" role="status" aria-live="polite"></p>
 <div id="noresult" class="noresult" hidden><p>Aucune fiche pour cette recherche.</p></div>
-{blocs}"""
+{blocs}</div>"""
     return squelette(ctx, chemin="/bivouac/",
                      titre="Bivouac : règles par parc national et par pays",
                      description=(f"Bivouac autorisé, toléré ou interdit : les règles de {n} parcs, "
                                   f"réserves et pays d'Europe, avec horaires, feux et source. "
                                   f"Dernière vérification : {b.fr_date(dernier)}."),
-                     corps=corps, actif="bivouac", recherche="#",
+                     corps=corps, actif="bivouac", champ="f-foret",
                      etapes=[("Alertes", "/"), ("Bivouac", "/bivouac/")])
 
 
@@ -924,16 +1063,17 @@ def page_index_rapports(ctx) -> str:
     for iso, _ in ctx.digests:
         mois.setdefault(iso[:7], []).append(iso)
     blocs = "".join(
-        f'<h2 class="bloc">{date_longue(m).capitalize()}</h2>'
+        f'<h2 class="ar-titre">{date_longue(m).capitalize()}</h2>'
         + puces([(b.fr_date(i, court=True), f"/rapports/{i}/", 0) for i in jours])
         for m, jours in mois.items())
-    corps = f"""<h1 class="page">Rapports quotidiens de la veille</h1>
-<p class="chapo">{len(ctx.digests)} rapports depuis le {b.fr_date(ctx.digests[-1][0])}. Chacun dit ce qui est nouveau, ce qui a changé et ce qui a été levé ce jour-là.</p>
-{blocs}"""
+    corps = tuile_titre("f-petrole", "Rapports quotidiens de la veille",
+                        f"{len(ctx.digests)} rapports depuis le {b.fr_date(ctx.digests[-1][0])}. Chacun dit ce qui "
+                        "est nouveau, ce qui a changé et ce qui a été levé ce jour-là.",
+                        d.galet("minorque", f"<b>{len(ctx.digests)}</b>rapports", "ar-galet--nb")) + sable(blocs)
     return squelette(ctx, chemin="/rapports/", titre="Rapports quotidiens sur l'état des sentiers",
                      description=(f"{len(ctx.digests)} rapports de veille : les fermetures, déviations et "
                                   f"réouvertures de sentiers relevées jour par jour depuis juillet 2026."),
-                     corps=corps, etapes=[("Alertes", "/"), ("Rapports", "/rapports/")])
+                     corps=corps, champ="f-petrole", etapes=[("Alertes", "/"), ("Rapports", "/rapports/")])
 
 
 def page_rapport(ctx, i: int) -> str:
@@ -941,12 +1081,12 @@ def page_rapport(ctx, i: int) -> str:
     corps = b.md_to_html(md)
 
     # Le rapport cite les alertes par leur clé technique : on la remplace par un lien titré.
-    def lien(m):
-        c = ctx.par_cle.get(html.unescape(m.group(1)))
-        return (f'<a href="{url_alerte(c)}">{t(b.titre_de(c))}</a>' if c else m.group(0))
+    def lien(x):
+        c = ctx.par_cle.get(html.unescape(x.group(1)))
+        return (f'<a href="{url_alerte(c)}">{t(b.titre_de(c))}</a>' if c else x.group(0))
     corps = re.sub(r"<code>([^<]+\|[^<]+)</code>", lien, corps)
-    corps = re.sub(r"\((HAUTE|MOYENNE|INFO)\)", lambda m: (
-        f'<span class="badge sev-{m.group(1).lower()}">{SEV_LABEL[m.group(1).lower()]}</span>'), corps)
+    corps = re.sub(r"\((HAUTE|MOYENNE|INFO)\)", lambda x: (
+        niveau(x.group(1).lower())), corps)
     voisins = []
     if i + 1 < len(ctx.digests):
         p = ctx.digests[i + 1][0]
@@ -955,15 +1095,16 @@ def page_rapport(ctx, i: int) -> str:
         s = ctx.digests[i - 1][0]
         voisins.append(f'<li><a rel="next" href="/rapports/{s}/">Rapport du {b.fr_date(s)}</a></li>')
     chemin = f"/rapports/{iso}/"
-    corps = (f'<article class="digest"><h1 class="page">Rapport du {b.fr_date(iso)}</h1>'
-             f'<p class="note">Ce rapport décrit la situation de ce jour-là. Pour l\'état actuel, '
-             f'voir <a href="/">les alertes actives</a>.</p>\n{corps}</article>'
-             f'<nav class="suites" aria-label="Autres rapports"><ul>{"".join(voisins)}</ul></nav>')
+    corps = (tuile_titre("f-petrole", f"Rapport du {b.fr_date(iso)}",
+                         "Ce rapport décrit la situation de ce jour-là. Pour l'état actuel, voir "
+                         '<a href="/">les alertes actives</a>.')
+             + sable(f'<article class="ar-prose ar-rapport">{corps}</article>'
+                     f'<nav aria-label="Autres rapports"><ul class="puces">{"".join(voisins)}</ul></nav>'))
     # Pages datées et très proches les unes des autres : utiles au lecteur, sans valeur propre
     # dans un moteur. Elles restent hors index et laissent la place aux pages d'alerte.
     return squelette(ctx, chemin=chemin, titre=f"Rapport du {b.fr_date(iso)}",
                      description=f"État des sentiers et alertes de randonnée relevés le {b.fr_date(iso)}.",
-                     corps=corps, noindex=True, og_type="article",
+                     corps=corps, noindex=True, og_type="article", champ="f-petrole",
                      etapes=[("Alertes", "/"), ("Rapports", "/rapports/"), (b.fr_date(iso), chemin)])
 
 
@@ -996,13 +1137,13 @@ def page_guide(ctx) -> str:
 
     def region(slug, texte):
         return f'<a href="/regions/{slug}/">{texte}</a>' if slug in regions else texte
-    corps = f"""<article class="guide">
-<h1 class="page">Comment savoir si un sentier est fermé ?</h1>
-<p class="chapo"><strong>À notre connaissance, aucune liste nationale ne recense les sentiers fermés.</strong> Cherchez dans cet ordre : la carte de la préfecture en période de risque d'incendie, la page du parc national, le comité départemental de la FFRandonnée, puis la mairie. Les panneaux posés sur place l'emportent sur tout ce que vous avez lu.</p>
-<h2 class="bloc">Qui peut fermer un sentier</h2>
+    tuile = tuile_titre("f-citron", "Comment savoir si un sentier est fermé ?")
+    corps = f"""{tuile}<div class="ar-sable"><article class="ar-prose">
+<p class="ar-chapo"><strong>À notre connaissance, aucune liste nationale ne recense les sentiers fermés.</strong> Cherchez dans cet ordre : la carte de la préfecture en période de risque d'incendie, la page du parc national, le comité départemental de la FFRandonnée, puis la mairie. Les panneaux posés sur place l'emportent sur tout ce que vous avez lu.</p>
+<h2 class="ar-titre">Qui peut fermer un sentier</h2>
 <p>Le maire, au titre de la sécurité dans sa commune, et le préfet peuvent réglementer la circulation sur un itinéraire et l'interdire, pour un temps ou sans limite de durée. La {savoie} (octobre 2022) cite la chute d'arbres après une tempête et l'éboulement. La décision s'affiche en mairie et à l'entrée du sentier.</p>
 <p>À La Réunion, l'ONF propose la fermeture et le préfet la décide par arrêté. Une carte de l'ONF montre les sentiers ouverts et fermés, d'après la {reunion} (décembre 2025). Voir les {region('la-reunion', 'sentiers fermés à La Réunion')}.</p>
-<h2 class="bloc">En été : la carte des massifs, la veille au soir</h2>
+<h2 class="ar-titre">En été : la carte des massifs, la veille au soir</h2>
 <p>Dans le Midi, l'accès aux massifs forestiers dépend du risque d'incendie du jour. La préfecture publie la carte la veille, vers 18 h.</p>
 <ul>
 <li>Bouches-du-Rhône : du 1er juin au 30 septembre, un massif en rouge est fermé, d'après le {calanques} (juin 2025). Voir {region('bouches-du-rhone', 'Calanques et Sainte-Victoire')}.</li>
@@ -1010,32 +1151,32 @@ def page_guide(ctx) -> str:
 <li>Var, Vaucluse, Alpes-Maritimes, Hérault, Aude, Pyrénées-Orientales et Corse ont aussi leur carte ou leur arrêté. {feux} en tient la liste.</li>
 </ul>
 <p>Entrer dans un massif fermé coûte en général 135 €, selon {feux} (juillet 2026).</p>
-<h2 class="bloc">Sur le littoral et les GR® : le comité départemental</h2>
+<h2 class="ar-titre">Sur le littoral et les GR® : le comité départemental</h2>
 <p>Les {bretagne} publient les fermetures et les déviations de leur territoire. Sur la côte, c'est souvent la seule annonce en ligne. Voir <a href="{ctx.url_sentier.get('GR®34', '/sentiers/')}">les fermetures du GR®34</a> et <a href="{ctx.url_sentier.get('GR®21', '/sentiers/')}">du GR®21</a>.</p>
-<h2 class="bloc">En montagne : la page du parc</h2>
+<h2 class="ar-titre">En montagne : la page du parc</h2>
 <p>Le {mercantour} tient une page sur l'état de ses sentiers. Les parcs des Écrins et des Pyrénées annoncent leurs fermetures dans leurs actualités. En hiver, une page de parc décrit souvent l'état d'été : appelez la maison du parc ou l'office de tourisme. Voir {region('alpes-maritimes-mercantour', 'Mercantour')}, {region('ecrins-hautes-alpes', 'Écrins')} et {region('pyrenees', 'Pyrénées')}.</p>
-<h2 class="bloc">À l'étranger</h2>
+<h2 class="ar-titre">À l'étranger</h2>
 <p>En Suisse, l'office fédéral des routes et Suisse Rando publient les fermetures et les déviations de chemins, avec leur tracé. Voir {region('suisse', 'les sentiers fermés en Suisse')}. En Espagne et en Italie, l'information se trouve surtout dans les communes, les parcs et la presse régionale. Voir {region('espagne', 'Espagne')}, {region('dolomites-frioul', 'Dolomites')} et {region('italie', 'reste de l&#39;Italie')}.</p>
-<h2 class="bloc">Lire une annonce sans se tromper</h2>
+<h2 class="ar-titre">Lire une annonce sans se tromper</h2>
 <ul>
 <li>Regardez l'année. Les préfectures gardent en ligne les communiqués des étés passés.</li>
 <li>« Jusqu'à nouvel ordre » veut dire que la fermeture dure tant qu'aucun texte ne la lève, même des mois plus tard.</li>
 <li>L'absence d'annonce ne prouve pas que le sentier est ouvert.</li>
 <li>Une déviation balisée vaut mieux qu'un contournement trouvé sur une carte : elle est tracée par ceux qui gèrent le sentier.</li>
 </ul>
-<h2 class="bloc">Signaler un sentier impraticable</h2>
+<h2 class="ar-titre">Signaler un sentier impraticable</h2>
 <p>{suricate} reçoit les signalements de balisage manquant, de passerelle cassée ou de sentier effondré, et les transmet aux fédérations, aux départements et aux services de l'État. Vous pouvez aussi <a href="/a-propos/#contact">nous écrire</a> : chaque signalement est vérifié avant d'être publié.</p>
-<h2 class="bloc">Ce que fait ce site</h2>
+<h2 class="ar-titre">Ce que fait ce site</h2>
 <p>Alertes-Rando.info lit ces sources chaque jour et les réunit : <a href="/">{len(ctx.actives)} alertes actives</a> au {ctx.etat_au()}, <a href="/sentiers/">par sentier</a>, <a href="/regions/">par région</a> ou <a href="/carte/">sur la carte</a>. C'est gratuit et sans compte. La source officielle garde toujours le dernier mot.</p>
-<p class="disclaimer">Pages citées lues le {balise_date(GUIDE_LU)}.</p>
-</article>"""
+<p class="ar-note">Pages citées lues le {balise_date(GUIDE_LU)}.</p>
+</article></div>"""
     chemin = "/comment-savoir-si-un-sentier-est-ferme/"
     titre = "Comment savoir si un sentier est fermé ?"
     return squelette(
         ctx, chemin=chemin, titre=titre,
         description=("Préfecture, mairie, parc national, FFRandonnée : qui ferme un sentier, où c'est "
                      "annoncé, à quelle heure sort la carte des massifs et comment lire un arrêté."),
-        corps=corps, og_type="article",
+        corps=corps, og_type="article", champ="f-citron",
         etapes=[("Alertes", "/"), ("Savoir si un sentier est fermé", chemin)],
         graphe=[{"@type": "Article", "headline": titre, "inLanguage": "fr", "url": SITE + chemin,
                  "mainEntityOfPage": SITE + chemin, "image": f"{SITE}/partage.png",
@@ -1044,22 +1185,23 @@ def page_guide(ctx) -> str:
 
 
 def page_apropos(ctx) -> str:
-    corps = f"""<div class="about">
-<h1 class="page">À propos d'Alertes-Rando.info</h1>
+    tuile = tuile_titre("f-petrole", "À propos d'Alertes-Rando.info", signe=d.galet(
+        "gomera", f"<b>{len(ctx.actives)}</b>alertes<br>actives", "ar-galet--nb"))
+    corps = f"""{tuile}<div class="ar-sable"><div class="ar-prose">
 <p>Alertes-Rando.info part d'une difficulté que connaissent les marcheurs au long cours : l'information est éparpillée. Un massif fermé par arrêté préfectoral en plein été, un tronçon de GR® dévié après un éboulement, un refuge qui n'accueille plus, un bivouac soudain réglementé… Ces décisions sont bel et bien publiées, mais elles dorment dans des PDF de préfectures, des communiqués de parcs nationaux, des pages de fédérations et des articles de presse locale. Personne ne les rassemblait, et la fermeture se découvrait au pied du panneau, sac sur le dos.</p>
 <p>Alertes-Rando fait cette collecte à votre place. Chaque matin, une veille automatisée parcourt les sources officielles et la presse locale sur les grands itinéraires (GR® français, chemins de Compostelle, grandes traversées européennes), puis recoupe et date ce qu'elle trouve avant de le hiérarchiser : <strong>rouge</strong> pour une étape bloquée ou une interdiction, <strong>orange</strong> pour un impact réel sans blocage, <strong>info</strong> pour ce qui est bon à savoir. Chaque alerte indique la portion concernée, une alternative quand elle existe, et les sources pour vérifier par vous-même.</p>
-<h2 class="bloc">Comment lire une alerte</h2>
+<h2 class="ar-titre">Comment lire une alerte</h2>
 <ul>
 <li><strong>Vérifiée le</strong> est la date à laquelle la veille a relu la source ou cherché du nouveau. Les alertes rouges sont relues presque tous les jours, les autres moins souvent, selon leur gravité et la saison.</li>
 <li><strong>[HYPOTHÈSE]</strong> marque ce qu'aucune source ne confirme encore.</li>
 <li><strong>Alerte close</strong> veut dire que la fermeture est levée, périmée, ou que plus aucune source ne la confirme. La page reste en ligne avec sa date de clôture.</li>
 </ul>
-<h2 class="bloc">Ce que le site contient</h2>
+<h2 class="ar-titre">Ce que le site contient</h2>
 <p>{len(ctx.actives)} alertes actives et {len(ctx.closes)} alertes closes au {ctx.etat_au()}, <a href="/rapports/">{len(ctx.digests)} rapports quotidiens</a> et <a href="/bivouac/">les règles de bivouac de {len(ctx.bivouac)} parcs, réserves et pays</a>. Tout est gratuit, sans compte et sans publicité. La mesure d'audience ne dépose aucun cookie.</p>
-<p class="disclaimer">Ce site aide à préparer, il ne remplace jamais la source officielle. Avant de partir, vérifiez l'arrêté, la carte préfectorale ou la page du parc : elles seules font foi. <a href="/comment-savoir-si-un-sentier-est-ferme/">Où les trouver</a>.</p>
-<div id="contact" class="contact">
-<h2 class="bloc">Nous écrire</h2>
-<p class="note">Vous avez croisé une déviation sur le terrain, ou repéré une fermeture que nous avons manquée ? Vous avez vu une erreur à signaler ? Les retours de marcheurs corrigent cette veille, et c'est ce qui la rend fiable.</p>
+<p class="ar-note">Ce site aide à préparer, il ne remplace jamais la source officielle. Avant de partir, vérifiez l'arrêté, la carte préfectorale ou la page du parc : elles seules font foi. <a href="/comment-savoir-si-un-sentier-est-ferme/">Où les trouver</a>.</p>
+</div><section class="ar-bande f-jaune ar-portion ar-contact" id="contact">
+<h2 class="ar-titre">Nous écrire</h2>
+<p class="ar-note">Vous avez croisé une déviation sur le terrain, ou repéré une fermeture que nous avons manquée ? Vous avez vu une erreur à signaler ? Les retours de marcheurs corrigent cette veille, et c'est ce qui la rend fiable.</p>
 <form id="form-contact" action="{b.FORM_ENDPOINT}" method="POST">
   <div><label for="c-nom">Nom (facultatif)</label><input id="c-nom" type="text" name="Nom" autocomplete="name"></div>
   <div><label for="c-mail">Votre e-mail</label><input id="c-mail" type="email" name="email" autocomplete="email" required></div>
@@ -1071,24 +1213,29 @@ def page_apropos(ctx) -> str:
   <button type="submit">Envoyer</button>
   <p class="statut" id="c-statut" role="status" hidden></p>
 </form>
-<p class="note">Votre adresse ne sert qu'à vous répondre. Le message transite par le service FormSubmit, qui nous le fait parvenir par e-mail. Ce site ne le stocke pas, ne le transmet à personne et ne l'utilise à aucune autre fin.</p>
-</div></div>"""
+<p class="ar-note">Votre adresse ne sert qu'à vous répondre. Le message transite par le service FormSubmit, qui nous le fait parvenir par e-mail. Ce site ne le stocke pas, ne le transmet à personne et ne l'utilise à aucune autre fin.</p>
+</section>
+<div class="ar-prose"><h2 class="ar-titre">Cartes, photos et caractères</h2>
+<p>Sur les cartes dessinées, le pointillé est le sentier, le trait plein est la partie fermée et un gros point est une alerte orange. Le tracé est indicatif : il suit la côte et situe l'alerte dans sa commune, il ne remplace ni une carte ni le balisage.</p>
+<p>Traits de côte : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licence ODbL. Lieux : <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, licence CC BY 4.0, et contours des communes de l'IGN et de l'INSEE. Caractères : Young Serif, National Park et Roboto, sous licence libre. Photos : Alertes-Rando.info.</p></div></div>"""
     return squelette(ctx, chemin="/a-propos/", titre="À propos et contact",
                      description=("Qui lit les arrêtés à votre place : comment Alertes-Rando.info relève, "
                                   "date et source les fermetures de sentiers, et comment nous écrire."),
-                     corps=corps, actif="apropos",
+                     corps=corps, actif="apropos", champ="f-petrole",
                      etapes=[("Alertes", "/"), ("À propos", "/a-propos/")],
                      graphe=[{"@type": "AboutPage", "url": f"{SITE}/a-propos/", "inLanguage": "fr",
                               "name": "À propos d'Alertes-Rando.info", "about": ORGANISATION}])
 
 
 def page_404(ctx) -> str:
-    corps = f"""<h1 class="page">Cette page n'existe pas</h1>
-<p class="chapo">L'adresse a peut-être été mal recopiée. Les alertes closes ne sont jamais supprimées : cherchez-la dans <a href="/alertes/">la liste complète</a>.</p>
-{puces_sentiers(ctx)}
-<p><a href="/">Voir les {len(ctx.actives)} alertes actives</a></p>"""
+    corps = tuile_titre(
+        "f-encre", "Cette page n'existe pas",
+        "L'adresse a peut-être été mal recopiée. Les alertes closes ne sont jamais supprimées : "
+        'cherchez-la dans <a href="/alertes/">la liste complète</a>.',
+        d.galet("gomera", "<b>404</b>", "ar-galet--nb")) + sable(
+        f'{puces_sentiers(ctx)}<p><a href="/">Voir les {len(ctx.actives)} alertes actives</a></p>')
     return squelette(ctx, chemin="/404.html", titre="Page introuvable",
-                     description="Cette page n'existe pas ou n'existe plus.", corps=corps, noindex=True)
+                     description="Cette page n'existe pas ou n'existe plus.", corps=corps, noindex=True, champ="f-encre")
 
 
 # ---------------------------------------------------------------- assemblage
@@ -1117,8 +1264,9 @@ def fichiers_statiques() -> tuple:
             contenus[f"statique/{nom}"] = data
         else:
             contenus[p.name] = data
-    for p in sorted((STATIQUE.parent / "fonts").glob("*.woff2")):
-        contenus[f"fonts/{p.name}"] = p.read_bytes()
+    for dossier, motif in (("fonts", "*.woff2"), ("photos", "*.webp")):
+        for p in sorted((STATIQUE.parent / dossier).glob(motif)):
+            contenus[f"{dossier}/{p.name}"] = p.read_bytes()
     return urls, contenus
 
 

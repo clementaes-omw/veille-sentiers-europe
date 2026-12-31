@@ -1,0 +1,422 @@
+# Lieux que le site sait placer sur la carte d'un sentier côtier. Une alerte est placée quand son titre
+# cite un de ces noms (le nom le plus long l'emporte ; deux noms tracent la partie entre les deux). Titre sans nom
+# connu : l'alerte reste dans la liste, sans repère sur la carte.
+# Position prise sur la côte de la commune, pas à l'endroit exact de la fermeture.
+# Communes françaises : contours france-geojson (IGN, INSEE). Villes anglaises : GeoNames (CC BY 4.0).
+# Lieux-dits : relevés à la main. Ajouter une ligne suffit. Un lieu à plus de 14 km de la côte reste sans carte.
+sentier;nom;lat;lon
+GR®34;Ambon;47.5306;-2.5216
+GR®34;Argol;48.2799;-4.3532
+GR®34;Arradon;47.6242;-2.8191
+GR®34;Arzal;47.4993;-2.4387
+GR®34;Arzon;47.553;-2.9063
+GR®34;Assérac;47.4298;-2.4472
+GR®34;Audierne;48.0063;-4.571
+GR®34;Baden;47.6035;-2.9347
+GR®34;Batz-sur-Mer;47.2787;-2.4849
+GR®34;Baule-Escoublac;47.2836;-2.3846
+GR®34;Beaussais-sur-Mer;48.5741;-2.1742
+GR®34;Beuzec-Cap-Sizun;48.0846;-4.5199
+GR®34;Billiers;47.5182;-2.4765
+GR®34;Binic-Étables-sur-Mer;48.6112;-2.8221
+GR®34;Bono;47.6317;-2.9501
+GR®34;Brest;48.3812;-4.4964
+GR®34;Bénodet;47.87;-4.096
+GR®34;Camaret-sur-Mer;48.268;-4.612
+GR®34;Cancale;48.6939;-1.8524
+GR®34;Cap Fréhel;48.684;-2.319
+GR®34;Cap de la Chèvre;48.17;-4.553
+GR®34;Carantec;48.6632;-3.9106
+GR®34;Carnac;47.5724;-3.0805
+GR®34;Cherrueix;48.6023;-1.7202
+GR®34;Clohars-Carnoët;47.7728;-3.5743
+GR®34;Cléden-Cap-Sizun;48.0586;-4.6696
+GR®34;Cléder;48.6905;-4.1282
+GR®34;Combrit;47.8656;-4.1337
+GR®34;Concarneau;47.8731;-3.9188
+GR®34;Conquet;48.3603;-4.7722
+GR®34;Crach;47.6169;-2.9619
+GR®34;Crozon;48.1998;-4.5225
+GR®34;Créhen;48.5772;-2.2044
+GR®34;Damgan;47.5199;-2.5699
+GR®34;Daoulas;48.3491;-4.2797
+GR®34;Dinard;48.6291;-2.0574
+GR®34;Dirinon;48.3578;-4.2946
+GR®34;Douarnenez;48.0935;-4.3347
+GR®34;Erdeven;47.6238;-3.1853
+GR®34;Erquy;48.643;-2.4712
+GR®34;Fort La Latte;48.668;-2.285
+GR®34;Forêt-Fouesnant;47.8991;-3.9666
+GR®34;Fouesnant;47.8542;-4.0179
+GR®34;Fresnais;48.6081;-1.8289
+GR®34;Fréhel;48.6476;-2.3819
+GR®34;Goulien;48.0713;-4.6003
+GR®34;Goulven;48.6318;-4.3027
+GR®34;Guidel;47.7566;-3.5111
+GR®34;Guilvinec;47.7973;-4.2887
+GR®34;Guimaëc;48.6988;-3.7227
+GR®34;Guipavas;48.399;-4.429
+GR®34;Guissény;48.6338;-4.4451
+GR®34;Guérande;47.3137;-2.4827
+GR®34;Hanvec;48.3005;-4.2221
+GR®34;Henvic;48.6508;-3.9453
+GR®34;Hillion;48.5295;-2.6672
+GR®34;Hirel;48.6065;-1.8196
+GR®34;Hézo;47.5871;-2.6974
+GR®34;Hôpital-Camfrout;48.3119;-4.2608
+GR®34;Kerbors;48.8332;-3.1849
+GR®34;Kerlaz;48.0986;-4.2852
+GR®34;Kerlouan;48.6566;-4.3864
+GR®34;Kervignac;47.7531;-3.2977
+GR®34;Lampaul-Plouarzel;48.4554;-4.7663
+GR®34;Lampaul-Ploudalmézeau;48.5676;-4.656
+GR®34;Lancieux;48.6037;-2.1593
+GR®34;Landunvez;48.544;-4.7389
+GR®34;Landéda;48.5919;-4.5868
+GR®34;Landévennec;48.2936;-4.3015
+GR®34;Lanester;47.7587;-3.3281
+GR®34;Langrolay-sur-Rance;48.5587;-2.0016
+GR®34;Langueux;48.5074;-2.7052
+GR®34;Lanildut;48.4757;-4.7592
+GR®34;Lanmodez;48.8451;-3.0935
+GR®34;Lannion;48.7354;-3.5442
+GR®34;Lanvéoc;48.2873;-4.4415
+GR®34;Larmor-Baden;47.5902;-2.8964
+GR®34;Larmor-Plage;47.7087;-3.385
+GR®34;Locmaria-Plouzané;48.3511;-4.6516
+GR®34;Locmariaquer;47.5603;-2.9445
+GR®34;Locmiquélic;47.731;-3.3281
+GR®34;Locquirec;48.6886;-3.6639
+GR®34;Locquénolé;48.6261;-3.862
+GR®34;Loctudy;47.8221;-4.1686
+GR®34;Logonna-Daoulas;48.3264;-4.3153
+GR®34;Loperhet;48.3485;-4.3141
+GR®34;Lorient;47.7346;-3.3619
+GR®34;Louannec;48.7954;-3.4137
+GR®34;Lézardrieux;48.8238;-3.0912
+GR®34;Matignon;48.6142;-2.3026
+GR®34;Mesquer;47.4104;-2.4694
+GR®34;Minihic-sur-Rance;48.5779;-2.0091
+GR®34;Mont-Dol;48.5995;-1.7648
+GR®34;Mont-Saint-Michel;48.612;-1.52
+GR®34;Morieux;48.5327;-2.6267
+GR®34;Morlaix;48.6242;-3.8476
+GR®34;Moëlan-sur-Mer;47.7836;-3.6711
+GR®34;Muzillac;47.5084;-2.4497
+GR®34;Névez;47.7949;-3.7741
+GR®34;Paimpol;48.7666;-3.0221
+GR®34;Penmarch;47.8001;-4.3581
+GR®34;Penvénan;48.8303;-3.3027
+GR®34;Perros-Guirec;48.8133;-3.4607
+GR®34;Piriac-sur-Mer;47.3788;-2.5381
+GR®34;Planguenoual;48.5547;-2.5958
+GR®34;Plestin-les-Grèves;48.6678;-3.6129
+GR®34;Pleubian;48.8569;-3.1287
+GR®34;Pleudihen-sur-Rance;48.521;-1.9574
+GR®34;Pleumeur-Bodou;48.7996;-3.5336
+GR®34;Pleurtuit;48.5933;-2.0242
+GR®34;Plobannalec-Lesconil;47.7977;-4.2182
+GR®34;Ploemeur;47.7092;-3.4601
+GR®34;Plogoff;48.0314;-4.6765
+GR®34;Plomeur;47.8388;-4.3409
+GR®34;Plomodiern;48.1652;-4.2877
+GR®34;Plonévez-Porzay;48.1287;-4.2719
+GR®34;Plouarzel;48.423;-4.7822
+GR®34;Ploubazlanec;48.816;-3.0301
+GR®34;Ploudalmézeau;48.5665;-4.688
+GR®34;Plouescat;48.6763;-4.193
+GR®34;Plouezoc'h;48.6486;-3.8494
+GR®34;Plougasnou;48.709;-3.8232
+GR®34;Plougastel-Daoulas;48.3354;-4.425
+GR®34;Plougonvelin;48.3349;-4.7181
+GR®34;Plougoulm;48.6838;-4.0588
+GR®34;Plougrescant;48.8561;-3.2378
+GR®34;Plouguerneau;48.628;-4.5165
+GR®34;Plouguiel;48.8326;-3.2095
+GR®34;Plouha;48.6999;-2.9163
+GR®34;Plouharnel;47.5919;-3.1332
+GR®34;Plouhinec;48.0039;-4.4957
+GR®34;Plouhinec;47.673;-3.2541
+GR®34;Plouider;48.6354;-4.3146
+GR®34;Ploulec'h;48.7311;-3.5444
+GR®34;Ploumanac'h;48.838;-3.487
+GR®34;Ploumilliau;48.7259;-3.5488
+GR®34;Ploumoguer;48.3902;-4.7681
+GR®34;Plounéour-Brignogan-plages;48.6653;-4.3129
+GR®34;Plounévez-Lochrist;48.6483;-4.2337
+GR®34;Plouzané;48.3515;-4.589
+GR®34;Plouézec;48.7569;-2.9502
+GR®34;Plouër-sur-Rance;48.5342;-1.9818
+GR®34;Plovan;47.9253;-4.3802
+GR®34;Plozévet;47.972;-4.4315
+GR®34;Ploéven;48.1508;-4.2676
+GR®34;Plurien;48.6384;-2.4054
+GR®34;Pléboulle;48.6138;-2.3282
+GR®34;Pléneuf-Val-André;48.5943;-2.5364
+GR®34;Plérin;48.5569;-2.7409
+GR®34;Plévenon;48.6659;-2.3063
+GR®34;Pointe Saint-Mathieu;48.33;-4.771
+GR®34;Pointe du Raz;48.04;-4.735
+GR®34;Pont-l'Abbé;47.8691;-4.2
+GR®34;Pordic;48.5814;-2.794
+GR®34;Pornichet;47.254;-2.3291
+GR®34;Porspoder;48.5009;-4.7704
+GR®34;Port-Louis;47.7142;-3.3383
+GR®34;Pouldreuzic;47.9437;-4.4017
+GR®34;Pouliguen;47.2618;-2.4293
+GR®34;Poullan-sur-Mer;48.101;-4.4151
+GR®34;Primelin;48.0213;-4.6156
+GR®34;Pénestin;47.4806;-2.4887
+GR®34;Relecq-Kerhuon;48.3959;-4.4026
+GR®34;Riantec;47.7098;-3.3117
+GR®34;Richardais;48.6108;-2.0379
+GR®34;Riec-sur-Bélon;47.809;-3.729
+GR®34;Roscanvel;48.3341;-4.5509
+GR®34;Roscoff;48.721;-3.9837
+GR®34;Rosnoën;48.2848;-4.2378
+GR®34;Roz-sur-Couesnon;48.6167;-1.602
+GR®34;Saint-Alban;48.5741;-2.5697
+GR®34;Saint-Armel;47.5677;-2.7172
+GR®34;Saint-Benoît-des-Ondes;48.6182;-1.855
+GR®34;Saint-Briac-sur-Mer;48.6307;-2.1357
+GR®34;Saint-Brieuc;48.525;-2.721
+GR®34;Saint-Broladre;48.6067;-1.6605
+GR®34;Saint-Cast-le-Guildo;48.6172;-2.249
+GR®34;Saint-Coulomb;48.6891;-1.9232
+GR®34;Saint-Gildas-de-Rhuys;47.5027;-2.8424
+GR®34;Saint-Jacut-de-la-Mer;48.5794;-2.1973
+GR®34;Saint-Jean-Trolimon;47.8573;-4.3455
+GR®34;Saint-Jean-du-Doigt;48.705;-3.7626
+GR®34;Saint-Jouan-des-Guérets;48.5965;-1.9809
+GR®34;Saint-Lunaire;48.6334;-2.1024
+GR®34;Saint-Malo;48.6505;-2.0163
+GR®34;Saint-Michel-en-Grève;48.6815;-3.5642
+GR®34;Saint-Molf;47.4117;-2.4354
+GR®34;Saint-Méloir-des-Ondes;48.6391;-1.8746
+GR®34;Saint-Nazaire;47.2591;-2.2471
+GR®34;Saint-Nic;48.1999;-4.3033
+GR®34;Saint-Pabu;48.5723;-4.6293
+GR®34;Saint-Philibert;47.5774;-3.0056
+GR®34;Saint-Pol-de-Léon;48.6766;-3.9744
+GR®34;Saint-Père;48.5866;-1.9593
+GR®34;Saint-Quay-Perros;48.7987;-3.4406
+GR®34;Saint-Quay-Portrieux;48.6546;-2.8408
+GR®34;Saint-Suliac;48.5713;-1.9724
+GR®34;Santec;48.7036;-4.0336
+GR®34;Sarzeau;47.545;-2.7897
+GR®34;Sibiril;48.6863;-4.081
+GR®34;Surzur;47.5414;-2.6083
+GR®34;Séné;47.6086;-2.715
+GR®34;Taulé;48.6336;-3.8783
+GR®34;Telgruc-sur-Mer;48.2141;-4.3661
+GR®34;Theix-Noyalo;47.6205;-2.6824
+GR®34;Tour-du-Parc;47.5207;-2.6463
+GR®34;Treffiagat;47.7965;-4.2529
+GR®34;Trinité-sur-Mer;47.5777;-3.0338
+GR®34;Trébeurden;48.768;-3.5774
+GR®34;Trédrez-Locquémeau;48.7155;-3.5771
+GR®34;Tréduder;48.6712;-3.5743
+GR®34;Tréflez;48.6454;-4.2693
+GR®34;Trégastel;48.8293;-3.5133
+GR®34;Tréguennec;47.8782;-4.3532
+GR®34;Trégunc;47.8123;-3.8591
+GR®34;Trélévern;48.8117;-3.3788
+GR®34;Tréogat;47.899;-4.3631
+GR®34;Tréveneuc;48.6694;-2.8671
+GR®34;Trévou-Tréguignec;48.8198;-3.3488
+GR®34;Turballe;47.3432;-2.5032
+GR®34;Vannes;47.6363;-2.76
+GR®34;Ville-ès-Nonais;48.5469;-1.9562
+GR®34;Vivier-sur-Mer;48.6;-1.7791
+GR®34;Île-Tudy;47.8567;-4.1581
+GR®21;Bordeaux-Saint-Clair;49.7135;0.2265
+GR®21;Bénouville;49.7178;0.2456
+GR®21;Cauville-sur-Mer;49.5979;0.126
+GR®21;Criel-sur-Mer;50.0264;1.3072
+GR®21;Criquebeuf-en-Caux;49.7413;0.3319
+GR®21;Dieppe;49.9286;1.0826
+GR®21;Flocques;50.0463;1.3416
+GR®21;Fécamp;49.765;0.3765
+GR®21;Hautot-sur-Mer;49.9148;1.0367
+GR®21;Havre;49.4828;0.1003
+GR®21;Heuqueville;49.6185;0.1408
+GR®21;Ingouville;49.863;0.6623
+GR®21;Loges;49.7257;0.2661
+GR®21;Manneville-ès-Plains;49.8672;0.7473
+GR®21;Octeville-sur-Mer;49.5628;0.1008
+GR®21;Paluel;49.8571;0.6262
+GR®21;Petit-Caux;49.9669;1.2027
+GR®21;Poterie-Cap-d'Antifer;49.6837;0.1699
+GR®21;Quiberville;49.9002;0.9191
+GR®21;Saint-Aubin-sur-Mer;49.8905;0.873
+GR®21;Saint-Jouin-Bruneval;49.6478;0.1576
+GR®21;Saint-Léonard;49.7495;0.3523
+GR®21;Saint-Martin-aux-Buneaux;49.8338;0.5458
+GR®21;Saint-Pierre-en-Port;49.8103;0.4981
+GR®21;Saint-Sylvain;49.8615;0.6514
+GR®21;Saint-Valery-en-Caux;49.8683;0.7095
+GR®21;Sainte-Adresse;49.5074;0.0804
+GR®21;Sainte-Marguerite-sur-Mer;49.9114;0.952
+GR®21;Sassetot-le-Mauconduit;49.8192;0.5198
+GR®21;Senneville-sur-Fécamp;49.7747;0.4098
+GR®21;Sotteville-sur-Mer;49.8823;0.8246
+GR®21;Tilleul;49.6952;0.1846
+GR®21;Tréport;50.0514;1.3543
+GR®21;Valleuse des Loges;49.735;0.262
+GR®21;Varengeville-sur-Mer;49.9133;1.0
+GR®21;Vattetot-sur-Mer;49.7323;0.2832
+GR®21;Veules-les-Roses;49.8704;0.7847
+GR®21;Veulettes-sur-Mer;49.8481;0.5865
+GR®21;Yport;49.7364;0.3111
+GR®21;Écretteville-sur-Mer;49.8023;0.4822
+GR®21;Életot;49.7923;0.4561
+GR®21;Étretat;49.7066;0.2055
+GR®120;Ambleteuse;50.8114;1.6038
+GR®120;Audinghen;50.8616;1.5865
+GR®120;Audresselles;50.8229;1.5972
+GR®120;Ault;50.0948;1.4423
+GR®120;Berck;50.4088;1.5656
+GR®120;Bois de Cise;50.088;1.434
+GR®120;Boulogne-sur-Mer;50.7303;1.5967
+GR®120;Bray-Dunes;51.0772;2.52
+GR®120;Calais;50.9695;1.8711
+GR®120;Camiers;50.5578;1.5957
+GR®120;Cayeux-sur-Mer;50.1912;1.5091
+GR®120;Crotoy;50.2355;1.6112
+GR®120;Cucq;50.4791;1.5802
+GR®120;Dannes;50.594;1.5842
+GR®120;Dunkerque;51.0477;2.3683
+GR®120;Escalles;50.9191;1.7072
+GR®120;Fort-Mahon-Plage;50.3611;1.5656
+GR®120;Ghyvelde;51.0647;2.4711
+GR®120;Grand-Fort-Philippe;51.0058;2.0904
+GR®120;Grande-Synthe;51.0436;2.284
+GR®120;Gravelines;51.0157;2.1381
+GR®120;Groffliers;50.3777;1.5889
+GR®120;Lanchères;50.2112;1.5598
+GR®120;Leffrinckoucke;51.0593;2.4503
+GR®120;Loon-Plage;51.0298;2.1989
+GR®120;Marck;50.9822;1.9453
+GR®120;Merlimont;50.4553;1.577
+GR®120;Mers-les-Bains;50.0808;1.4142
+GR®120;Neufchâtel-Hardelot;50.6231;1.5825
+GR®120;Outreau;50.7017;1.5688
+GR®120;Oye-Plage;50.9926;2.0343
+GR®120;Portel;50.7115;1.5745
+GR®120;Quend;50.3164;1.552
+GR®120;Saint-Quentin-en-Tourmont;50.2635;1.5502
+GR®120;Saint-Quentin-la-Motte-Croix-au-Bailly;50.0844;1.4214
+GR®120;Saint-Valery-sur-Somme;50.1886;1.6154
+GR®120;Saint-Étienne-au-Mont;50.6518;1.5789
+GR®120;Sangatte;50.9459;1.7678
+GR®120;Tardinghen;50.8724;1.6337
+GR®120;Touquet-Paris-Plage;50.5158;1.5853
+GR®120;Wimereux;50.7725;1.6122
+GR®120;Wimille;50.7671;1.6116
+GR®120;Wissant;50.8885;1.6697
+GR®120;Woignarue;50.1285;1.4702
+GR®120;Zuydcoote;51.0682;2.4848
+GR®120;Équihen-Plage;50.6779;1.5721
+GR®120;Étaples;50.5396;1.6101
+South West Coast Path;Appledore;51.0517;-4.2
+South West Coast Path;Arne;50.6989;-2.043
+South West Coast Path;Beer;50.697;-3.088
+South West Coast Path;Bideford;51.043;-4.1929
+South West Coast Path;Boscastle;50.691;-4.697
+South West Coast Path;Branscombe;50.687;-3.129
+South West Coast Path;Braunton;51.088;-4.1607
+South West Coast Path;Bridport;50.7133;-2.7644
+South West Coast Path;Brixham;50.399;-3.5151
+South West Coast Path;Broadstone;50.7383;-1.9967
+South West Coast Path;Bude;50.8298;-4.5495
+South West Coast Path;Budleigh Salterton;50.6322;-3.3221
+South West Coast Path;Canford Heath;50.7347;-1.9893
+South West Coast Path;Charmouth;50.7364;-2.9009
+South West Coast Path;Chickerell;50.6163;-2.51
+South West Coast Path;Clovelly;50.999;-4.397
+South West Coast Path;Cockington;50.4567;-3.5514
+South West Coast Path;Colyton;50.7065;-3.0714
+South West Coast Path;Combe Martin;51.2083;-4.0286
+South West Coast Path;Dartmouth;50.3417;-3.5688
+South West Coast Path;Dawlish;50.5831;-3.4676
+South West Coast Path;Delabole;50.6436;-4.7566
+South West Coast Path;Durdle Door;50.621;-2.276
+South West Coast Path;Exminster;50.6753;-3.4738
+South West Coast Path;Exmouth;50.6155;-3.4028
+South West Coast Path;Falmouth;50.1528;-5.0725
+South West Coast Path;Flexbury;50.8347;-4.5473
+South West Coast Path;Fowey;50.3314;-4.6399
+South West Coast Path;Fremington;51.0752;-4.1358
+South West Coast Path;Germoe;50.1039;-5.3824
+South West Coast Path;Hartland Point;51.021;-4.525
+South West Coast Path;Hayle;50.1925;-5.4275
+South West Coast Path;Ilfracombe;51.2073;-4.1135
+South West Coast Path;Kenton;50.6435;-3.4574
+South West Coast Path;Land's End;50.066;-5.715
+South West Coast Path;Landewednack;49.9672;-5.1963
+South West Coast Path;Lansallos;50.3343;-4.5697
+South West Coast Path;Lizard Point;49.959;-5.206
+South West Coast Path;Looe;50.3558;-4.4524
+South West Coast Path;Lulworth Cove;50.618;-2.247
+South West Coast Path;Lyme Regis;50.7286;-2.9363
+South West Coast Path;Lympstone;50.6496;-3.4272
+South West Coast Path;Lynmouth;51.23;-3.83
+South West Coast Path;Lynton;51.2301;-3.8412
+South West Coast Path;Marazion;50.1283;-5.4742
+South West Coast Path;Mevagissey;50.273;-4.7894
+South West Coast Path;Millbrook;50.3566;-4.2143
+South West Coast Path;Millendreath;50.361;-4.437
+South West Coast Path;Minehead;51.2099;-3.4781
+South West Coast Path;Mount Hawke;50.2978;-5.2308
+South West Coast Path;Mullion;50.0242;-5.2519
+South West Coast Path;Mylor Bridge;50.1887;-5.0633
+South West Coast Path;Newquay;50.4143;-5.0727
+South West Coast Path;Newton Ferrers;50.2977;-4.0402
+South West Coast Path;Northam;51.0432;-4.2306
+South West Coast Path;Overcombe;50.6355;-2.4323
+South West Coast Path;Padstow;50.5358;-4.9413
+South West Coast Path;Paignton;50.4358;-3.5642
+South West Coast Path;Par;50.3488;-4.7016
+South West Coast Path;Parkstone;50.7139;-1.9538
+South West Coast Path;Penryn;50.1606;-5.0757
+South West Coast Path;Penzance;50.1188;-5.5373
+South West Coast Path;Perranporth;50.3439;-5.1556
+South West Coast Path;Plymouth;50.3666;-4.1432
+South West Coast Path;Plymstock;50.3516;-4.1167
+South West Coast Path;Polperro;50.3324;-4.5225
+South West Coast Path;Polzeath;50.5699;-4.9178
+South West Coast Path;Poole;50.7159;-1.9843
+South West Coast Path;Porlock;51.2177;-3.5975
+South West Coast Path;Port Isaac;50.592;-4.83
+South West Coast Path;Porthleven;50.0853;-5.3154
+South West Coast Path;Portscatho;50.1726;-4.9793
+South West Coast Path;Poundstock;50.7784;-4.5586
+South West Coast Path;Rock;50.544;-4.9109
+South West Coast Path;Saint Agnes;50.3173;-5.2044
+South West Coast Path;Saint Blazey;50.3437;-4.7123
+South West Coast Path;Salcombe;50.2276;-3.771
+South West Coast Path;Saltash;50.4008;-4.2203
+South West Coast Path;Seaton;50.7064;-3.0699
+South West Coast Path;Sennen;50.0746;-5.6996
+South West Coast Path;Sidmouth;50.6821;-3.2375
+South West Coast Path;St Austell;50.3312;-4.7638
+South West Coast Path;St Ives;50.2108;-5.4864
+South West Coast Path;St Just;50.1183;-5.6947
+South West Coast Path;St. Buryan;50.0541;-5.6208
+South West Coast Path;Starcross;50.6263;-3.4543
+South West Coast Path;Swanage;50.6068;-1.9589
+South West Coast Path;Teignmouth;50.5483;-3.4989
+South West Coast Path;The Ness;50.538;-3.499
+South West Coast Path;Tintagel;50.668;-4.76
+South West Coast Path;Topsham;50.6804;-3.4655
+South West Coast Path;Torpoint;50.3763;-4.2053
+South West Coast Path;Torquay;50.4622;-3.5252
+South West Coast Path;Trebarwith;50.6447;-4.7557
+South West Coast Path;Tregonhawke;50.343;-4.234
+South West Coast Path;Uny Lelant;50.1901;-5.4401
+South West Coast Path;Wareham;50.6929;-2.0859
+South West Coast Path;Wembury;50.3192;-4.0765
+South West Coast Path;West Bay;50.7122;-2.7607
+South West Coast Path;Weymouth;50.614;-2.4571
+South West Coast Path;Whitsand Bay;50.345;-4.25
+South West Coast Path;Woodbury;50.6598;-3.432

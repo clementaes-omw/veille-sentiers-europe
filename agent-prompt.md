@@ -245,6 +245,11 @@ sections `##` portent le texte long. PAS de pipe à échapper (le tableau markdo
   nom que tape un marcheur, pas un numéro d'arrêté. Pas de date de vérification, pas de gravité
   (elles sont affichées à côté), ni tiret cadratin ni emoji. RÉCRIS-LE quand l'alerte change de
   nature (fermé → rouvert, dévié → fermé) : un titre « fermé » sur un sentier rouvert est faux.
+  Sur le GR®34, le GR®21, le GR®120 et le South West Coast Path, le titre place aussi l'alerte sur
+  la carte dessinée : nomme la commune (« GR®34 à Brest : … », « GR®34 à Plomodiern : fermé entre
+  Ty Mark et Kervijen »). Les mots « fermé », « interdit », « coupé » ou « effondré » tracent un trait
+  plein, les autres un point. Sans nom connu de `referentiel/lieux-cote.csv`, la fiche paraît
+  normalement, sans repère. N'invente jamais une commune pour obtenir le repère.
 - **sentiers** = les itinéraires réellement touchés, séparés par « ; », écrits comme dans
   `referentiel/sentiers-pages.csv` (`GR®10`, `Tour du Mont-Blanc`, `Camino Francés`). Ce champ
   range l'alerte sur la page de chaque sentier : n'y mets pas un sentier voisin ou cité pour

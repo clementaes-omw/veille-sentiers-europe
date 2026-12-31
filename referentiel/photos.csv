@@ -1,0 +1,6 @@
+# Photos tramées en deux tons, posées sur la tuile d'un sentier à l'accueil. Une photo montre toujours
+# le sentier de la ligne, et sa légende dit où elle a été prise : l'alerte peut être ailleurs.
+# Fichiers dans site/photos/ : <fichier>-<largeur>.webp, sans donnée de position.
+# Colonnes : sentier;fichier;largeurs;alt;legende   (séparateur « ; », largeurs séparées par « | »)
+sentier;fichier;largeurs;alt;legende
+GR®10;gr10;760|1404;Forêt de pins aux troncs serrés;Photo : forêt de Mantet, GR®10
