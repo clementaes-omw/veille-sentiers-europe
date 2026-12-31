@@ -27,7 +27,7 @@
     z.alertes.forEach(function (a) {
       var li = noeud('li'), lien = noeud('a', 'pop-lien');
       lien.href = '/alertes/' + a.slug + '/';
-      lien.appendChild(noeud('span', 'badge sev-' + a.sev, LIB[a.sev] || a.sev));
+      lien.appendChild(noeud('span', 'ar-niveau n-' + a.sev, LIB[a.sev] || a.sev));
       lien.appendChild(noeud('span', 'pop-titre', a.titre));
       li.appendChild(lien);
       ul.appendChild(li);

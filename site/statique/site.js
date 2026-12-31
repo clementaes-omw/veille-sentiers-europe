@@ -31,6 +31,10 @@
     var vide = document.getElementById('noresult');
     var live = document.getElementById('live');
     var suggestions = document.getElementById('suggestions');
+    var toutes = document.getElementById('toutes');
+    var compte = toutes && toutes.querySelector('summary b');
+    var intitule = toutes && toutes.querySelector('summary .ar-titre');
+    var intitule0 = intitule && intitule.textContent;
     var attribut = boutons.length && boutons[0].hasAttribute('data-regle') ? 'regle' : 'cat';
     var choix = '', minuteur = null, annonce = null;
     var index = cartes.map(function (c) {
@@ -62,6 +66,13 @@
       groupes.forEach(function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
       var filtre = !!(liste.length || choix);
       vide.hidden = !(filtre && n === 0);
+      // Une recherche ouvre la liste et met de côté les affiches : le résultat est sous le champ.
+      if (toutes) {
+        document.documentElement.classList.toggle('ar-filtre', liste.length > 0);
+        if (filtre) toutes.open = true;
+        compte.textContent = n;
+        intitule.textContent = liste.length ? (n > 1 ? 'Alertes trouvées' : 'Alerte trouvée') : intitule0;
+      }
       if (!vide.hidden) proposer(liste);
       // Le compteur est annoncé aux lecteurs d'écran, une fois la saisie posée.
       clearTimeout(annonce);
@@ -97,6 +108,18 @@
     if (champ.value) appliquer();
   }
 
+  /* ---------- lien vers une liste repliée ---------- */
+  function deplier() {
+    var cible = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var volet = cible && cible.closest('details');
+    if (volet && !volet.open) { volet.open = true; cible.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', deplier);
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () { setTimeout(deplier, 0); });
+  });
+  deplier();
+
   /* ---------- impression : volets ouverts le temps du tirage ---------- */
   window.addEventListener('beforeprint', function () {
     document.querySelectorAll('main details:not([open])').forEach(function (d) {
@@ -116,7 +139,7 @@
       e.preventDefault();
       var st = document.getElementById('c-statut');
       var bouton = fc.querySelector('button[type=submit]');
-      st.hidden = false; st.className = 'statut'; st.textContent = 'Envoi en cours…';
+      st.hidden = false; st.textContent = 'Envoi en cours…';
       bouton.disabled = true;
       fetch(fc.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
         method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(fc)
@@ -127,20 +150,17 @@
         })
         .then(function (res) {
           if (String(res.d.success) === 'true') {
-            st.className = 'statut ok';
             st.textContent = 'Message envoyé, merci ! Nous vous répondrons à l\'adresse indiquée.';
             fc.reset();
             return;
           }
           // Le motif réel : sans lui, impossible de distinguer un formulaire pas encore
           // activé d'une vraie panne.
-          st.className = 'statut ko';
           st.textContent = res.d.message
             ? 'Envoi refusé (' + res.http + ') : ' + res.d.message
             : 'Envoi refusé (HTTP ' + res.http + '). Réessayez dans un moment.';
         })
         .catch(function () {
-          st.className = 'statut ko';
           st.textContent = 'Envoi impossible : le service de messagerie est injoignable '
             + '(connexion coupée ou bloquée par une extension du navigateur).';
         })

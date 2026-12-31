@@ -7,6 +7,28 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2026-12-31 — Nouveau design : des tuiles, des cartes dessinées, des galets
+
+Le site ressemblait à un tableau de bord. L'accueil ouvre maintenant sur la fermeture qui touche le
+plus de monde, avec le nom du sentier en géant et sa carte. Chaque page est une pile de tuiles de
+couleur : jaune pour l'état du jour, rouge et orange pour les alertes, vert clair pour une
+alternative, noir quand il n'y en a pas.
+
+**Le dessin vient du registre.** Personne ne compose rien le matin : `site/affiches.py` choisit la
+fermeture à montrer, cadre la côte et place le texte sans couvrir le sentier. Le pointillé est le
+sentier, le trait plein est fermé, un gros point est une alerte orange. Quatre côtes sont dessinées
+(GR®34, GR®21, GR®120, South West Coast Path) ; ailleurs, le numéro du sentier ou une photo prend la
+place. Le tracé est indicatif, et la page À propos le dit.
+
+**Ce qui n'a pas bougé.** Les 430 adresses, les titres, les descriptions, les données structurées et le
+sitemap sont identiques. Tout le texte reste dans le HTML, sans framework.
+
+**Caractères.** Young Serif pour les titres, National Park pour les chiffres, Roboto pour le texte.
+Roboto Mono est retiré.
+
+**Poids.** L'accueil passe de 49 à 70 Ko compressés, à cause des deux cartes dessinées (téléphone et
+ordinateur).
+
 ## 2026-12-31 — La routine cloud publie par `git push`
 
 La consigne imposait les outils GitHub MCP et interdisait `git push`. La routine n'a pas ce
