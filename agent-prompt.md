@@ -424,9 +424,8 @@ lui-même et pas de la donnée, ne le modifie pas : signale-le dans ta réponse 
 Un site en échec QA ne doit JAMAIS être publié.
 
 EN ENVIRONNEMENT CLOUD/PLANIFIÉ (routine) : après un build « OK (QA passée) », publie via
-les OUTILS GITHUB MCP de la session (méthode validée le 18/07/2026, PR #1) : branche
-claude/veille-<date>, commit des fichiers modifiés (livrables/ et
-referentiel/ si changé, jamais `_site/`), PR vers main, fusion squash. Jamais de git push direct (le proxy
-git refuse l'écriture aux sessions planifiées) ni de jeton. Fusion impossible → PR laissée
+`git push` de la branche `claude/…` de la session, puis `gh` pour la PR (détail : ROUTINE-PROMPT.md,
+étape 9) : commit des fichiers modifiés (livrables/ et referentiel/ si changé, jamais `_site/`), PR
+vers main, contrôle `build` au vert, fusion squash. Jamais de push sur main. Fusion impossible → PR laissée
 ouverte et signalée. Le déploiement GitHub Pages part de la fusion (pages.yml re-vérifie la
 QA : un site cassé ne se déploie pas).

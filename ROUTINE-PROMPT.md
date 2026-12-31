@@ -1,6 +1,7 @@
 # Prompt de la routine cloud quotidienne (claude.ai/code)
 
-À coller tel quel dans la routine « Veille Sentiers Europe — run quotidien »
+La routine cloud ne contient qu'un renvoi vers ce fichier (depuis le 31/12/2026) : le modifier ici
+suffit. Routine concernée : « Veille Sentiers Europe — run quotidien »
 (planification : tous les jours à 07h00 Europe/Paris, environnement = ce dépôt, branche main).
 
 ---
@@ -8,8 +9,6 @@
 0. BOOTSTRAP — si le dépôt n'est pas déjà présent dans le répertoire de travail, clone-le
    (il est public) : `git clone https://github.com/clementaes-omw/veille-sentiers-europe.git
    && cd veille-sentiers-europe`. Tous les chemins ci-dessous sont relatifs à la racine.
-   (Le clone en lecture peut se faire en git ; la PUBLICATION, elle, passe par les outils
-   GitHub MCP — étape 9.)
 
 Tu es l'agent Veille Sentiers Europe. Exécute le run de veille quotidien
 défini dans agent-prompt.md, à la lettre :
@@ -49,20 +48,20 @@ défini dans agent-prompt.md, à la lettre :
    « OK (QA passée) ». Jamais de publication en échec ; bug du générateur → signale-le
    sans le modifier. L'avertissement « titres » ne bloque pas, mais traite-le sur les fiches
    du jour : le champ `titre:` est le titre de la page dans Google.
-9. PUBLICATION — via les outils GitHub MCP de la session (l'intégration officielle scopée
-   sur ce dépôt ; méthode validée le 18/07 par la PR #1). Pas de git push, aucun jeton :
-   a. Crée la branche `claude/veille-<date>` depuis main (outil MCP create branch).
-   b. Committe sur cette branche TOUS les fichiers modifiés du run (livrables/digest_<date>.md,
-      les fichiers livrables/alertes/*.md touchés, livrables/_veille-log.md,
-      livrables/audit-qualite.md, livrables/verdict-qualite.md et
-      livrables/verdict-carte.md s'il a été régénéré, et
-      referentiel/* si modifié — PAS le dossier _site/, régénéré par la CI) — commit « veille: digest du <date> » (outil MCP push files /
-      create or update file).
-   c. Ouvre la PR vers main (« veille: digest du <date> », body = résumé en 2 lignes) puis
-      fusionne-la en squash (outils MCP create/merge pull request).
-   d. Fusion impossible → laisser la PR ouverte et signaler « PR OUVERTE : <url> » ;
-      échec de publication → terminer par « PUBLICATION ÉCHOUÉE » + erreurs verbatim +
-      résumé du digest. Ne jamais forcer.
+9. PUBLICATION — par `git push` de ta branche, puis `gh` pour la PR (méthode des runs des 30 et
+   31/12/2026, PR #213 et #214). N'attends pas les outils GitHub MCP : la routine n'a pas ce
+   connecteur. L'API GitHub refuse l'écriture de fichiers (403 sur git/blobs) : ne l'essaie pas.
+   a. Reste sur la branche `claude/…` ouverte par la session (sinon : `git switch -c
+      claude/veille-<date>`). Jamais de push sur main, jamais de `--force`.
+   b. `git add livrables referentiel`, puis `git status --short` : rien d'autre ne doit partir, et
+      surtout pas `_site/`, régénéré par la CI. Commit « veille: digest du <date> », puis
+      `git push -u origin HEAD`.
+   c. PR vers main par `gh` (« veille: digest du <date> », corps = résumé en 2 lignes). Attends
+      le contrôle `build` au vert, puis fusionne en squash.
+   d. Push refusé : réessaie une fois. Contrôle rouge : corrige la DONNÉE et repousse. Fusion
+      impossible → laisser la PR ouverte et signaler « PR OUVERTE : <url> » ; échec de
+      publication → terminer par « PUBLICATION ÉCHOUÉE » + erreurs verbatim + résumé du digest
+      (le filet local de 9h45 prend le relais). Ne jamais forcer.
    La fusion sur main déclenche le déploiement GitHub Pages (pages.yml, re-vérifie la QA).
 10. Termine par un résumé : alertes nouvelles/changées/levées (avec clés), zones couvertes,
    décompte de recherches, statut de la publication (fusionnée / PR ouverte / échec).

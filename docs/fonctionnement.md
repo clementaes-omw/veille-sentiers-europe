@@ -7,7 +7,7 @@ projet est dans le [README](../README.md).
 Dépôt canonique du projet depuis le 2026-07-17. Le site est reconstruit et déployé à chaque
 fusion sur main (`.github/workflows/pages.yml`, boucle QA en garde-fou : un build non
 conforme ne se déploie pas). La veille quotidienne tourne en **routine cloud claude.ai**
-(7h Europe/Paris) qui publie par PR via les outils GitHub MCP — voir `ROUTINE-PROMPT.md`.
+(7h Europe/Paris) qui publie par PR (`git push` de sa branche, puis `gh`) — voir `ROUTINE-PROMPT.md`.
 Tous les chemins d'`agent-prompt.md` sont relatifs à la racine du dépôt.
 
 Site de veille terrain **indépendant de l'app OMW** : état des grands sentiers (incendies,
