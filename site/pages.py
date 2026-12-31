@@ -187,7 +187,8 @@ ORGANISATION = {"@type": "Organization", "@id": f"{SITE}/#organisation", "name":
 
 def tete(champ: str, actif: str = "") -> str:
     """Le nom du site et les cinq entrées. L'en-tête est posé sur la première tuile, dont il
-    prend les couleurs (`champ`)."""
+    prend les couleurs (`champ`). La loupe ouvre un champ sur place ; à l'accueil, elle mène au
+    champ déjà affiché."""
     liens = "".join(
         f'<a{" class=ar-apropos" if cle == "apropos" else ""} href="{href}"'
         f'{" aria-current=page" if cle == actif else ""}>{texte}</a>'
@@ -195,8 +196,11 @@ def tete(champ: str, actif: str = "") -> str:
                                  ("sentiers", "/sentiers/", "Par sentier"),
                                  ("bivouac", "/bivouac/", "Bivouac"),
                                  ("apropos", "/a-propos/", "À propos")))
+    loupe = (f'<a class="ar-loupe" href="#q" aria-label="Rechercher">{d.LOUPE}</a>' if actif == "liste" else
+             f'<details class="ar-loupe"><summary aria-label="Rechercher">{d.LOUPE}</summary>'
+             f'<div class="ar-loupe-champ f-sable">{recherche(cible="")}</div></details>')
     return (f'<header class="ar-tete {champ}"><a class="ar-marque" href="/">{NOM}</a>'
-            f'<nav class="ar-nav" aria-label="Navigation">{liens}</nav></header>')
+            f'<nav class="ar-nav" aria-label="Navigation">{liens}</nav>{loupe}</header>')
 
 
 def fil_ariane(etapes) -> str:
@@ -209,12 +213,12 @@ def fil_ariane(etapes) -> str:
     return f'<nav class="ar-fil" aria-label="Fil d\'Ariane"><ol>{li}</ol></nav>'
 
 
-def recherche(bivouac=False) -> str:
+def recherche(bivouac=False, cible='id="q" ') -> str:
     libelle = ("Rechercher une règle de bivouac par parc ou par pays" if bivouac else
                "Rechercher les alertes par sentier ou par commune")
     invite = "Vanoise, Espagne…" if bivouac else "GR®34, Compostelle…"
     return (f'<form class="ar-cherche" role="search" action="/" method="get">'
-            f'<input type="search" id="q" name="q" placeholder="{invite}" aria-label="{libelle}">'
+            f'<input type="search" {cible}name="q" placeholder="{invite}" aria-label="{libelle}">'
             f'<button aria-label="Chercher">{d.LOUPE}</button></form>')
 
 

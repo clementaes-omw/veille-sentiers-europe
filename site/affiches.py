@@ -37,7 +37,7 @@ def rouge(c) -> bool:
 # ---------------------------------------------------------------- où placer une alerte
 
 # L'en-tête d'ordinateur : le nom du site à gauche, la navigation à droite. Le sentier passe entre.
-EN_TETE = ((0, 0, 330, 84), (880, 0, 1440, 84))
+EN_TETE = ((0, 0, 330, 84), (800, 0, 1440, 84))
 
 _PLACES = {}
 _CARTES = [True]

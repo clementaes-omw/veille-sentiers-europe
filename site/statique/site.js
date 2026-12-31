@@ -3,6 +3,25 @@
 (function () {
   'use strict';
 
+  /* ---------- loupe de l'en-tête ---------- */
+  var loupe = document.querySelector('.ar-loupe');
+  if (loupe && loupe.tagName === 'A') {
+    loupe.addEventListener('click', function (e) {
+      var q = document.getElementById('q');
+      if (!q) return;
+      e.preventDefault(); q.focus(); q.scrollIntoView({ block: 'center' });
+    });
+  } else if (loupe) {
+    loupe.querySelector('summary').addEventListener('click', function (e) {
+      e.preventDefault(); loupe.open = !loupe.open;
+      if (loupe.open) loupe.querySelector('input').focus();
+    });
+    document.addEventListener('click', function (e) { if (!loupe.contains(e.target)) loupe.open = false; });
+    loupe.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { loupe.open = false; loupe.querySelector('summary').focus(); }
+    });
+  }
+
   /* ---------- recherche et filtres (accueil et page bivouac) ---------- */
   var champ = document.getElementById('q');
   var cartes = [].slice.call(document.querySelectorAll('.card[data-r]'));
