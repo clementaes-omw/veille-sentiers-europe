@@ -23,6 +23,9 @@ place. Le tracé est indicatif, et la page À propos le dit.
 **Ce qui n'a pas bougé.** Les 430 adresses, les titres, les descriptions, les données structurées et le
 sitemap sont identiques. Tout le texte reste dans le HTML, sans framework.
 
+**Loupe.** L'en-tête de chaque page porte une loupe. Elle ouvre un champ sur place et mène aux
+résultats de l'accueil ; à l'accueil, elle place le curseur dans le champ déjà affiché.
+
 **Caractères.** Young Serif pour les titres, National Park pour les chiffres, Roboto pour le texte.
 Roboto Mono est retiré.
 
