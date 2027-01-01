@@ -12,7 +12,7 @@ Une alerte copiée vieillit. Reprenez aussi sa date de vérification, et renvoye
 
 ## Ce que la licence couvre
 
-- les alertes : `livrables/alertes/` ;
+- les alertes : `livrables/alertes/`, et leur traduction anglaise : `livrables/anglais/` ;
 - les rapports quotidiens : `livrables/` ;
 - les règles de bivouac et les repères des sentiers : `referentiel/bivouac.csv`, `referentiel/sentiers-reperes.csv`.
 
