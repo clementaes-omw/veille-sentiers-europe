@@ -66,7 +66,7 @@ RÈGLES DE SOURCES (héritées de la veille OMW, éprouvées) :
   restriction. Absence de signal ≠ absence de restriction : distingue « rien de publié » de
   « levée confirmée ».
 - ⚠ AUCUNE référence à OMW/OnMyWay dans les livrables (registre + digests) : ce site est un
-  produit indépendant, publié tel quel. Seule la page À propos dit qui l'édite. Pas de « trace OMW », « guide », « POI », « ACTION
+  produit indépendant, publié tel quel. Seules les mentions légales disent qui l'édite. Pas de « trace OMW », « guide », « POI », « ACTION
   OMW » — vocabulaire neutre : « recouper le tracé », « signaler », « documenter », « suivi ».
 - Critères de criticité (PRD) : feu actif ou risque très sévère avec fermeture ; fermeture
   totale/partielle de sentier/massif/parc/refuge ; arrêté d'interdiction d'accès ; changement
