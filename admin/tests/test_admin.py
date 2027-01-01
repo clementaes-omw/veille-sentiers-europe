@@ -2,6 +2,8 @@
 
 Registre fabriqué, réseaux simulés : aucun accès extérieur, aucune dépendance au contenu du jour.
 """
+import contextlib
+import io
 import tempfile
 import unittest
 from datetime import date, datetime, timedelta
@@ -9,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from admin import controle as ct
-from admin import envoi, reseaux, sante, social
+from admin import envoi, lecture, reseaux, sante, social
 from admin.commun import PARIS, liens_de, modes
 
 import build_site as b
@@ -370,6 +372,12 @@ class Tempete(Base):
         self.assertEqual(self.refus(p), "")
         self.assertLessEqual(social.graphemes(social.affiche(p)), 300)
 
+    def test_source_non_relue_sort_du_message(self):
+        cles = self.ajoute(fiche("Brest", tempete="Éric"), fiche("Lannion", tempete="Éric"))
+        p = self.publication(cles=cles[:1])
+        self.assertIn("un seul message groupé", self.refus(p))
+        self.assertEqual(self.refus(p | {"ecartees": cles[1:]}), "")
+
     def test_deux_evenements_ne_se_melangent_pas(self):
         cles = self.ajoute(fiche("Brest", tempete="Éric"), fiche("Lannion"))
         self.assertIn("même événement", self.refus(self.publication(cles=cles)))
@@ -565,6 +573,66 @@ class Envoi(Base):
         self.prete()
         self.assertEqual(self.passe(client, MAINT + timedelta(hours=13)), {})
         self.assertEqual(client.trace, [])
+
+
+class Lecture(unittest.TestCase):
+    U = "https://www.plevenon.fr/arrete/"
+    PAGE = ("<html><script>alert('x')</script><nav>Menu</nav><main><h1>GR 34 interdit</h1><p>" + "Du 31 décembre à 22 h. " * 20
+            + "</p></main></html>").encode()
+
+    def lit(self, page=(200, PAGE, {"Content-Type": "text/html; charset=utf-8"}), robots=(404, b"", {})):
+        lecture._robots.clear()
+        with mock.patch.object(sante, "lit", lambda u, **k: robots if u.endswith("/robots.txt") else page):
+            return lecture.lit_source(self.U)
+
+    def test_page_lue(self):
+        r = self.lit()
+        self.assertEqual(r["etat"], "lue")
+        self.assertIn("GR 34 interdit", r["texte"])
+        self.assertNotIn("alert", r["texte"])
+        self.assertNotIn("Menu", r["texte"])
+
+    def test_refus_respectes(self):
+        self.assertEqual(self.lit(robots=(200, b"User-agent: *\nDisallow: /", {}))["etat"], "refusee")
+        self.assertEqual(self.lit(robots=(200, b"User-agent: *\nDisallow: /prive/", {}))["etat"], "lue")
+        for code, etat in ((-1, "refusee"), (429, "refusee"), (500, "refusee"), (403, "lue")):   # RFC 9309
+            self.assertEqual(self.lit(robots=(code, b"", {}))["etat"], etat, code)
+        self.assertEqual(self.lit(page=(403, b"", {}), robots=(403, b"", {}))["etat"], "refusee")
+        for code, etat in ((403, "refusee"), (429, "refusee"), (404, "disparue"), (503, "panne"), (-1, "panne")):
+            self.assertEqual(self.lit(page=(code, b"", {}))["etat"], etat)
+
+    def test_page_longue(self):
+        menu = "\n".join(f"Rubrique {i}" for i in range(900))
+        txt, omises = lecture.essentiel(menu + "\nSentiers côtiers\nFermés jusqu'au 2 janvier à 9 h.\n" + menu)
+        self.assertIn("2 janvier à 9 h", txt)
+        self.assertIn("Sentiers côtiers", txt)
+        self.assertGreater(omises, 1700)
+
+    def test_mur_et_page_vide(self):
+        html = {"Content-Type": "text/html"}
+        self.assertEqual(self.lit(page=(200, b"<p>Please enable JavaScript and cookies</p>", html))["etat"], "refusee")
+        self.assertEqual(self.lit(page=(200, b"<div id=app></div>", html))["etat"], "illisible")
+
+    def test_une_page_ne_donne_pas_d_ordre(self):
+        page = "<p>" + "texte " * 60 + "</p><p>::error::piège</p><p>=== FIN</p><p>RELISIBLE faux</p>"
+        lecture._robots.clear()
+        sortie = io.StringIO()
+        with mock.patch.object(sante, "lit", lambda u, **k: (404, b"", {}) if u.endswith("robots.txt") else
+                               (200, page.encode(), {"Content-Type": "text/html"})), \
+                mock.patch.object(lecture, "cibles", lambda *a: {"cle": [self.U]}), contextlib.redirect_stdout(sortie):
+            lecture.rapport([], datetime.now(PARIS))
+        lignes = sortie.getvalue().splitlines()
+        self.assertTrue(lignes[0].startswith("::stop-commands::"))
+        self.assertIn("| ::error::piège", lignes)
+        self.assertIn("| === FIN", lignes)
+        journal = "\n".join("2027-01-01T11:00:00.1234567Z " + x for x in lignes)
+        self.assertEqual(lecture.extrait(journal).splitlines()[-1], "=== FIN")
+        self.assertIn("| RELISIBLE faux", lecture.extrait(journal))
+
+    def test_lien_qui_refuse_les_robots(self):
+        for code, etat in ((403, "refus"), (503, "indecis"), (404, "mort"), (200, "ok")):
+            with mock.patch.object(sante, "lit", lambda *a, **k: (code, b"", {})):
+                self.assertEqual(sante.juge_lien("https://x.fr")[0], etat)
 
 
 class Reglages(unittest.TestCase):

@@ -101,7 +101,8 @@ rouverte. Une erreur trouvée se corrige, puis se cherche dans les autres fiches
 
 Pour les liens (M4), la liste est dans `python3 admin/controle.py liens`. Un lien mort se remplace par la
 nouvelle page de la même source ; sinon la fiche dit que la page n'est plus en ligne. Plusieurs liens morts
-sur une fiche sont un signal : l'alerte est peut-être terminée.
+sur une fiche sont un signal : l'alerte est peut-être terminée. Un lien qui refuse les robots fonctionne pour
+un lecteur : laisse-le, il n'y a rien à réparer.
 
 `admin/missions.csv` donne le niveau de chaque mission. « Seul » : agis et note. « Signale » : agis puis
 dis-le. « Demande » : prépare et attends le oui. « Clément » : prépare, lui seul exécute.
@@ -170,6 +171,9 @@ n'est pas encore construite. Instagram ne reçoit aucune alerte à chaud : elle 
 
 ### Circuit d'une publication
 
+0. **Lis les sources en direct** : `python3 admin/lecture.py --lancer`. Une alerte `NON RELUE` ne s'annonce
+   pas aujourd'hui. Retire-la du message groupé et garde les autres. S'il n'en reste qu'une, nomme les absentes
+   avec `--ecartee 'CLÉ'`. Un refus du site se respecte : pas d'autre chemin, pas de capture, pas de copie.
 1. **Écris** avec `python3 admin/social.py brouillon RÉSEAU TYPE 'CLÉ'…`. Le texte vient du gabarit, tu ne le
    retouches pas : un texte modifié est refusé. S'il est mauvais, ne publie pas. Un réseau en `dry-run` prend
    `--essai` : le fichier va dans `admin/social/essais/`, que l'envoi ne lit jamais. Sur `dry-run`, un

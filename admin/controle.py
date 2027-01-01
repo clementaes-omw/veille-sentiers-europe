@@ -8,7 +8,7 @@ Ne modifie rien.
     python3 admin/controle.py --a 2027-01-02T08:20   simule une autre heure de Paris (test de panne)
     python3 admin/controle.py --json                 même chose, pour un programme
     python3 admin/controle.py tirage                 les 5 alertes à contre-vérifier cette semaine
-    python3 admin/controle.py liens                  les liens morts et indécis du dernier contrôle long
+    python3 admin/controle.py liens                  les liens morts, en panne ou fermés aux robots
     python3 admin/controle.py missions               les missions dues aujourd'hui
 
 Code de sortie : 0 rien à faire, 1 au moins une action, 2 contrôle impossible.
@@ -243,7 +243,7 @@ def rapport(maint: datetime, relancee: bool) -> dict:
         note(a, p)
     try:
         for niveau, p in annotations_sante():
-            if p.startswith("Liens indécis"):            # longue liste, utile seulement à la mission M4
+            if p.startswith(("Liens indécis", "Liens en panne", "Liens qui refusent")):            # longue liste, utile seulement à la mission M4
                 continue
             note("REPARER" if niveau == "failure" else "", p)
     except RuntimeError as e:
