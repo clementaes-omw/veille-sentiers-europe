@@ -132,7 +132,7 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 .ar-cherche svg { width: 32px; }
 
 /* ---------- accueil ---------- */
-.ar-intro { margin-top: 10px; }
+.ar-intro { margin-top: 10px; } .ar-intro h1 span { display: inline-block; } .ar-intro .ar-note { margin-top: 8px; }
 .ar-lignes a { display: grid; grid-template-columns: 138px 1fr; align-items: baseline; min-height: 46px; padding: 10px 0; line-height: 1.2; }
 .ar-lignes b { font: 400 1.375rem/1.1 var(--titres); letter-spacing: -.01em; overflow-wrap: anywhere; }
 .ar-lignes .ar-alt { display: block; margin-top: 3px; }

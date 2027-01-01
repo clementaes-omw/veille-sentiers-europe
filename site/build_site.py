@@ -653,7 +653,11 @@ def load_regions() -> list:
 
 
 def load_sentiers_pages() -> list:
-    return _table(SENTIERS_PAGES_CSV)
+    """Une ligne sans colonne `question` pose la question au masculin singulier."""
+    lignes = _table(SENTIERS_PAGES_CSV)
+    for s in lignes:
+        s["question"] = s.get("question") or "ouvert ou fermé ?"
+    return lignes
 
 
 def load_reperes() -> list:

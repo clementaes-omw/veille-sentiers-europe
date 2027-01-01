@@ -242,7 +242,9 @@ sections `##` portent le texte long. PAS de pipe à échapper (le tableau markdo
 - **titre** = le titre de la page de l'alerte, celui que Google affiche. Une ligne, 65 caractères
   visés, 76 au plus. Le lieu ou le sentier d'abord, puis ce qui se passe : « GR®34 : sentier
   dévié à Plougrescant », « Refuge des Cortalets : fermé pour travaux jusqu'en 2029 ». Écris le
-  nom que tape un marcheur, pas un numéro d'arrêté. Pas de date de vérification, pas de gravité
+  nom que tape un marcheur, pas un numéro d'arrêté. Dis « fermé », « dévié », « rouvert » ou
+  « interdit », jamais « perturbation », « impacté » ou « incident ». N'écris « ouvert » que si une
+  source officielle le dit. Pas de date de vérification, pas de gravité
   (elles sont affichées à côté), ni tiret cadratin ni emoji. RÉCRIS-LE quand l'alerte change de
   nature (fermé → rouvert, dévié → fermé) : un titre « fermé » sur un sentier rouvert est faux.
   Sur le GR®34, le GR®21, le GR®120 et le South West Coast Path, le titre place aussi l'alerte sur

@@ -7,6 +7,19 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2027-01-01 — Les titres posent la question du marcheur
+
+Clément a choisi la position du site : « le réflexe avant de partir ». Dans Google, on tape un
+sentier et « ouvert », « fermé » ou « bivouac interdit ». Personne ne cherche « alertes rando ».
+
+- **Accueil** : « Sentiers fermés, déviations, bivouac : vérifiez avant de partir ».
+- **Sentiers** : « GR®10 : ouvert ou fermé ? 6 alertes, déviations ». La première phrase donne le
+  nombre d'alertes, celle à lire d'abord et la date de vérification. Sans alerte, elle dit que cela
+  ne veut pas dire ouvert.
+- **Bivouac** : « Bivouac autorisé ou interdit ? Règles par parc et pays ».
+- « Toutes les alertes » devient « Liste des alertes » : la veille ne voit pas tout.
+- Aucune adresse ne change. Le champ lexical est dans `docs/fonctionnement.md`, « Les mots du site ».
+
 ## 2027-01-01 — Un administrateur tient le site chaque matin
 
 Personne ne vérifiait que la veille avait publié : en décembre, elle tournait dans le cloud et
