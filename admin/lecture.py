@@ -38,13 +38,12 @@ from admin import sante, social
 DEPOT = "repos/clementaes-omw/veille-sentiers-europe"
 ROBOT = "alertes-rando-controle"
 LIENS_MAX = 40
-TEXTE_MAX = 6000                      # au-delà, on ne garde que les phrases et les dates
+TEXTE_MAX = 6000                      # au-delà, on ne garde que les phrases et les heures
 TEXTE_LONG = 20000
 TEXTE_MIN = 200                       # en dessous : page vide, mur de cookies ou vérification anti-robot
 MUR = re.compile(r"captcha|verify you are human|enable javascript and cookies|checking your browser|"
                  r"access denied|acc[eè]s refus[ée] à cette page", re.I)
-PARLANT = re.compile(r"\b\d{1,2}\s?h(?:\d\d)?\b|\b\d{1,2}(?:er)? (?:janv|f[ée]vr|mars|avril|mai|juin|juil|ao[uû]t|sept|oct|nov|d[ée]c)|"
-                     r"jusqu|interdi|lev[ée]e|rouv|arr[êe]t[ée]|ordinanza|divieto|fino a", re.I)
+HEURE = re.compile(r"\b\d{1,2}\s?h(?:\s?\d\d)?\b|\b\d{1,2}:\d\d\b")
 _robots = {}
 
 
@@ -82,11 +81,12 @@ def propre(txt: str) -> str:
 
 def essentiel(txt: str) -> tuple:
     """(extrait, lignes omises). Une page longue est surtout faite de menus et de listes de titres : on garde
-    ses phrases, les lignes qui portent une date ou une heure, et leurs voisines."""
+    ses phrases, les lignes qui portent une heure, et leurs voisines. Une liste de titres n'a pas de point final."""
     lignes = txt.splitlines()
     if len(txt) <= TEXTE_MAX:
         return txt, 0
-    forts = {i for i, x in enumerate(lignes) if len(x) >= 70 or PARLANT.search(x)}
+    forts = {i for i, x in enumerate(lignes)
+             if len(x) >= 120 or HEURE.search(x) or (len(x) >= 40 and x[-1] in ".;:,")}
     garde = sorted({j for i in forts for j in (i - 1, i, i + 1) if 0 <= j < len(lignes)})
     return "\n".join(lignes[i] for i in garde), len(lignes) - len(garde)
 
