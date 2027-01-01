@@ -342,6 +342,11 @@ class CeQuiNePartPas(Base):
                         "envoye_le": "2027-01-01T07:00:00+01:00"} for i in range(2)]
         self.assertIn("plafond", self.refus(self.publication(cles=cles)))
 
+    def test_lieux_dit_forets(self):
+        """« Orne » seul laisserait croire que tout le département est fermé."""
+        c = fiche(titre="Orne : forêts interdites jusqu'au 4 janvier, GR®22 et GR®36")
+        self.assertEqual(social.lieux([c]), "Orne (forêts)")
+
     def test_recap_chiffres_du_registre(self):
         self.ajoute(fiche())
         t = social.texte_recap(MAINT.date())

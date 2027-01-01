@@ -221,8 +221,13 @@ def phrase_validite(c, ref) -> str:
 
 
 def lieux(fiches: list) -> str:
-    noms = [m.decoupe(b.titre_de(c), b.sentiers_de(c))[0] for c in fiches]
-    return ", ".join(re.sub(r"^(?:Autour de |Forêts? de |Dans )", "", n).strip() for n in noms)
+    def nom(c):
+        titre = b.titre_de(c)
+        n = re.sub(r"^(?:Autour de |Forêts? de |Dans )", "", m.decoupe(titre, b.sentiers_de(c))[0]).strip()
+        # « Orne » seul ferait croire que tout le département est fermé.
+        bois = re.search(r"\bfor[êe]ts?\b", titre, re.I) and not re.search(r"for[êe]t|\(", n, re.I)
+        return f"{n} (forêts)" if bois else n
+    return ", ".join(nom(c) for c in fiches)
 
 
 def nom_evenement(fiches: list) -> str:
@@ -239,8 +244,8 @@ def texte_annonce(fiches: list, ref) -> str:
         corps = titre if not q or b.fold_txt(q) in b.fold_txt(titre) else f"{titre}, {q}"
         alt = "" if m.sans_alternative(c) else " Une alternative est décrite sur la page."
         return f"{corps}.{alt} {verifie}\nSource et carte : {lien_de([c['cle']])}"
-    return (f"{nom_evenement(fiches)}{len(fiches)} interdictions officielles sur des sentiers de grande "
-            f"randonnée. {lieux(fiches)}. {verifie}\nDates et sources de chacune : {SITE}/")
+    return (f"{nom_evenement(fiches)}{len(fiches)} fermetures ou interdictions officielles sur des sentiers de "
+            f"grande randonnée. {lieux(fiches)}. {verifie}\nDates et sources de chacune : {SITE}/")
 
 
 def situation(fiches: list, maint: datetime) -> dict:
@@ -291,7 +296,8 @@ def texte_recap(ref) -> str:
     def n(k, un, plusieurs):
         return f"{s[k] or 'aucune'} {un if s[k] < 2 else plusieurs}"
     return (f"Sentiers d'Europe, semaine du {jour(s['debut'])} au {jour(ref)} : "
-            f"{n('neuves', 'nouvelle alerte', 'nouvelles alertes')}, {n('closes', 'alerte close', 'alertes closes')}. "
+            f"{n('neuves', 'alerte ajoutée', 'alertes ajoutées')}, parfois pour une fermeture plus ancienne, "
+            f"{n('closes', 'retirée du suivi', 'retirées du suivi')}. "
             f"{n('actives', 'alerte en cours', 'alertes en cours')}, dont {n('rouges', 'rouge', 'rouges')}.\n"
             f"Pas d'alerte ne veut pas dire ouvert : vérifiez avant de partir.\nPar sentier : {SITE}/sentiers/")
 
