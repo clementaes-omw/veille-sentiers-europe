@@ -34,16 +34,19 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from admin.commun import PARIS
 from admin import sante, social
+from admin.social import b
 
 DEPOT = "repos/clementaes-omw/veille-sentiers-europe"
 ROBOT = "alertes-rando-controle"
 LIENS_MAX = 40
 TEXTE_MAX = 6000                      # au-delà, on ne garde que les phrases et les heures
-TEXTE_LONG = 20000
+TEXTE_LONG = 40000
 TEXTE_MIN = 200                       # en dessous : page vide, mur de cookies ou vérification anti-robot
 MUR = re.compile(r"captcha|verify you are human|enable javascript and cookies|checking your browser|"
                  r"access denied|acc[eè]s refus[ée] à cette page", re.I)
 HEURE = re.compile(r"\b\d{1,2}\s?h(?:\s?\d\d)?\b|\b\d{1,2}:\d\d\b")
+# une levée tient souvent dans un titre court : ces lignes ne sont jamais omises
+DECISIF = re.compile(r"lev[ée]e?s?\b|r[ée]ouver|rouver|prolong|abrog|annul|arr[êe]t[ée]|sentier|\bGR\b|interdi|ferm[ée]", re.I)
 _robots = {}
 
 
@@ -81,12 +84,12 @@ def propre(txt: str) -> str:
 
 def essentiel(txt: str) -> tuple:
     """(extrait, lignes omises). Une page longue est surtout faite de menus et de listes de titres : on garde
-    ses phrases, les lignes qui portent une heure, et leurs voisines. Une liste de titres n'a pas de point final."""
+    ses phrases, les lignes qui portent une heure ou un mot décisif, et leurs voisines. Une liste de titres n'a pas de point final."""
     lignes = txt.splitlines()
     if len(txt) <= TEXTE_MAX:
         return txt, 0
     forts = {i for i, x in enumerate(lignes)
-             if len(x) >= 120 or HEURE.search(x) or (len(x) >= 40 and x[-1] in ".;:,")}
+             if DECISIF.search(x) or len(x) >= 120 or HEURE.search(x) or (len(x) >= 40 and x[-1] in ".;:,")}
     garde = sorted({j for i in forts for j in (i - 1, i, i + 1) if 0 <= j < len(lignes)})
     return "\n".join(lignes[i] for i in garde), len(lignes) - len(garde)
 
@@ -184,6 +187,15 @@ def cibles(cles: list, maint: datetime) -> dict:
             for k in cles}
 
 
+def sur_accueil(cartes: dict, cles: list) -> dict:
+    """{clé: vrai si l'accueil en ligne montre l'alerte}. Le message y renvoie : le lecteur doit l'y trouver."""
+    code, corps, h = sante.lit(social.SITE + "/")
+    page = texte_html(decompresse(corps, h)) if 200 <= code < 300 else ""
+    plat = lambda t: re.sub(r"\W+", " ", b.fold_txt(t)).strip()
+    page = plat(page)
+    return {k: bool(page) and k in cartes and plat(b.titre_de(cartes[k])) in page for k in cles}
+
+
 def rapport(cles: list, maint: datetime) -> None:
     par_cle = cibles(cles, maint)
     urls = list(dict.fromkeys(u for us in par_cle.values() for u in us))
@@ -193,6 +205,8 @@ def rapport(cles: list, maint: datetime) -> None:
     with ThreadPoolExecutor(8) as ex:                     # plusieurs sites à la fois, une page à la fois par site
         lots = ex.map(lambda us: [lit_source(u) for u in us], par_site.values())
         lues = {x["url"]: x for lot in lots for x in lot}
+    cartes = social.registre()
+    accueil = sur_accueil(cartes, list(par_cle))
     # le texte d'une page ne doit jamais pouvoir passer pour une commande GitHub
     jeton = secrets.token_hex(16)
     print(f"::stop-commands::{jeton}")
@@ -203,13 +217,17 @@ def rapport(cles: list, maint: datetime) -> None:
         for u in us:
             x = lues.get(u) or {"etat": "non lue", "detail": f"plus de {LIENS_MAX} liens"}
             print(f"    {x['etat']} ({x['detail']}) {u}")
+        for u in social.sources(cartes[k]) if k in cartes else []:
+            if u not in us:
+                print(f"    écartée (site non reconnu comme officiel) {u}")
+        print(f"    accueil d'alertes-rando.info : {'alerte présente' if accueil[k] else 'ALERTE ABSENTE'}")
     for u, x in lues.items():
         if x["etat"] == "lue":
             print(f"\n=== TEXTE {u}\n=== lu le {x['lu_le']}, {x['detail']}, {len(x['texte'])} caractères")
             extrait_, omises = essentiel(x["texte"])
             print("\n".join("| " + y for y in extrait_[:TEXTE_LONG].splitlines()))
             if omises or len(extrait_) > TEXTE_LONG:
-                print(f"=== page longue : {omises} lignes courtes omises"
+                print(f"=== page longue : {omises} lignes courtes omises, sans mot de fermeture ni de levée"
                       + (f", coupée à {TEXTE_LONG} caractères" if len(extrait_) > TEXTE_LONG else ""))
     print("=== FIN")
     print(f"::{jeton}::")
