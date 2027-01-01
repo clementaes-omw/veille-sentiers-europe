@@ -32,5 +32,9 @@
     "motif": "Lecture 53132309462 : 7 sources officielles relues en direct à 12 h 31, 7 mesures en vigueur, aucune levée",
     "empreinte": "1221ecce980b24d4"
   },
-  "approbation": null
+  "approbation": {
+    "message": "cmsg_01KyR62CUKKLvLyS7Atu6GqC4xXJfbNqHZ9a5ZRRmYuNE8",
+    "le": "2027-01-01T12:38:28+01:00",
+    "empreinte": "1221ecce980b24d4"
+  }
 }
