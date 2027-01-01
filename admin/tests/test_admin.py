@@ -603,6 +603,7 @@ class Lecture(unittest.TestCase):
 
     def test_page_longue(self):
         menu = "\n".join(f"Rubrique {i}" for i in range(900))
+        self.assertIn("Réouverture du GR", lecture.essentiel(menu + "\nRéouverture du GR\n" + menu)[0])
         txt, omises = lecture.essentiel(menu + "\nSentiers côtiers\nFermés jusqu'au 2 janvier à 9 h.\n" + menu)
         self.assertIn("2 janvier à 9 h", txt)
         self.assertIn("Sentiers côtiers", txt)
