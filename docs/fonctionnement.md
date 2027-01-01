@@ -44,9 +44,9 @@ avec deux différences structurantes :
   région, plus la carte, le bivouac, les rapports, le guide et le sitemap.
 - `site/pages.py` — les gabarits HTML. `site/statique/` — feuille de style, scripts, icônes et
   image de partage. `site/indexnow.py` — signale les pages du jour à Bing après la mise en ligne.
-- `site/anglais.py` — les pages anglaises, `/en/<sentier>/`. Les pages et les règles de bivouac traduites
-  sont dans `referentiel/anglais.json`, les alertes traduites dans `livrables/anglais/`. Chaque texte porte
-  l'empreinte du français qu'il traduit ; s'il ne correspond plus, la page renvoie à la source officielle et
+- `site/anglais.py` — les pages anglaises : `/en/`, `/en/wild-camping/` et huit `/en/<sentier>/`. Les pages,
+  les règles de bivouac et les repères traduits sont dans `referentiel/anglais.json`, les alertes traduites
+  dans `livrables/anglais/`. Chaque texte porte l'empreinte du français qu'il traduit ; s'il ne correspond plus, la page renvoie à la source officielle et
   au français. `python3 site/anglais.py` dit ce qui reste à reprendre.
 - `site/affiches.py`, `site/dessin.py` et `site/mots.py` — les tuiles illustrées. À chaque build, le
   registre décide quelle fermeture ouvre l'accueil, quelle carte la montre et où tient le texte.

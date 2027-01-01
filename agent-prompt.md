@@ -206,7 +206,10 @@ lance `python3 site/anglais.py`. Il nomme chaque texte anglais à reprendre et d
   interdiction se traduit toujours. Écris un anglais britannique simple, dates en « 11 July 2026 ».
 - Dans le doute, ne touche pas à la traduction : la page affiche alors le titre français, la gravité, la
   date de vérification et le lien officiel. Une traduction en retard ne bloque jamais la mise en ligne.
-- Une règle de bivouac qui change se reprend de la même façon dans `referentiel/anglais.json`.
+- Une section facultative `## Sources` nomme en anglais les liens de la fiche, un par ligne :
+  `[Park notice (in Italian)](adresse identique à celle de la fiche)`.
+- Une règle de bivouac (`regles`) ou un repère de `sentiers-reperes.csv` (`reperes`) se reprend de la même
+  façon dans `referentiel/anglais.json`.
 
 MISE À JOUR DU REGISTRE — UNE ALERTE = UN FICHIER `livrables/alertes/<clé-slugifiée>.md`
 (NE PAS changer le schéma, le site est branché dessus).
