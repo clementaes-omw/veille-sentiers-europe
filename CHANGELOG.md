@@ -16,6 +16,8 @@ L'anglais couvre maintenant huit sentiers, avec un accueil (`/en/`) et une page 
   `referentiel/anglais.json`, avec leur empreinte, et servent à plusieurs pages.
 - Une alerte traduite peut nommer ses sources (`## Sources`). Un lien que la fiche ne cite plus disparaît.
 - Une alerte seule sur sa ligne occupe les deux colonnes, pour ne pas laisser la moitié droite vide.
+- La légende de l'orange disait « sans blocage », ce qui était faux pour des tronçons interdits comme la Route
+  Napoléon en hiver. Elle dit maintenant qu'un tronçon peut être fermé, en français comme en anglais.
 
 ## 2027-01-01 — Une première page en anglais : le Tour du Mont-Blanc
 

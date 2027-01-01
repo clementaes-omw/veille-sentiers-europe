@@ -355,7 +355,7 @@ def squelette(ctx, *, chemin, titre, description, corps, etapes=None, graphe=Non
 
 LEGENDE = """<ul class="ar-legende">
 <li><span class="ar-niveau n-haute">Alerte rouge</span> étape bloquée ou interdiction</li>
-<li><span class="ar-niveau n-moyenne">Alerte orange</span> gêne réelle, sans blocage</li>
+<li><span class="ar-niveau n-moyenne">Alerte orange</span> un tronçon peut être fermé : lisez l'alerte</li>
 <li><span class="ar-niveau n-info">Info</span> bon à savoir avant de partir</li>
 </ul>"""
 
@@ -1247,7 +1247,7 @@ def page_apropos(ctx) -> str:
         "gomera", f"<b>{len(ctx.actives)}</b>alertes<br>actives", "ar-galet--nb"))
     corps = f"""{tuile}<div class="ar-sable"><div class="ar-cote-a-cote"><div class="ar-prose">
 <p>Alertes-Rando.info part d'une difficulté que connaissent les marcheurs au long cours : l'information est éparpillée. Un massif fermé par arrêté préfectoral en plein été, un tronçon de GR® dévié après un éboulement, un refuge qui n'accueille plus, un bivouac soudain réglementé… Ces décisions sont bel et bien publiées, mais elles dorment dans des PDF de préfectures, des communiqués de parcs nationaux, des pages de fédérations et des articles de presse locale. Personne ne les rassemblait, et la fermeture se découvrait au pied du panneau, sac sur le dos.</p>
-<p>Alertes-Rando fait cette collecte à votre place. Chaque matin, une veille automatisée parcourt les sources officielles et la presse locale sur les grands itinéraires (GR® français, chemins de Compostelle, grandes traversées européennes), puis recoupe et date ce qu'elle trouve avant de le hiérarchiser : <strong>rouge</strong> pour une étape bloquée ou une interdiction, <strong>orange</strong> pour une gêne réelle sans blocage, <strong>info</strong> pour ce qui est bon à savoir. Chaque alerte indique la portion concernée, une alternative quand elle existe, et les sources pour vérifier par vous-même.</p>
+<p>Alertes-Rando fait cette collecte à votre place. Chaque matin, une veille automatisée parcourt les sources officielles et la presse locale sur les grands itinéraires (GR® français, chemins de Compostelle, grandes traversées européennes), puis recoupe et date ce qu'elle trouve avant de le hiérarchiser : <strong>rouge</strong> pour une étape bloquée ou une interdiction, <strong>orange</strong> quand un tronçon peut être fermé ou dévié, à lire avant de partir, <strong>info</strong> pour ce qui est bon à savoir. Chaque alerte indique la portion concernée, une alternative quand elle existe, et les sources pour vérifier par vous-même.</p>
 </div><div class="ar-prose">
 <h2 class="ar-titre">Comment lire une alerte</h2>
 <ul>
