@@ -152,6 +152,7 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 .ar-comptes svg, .ar-action svg { width: 30px; flex: none; }
 .ar-infos { padding: 0; }
 .ar-infos a { display: grid; place-items: center; min-height: 300px; position: relative; }
+.ar-infos a > * { grid-area: 1 / 1; }      /* la photo ne prend pas sa propre rangée : le galet reste au centre */
 .ar-infos .ar-galet { --etiq: #FFC629; --etiq-t: #17251C; --l-galet: 214px; font-size: 1.25rem; line-height: 1.08; }
 .ar-toutes > summary { display: flex; align-items: center; gap: 16px; list-style: none; cursor: pointer; background: var(--panneau); border-radius: var(--r); padding: 16px var(--marge); min-height: 72px; }
 .ar-toutes > summary::-webkit-details-marker { display: none; }
