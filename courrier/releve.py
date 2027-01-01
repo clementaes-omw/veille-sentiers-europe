@@ -82,6 +82,24 @@ def anonymiser(texte: str) -> str:
     return coupe.strip()
 
 
+# --- messages de sécurité (codes, liens de connexion) : jamais dans le dépôt public -----
+# Les comptes réseaux du site sont rattachés à cette boîte. Une fiche publierait leurs codes.
+DOMAINES_SECURITE = ("bsky.app", "bsky.social", "bsky.network", "facebook.com",
+                     "facebookmail.com", "instagram.com", "meta.com")
+RE_SECURITE = re.compile(
+    r"code de (?:vérification|confirmation|connexion|sécurité)|mot de passe"
+    r"|(?:confirmation|verification|security|login) code|password"
+    r"|(?:confirm|verify) your (?:e-?mail|account)|confirme[rz]? (?:votre|ton) (?:adresse|compte|e-?mail)",
+    re.I)
+
+
+def est_securite(expediteur: str, sujet: str) -> bool:
+    """Vrai pour un message de connexion : on l'ignore, il reste dans la boîte pour Clément."""
+    domaine = email.utils.parseaddr(expediteur or "")[1].rpartition("@")[2].lower()
+    return (any(domaine == d or domaine.endswith("." + d) for d in DOMAINES_SECURITE)
+            or bool(RE_SECURITE.search(sujet or "")))
+
+
 def decoder(valeur) -> str:
     if not valeur:
         return ""
@@ -268,6 +286,10 @@ def main() -> int:
             ident = identifiant(msg)
             if ident in deja:
                 continue
+            if est_securite(decoder(msg.get("From")), decoder(msg.get("Subject"))):
+                deja.add(ident)
+                print("  message de connexion ignoré (reste dans la boîte)")
+                continue
             horodatage = email.utils.parsedate_to_datetime(msg.get("Date")) \
                 if msg.get("Date") else datetime.now(timezone.utc)
             fiche = ecrire_fiche(
@@ -316,7 +338,18 @@ def autotest() -> int:
         for i in interdits:
             if i in obtenu:
                 print(f"  ✗ « {i} » devrait être retiré → {obtenu!r}"); echecs += 1
-    print("autotest : " + ("OK, anonymisation conforme" if not echecs else f"{echecs} échec(s)"))
+    for expediteur, sujet, attendu in [
+        ("Bluesky <noreply@bsky.social>", "Confirm your email", True),
+        ("Instagram <security@mail.instagram.com>", "123456 est votre code", True),
+        ("Facebook <x@facebookmail.com>", "Bienvenue", True),
+        ("inconnu@example.com", "Votre code de vérification", True),
+        ("inconnu@example.com", "Réinitialiser votre mot de passe", True),
+        ("faux@notfacebook.com", "GR34 fermé à Brest", False),
+        ("FormSubmit <submissions@formsubmit.co>", "Signalement : GR10 dévié", False),
+    ]:
+        if est_securite(expediteur, sujet) is not attendu:
+            print(f"  ✗ sécurité : {sujet!r} devrait donner {attendu}"); echecs += 1
+    print("autotest : " + ("OK, anonymisation et tri conformes" if not echecs else f"{echecs} échec(s)"))
     return 1 if echecs else 0
 
 
