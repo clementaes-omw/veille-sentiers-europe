@@ -187,6 +187,11 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 .ar-plaques span { display: block; } .ar-plaques .ar-uni { display: inline; } .ar-plaques .ar-change { display: inline-block; }
 .ar-plaques .ar-verif { margin-top: 4px; }
 .ar-plaques .ar-sentiers { margin-bottom: 3px; }
+/* alertes à lire sur place, sans page à elles (pages anglaises) */
+.ar-lues { display: grid; gap: 34px 48px; padding-bottom: 30px; }
+.ar-lues li { max-width: 62ch; line-height: 1.4; } .ar-lues p + p { margin-top: 10px; }
+.ar-lues h3 { font: 400 2.125rem/1.05 var(--titres); letter-spacing: -.025em; margin-bottom: 8px; text-wrap: balance; }
+.ar-lues a, .ar-intro .ar-note a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
 
 /* ---------- page d'une alerte ---------- */
 .ar-une--alerte { padding-bottom: 0; }
@@ -221,6 +226,7 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 /* ---------- textes sur le sable ---------- */
 .ar-sable { padding: 26px var(--marge) 30px; }
 .ar-sable > * + *, .ar-prose + .ar-bande, .ar-bande + .ar-prose { margin-top: 36px; }
+.ar-suite > * + * { margin-top: 36px; }
 .ar-sable > .ar-titre + *, .ar-sable section > * + * { margin-top: 12px; }
 .ar-sable section > .ar-titre ~ .ar-titre { margin-top: 30px; }
 .ar-sable .ar-titre { font-size: 1.75rem; }
@@ -290,7 +296,7 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 @media (min-width: 760px) {
   :root { --marge: 32px; }
   .ar-plaques, .ar-fiches, .ar-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ar-plaques { display: grid; column-gap: 40px; }
+  .ar-plaques { display: grid; column-gap: 40px; } .ar-lues { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ar-comptes { columns: 2; column-gap: 48px; } .ar-comptes li { break-inside: avoid; }
   .ar-trio, .ar-cote-a-cote { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
   .ar-trio .ar-actions { grid-column: 1 / -1; }

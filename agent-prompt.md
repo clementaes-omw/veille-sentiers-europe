@@ -196,6 +196,18 @@ CONTENU DU DIGEST (digest_AAAA-MM-JJ.md) :
 - Si rien : « Aucune nouveauté depuis le dernier passage du [date]. N alertes actives
   inchangées. » RIEN d'autre — pas de liste de zones, ne « remplis » jamais un digest.
 
+PAGES ANGLAISES (`/en/…`, sentiers listés dans `referentiel/anglais.json`). Une fois le registre à jour,
+lance `python3 site/anglais.py`. Il nomme chaque texte anglais à reprendre et donne l'empreinte à recopier.
+- Une alerte active d'un de ces sentiers a sa traduction dans `livrables/anglais/`, sous le même nom de
+  fichier, avec `empreinte`, `title`, et les sections `## Closed`, `## Detour`, `## Dates`.
+- Relis le français AVANT de recopier une empreinte : elle affirme que l'anglais dit la même chose. Une
+  empreinte recopiée sans relire publie un texte faux.
+- Traduis ce que dit la fiche, rien de plus : ni date, ni distance, ni lieu qui n'y soit pas. Une
+  interdiction se traduit toujours. Écris un anglais britannique simple, dates en « 11 July 2026 ».
+- Dans le doute, ne touche pas à la traduction : la page affiche alors le titre français, la gravité, la
+  date de vérification et le lien officiel. Une traduction en retard ne bloque jamais la mise en ligne.
+- Une règle de bivouac qui change se reprend de la même façon dans `referentiel/anglais.json`.
+
 MISE À JOUR DU REGISTRE — UNE ALERTE = UN FICHIER `livrables/alertes/<clé-slugifiée>.md`
 (NE PAS changer le schéma, le site est branché dessus).
 

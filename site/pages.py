@@ -17,6 +17,7 @@ from datetime import date
 from pathlib import Path
 
 import affiches as a
+import anglais
 import build_site as b
 import dessin as d
 import mots as m
@@ -153,6 +154,8 @@ class Contexte:
         self.par_region = par_region
         self.pages_regions = [r for r in b.load_regions() if par_region.get(r["slug"])]
 
+        self.pages_anglaises = anglais.pages_actives(self)
+
         n = len(self.actives)
         self.resume_sans_rouge = (
             f"{nombre(n, 'alerte active', 'alertes actives')}, aucune n'est rouge. Cela ne garantit pas "
@@ -271,11 +274,21 @@ def fil_ld(etapes) -> dict:
         for i, (n, u) in enumerate(etapes, 1)]}
 
 
+LANGUES = {
+    "fr": {"locale": "fr_FR", "image": "Alertes-Rando.info : sentiers fermés et déviations en Europe",
+           "contenu": "Aller au contenu", "haut": "Remonter en haut de la page"},
+    "en": {"locale": "en_GB", "image": "Alertes-Rando.info: closed trails and detours in Europe",
+           "contenu": "Skip to content", "haut": "Back to top"}}
+
+
 def squelette(ctx, *, chemin, titre, description, corps, etapes=None, graphe=None, noindex=False,
               og_type="website", scripts=(), tete_html="", fin=None, affiche=False,
-              champ="f-jaune", actif=""):
+              champ="f-jaune", actif="", langue="fr", entete="", versions=None):
     """Assemble une page. `chemin` = URL canonique relative à la racine, « / » compris.
-    `affiche` : la page porte une composition à l'échelle, qui se réduit sous 1440 px."""
+    `affiche` : la page porte une composition à l'échelle, qui se réduit sous 1440 px.
+    `versions` : {langue: chemin} quand la page existe en plusieurs langues."""
+    mots = LANGUES[langue]
+    typographie = typo if langue == "fr" else anglais.typo
     complet = titre if len(titre) > TITRE_MAX - 16 else f"{titre} | Alertes-Rando"
     canon = SITE + chemin
     robots = '<meta name="robots" content="noindex, follow">\n' if noindex else ""
@@ -286,29 +299,30 @@ def squelette(ctx, *, chemin, titre, description, corps, etapes=None, graphe=Non
     analytics = (f'<script defer src="https://cloud.umami.is/script.js" '
                  f'data-website-id="{b.UMAMI_WEBSITE_ID}"></script>' if b.UMAMI_WEBSITE_ID else "")
     js = "".join(f'<script defer src="{ctx.assets[s]}"></script>' for s in ("site.js", *scripts))
-    corps = typo(corps + (f'<div class="ar-sable ar-sable--fil">{fil_ariane(etapes)}</div>' if etapes else ""))
+    autres = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{u}">\n' for x, u in (versions or {}).items())
+    corps = typographie(corps + (f'<div class="ar-sable ar-sable--fil">{fil_ariane(etapes)}</div>' if etapes else ""))
     recherche_cible = "" if 'id="q"' in corps else recherche()
-    fin = typo(fin if fin is not None else pied(chercher=recherche_cible))
+    fin = typographie(fin if fin is not None else pied(chercher=recherche_cible))
     return f"""<!doctype html>
-<html lang="fr">
+<html lang="{langue}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(complet)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{canon}">
-{robots}<meta name="theme-color" content="#ddd9c1" media="(prefers-color-scheme: light)">
+{autres}{robots}<meta name="theme-color" content="#ddd9c1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1510" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{NOM}">
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="{mots["locale"]}">
 <meta property="og:image" content="{SITE}/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Alertes-Rando.info : sentiers fermés et déviations en Europe">
+<meta property="og:image:alt" content="{mots["image"]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -320,15 +334,15 @@ def squelette(ctx, *, chemin, titre, description, corps, etapes=None, graphe=Non
 {donnees}
 </head>
 <body>
-<a class="ar-saut" href="#main">Aller au contenu</a>
+<a class="ar-saut" href="#main">{mots["contenu"]}</a>
 <div class="ar-page{' ar-page--affiche' if affiche else ''}">
-{tete(champ, actif)}
+{entete or tete(champ, actif)}
 <main id="main" tabindex="-1">
 {corps}
 </main>
 {fin}
 </div>
-<button type="button" id="totop" class="ar-haut-page" aria-label="Remonter en haut de la page">{FLECHE_HAUT}</button>
+<button type="button" id="totop" class="ar-haut-page" aria-label="{mots["haut"]}">{FLECHE_HAUT}</button>
 {js}
 </body>
 </html>
@@ -860,15 +874,17 @@ def page_sentier(ctx, s) -> str:
         liens = ('<section><h2 class="ar-titre">Par région traversée</h2>'
                  f"{puces_regions(ctx, regions)}</section>\n")
     chemin = f"/sentiers/{s['slug']}/"
+    en = next((anglais.url_page(p) for p in ctx.pages_anglaises if p["sentier"] == s["nom"]), "")
+    vers_en = f'<p class="ar-note"><a href="{en}" hreflang="en" lang="en">Read this page in English</a></p>' if en else ""
     une, carte = a.une_sentier(ctx, s, [c for c in cards if not b.est_close(c)],
                                t(f"{s['titre']} : {s['question']}"),
-                               f'<p class="ar-texte">{etat_chiffre(ctx, cards, s["nom"])}</p>')
+                               f'<p class="ar-texte">{etat_chiffre(ctx, cards, s["nom"])}</p>{vers_en}')
     corps = une + corps_dossier(ctx, t(s["descriptif"]), cards, biv, liens,
                                 ctx.reperes.get(s["slug"], []), s["nom"])
     return squelette(
         ctx, chemin=chemin, titre=titre_sentier(s, n),
         description=resume_sentier(ctx, s, n, len(cards)),
-        corps=corps, actif="sentiers", affiche=carte,
+        corps=corps, actif="sentiers", affiche=carte, versions={"fr": chemin, "en": en} if en else None,
         fin=pied(d.action("/carte/", "Voir la carte des alertes"), carte, recherche()),
         etapes=[("Alertes", "/"), ("Sentiers", "/sentiers/"), (s["nom"], chemin)],
         graphe=[{"@type": "CollectionPage", "name": f"{s['titre']} : {s['question']}",
@@ -1341,6 +1357,8 @@ def construire(ctx) -> tuple:
     for s in ctx.pages_sentiers:
         pose(f"/sentiers/{s['slug']}/", page_sentier(ctx, s),
              modif_sentier(ctx, s))
+    for p in ctx.pages_anglaises:
+        pose(anglais.url_page(p), anglais.page(ctx, p), anglais.lastmod(ctx, p))
     pose("/regions/", page_index_regions(ctx), ctx.latest)
     for r in ctx.pages_regions:
         pose(f"/regions/{r['slug']}/", page_region(ctx, r),

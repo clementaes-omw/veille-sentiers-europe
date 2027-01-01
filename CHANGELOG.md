@@ -7,6 +7,17 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2027-01-01 — Une première page en anglais : le Tour du Mont-Blanc
+
+`/en/tour-du-mont-blanc/` réunit les alertes du sentier et trois règles de bivouac. C'est le modèle des
+neuf pages anglaises suivantes. Aucune alerte n'a de page anglaise à elle.
+
+Une traduction en retard est plus dangereuse qu'une traduction absente. La gravité, la date de vérification
+et les liens viennent toujours de la fiche française. Le texte anglais ne s'affiche que si le français n'a
+pas changé depuis la traduction, et si ses dates, ses nombres et ses lieux s'y retrouvent. Sinon la page
+renvoie à la source officielle et au français. Le build l'annonce sans s'arrêter : une traduction ne doit
+jamais retarder une alerte.
+
 ## 2027-01-01 — La page À propos occupe toute la largeur
 
 Le texte s'arrêtait à 72 caractères et le formulaire à 560 px, calés à gauche : sur ordinateur, la moitié

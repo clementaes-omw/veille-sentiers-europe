@@ -1210,6 +1210,9 @@ def build():
         "l'état du terrain (non bloquant, à nettoyer au prochain passage sur la fiche) :")
     liste_avertissements("titres", titres_warnings(cards) + doublons,
                          "point(s) à reprendre pour les pages (non bloquant) :")
+    import anglais
+    liste_avertissements("anglais", [f"{q} : {motif}" + (f" (empreinte {emp})" if emp else "") for q, motif, emp in anglais.controle(cards, bivouac)],
+                         "texte(s) anglais non affiché(s), la page renvoie au français (non bloquant) :")
     liste_avertissements("repères", reperes_warnings(latest_iso),
                          "ligne(s) de referentiel/sentiers-reperes.csv à reprendre (non bloquant) :")
     if errs:
