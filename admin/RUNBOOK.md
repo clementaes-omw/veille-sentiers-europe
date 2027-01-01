@@ -23,7 +23,8 @@
 | État du site et missions dues | `python3 admin/controle.py` |
 | Simuler une autre heure | `python3 admin/controle.py --a 2027-01-02T08:20` |
 | Les 5 alertes à contre-vérifier | `python3 admin/controle.py tirage` |
-| Liens morts et indécis | `python3 admin/controle.py liens` |
+| Liens morts, en panne ou fermés aux robots | `python3 admin/controle.py liens` |
+| Ce que disent les sources officielles en ce moment | `python3 admin/lecture.py --lancer` |
 | Alertes annonçables, et pourquoi les autres non | `python3 admin/social.py candidats` |
 | Annonces à corriger | `python3 admin/social.py a-corriger` |
 | Écrire un brouillon | `python3 admin/social.py brouillon bluesky annonce CLÉ [CLÉ…] [--essai]` |

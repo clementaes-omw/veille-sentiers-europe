@@ -23,6 +23,9 @@ registre, le courrier et les annonces. Il relance la veille une fois, puis prév
   jamais publier deux fois. Aucun compte n'est branché. Les textes suivent la position choisie ce
   jour par Clément, « Le réflexe avant de partir ».
 - Chaque PR lance les tests de l'administrateur.
+- **Lecture des sources** (nouvelle tâche GitHub) : elle ouvre en direct les pages officielles d'une alerte à
+  annoncer et en rend le texte brut. Au premier passage, l'outil de lecture des agents avait servi des copies
+  de la veille ou échoué sur 4 sources de la tempête Éric. Un site qui refuse les robots n'est pas lu.
 
 **Carte.** La fiche de l'incendie du Cap Fréhel s'affichait à 84 km du Cap.
 

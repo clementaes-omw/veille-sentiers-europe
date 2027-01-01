@@ -1,0 +1,34 @@
+name: Lecture des sources
+
+# Ouvre en direct les sources officielles des alertes à annoncer et en écrit le texte, avec l'heure, dans
+# le journal du job. Le relecteur d'une publication s'y fie, car l'outil de lecture des agents sert parfois
+# une copie de la veille. Un site qui refuse les robots n'est pas lu. Rien n'est modifié ni envoyé.
+on:
+  workflow_dispatch:
+    inputs:
+      cles:
+        description: "Clés d'alertes, une par ligne. Vide : toutes les alertes annonçables."
+        required: false
+        default: ""
+  pull_request:
+    branches: [main]
+    paths: ["admin/lecture.py", ".github/workflows/lecture.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  lecture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Outils PDF
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-fra > /dev/null
+      - name: Lire les sources
+        env:
+          CLES: ${{ inputs.cles }}
+        run: python admin/lecture.py

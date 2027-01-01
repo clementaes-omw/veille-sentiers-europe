@@ -418,6 +418,7 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
         if len(fiches) == 1 and evenement(fiches[0]):
             freres = [c for c in cartes.values() if c is not fiches[0] and evenement(c) == evenement(fiches[0])
                       and not refus_annonce(c, maint) and not deja(p["reseau"], c["cle"], "annonce", envois)]
+            freres = [c for c in freres if c["cle"] not in (p.get("ecartees") or [])]
             if freres:
                 e.append(f"{len(freres)} autre(s) alerte(s) du même événement : faire un seul message groupé")
         if ROUVERT.search(nu):
@@ -603,6 +604,8 @@ def main(argv=None) -> int:
             q.add_argument("type", choices=TYPES)
             q.add_argument("cles", nargs="*")
             q.add_argument("--cible", default="")
+            q.add_argument("--ecartee", action="append", default=[], metavar="CLÉ",
+                           help="alerte du même événement dont la source n'a pas pu être relue aujourd'hui")
         q.add_argument("--image", default="")
         q.add_argument("--alt", default="")
         q.add_argument("--essai", action="store_true")
@@ -632,6 +635,8 @@ def main(argv=None) -> int:
             return 1
         texte = "" if type_ == "retrait" else attendu({"type": type_}, [cartes[c] for c in cles if c in cartes], maint)
         p = nouvelle(o.reseau, type_, cles, texte, maint, getattr(o, "cible", ""), o.image, o.alt)
+        if getattr(o, "ecartee", []):
+            p["ecartees"] = o.ecartee
         suspens = next((x for x in envois if x["id"] == p["id"] and x["etat"] in ("en_cours", "a_verifier")), None)
         if suspens and not o.essai:
             print(f"envoi {suspens['etat']} pour cet identifiant : le régler d'abord (RUNBOOK)", file=sys.stderr)

@@ -166,9 +166,10 @@ def dns() -> None:
 
 
 def juge_lien(url: str) -> tuple:
-    """mort : la page n'existe plus. indecis : le serveur refuse les robots ou est en panne."""
+    """mort : la page n'existe plus. refus : le site répond, mais pas aux robots. indecis : panne."""
     code, _, _ = lit(url, essais=1, limite=2048)
-    return ("mort" if code in (404, 410, 0) else "ok" if 200 <= code < 400 else "indecis"), code, url
+    return ("mort" if code in (404, 410, 0) else "ok" if 200 <= code < 400 else
+            "refus" if code in (401, 403, 429, 451) else "indecis"), code, url
 
 
 def liens() -> None:
@@ -181,10 +182,10 @@ def liens() -> None:
         res = list(ex.map(juge_lien, urls))
         # une seconde chance, plus tard, pour tout ce qui n'a pas répondu : un raté isolé n'est pas une mort
         res = [x for x in res if x[0] == "ok"] + list(ex.map(juge_lien, [u for e, _, u in res if e != "ok"]))
-    par = {k: [(c, u) for e, c, u in res if e == k] for k in ("mort", "indecis", "ok")}
+    par = {k: [(c, u) for e, c, u in res if e == k] for k in ("mort", "refus", "indecis", "ok")}
     dit("notice", "Liens des sources", f"{len(urls)} liens : {len(par['ok'])} répondent, {len(par['mort'])} morts, "
-        f"{len(par['indecis'])} indécis (refus des robots ou panne : à rouvrir à la main)")
-    for k, titre in (("mort", "Liens morts"), ("indecis", "Liens indécis")):
+        f"{len(par['refus'])} refusent les robots (rien à réparer), {len(par['indecis'])} en panne")
+    for k, titre in (("mort", "Liens morts"), ("indecis", "Liens en panne"), ("refus", "Liens qui refusent les robots")):
         # dix annotations au plus par niveau et par étape chez GitHub : on groupe
         for i in range(0, min(len(par[k]), 60), 15):
             dit("warning" if k == "mort" else "notice", titre,
