@@ -193,6 +193,15 @@ class Missions(unittest.TestCase):
         d = ct.missions_dues(date(2027, 1, 5), M, [])
         self.assertEqual(([m["id"] for m in d["entretien"]], len(d["a_soumettre"])), (["E0", "E1", "E2"], 1))
 
+    def test_une_question_par_semaine(self):
+        M = [{"id": "M13", "cadence": "mois", "autonomie": "Demande"}, {"id": "M17", "cadence": "trimestre", "autonomie": "Demande"}]
+        J = [{"date": "2027-01-01", "missions": "M13"}]
+        self.assertEqual(ct.missions_dues(date(2027, 1, 5), M, J)["a_soumettre"], [])
+        self.assertEqual([m["id"] for m in ct.missions_dues(date(2027, 1, 9), M, J)["a_soumettre"]], ["M17"])
+
+    def test_rien_avant_la_mise_en_service(self):
+        self.assertEqual(self.ids(date(2027, 1, 2), [{"date": "2027-01-02", "missions": "M1 M6"}])[0], ["M24"])
+
     def test_ligne_de_journal_incomplete(self):
         self.assertEqual(ct.derniere_fois([{"date": "2027-01-01", "missions": None}]), {})
 

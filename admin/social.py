@@ -293,7 +293,7 @@ def texte_recap(ref) -> str:
     return (f"Sentiers d'Europe, semaine du {jour(s['debut'])} au {jour(ref)} : "
             f"{n('neuves', 'nouvelle alerte', 'nouvelles alertes')}, {n('closes', 'alerte close', 'alertes closes')}. "
             f"{n('actives', 'alerte en cours', 'alertes en cours')}, dont {n('rouges', 'rouge', 'rouges')}.\n"
-            f"Par sentier : {SITE}/sentiers/")
+            f"Pas d'alerte ne veut pas dire ouvert : vérifiez avant de partir.\nPar sentier : {SITE}/sentiers/")
 
 
 # ---------------------------------------------------------------- publication

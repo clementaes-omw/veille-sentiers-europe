@@ -10,7 +10,8 @@ pourquoi le champ de recherche est figé à 16 px.
 ## 2027-01-01 — Les titres posent la question du marcheur
 
 Clément a choisi la position du site : « le réflexe avant de partir ». Dans Google, on tape un
-sentier et « ouvert », « fermé » ou « bivouac interdit ». Personne ne cherche « alertes rando ».
+sentier et « ouvert », « fermé » ou « bivouac interdit ». « Alertes rando » n'apparaît dans aucune
+des 41 recherches relevées par Search Console en décembre.
 
 - **Accueil** : « Sentiers fermés, déviations, bivouac : vérifiez avant de partir ».
 - **Sentiers** : « GR®10 : ouvert ou fermé ? 6 alertes, déviations ». La première phrase donne le
@@ -33,7 +34,8 @@ registre, le courrier et les annonces. Il relance la veille une fois, puis prév
   en ligne. Le lundi : toutes les sources des alertes actives et les versions des composants.
 - **Réseaux sociaux** (nouvelle tâche GitHub, à blanc) : `admin/social.py` écrit le texte depuis la fiche
   et refuse toute phrase ajoutée à la main. `admin/envoi.py` écrit l'état avant d'envoyer, pour ne
-  jamais publier deux fois. Aucun compte n'est branché, et les annonces attendent le positionnement.
+  jamais publier deux fois. Aucun compte n'est branché. Les textes suivent la position choisie ce
+  jour par Clément, « Le réflexe avant de partir ».
 - Chaque PR lance les tests de l'administrateur.
 
 **Carte.** La fiche de l'incendie du Cap Fréhel s'affichait à 84 km du Cap.
