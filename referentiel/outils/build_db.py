@@ -4,8 +4,9 @@
 import csv
 import re
 import sys
+from pathlib import Path
 
-OUT = "/Users/clement/Library/CloudStorage/Dropbox/OMW/OMW - Agents/veille-europe/referentiel/sentiers-db.csv"
+OUT = Path(__file__).resolve().parents[1] / "sentiers-db.csv"
 
 # ---------------------------------------------------------------- dept → zone
 DEPT_ZONE = {

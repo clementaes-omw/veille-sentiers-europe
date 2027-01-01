@@ -53,7 +53,7 @@ avec deux différences structurantes :
   `site/dessin/LISEZMOI.md` — provenance et licences des dessins.
 - `referentiel/sentiers-pages.csv` et `referentiel/regions.csv` — les sentiers et les régions qui
   ont leur page.
-- **Les mots du site.** Position choisie par Clément le 01/01/2027 : « le réflexe avant de partir ».
+- **Les mots du site.** Position choisie par l'éditeur le 01/01/2027 : « le réflexe avant de partir ».
   Une page répond à une question sur un lieu. Employer : fermé, dévié, rouvert, interdit, accès
   réglementé ; ouvert ou fermé, autorisé ou interdit ; le nom usuel du sentier, la commune, le
   massif, le col ; arrêté, source, vérifié le. Éviter : perturbation, impacté, incident, zone ou

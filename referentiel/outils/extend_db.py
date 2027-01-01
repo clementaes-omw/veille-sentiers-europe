@@ -2,9 +2,11 @@
 """Extension Europe de sentiers-db.csv : GR espagnols (es.wikipedia), GR belges,
 E-paths, + couche curée CH/IT/AT/DE/BENELUX/UK-IE/SCAND/IS/PT/ES."""
 import csv
+import os
 import re
+from pathlib import Path
 
-DB = "/Users/clement/Library/CloudStorage/Dropbox/OMW/OMW - Agents/veille-europe/referentiel/sentiers-db.csv"
+DB = Path(__file__).resolve().parents[1] / "sentiers-db.csv"
 
 # mots-clés (villes/provinces) → zone ES
 ES_KEYS = {
@@ -55,7 +57,7 @@ def clean(t):
     t = re.sub(r"\{\{[^}]*\}\}", "", t)
     return re.sub(r"\s+", " ", t).strip()
 
-SCRATCH = "/private/tmp/claude-501/-Users-clement/95437a69-196e-4202-9334-415e7bb14af9/scratchpad/"
+SCRATCH = os.environ.get("DUMPS", ".") + "/"      # dossier des dumps Wikipédia
 rows = []
 
 # ------------------------------------------------ GR espagnols (tableau es.wiki)

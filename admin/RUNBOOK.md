@@ -13,8 +13,8 @@
 | Mode | Effet |
 | --- | --- |
 | `dry-run` | Rien ne part. Les essais vont dans `admin/social/essais/`. |
-| `approval` | Chaque texte attend le oui de Clément, qui vaut pour ce texte exact. Un retrait part sans attendre. |
-| `live` | Part après relecture et contrôles verts. Seul Clément décide d'y passer. |
+| `approval` | Chaque texte attend le oui de l'éditeur, qui vaut pour ce texte exact. Un retrait part sans attendre. |
+| `live` | Part après relecture et contrôles verts. Seul l'éditeur décide d'y passer. |
 
 ## Commandes
 
@@ -41,14 +41,14 @@ Une clé d'alerte contient des `|` : toujours l'écrire entre guillemets simples
 `'fermeture|Cotes-Armor-Plevenon|…|2026-12-31'`. Un identifiant de publication aussi.
 
 Le texte d'une publication vient toujours du gabarit de `admin/social.py`. Une phrase écrite à la main est
-refusée : pour changer une tournure, changer le gabarit, par une PR que Clément valide.
+refusée : pour changer une tournure, changer le gabarit, par une PR que l'éditeur valide.
 
 Dans GitHub, onglet Actions : « Santé du site » relance le contrôle complet, liens et versions compris.
 « Réseaux sociaux » vérifie les clés sans rien publier (case cochée par défaut).
 
 ## Clés
 
-Dans les secrets du dépôt (Settings, Secrets and variables, Actions), collées par Clément et jamais
+Dans les secrets du dépôt (Settings, Secrets and variables, Actions), collées par l'éditeur et jamais
 ailleurs : `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` (un mot de passe d'application), `FACEBOOK_PAGE_ID`,
 `FACEBOOK_PAGE_TOKEN` (jeton de Page issu d'un jeton utilisateur longue durée), `INSTAGRAM_USER_ID`,
 `INSTAGRAM_TOKEN`. La variable `GRAPH_VERSION` change la version de l'API Meta (v25.0 par défaut).

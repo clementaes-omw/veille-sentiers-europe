@@ -1,11 +1,11 @@
 id;famille;mission;cadence;autonomie;preuve;attend
-M1;Veille;Vérifier que le bulletin du jour est en ligne, relancer la veille sinon;jour;Seul;Bulletin en ligne avant 9 h, ou Clément prévenu avant 11 h;
+M1;Veille;Vérifier que le bulletin du jour est en ligne, relancer la veille sinon;jour;Seul;Bulletin en ligne avant 9 h, ou l'éditeur prévenu avant 11 h;
 M2;Veille;Suivre l'audit du registre;jour;Seul;Aucun constat bloquant de plus de 24 h;
 M3;Veille;Contre-vérifier 5 alertes actives tirées au hasard, source officielle rouverte;lundi;Signale;5 sur 5 conformes, sinon la même erreur est cherchée dans les autres fiches;
 M4;Veille;Contrôler les liens vers les sources des alertes actives;mois;Seul;Chaque lien mort est remplacé ou signalé sur la fiche;
 M5;Veille;Relire les règles de bivouac, les fiches non confirmées d'abord;mois;Seul;Aucune fiche relue il y a plus de 180 jours;
 M6;Veille;Relire les repères de sentier;date:06-30|12-31;Seul;Aucun repère de plus de 200 jours;
-M7;Veille;Revoir les zones et les sources avant la saison;date:05-02|11-02;Demande;Liste des zones oubliées ou muettes remise à Clément;
+M7;Veille;Revoir les zones et les sources avant la saison;date:05-02|11-02;Demande;Liste des zones oubliées ou muettes remise à l'éditeur;
 M8;Technique;Contrôler que les pages clés répondent et s'affichent;jour;Seul;Accueil, carte, recherche, un sentier et les alertes du jour répondent;
 M9;Technique;Surveiller les déploiements et les tâches GitHub;jour;Seul;Aucun échec sans cause écrite le jour même;
 M10;Technique;Réparer une panne ou un défaut d'affichage;evenement;Signale;Site rétabli au même passage, rendu vérifié sur téléphone et ordinateur;
@@ -13,21 +13,21 @@ M11;Technique;Mesurer le poids, la vitesse et l'accessibilité;mois;Seul;Accueil
 M12;Technique;Tenir à jour les composants des tâches GitHub;mois;Seul;Aucun composant abandonné ou signalé vulnérable;
 M13;Technique;Ranger le dépôt : branches, issues, description;mois;Demande;Seules les branches utiles restent;
 M14;Technique;Reconstruire le site depuis une copie hors GitHub;trimestre;Seul;Site complet reconstruit depuis la copie;
-M15;Domaine;Surveiller l'échéance du domaine, le certificat HTTPS et les DNS;mois;Seul;Clément prévenu 60 jours avant l'échéance;
+M15;Domaine;Surveiller l'échéance du domaine, le certificat HTTPS et les DNS;mois;Seul;L'éditeur prévenu 60 jours avant l'échéance;
 M16;Domaine;Renouveler les clés qui expirent et revoir les accès;trimestre;Seul;Aucune clé à moins de 15 jours de son expiration;
 M17;Domaine;Protéger la branche principale du dépôt;trimestre;Demande;Aucune modification sans contrôle vert, et la relève du courrier fonctionne encore;
 M18;Référencement;Suivre les pages indexées et les erreurs Google;lundi;Seul;Chiffre comparé à la semaine précédente, blocage expliqué;
-M19;Référencement;Appliquer une recommandation de l'équipe SEO;lundi;Signale;Recommandation appliquée puis mesurée à 4 semaines;plan de référencement validé par Clément
-M20;Référencement;Créer ou étoffer la page d'un sentier qui cumule des alertes;evenement;Signale;Chaque fait porte sa source et sa date;plan de référencement validé par Clément
-M21;Référencement;Préparer trois prises de contact pour faire citer le site;mois;Clément;Brouillons personnalisés prêts à envoyer;plan de référencement validé par Clément
+M19;Référencement;Appliquer une recommandation de l'équipe SEO;lundi;Signale;Recommandation appliquée puis mesurée à 4 semaines;plan de référencement validé par l'éditeur
+M20;Référencement;Créer ou étoffer la page d'un sentier qui cumule des alertes;evenement;Signale;Chaque fait porte sa source et sa date;plan de référencement validé par l'éditeur
+M21;Référencement;Préparer trois prises de contact pour faire citer le site;mois;Éditeur;Brouillons personnalisés prêts à envoyer;plan de référencement validé par l'éditeur
 M22;Réseaux;Annoncer les alertes rouges officielles;jour;Demande;Annonce conforme à l'arrêté relu le jour même;
 M23;Réseaux;Corriger ou retirer l'annonce d'une alerte levée;jour;Signale;Aucune annonce trompeuse après le passage;
 M24;Réseaux;Publier le récapitulatif de la semaine;vendredi;Demande;Chaque ligne mène à une page du site;
-M25;Réseaux;Lire les commentaires, en tirer les signalements, préparer les réponses;jour;Clément;Aucun signalement sans suite après 48 h;ouverture des comptes
+M25;Réseaux;Lire les commentaires, en tirer les signalements, préparer les réponses;jour;Éditeur;Aucun signalement sans suite après 48 h;ouverture des comptes
 M26;Courrier;Relever la boîte, écarter le spam, vérifier les signalements;jour;Seul;Aucun message sans traitement après 48 h;
-M27;Courrier;Préparer les réponses;jour;Clément;Brouillon dans la boîte sous 48 h;
-M28;Courrier;Transmettre une demande de retrait, une plainte ou un message de la presse;evenement;Clément;Clément prévenu au même passage;
-M29;Légal;Tenir les mentions légales et l'information sur les données personnelles;evenement;Demande;Pages relues par Clément et à jour;
+M27;Courrier;Préparer les réponses;jour;Éditeur;Brouillon dans la boîte sous 48 h;
+M28;Courrier;Transmettre une demande de retrait, une plainte ou un message de la presse;evenement;Éditeur;L'éditeur prévenu au même passage;
+M29;Légal;Tenir les mentions légales et l'information sur les données personnelles;evenement;Demande;Pages relues par l'éditeur et à jour;
 M30;Légal;Vérifier les droits des photos, des cartes et de la marque GR®;evenement;Seul;Auteur et licence connus, position retirée de la photo;
 M31;Pilotage;Mesurer l'audience et envoyer le bilan du lundi;lundi;Seul;150 mots, mauvais chiffres d'abord, une seule action proposée;
 M32;Pilotage;Revoir ses erreurs, son temps de passage et ses consignes, tenir le vault à jour;mois;Seul;Trois changements au plus, chacun lié à une erreur constatée;

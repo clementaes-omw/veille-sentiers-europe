@@ -35,7 +35,7 @@ ALERTE_A = (10, 25)           # le retour est programmé à 10 h 30 ; un peu d'a
 TACHES = {"pages.yml": 48, "courrier.yml": 36, "watchdog-veille.yml": 36, "audit-qualite.yml": 36,
           "sante.yml": 36, "social.yml": None}              # social : à la demande, jamais « muette »
 MISE_EN_SERVICE = date(2027, 1, 1)
-DEMANDE_TOUS_LES = timedelta(days=7)   # Clément ne reçoit pas une pile de questions
+DEMANDE_TOUS_LES = timedelta(days=7)   # l'éditeur ne reçoit pas une pile de questions
 ENTRETIEN_PAR_PASSAGE = 3     # missions mensuelles ou plus rares
 
 
@@ -82,7 +82,7 @@ def decide_veille(maint: datetime, etat: dict, relancee: bool) -> tuple:
     if etat["ou"] != "main" and etat["ou"] != "nulle part" and tard:
         ou = f"la PR {etat['pr']}" if etat["ou"] == "pr" else f"la branche {etat['branche']}"
         return "ALERTER", (f"Le bulletin est bloqué dans {ou}. Le publier si les contrôles sont verts, et prévenir "
-                           "Clément avant 11 h dans tous les cas.")
+                           "l'éditeur avant 11 h dans tous les cas.")
     if etat["ou"] == "pr":
         return "PUBLIER", f"Le bulletin est prêt dans la PR {etat['pr']} : vérifier ses contrôles et la fusionner."
     if etat["ou"] == "branche":
@@ -90,13 +90,13 @@ def decide_veille(maint: datetime, etat: dict, relancee: bool) -> tuple:
     if hm < (7, 45) and not relancee:
         return "ATTENDRE", "La veille part vers 7 h : il est trop tôt pour la juger."
     if tard:
-        return "ALERTER", ("Toujours pas de bulletin : prévenir Clément avant 11 h, avec la cause lue dans la "
+        return "ALERTER", ("Toujours pas de bulletin : prévenir l'éditeur avant 11 h, avec la cause lue dans la "
                            "session de la veille et le geste précis qui débloque.")
     if relancee:
         return "ATTENDRE", "Veille déjà relancée : revérifier à 10 h 30."
     if hm <= RELANCE_AVANT:
         return "RELANCER", "Aucun bulletin : lire la session de la veille, la relancer une seule fois, revérifier à 10 h 30."
-    return "ALERTER", "Aucun bulletin et trop tard pour relancer dans les temps : prévenir Clément avec la cause."
+    return "ALERTER", "Aucun bulletin et trop tard pour relancer dans les temps : prévenir l'éditeur avec la cause."
 
 
 # ---------------------------------------------------------------- technique, registre, courrier
@@ -202,14 +202,14 @@ def echeance(cadence: str, jour: date):
 
 def missions_dues(jour: date, missions: list, journal: list) -> dict:
     """Les missions courtes dues, au plus trois missions d'entretien, la plus ancienne d'abord, et une
-    seule mission à soumettre à Clément : sans réponse, elle ne doit pas bloquer l'entretien."""
+    seule mission à soumettre à l'éditeur : sans réponse, elle ne doit pas bloquer l'entretien."""
     fait, courtes, entretien, demandes = derniere_fois(journal), [], [], []
     for m_ in missions:
         e = echeance(m_["cadence"], jour)
         if m_.get("attend") or e is None or fait.get(m_["id"], "") >= e.isoformat():
             continue
         (courtes if m_["cadence"] in ("jour", "lundi", "vendredi") else
-         demandes if m_.get("autonomie") in ("Demande", "Clément") else entretien).append(m_)
+         demandes if m_.get("autonomie") in ("Demande", "Éditeur") else entretien).append(m_)
     recentes = max((fait.get(m_["id"], "") for m_ in missions if m_.get("autonomie") == "Demande"
                     and m_["cadence"] in ("mois", "trimestre")), default="")
     if recentes > (jour - DEMANDE_TOUS_LES).isoformat():
@@ -302,7 +302,7 @@ def main(argv=None) -> int:
         print("\nModes : " + ", ".join(f"{k} {v}" for k, v in r["modes"].items()))
         print("\nMissions dues :\n" + "\n".join(f"  {x}" for x in r["missions"]["courtes"] + r["missions"]["entretien"]))
         for x in r["missions"]["a_soumettre"]:
-            print(f"  à préparer puis soumettre à Clément : {x}")
+            print(f"  à préparer puis soumettre à l'éditeur : {x}")
         if r["missions"]["en_attente"]:
             print("  aux prochains passages : " + " ".join(r["missions"]["en_attente"]))
         if r["missions"]["suspendues"]:

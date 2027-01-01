@@ -2,7 +2,7 @@ name: Réseaux sociaux
 
 # Envoie les publications prêtes de admin/social/. Seul endroit qui connaît les clés des comptes :
 # elles sont dans les secrets GitHub, jamais dans le dépôt. Une publication n'arrive ici que par une
-# fusion sur main, après relecture, et avec l'accord de Clément tant que le réseau est en « approval ».
+# fusion sur main, après relecture, et avec l'accord de l'éditeur tant que le réseau est en « approval ».
 # Tout couper : créer le fichier admin/ARRET, ou désactiver cette tâche dans l'onglet Actions.
 on:
   push:

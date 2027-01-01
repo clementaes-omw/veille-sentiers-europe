@@ -7,6 +7,13 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2027-01-01 — « L'éditeur » dans les documents de travail
+
+Les consignes, les missions et les outils disent « l'éditeur » pour la personne qui décide, comme les
+mentions légales. Dans `admin/missions.csv`, l'autonomie « Éditeur » veut dire : préparé ici, exécuté
+par l'éditeur seul. Les deux scripts de `referentiel/outils/` trouvent le registre par son chemin dans le
+dépôt, et lisent les exports Wikipédia dans le dossier donné par la variable `DUMPS`.
+
 ## 2027-01-01 — Des mentions légales, avec OMW Studio pour éditeur
 
 Le site ne nommait ni son éditeur ni son hébergeur. La page À propos porte les mentions légales, et un
@@ -40,7 +47,7 @@ des 41 recherches relevées par Search Console en décembre.
 Personne ne vérifiait que la veille avait publié : en décembre, elle tournait dans le cloud et
 s'arrêtait à la dernière étape, parce que sa consigne interdisait `git push` et exigeait un outil
 qu'elle n'avait plus. Chaque jour à 8 h 20, un agent contrôle maintenant le bulletin du jour, le site, le
-registre, le courrier et les annonces. Il relance la veille une fois, puis prévient Clément avant 11 h.
+registre, le courrier et les annonces. Il relance la veille une fois, puis prévient l'éditeur avant 11 h.
 
 - `ADMIN-PROMPT.md` dit ce qu'il fait seul et ce qu'il demande. `admin/RUNBOOK.md` dit comment tout couper.
 - `admin/controle.py` fait l'état du matin. `admin/missions.csv` liste les 32 missions et leur cadence.
@@ -49,7 +56,7 @@ registre, le courrier et les annonces. Il relance la veille une fois, puis prév
 - **Réseaux sociaux** (nouvelle tâche GitHub, à blanc) : `admin/social.py` écrit le texte depuis la fiche
   et refuse toute phrase ajoutée à la main. `admin/envoi.py` écrit l'état avant d'envoyer, pour ne
   jamais publier deux fois. Aucun compte n'est branché. Les textes suivent la position choisie ce
-  jour par Clément, « Le réflexe avant de partir ».
+  jour par l'éditeur, « Le réflexe avant de partir ».
 - Chaque PR lance les tests de l'administrateur.
 - **Lecture des sources** (nouvelle tâche GitHub) : elle ouvre en direct les pages officielles d'une alerte à
   annoncer et en rend le texte brut. Au premier passage, l'outil de lecture des agents avait servi des copies
