@@ -1237,6 +1237,9 @@ def page_apropos(ctx) -> str:
 <h2 class="ar-titre">Ce que le site contient</h2>
 <p>{len(ctx.actives)} alertes actives et {len(ctx.closes)} alertes closes au {ctx.etat_au()}, <a href="/rapports/">{len(ctx.digests)} rapports quotidiens</a> et <a href="/bivouac/">les règles de bivouac de {len(ctx.bivouac)} parcs, réserves et pays</a>. Tout est gratuit, sans compte et sans publicité. La mesure d'audience ne dépose aucun cookie.</p>
 <p class="ar-note">Ce site aide à préparer, il ne remplace jamais la source officielle. Avant de partir, vérifiez l'arrêté, la carte préfectorale ou la page du parc : elles seules font foi. <a href="/comment-savoir-si-un-sentier-est-ferme/">Où les trouver</a>.</p>
+<h2 class="ar-titre" id="editeur">Qui édite le site</h2>
+<p>{b.PHRASE_EDITEUR}.</p>
+<p class="ar-note">Hébergement : GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</p>
 </div><section class="ar-bande f-jaune ar-portion ar-contact" id="contact">
 <h2 class="ar-titre">Nous écrire</h2>
 <p class="ar-note">Vous avez croisé une déviation sur le terrain, ou repéré une fermeture que nous avons manquée ? Vous avez vu une erreur à signaler ? Les retours de marcheurs corrigent cette veille, et c'est ce qui la rend fiable.</p>
