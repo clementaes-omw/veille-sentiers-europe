@@ -11,7 +11,7 @@ Traitement autonome de la boîte `contact@alertes-rando.info`. Architecture et d
    résultat par un agent distinct (Vérificateur), et transforme les signalements en
    **pistes à confirmer**, jamais en alertes publiées.
 3. **Le lendemain 06h50** — les brouillons validés sont déposés dans le dossier Brouillons
-   de la boîte. Clément relit et envoie — ou pas.
+   de la boîte. L'éditeur relit et envoie — ou pas.
 
 ## Quatre garanties de conception
 

@@ -26,7 +26,7 @@ from pathlib import Path
 from admin.commun import DEPOT, RACINE, instant
 from admin.social import affiche
 
-# Secrets GitHub, collés par Clément dans les réglages du dépôt. Jamais ailleurs.
+# Secrets GitHub, collés par l'éditeur dans les réglages du dépôt. Jamais ailleurs.
 SECRETS = {"bluesky": ("BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD"),
            "facebook": ("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_TOKEN"),
            "instagram": ("INSTAGRAM_USER_ID", "INSTAGRAM_TOKEN")}

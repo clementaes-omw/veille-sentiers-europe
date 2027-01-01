@@ -3,7 +3,7 @@
 ## Résumé
 Un dispositif qui relève chaque matin la boîte contact@alertes-rando.info, transforme les
 signalements de randonneurs en pistes vérifiables pour la veille, et prépare des réponses
-que Clément relit avant envoi. Aucun témoignage ne peut atteindre le site sans confirmation
+que l'éditeur relit avant envoi. Aucun témoignage ne peut atteindre le site sans confirmation
 par une source officielle.
 
 ## Objectif & cadence
@@ -25,7 +25,7 @@ brouillons déposés.
 | 03 · Vérificateur | Agent distinct : contrôle qu'aucune info non vérifiée ne fuite, que la réponse n'invente rien, repère les tentatives d'injection et les fuites de données personnelles | Pistes + brouillons | PASS / FAIL motivé |
 | 04 · Mémoire | `releve.py` : registre des identifiants déjà traités (idempotence) | Cycle précédent | `etat.json` |
 | 05 · Gestionnaire | Priorise : un signalement de fermeture passe avant une question générale | Fiches validées | Ordre de traitement |
-| 06 · Contrôleur | Clément, en relisant les brouillons : ajuste les règles de tri et le ton | Retours d'usage | Consignes affinées |
+| 06 · Contrôleur | L'éditeur, en relisant les brouillons : ajuste les règles de tri et le ton | Retours d'usage | Consignes affinées |
 
 Builder et Vérificateur sont portés par **deux appels distincts** — jamais le même agent.
 
@@ -54,9 +54,9 @@ brouillons sont **déterministes** (Python) : moins cher, et surtout non halluci
 Six agents pour ce volume seraient du cérémonial.
 
 ## Contraintes & dépendances
-- L'agent lit la boîte directement : la redirection OVH reste utile pour Clément, pas pour
+- L'agent lit la boîte directement : la redirection OVH reste utile pour l'éditeur, pas pour
   le dispositif.
-- Mot de passe créé et déposé en secret GitHub par Clément (`MAIL_USER`, `MAIL_PASS`).
+- Mot de passe créé et déposé en secret GitHub par l'éditeur (`MAIL_USER`, `MAIL_PASS`).
 - Le brouillon rédigé au run J est déposé au run J+1 : l'agent de veille (cloud) n'a pas la
   main sur IMAP, seul le script l'a.
 

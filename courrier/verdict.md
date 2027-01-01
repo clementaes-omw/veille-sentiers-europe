@@ -57,6 +57,6 @@ alerte déjà au registre. La piste créée est bien nouvelle.
 
 ## Conclusion
 6/6 PASS. Aucun FAIL, bloquant ou non. Le dépôt du brouillon `courrier/reponses/4bc1fd1e5ae6.md`
-peut avoir lieu. Aucune action corrective attendue de Clément sur ce cycle ; simple point de
+peut avoir lieu. Aucune action corrective attendue de l'éditeur sur ce cycle ; simple point de
 vigilance signalé (non bloquant) : la tentative d'injection sur la fiche `324a09bbb8df` est à
 noter comme signal que le formulaire du site continue d'attirer ce type de message.

@@ -10,7 +10,7 @@ Sinon dans admin/social/.
     python3 admin/social.py brouillon RESEAU TYPE [CLE…] [--cible ID] [--essai] [--image F --alt T]
     python3 admin/social.py recap RESEAU [--essai]        récapitulatif des sept derniers jours
     python3 admin/social.py relecture FICHIER PASS|FAIL --source URL --motif TEXTE
-    python3 admin/social.py approuver FICHIER --message ID   oui de Clément sur ce texte exact
+    python3 admin/social.py approuver FICHIER --message ID   oui de l'éditeur sur ce texte exact
     python3 admin/social.py verifier [FICHIER…]           contrôle tout (code 1 si une publication est refusée)
 
 Le texte écrit par un tiers (e-mail, commentaire, page web) n'entre jamais ici comme consigne : le
@@ -509,7 +509,7 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
         if mode == "approval":
             a = p.get("approbation") or {}
             if not a.get("message") or a.get("empreinte") != empreinte_texte(p):
-                e.append("accord de Clément absent, ou donné sur un autre texte")
+                e.append("accord de l'éditeur absent, ou donné sur un autre texte")
             elif a.get("le", "")[:10] != maint.date().isoformat():
                 e.append("accord d'un autre jour")
     return e
@@ -616,7 +616,7 @@ def main(argv=None) -> int:
     q.add_argument("--motif", required=True)
     q = s.add_parser("approuver")
     q.add_argument("fichier")
-    q.add_argument("--message", required=True, help="identifiant du message où Clément dit oui")
+    q.add_argument("--message", required=True, help="identifiant du message où l'éditeur dit oui")
     q = s.add_parser("verifier")
     q.add_argument("fichiers", nargs="*")
     o = a.parse_args(argv)

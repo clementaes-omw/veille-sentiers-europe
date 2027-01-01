@@ -541,7 +541,7 @@ def lignes_bivouac(fiches) -> str:
 
 # ---------------------------------------------------------------- pages
 
-# La position du site, « le réflexe avant de partir », choisie par Clément le 01/01/2027. Le champ
+# La position du site, « le réflexe avant de partir », choisie par l'éditeur le 01/01/2027. Le champ
 # lexical qui en découle est dans docs/fonctionnement.md (« Les mots du site »).
 ACCROCHE = "Sentiers fermés, déviations, bivouac : vérifiez avant de partir"
 

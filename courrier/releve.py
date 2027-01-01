@@ -94,7 +94,7 @@ RE_SECURITE = re.compile(
 
 
 def est_securite(expediteur: str, sujet: str) -> bool:
-    """Vrai pour un message de connexion : on l'ignore, il reste dans la boîte pour Clément."""
+    """Vrai pour un message de connexion : on l'ignore, il reste dans la boîte pour l'éditeur."""
     domaine = email.utils.parseaddr(expediteur or "")[1].rpartition("@")[2].lower()
     return (any(domaine == d or domaine.endswith("." + d) for d in DOMAINES_SECURITE)
             or bool(RE_SECURITE.search(sujet or "")))
@@ -263,7 +263,7 @@ def main() -> int:
         for nom in deposes:
             print(f"  brouillon déposé : {nom}")
 
-        # On ne se fie PAS au drapeau « non lu » : si Clément consulte la boîte avant le
+        # On ne se fie PAS au drapeau « non lu » : si l'éditeur consulte la boîte avant le
         # run, les messages passeraient en « lu » et seraient perdus à jamais. On balaie
         # une fenêtre glissante et c'est etat.json qui fait foi pour l'idempotence.
         depuis = (datetime.now(timezone.utc) - timedelta(days=FENETRE_JOURS)).strftime("%d-%b-%Y")

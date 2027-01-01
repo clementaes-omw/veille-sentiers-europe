@@ -294,7 +294,7 @@ class CeQuiNePartPas(Base):
             p = self.publication(cles=cles, image="a.jpg", alt="Carte du GR®34 autour de Plevenon")
             self.assertEqual(self.refus(p), "")
             (d / "a.jpg").write_bytes(b"autre")
-            self.assertIn("accord de Clément absent", self.refus(p))
+            self.assertIn("accord de l'éditeur absent", self.refus(p))
 
     def test_accord_d_un_autre_jour(self):
         cles = self.ajoute(fiche())
@@ -320,12 +320,12 @@ class CeQuiNePartPas(Base):
         p["texte"] = p["texte"].replace("interdit", "fermé")
         r = self.refus(p)
         self.assertIn("changé depuis la relecture", r)
-        self.assertIn("accord de Clément absent", r)
+        self.assertIn("accord de l'éditeur absent", r)
 
     def test_sans_accord(self):
         cles = self.ajoute(fiche())
         p = self.publication(cles=cles, accord=False)
-        self.assertIn("accord de Clément absent", self.refus(p))
+        self.assertIn("accord de l'éditeur absent", self.refus(p))
         self.assertEqual(self.refus(p, mode="live"), "")
 
     def test_source_relue_hors_de_la_fiche(self):
