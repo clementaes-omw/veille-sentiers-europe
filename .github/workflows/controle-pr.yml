@@ -22,3 +22,7 @@ jobs:
           python-version: "3.12"
       - run: python site/build_site.py
       - run: python site/audit_qualite.py
+      - name: Tests de l'administrateur
+        run: python -m unittest discover -s admin/tests -t . -v
+      - name: Publications proposées
+        run: python admin/social.py verifier

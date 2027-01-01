@@ -7,6 +7,27 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2027-01-01 — Un administrateur tient le site chaque matin
+
+Personne ne vérifiait que la veille avait publié : en décembre, elle tournait dans le cloud et
+s'arrêtait à la dernière étape, parce que sa consigne interdisait `git push` et exigeait un outil
+qu'elle n'avait plus. Chaque jour à 8 h 20, un agent contrôle maintenant le bulletin du jour, le site, le
+registre, le courrier et les annonces. Il relance la veille une fois, puis prévient Clément avant 11 h.
+
+- `ADMIN-PROMPT.md` dit ce qu'il fait seul et ce qu'il demande. `admin/RUNBOOK.md` dit comment tout couper.
+- `admin/controle.py` fait l'état du matin. `admin/missions.csv` liste les 32 missions et leur cadence.
+- **Santé du site** (nouvelle tâche GitHub) : pages clés, poids, certificat, domaine, DNS après chaque mise
+  en ligne. Le lundi : toutes les sources des alertes actives et les versions des composants.
+- **Réseaux sociaux** (nouvelle tâche GitHub, à blanc) : `admin/social.py` refuse une annonce dont une date,
+  un nombre ou un lieu n'est pas dans la fiche. `admin/envoi.py` écrit l'état avant d'envoyer, pour ne
+  jamais publier deux fois. Aucun compte n'est branché, et les annonces attendent le positionnement.
+- Chaque PR lance les tests de l'administrateur.
+
+**Carte.** La fiche de l'incendie du Cap Fréhel s'affichait à 84 km du Cap.
+
+**Accessibilité.** Dans les rapports quotidiens, les sous-listes sont bien imbriquées, et les tableaux
+larges défilent au clavier. Aucune violation sérieuse sur 26 pages, téléphone et ordinateur.
+
 ## 2027-01-01 — Une fermeture « de A à B » se trace en entier
 
 La fiche « GR®34 de Guidel à Quiberon » ne montrait qu'un petit trait à Guidel. Un titre « de A à B »

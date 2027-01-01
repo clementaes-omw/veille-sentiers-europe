@@ -1,0 +1,42 @@
+name: Santé du site
+
+# Vérifie le site comme un visiteur : pages clés, poids, certificat, domaine, DNS. Le lundi, et à la
+# demande, il rouvre aussi toutes les sources des alertes actives et compare les versions des composants.
+# Le passage du matin de l'administrateur lit le résultat dans les annotations du job : sa machine n'a
+# pas accès au site. Il ne modifie rien et n'écrit à personne.
+on:
+  workflow_run:
+    workflows: ["Build & Deploy (GitHub Pages)"]
+    types: [completed]
+  schedule:
+    - cron: "23 5 * * *"
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ["admin/sante.py", ".github/workflows/sante.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sante-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  sante:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contrôle court
+        run: python admin/sante.py
+      - name: Sources des alertes et versions des composants
+        if: always() && (github.event.schedule == '41 4 * * 1' || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request')
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python admin/sante.py --liens --versions --seulement

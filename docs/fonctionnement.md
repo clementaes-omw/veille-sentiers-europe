@@ -87,6 +87,10 @@ avec deux différences structurantes :
   centroïdes existants au regard des alertes qu'ils portent, et vérifie le compte de marqueurs.
   Il écrit `livrables/verdict-carte.md` et n'ajoute que des lignes neuves au CSV.
 
+- `ADMIN-PROMPT.md` et `admin/` — **l'administrateur**, qui passe chaque matin à 8 h 20 après la veille :
+  contrôle du bulletin, du site, du registre et du courrier, missions d'entretien, publications sur les
+  réseaux. Mode d'emploi, interrupteur et clés dans `admin/RUNBOOK.md`.
+
 ## Lancer un run de veille
 
 Coller le contenu d'`agent-prompt.md` dans une session Claude Code (ou en faire une tâche

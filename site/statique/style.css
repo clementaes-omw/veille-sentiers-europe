@@ -240,7 +240,7 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 .ar-prose blockquote { border-left: 5px solid; margin: 0; padding-left: 16px; }
 .ar-prose hr { border: 0; border-top: 3px dotted; }
 .ar-prose code { font: 500 .92em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
-.ar-prose table { border-collapse: collapse; display: block; overflow-x: auto; font-size: 1rem; } .ar-prose th, .ar-prose td { text-align: left; vertical-align: top; padding: 8px 16px 8px 0; border-bottom: 2px solid var(--terre); }
+.ar-prose .table-wrap { overflow-x: auto; } .ar-prose table { border-collapse: collapse; font-size: 1rem; } .ar-prose th, .ar-prose td { text-align: left; vertical-align: top; padding: 8px 16px 8px 0; border-bottom: 2px solid var(--terre); }
 .tag { font-size: .8125rem; font-weight: 700; border: 2px solid; border-radius: 99px; padding: 0 8px; white-space: nowrap; }
 .tag.fait { display: none; }
 .liste > li { padding: 9px 0; max-width: 78ch; } .liste > li + li { border-top: 2px solid var(--terre); }
