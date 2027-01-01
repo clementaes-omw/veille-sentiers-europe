@@ -25,6 +25,12 @@ Par le [formulaire du site](https://www.alertes-rando.info/a-propos/#contact) ou
 dépôt. Indiquez le sentier, le lieu et ce que vous avez constaté. Chaque signalement est vérifié
 auprès d'une source officielle avant publication.
 
+## Réutiliser les alertes
+
+Les textes et les données se reprennent gratuitement, sous licence
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), à condition de citer Alertes-Rando.info
+avec un lien vers la page reprise. [`LICENCE.md`](LICENCE.md) dit ce qui est couvert et ce qui ne l'est pas.
+
 ## Ce que contient le dépôt
 
 - [`livrables/alertes/`](livrables/alertes/) : le registre, un fichier Markdown par alerte, active

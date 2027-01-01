@@ -181,6 +181,7 @@ FLECHE_HAUT = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><p
                'fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" '
                'stroke-linejoin="round"/></svg>')
 
+LICENCE = "https://creativecommons.org/licenses/by/4.0/"      # textes et données : voir LICENCE.md
 ORGANISATION = {"@type": "Organization", "@id": f"{SITE}/#organisation", "name": NOM,
                 "url": f"{SITE}/", "logo": f"{SITE}/icone-512.png"}
 
@@ -599,7 +600,7 @@ def page_accueil(ctx) -> str:
          "alternateName": ["Alertes Rando", "alertes-rando.info"], "inLanguage": "fr",
          "description": "Vérifier avant de partir si un grand sentier d'Europe est fermé, dévié "
                         "ou interdit au bivouac, avec la source et la date.",
-         "publisher": {"@id": f"{SITE}/#organisation"}},
+         "license": LICENCE, "publisher": {"@id": f"{SITE}/#organisation"}},
         ORGANISATION,
         {"@type": "CollectionPage", "@id": f"{SITE}/#page", "url": f"{SITE}/",
          "name": ACCROCHE, "inLanguage": "fr",
@@ -743,7 +744,7 @@ def page_alerte(ctx, c) -> str:
     resume = coupe(texte_nu(c["portion"]), 155 - len(verif) - len(tete_desc) - 1)
     article = {"@type": "Article", "headline": titre, "inLanguage": "fr",
                "url": SITE + url_alerte(c), "mainEntityOfPage": SITE + url_alerte(c),
-               "image": f"{SITE}/partage.png", "isAccessibleForFree": True,
+               "image": f"{SITE}/partage.png", "isAccessibleForFree": True, "license": LICENCE,
                "author": ORGANISATION, "publisher": {"@id": f"{SITE}/#organisation"}}
     for nom, cle in (("datePublished", "detection"), ("dateModified", "verif")):
         x = re.match(r"\d{4}-\d{2}(-\d{2})?", c[cle])
@@ -1252,7 +1253,10 @@ def page_apropos(ctx) -> str:
 </form>
 <p class="ar-note">Votre adresse ne sert qu'à vous répondre. Le message transite par le service FormSubmit, qui nous le fait parvenir par e-mail. Ce site ne le stocke pas, ne le transmet à personne et ne l'utilise à aucune autre fin.</p>
 </section>
-<div class="ar-prose"><h2 class="ar-titre">Cartes, photos et caractères</h2>
+<div class="ar-prose"><h2 class="ar-titre" id="reutiliser">Réutiliser les alertes</h2>
+<p>Vous tenez un gîte, un blog ou le site d'un comité ? Les alertes et les règles de bivouac se reprennent gratuitement, sous licence <a href="{LICENCE}deed.fr" target="_blank" rel="noopener license">CC BY 4.0</a>. La condition : citer Alertes-Rando.info avec un lien vers la page reprise.</p>
+<p>Une alerte copiée vieillit : reprenez aussi sa date de vérification. La licence ne couvre ni les extraits des sources citées, ni les photos, ni les fonds de carte.</p>
+<h2 class="ar-titre">Cartes, photos et caractères</h2>
 <p>Sur les cartes dessinées, le pointillé est le sentier, le trait plein est la partie fermée et un gros point est une alerte orange. Le tracé est indicatif : il suit la côte et situe l'alerte dans sa commune, il ne remplace ni une carte ni le balisage.</p>
 <p>Traits de côte : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licence ODbL. Lieux : <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, licence CC BY 4.0, et contours des communes de l'IGN et de l'INSEE. Caractères : Young Serif, National Park et Roboto, sous licence libre. Photos : Alertes-Rando.info.</p></div></div>"""
     return squelette(ctx, chemin="/a-propos/", titre="À propos et contact",
