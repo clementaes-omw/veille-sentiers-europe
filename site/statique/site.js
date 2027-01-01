@@ -187,6 +187,11 @@
     });
   }
 
+  /* ---------- fin d'interdiction dépassée depuis la mise en ligne ---------- */
+  [].forEach.call(document.querySelectorAll('[data-fin]'), function (p) {
+    if (Date.parse(p.dataset.fin) <= Date.now()) p.hidden = false;
+  });
+
   /* ---------- retour en haut ---------- */
   var haut = document.getElementById('totop');
   if (haut) {

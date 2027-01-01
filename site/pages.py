@@ -671,6 +671,18 @@ def suivi(c) -> str:
     return out
 
 
+def fin_depassee(c, ctx) -> str:
+    """Le site est construit le matin, une interdiction finit parfois à 15 h. site.js montre cette phrase à
+    l'heure dite. Elle ne dit jamais « ouvert » : une échéance passée n'est pas une réouverture."""
+    fin = m.fin_seche(c)
+    if not fin:
+        return ""
+    heure = f", {fin.hour} h{f' {fin.minute:02d}' if fin.minute else ''}" if (fin.hour, fin.minute) != (23, 59) else ""
+    return (f'<p class="ar-texte" data-fin="{fin.isoformat()}" hidden><strong>Fin annoncée dépassée : '
+            f"{m.jour(fin.date(), date.fromisoformat(ctx.latest))}{heure}.</strong> Nous n'avons pas encore vérifié si le passage est "
+            "rouvert ou si l'interdiction est prolongée. Regardez la source avant de partir.</p>")
+
+
 def page_alerte(ctx, c) -> str:
     close, sev, titre = b.est_close(c), sev_de(c), b.titre_de(c)
     region, sentiers = b.region_de(c), b.sentiers_de(c)
@@ -681,7 +693,7 @@ def page_alerte(ctx, c) -> str:
         etat = (f'<p class="ar-texte"><strong>{quand}</strong> Cette fiche reste en ligne pour l\'historique. '
                 f"Elle ne dit pas l'état du sentier aujourd'hui.</p>")
     else:
-        etat = ""
+        etat = fin_depassee(c, ctx)
     dates = []
     if c["validite"]:
         v = c["validite"].replace("[CLÔTURÉ]", "").strip()

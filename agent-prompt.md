@@ -168,6 +168,27 @@ BOUCLE D'ENRICHISSEMENT DES PISTES (remplace l'ancien « à vérifier manuelleme
 - Piste NON résolue → incrémente [tentative N]. À la 5e tentative infructueuse : déplace-la
   sous « ## Pistes abandonnées » avec la raison, et n'y reviens plus sauf signal nouveau.
 
+RÉOUVERTURES (à chaque run, AVANT de chercher du neuf) : une alerte restée affichée après la levée fait
+renoncer un marcheur pour rien, et lui apprend à ne plus nous croire.
+1. Lance `python3 admin/reouvertures.py` (une minute environ). Il relit les sources des alertes actives et les pages
+   d'actualités de `admin/pages-actualites.csv`, et liste ce qui laisse penser qu'une fermeture est finie.
+2. Traite les signaux dans l'ordre affiché. Ouvre la source, compare à la fiche, puis :
+   - levée écrite par une source officielle → [CLÔTURÉ] ou portion récrite, et la date de la LEVÉE dans la
+     chronologie, pas seulement celle où tu l'as lue ;
+   - réouverture annoncée par une source non officielle (entreprise, presse, office privé) → la fiche le DIT dans sa
+     portion : « réouverture annoncée le … par …, à confirmer ». Ne l'écarte jamais en silence ;
+   - échéance passée → cherche la levée ou la prolongation. Rien trouvé : « fin annoncée le …, aucune
+     prolongation trouvée au … ». N'écris jamais « ouvert » sur une simple échéance ;
+   - sans rapport ou déjà dans la fiche → ne change rien.
+   Classe chaque signal : `python3 admin/reouvertures.py juger ecarte|a_confirmer|leve ID --motif "…"`.
+3. « À RECONFIRMER » (pas de date de fin, aucune source datée depuis 90 jours) et « AUCUNE SOURCE LISIBLE » : cinq
+   fiches par run, les plus anciennes d'abord. Cherche la levée avec le nom du lieu et « rouvert », « levée »,
+   « abrogé » dans la langue du pays, sans oublier le recueil des actes administratifs. Rien de neuf : classe en
+   `ecarte`, motif « cherché le … dans … », et la fiche écrit la date de la dernière confirmation datée.
+4. Relire une page inchangée prouve que la page est inchangée, pas que le sentier est fermé. Dans la portion,
+   donne la date du dernier constat, pas seulement celle de ta lecture.
+5. Un organisme qui publie des levées et n'est pas dans `admin/pages-actualites.csv` s'y ajoute.
+
 PROTOCOLE DE DÉDOUBLONNAGE (déterministe — le cœur du job) :
 1. CLÉ stable par constat = `type|zone|objet|date-d'effet` (ex.
    `incendie|GR20-Albertacce-Niolu|feu-GR20-fermé|2026-07-12`). Même constat = même clé

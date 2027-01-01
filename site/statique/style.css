@@ -201,6 +201,7 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 .ar-pastilles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; font-weight: 700; }
 .ar-pastilles > * { border: 2px solid; border-radius: 99px; min-height: var(--cible); padding: 0 16px; display: flex; align-items: center; }
 .ar-trio { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+[data-fin] { margin-bottom: 20px; }
 .ar-suivi { margin-top: 14px; overflow-wrap: anywhere; } .ar-prose { overflow-wrap: break-word; }
 .ar-suivi li + li { margin-top: 16px; }
 .ar-suivi b { display: block; font: 400 1.25rem/1.25 var(--titres); }
