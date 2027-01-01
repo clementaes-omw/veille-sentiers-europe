@@ -3,35 +3,256 @@
   {
    "slug": "tour-du-mont-blanc",
    "sentier": "Tour du Mont-Blanc",
+   "nom": "Tour du Mont Blanc",
    "h1": "Tour du Mont Blanc: closed sections and detours",
    "titre": "Tour du Mont Blanc trail closures",
-   "court": "Tour du Mont Blanc",
    "intro": "The Tour du Mont Blanc crosses France, Italy and Switzerland, and closures are published by different authorities in each country. This page brings together the ones we have found, with the official source for each.",
-   "bivouac_titre": "Wild camping and bivouac rules on the Tour du Mont Blanc",
-   "bivouac_note": "A bivouac here means one night in a small tent. This list is not complete: other areas along the trail have their own restrictions, including the Aiguilles Rouges nature reserve in France. Check locally before you pitch a tent.",
    "bivouac": [
-    {
-     "nom": "RNN des Contamines-Montjoie (lacs Jovet et Plan Jovet)",
-     "name": "France, Contamines-Montjoie nature reserve (Lacs Jovet and Plan Jovet)",
-     "source": "Haute-Savoie prefecture (in French)",
-     "empreinte": "aee33fc8fe2b",
-     "rule": "In 2026, bivouacking was banned below 2,500 m from 15 June to 15 September, except at the official sites of La Giettaz/Pont de la Rollaz (40 tents) and La Balme (50 tents). Booking was compulsory, on reserve-bivouac74.fr. These rules come from the order for the 2026 season: check the order for the year of your walk before you camp."
-    },
-    {
-     "nom": "Vallée d'Aoste - règle régionale (L.R. 8/2002)",
-     "name": "Italy, Aosta Valley",
-     "source": "Regional law 8/2002 (in Italian)",
-     "empreinte": "ad32d67ffbfe",
-     "rule": "Camping outside campsites is banned. The law makes an explicit exception for mountaineering bivouacs in a tent above 2,500 m, from sunset to sunrise. They are not allowed near mountain huts or in the Gran Paradiso National Park."
-    },
-    {
-     "nom": "Suisse - règle générale (position CAS)",
-     "name": "Switzerland, general guidance",
-     "source": "Swiss Alpine Club (in French)",
-     "empreinte": "60ac93de7550",
-     "rule": "The Swiss Alpine Club considers a single night acceptable for a small group above the tree line, away from staffed huts and outside protected areas: the Swiss National Park, nature reserves, federal game reserves and wildlife quiet zones. Cantons and municipalities can set stricter rules."
-    }
+    "RNN des Contamines-Montjoie (lacs Jovet et Plan Jovet)",
+    "Vallée d'Aoste - règle régionale (L.R. 8/2002)",
+    "Suisse - règle générale (position CAS)"
+   ],
+   "bivouac_note": "A bivouac here means one night in a small tent. This list is not complete: other areas along the trail have their own restrictions, including the Aiguilles Rouges nature reserve in France. Check locally before you pitch a tent."
+  },
+  {
+   "slug": "gr20",
+   "sentier": "GR®20",
+   "nom": "GR®20",
+   "h1": "GR®20 in Corsica: closed stages and fire-risk closures",
+   "titre": "GR20 Corsica: trail and fire-risk closures",
+   "intro": "The GR®20 crosses the mountains of Corsica from Calenzana to Conca. In summer, fire risk can close a whole massif from one day to the next.",
+   "bivouac": [
+    "GR®20 - Parc naturel régional de Corse"
+   ],
+   "bivouac_note": "These are the 2026 prices and dates: check those of your year with the park before you book."
+  },
+  {
+   "slug": "haute-route-chamonix-zermatt",
+   "sentier": "Haute Route Chamonix-Zermatt",
+   "nom": "Haute Route",
+   "h1": "Haute Route, Chamonix to Zermatt: closed sections and detours",
+   "titre": "Haute Route trail closures",
+   "intro": "The Haute Route goes from Chamonix to Zermatt over the passes of Valais and along the Europaweg. In Switzerland, the official closures are published as raw data, often without a description of the detour.",
+   "bivouac": [
+    "Suisse - règle générale (position CAS)",
+    "Districts francs fédéraux et zones de tranquillité"
    ]
+  },
+  {
+   "slug": "europaweg",
+   "sentier": "Europaweg",
+   "nom": "Europaweg",
+   "h1": "Europaweg: is the trail from Grächen to Zermatt closed?",
+   "titre": "Europaweg trail closures",
+   "intro": "The Europaweg is a high-level path from Grächen to Zermatt, above the Mattertal, by way of the suspension bridge at Randa.",
+   "bivouac": [
+    "Suisse - règle générale (position CAS)",
+    "Districts francs fédéraux et zones de tranquillité"
+   ]
+  },
+  {
+   "slug": "cinque-terre",
+   "sentier": "Cinque Terre",
+   "nom": "Cinque Terre",
+   "h1": "Cinque Terre: which trails are closed today?",
+   "titre": "Cinque Terre trail closures",
+   "intro": "The Cinque Terre have a network of terraced trails above the sea, including the Sentiero Verde Azzurro. Closure notices often name a trail by its number, such as 586 or 587."
+  },
+  {
+   "slug": "alta-via-1-dolomites",
+   "sentier": "Alta Via 1 des Dolomites",
+   "nom": "Alta Via 1",
+   "h1": "Alta Via 1, Dolomites: closed sections and detours",
+   "titre": "Alta Via 1 Dolomites closures",
+   "intro": "The Alta Via 1 crosses the Dolomites from Lago di Braies to Belluno.",
+   "bivouac": [
+    "Trentino-Alto Adige (2 provinces autonomes)",
+    "Parco naturale delle Dolomiti d'Ampezzo (Cortina)",
+    "Veneto - règle régionale (L.R. 11/2013)",
+    "Parco Nazionale Dolomiti Bellunesi"
+   ]
+  },
+  {
+   "slug": "camino-frances",
+   "sentier": "Camino Francés",
+   "nom": "Camino Francés",
+   "h1": "Camino Francés: closed sections and winter rules",
+   "titre": "Camino Francés closures",
+   "intro": "The Camino Francés runs from Saint-Jean-Pied-de-Port to Santiago de Compostela. Its first stage has two routes, and one of them is off limits in winter.",
+   "bivouac": [
+    "Navarre - règle générale",
+    "La Rioja - règle générale",
+    "Castille-et-León - règle générale",
+    "Galice - règle générale"
+   ]
+  },
+  {
+   "slug": "via-francigena",
+   "sentier": "Via Francigena",
+   "nom": "Via Francigena",
+   "h1": "Via Francigena: closed sections and detours",
+   "titre": "Via Francigena closures",
+   "intro": "The Via Francigena is the pilgrim route from Canterbury to Rome, through France, Switzerland and Italy. Closures are published by different bodies along the way: Swiss federal data, parks, municipalities, and sometimes only the local press."
+  }
+ ],
+ "regles": {
+  "RNN des Contamines-Montjoie (lacs Jovet et Plan Jovet)": {
+   "name": "France, Contamines-Montjoie nature reserve (Lacs Jovet and Plan Jovet)",
+   "source": "Haute-Savoie prefecture (in French)",
+   "rule": "In 2026, bivouacking was banned below 2,500 m from 15 June to 15 September, except at the official sites of La Giettaz/Pont de la Rollaz (40 tents) and La Balme (50 tents). Booking was compulsory, on reserve-bivouac74.fr. These rules come from the order for the 2026 season: check the order for the year of your walk before you camp.",
+   "empreinte": "aee33fc8fe2b"
+  },
+  "Vallée d'Aoste - règle régionale (L.R. 8/2002)": {
+   "name": "Italy, Aosta Valley",
+   "source": "Regional law 8/2002 (in Italian)",
+   "rule": "Camping outside campsites is banned. The law makes an explicit exception for mountaineering bivouacs in a tent above 2,500 m, from sunset to sunrise. They are not allowed near mountain huts or in the Gran Paradiso National Park.",
+   "empreinte": "ad32d67ffbfe"
+  },
+  "Suisse - règle générale (position CAS)": {
+   "name": "Switzerland, general guidance",
+   "source": "Swiss Alpine Club (in French)",
+   "rule": "The Swiss Alpine Club considers a single night acceptable for a small group above the tree line, away from staffed huts and outside protected areas: the Swiss National Park, nature reserves, federal game reserves and wildlife quiet zones. Cantons and municipalities can set stricter rules.",
+   "empreinte": "60ac93de7550"
+  },
+  "GR®20 - Parc naturel régional de Corse": {
+   "name": "Corsica, GR®20",
+   "source": "Corsica regional nature park, booking terms (PDF, in French)",
+   "rule": "You may only bivouac at the designated areas next to the park's huts, from 7 pm to 9 am, and booking is compulsory on pnr-resa.corsica. In 2026 it cost €12 per person per night with your own tent; a hired two-person tent, bivouac included, cost €27 for one person or €39 for two. Wardens were there from 16 May to 4 October 2026, and from 2 May at A Sega. Bookings are checked at every stage.",
+   "empreinte": "9fdea10418f7"
+  },
+  "Districts francs fédéraux et zones de tranquillité": {
+   "name": "Switzerland, game reserves and quiet zones",
+   "source": "Swiss Alpine Club (in French)",
+   "rule": "Bivouacking is expressly forbidden in federal game reserves, in many nature reserves and, during their protection periods, in wildlife quiet zones. Their boundaries are on geo.admin.ch.",
+   "empreinte": "f5122ab15990"
+  },
+  "Parco naturale delle Dolomiti d'Ampezzo (Cortina)": {
+   "name": "Ampezzo Dolomites nature park (Cortina)",
+   "source": "Park regulations (in Italian)",
+   "rule": "Tents and camper vans are not allowed in the park. Nights are spent in mountain huts or in fixed bivouac shelters. Equipped camping areas exist only in the valley, in the buffer zone outside the park.",
+   "empreinte": "cc48dd08c33e"
+  },
+  "Parco Nazionale Dolomiti Bellunesi": {
+   "name": "Dolomiti Bellunesi National Park",
+   "source": "Park regulations (PDF, in Italian)",
+   "rule": "Camping of any kind is only allowed in the equipped areas provided. Camping and bivouacking are both banned in zone A (Vette Feltrine, Cimonega, Monte Brendol, Piani Eterni, Talvena). The Alta Via 1 crosses the park without any legal bivouac area: do not plan to sleep out there, in any zone.",
+   "empreinte": "cc64e7578209"
+  },
+  "Trentino-Alto Adige (2 provinces autonomes)": {
+   "name": "Trentino and Bolzano provinces",
+   "source": "Provincial law of Trento (in Italian)",
+   "rule": "In the province of Trento, tents are banned outside campsites (law 19/2012), except an isolated, occasional pitch of 24 hours at most where it is not forbidden. Fines run from €150 to €450. In the province of Bolzano (regulation no. 2 of 18 February 2008), only secondary sources mention a 24-hour tolerance: do not count on it.",
+   "empreinte": "bd373ff85705"
+  },
+  "Veneto - règle régionale (L.R. 11/2013)": {
+   "name": "Veneto",
+   "source": "Veneto region (in Italian)",
+   "rule": "Regional law 11/2013 does not expressly ban wild camping. The rules come from municipal and forestry regulations, and from the parks.",
+   "empreinte": "50b343a04755"
+  },
+  "Navarre - règle générale": {
+   "name": "Navarre",
+   "source": "Foral decree 226/1993 (in Spanish)",
+   "rule": "Camping outside campsites needs the permission of the local authority, for at most 3 tents, 10 people and 3 days. Nights out on a mountain crossing on foot, and sleeping out without a tent, are expressly left out of the decree, and so are tolerated.",
+   "empreinte": "9befe7f96632"
+  },
+  "La Rioja - règle générale": {
+   "name": "La Rioja",
+   "source": "Regional tourism regulations (in Spanish)",
+   "rule": "Camping outside campsites is banned throughout the region (decree 10/2017, article 75). Only camping while on a trek, youth camping and scientific camping can be authorised, on prior request.",
+   "empreinte": "e6bb2c6e93c1"
+  },
+  "Castille-et-León - règle générale": {
+   "name": "Castile and León",
+   "source": "Decree 9/2017 (in Spanish)",
+   "rule": "There is no region-wide ban: decree 9/2017 covers campsites and leaves wild camping out. It is forbidden in protected natural areas and in woodland and hill land (montes). Elsewhere, sleeping out without a tent is tolerated in practice.",
+   "empreinte": "7009fdbf8940"
+  },
+  "Galice - règle générale": {
+   "name": "Galicia",
+   "source": "Decree 159/2019 (in Spanish)",
+   "rule": "Wild camping is banned (law 7/2011). Decree 159/2019 makes an exception for people on the move, outside protected areas: at most 3 tents or caravans with up to 9 people in each, for 2 nights at most, and at least 50 m from any other group. The second night needs the municipality's permission. No fires without authorisation.",
+   "empreinte": "55d5e4b3e02b"
+  }
+ },
+ "reperes": [
+  {
+   "sentier": "gr20",
+   "empreinte": "dd41276d2f7d",
+   "source": "French Hiking Federation (in French)",
+   "text": "The prefecture closes mountain areas that are too exposed to fire. In July 2026 it banned access to the Bavella massif, which the GR®20 crosses."
+  },
+  {
+   "sentier": "gr20",
+   "empreinte": "95152dcde7c5",
+   "source": "Prefecture of Corsica (in French)",
+   "text": "At 6 pm, the prefecture of Corsica publishes the fire risk map for the next day. Orange means you must leave the massif before 11 am. Black means access is forbidden."
+  },
+  {
+   "sentier": "gr20",
+   "empreinte": "4b821b79d027",
+   "source": "Corsica regional nature park (in French)",
+   "text": "The regional nature park announces closed and reopened stages in its safety notices."
+  },
+  {
+   "sentier": "gr20",
+   "empreinte": "4ddf6b0a9318",
+   "source": "French Hiking Federation (in French)",
+   "text": "In 2026, the park's huts were open from 16 May to 4 October, by booking only, bivouac included. The dates change every year."
+  },
+  {
+   "sentier": "gr20",
+   "empreinte": "0be575ce40c7",
+   "source": "French Hiking Federation (in French)",
+   "text": "Out of season there are no wardens and no supplies. In 2022 the huts stayed open and water came from springs. Ask the park whether that still holds before you count on it."
+  },
+  {
+   "sentier": "europaweg",
+   "empreinte": "4c3258021627",
+   "source": "Municipality of Randa (in English)",
+   "text": "The municipality of Randa announces the closure of the Europaweg and of the path to the Charles Kuonen suspension bridge."
+  },
+  {
+   "sentier": "europaweg",
+   "empreinte": "2c3a8ad9d8fd",
+   "source": "Municipality of Randa (in English)",
+   "text": "The bridge cannot be crossed in winter. The municipality announces its closure from 28 October and its reopening in spring, with no exact date."
+  },
+  {
+   "sentier": "europaweg",
+   "empreinte": "4d789dcaeda7",
+   "source": "Valais/Wallis Promotion (in English)",
+   "text": "Rockfall has closed this trail more than once. The part between Grächen and the Europahütte only reopened in July 2021, after a long closure for that reason."
+  },
+  {
+   "sentier": "europaweg",
+   "empreinte": "7e85c9cf1207",
+   "source": "Valais/Wallis Promotion (in English)",
+   "text": "When the section from Springelboden to Eggenstadel is closed, the Valais tourist office suggests going down to Attermenzen, on to Täsch, then back up to Täschalp."
+  },
+  {
+   "sentier": "cinque-terre",
+   "empreinte": "efc24ac1c2d5",
+   "source": "Cinque Terre National Park (in Italian)",
+   "text": "Municipalities close trails by order, and the national park publishes the notice. Vernazza closed trail 587 for works in this way in November 2026."
+  },
+  {
+   "sentier": "cinque-terre",
+   "empreinte": "c07f96b09d34",
+   "source": "Cinque Terre National Park (in Italian)",
+   "text": "The park publishes a notice for every closure and reopening, trail by trail."
+  },
+  {
+   "sentier": "cinque-terre",
+   "empreinte": "827dcde070e6",
+   "source": "Cinque Terre National Park (in Italian)",
+   "text": "After a weather warning, geologists appointed by the park inspect the trails. A trail can therefore stay closed after the rain has stopped."
+  },
+  {
+   "sentier": "cinque-terre",
+   "empreinte": "9de6dba88cd3",
+   "source": "Mentelocale, local guide (in Italian)",
+   "text": "In spring, the Sentiero Verde Azzurro is one-way from Monterosso to Vernazza on some days. In 2025, that was from 9 am to 2 pm on eleven days between 19 April and 2 June."
   }
  ]
 }

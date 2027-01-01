@@ -7,6 +7,16 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2027-01-01 — Neuf autres pages en anglais
+
+L'anglais couvre maintenant huit sentiers, avec un accueil (`/en/`) et une page sur le bivouac
+(`/en/wild-camping/`). Le pied des pages françaises porte un lien « English ».
+
+- Les règles de bivouac et les repères durables des sentiers sont traduits une fois dans
+  `referentiel/anglais.json`, avec leur empreinte, et servent à plusieurs pages.
+- Une alerte traduite peut nommer ses sources (`## Sources`). Un lien que la fiche ne cite plus disparaît.
+- Une alerte seule sur sa ligne occupe les deux colonnes, pour ne pas laisser la moitié droite vide.
+
 ## 2027-01-01 — Une première page en anglais : le Tour du Mont-Blanc
 
 `/en/tour-du-mont-blanc/` réunit les alertes du sentier et trois règles de bivouac. C'est le modèle des

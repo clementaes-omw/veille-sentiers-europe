@@ -297,6 +297,9 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
   :root { --marge: 32px; }
   .ar-plaques, .ar-fiches, .ar-deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ar-plaques { display: grid; column-gap: 40px; } .ar-lues { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-lues li:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: none; columns: 2; column-gap: 48px; }
+  .liste--duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; } .liste--duo > li:nth-child(2) { border-top: 0; }
+  .ar-lues p { break-inside: avoid; }
   .ar-comptes { columns: 2; column-gap: 48px; } .ar-comptes li { break-inside: avoid; }
   .ar-trio, .ar-cote-a-cote { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
   .ar-trio .ar-actions { grid-column: 1 / -1; }

@@ -75,8 +75,30 @@ class Anglais(unittest.TestCase):
                 f = Path(d) / "anglais.json"
                 f.write_text(texte, encoding="utf-8")
                 with mock.patch.object(en, "PAGES", f):
-                    self.assertEqual(en.charge()[0], [], texte)
+                    self.assertEqual(en.charge()[0]["pages"], [], texte)
                     self.assertTrue(en.controle([], []), texte)
+
+    def test_regle_et_repere(self):
+        f = {"nom": "Parc", "regle": "interdit", "conditions": "Bivouac de 19h à 9h en 2026", "statut": "FAIT",
+             "source_url": "https://ex.fr"}
+        r = {"name": "Park", "source": "Park", "rule": "Bivouac from 7 pm to 9 am.", "empreinte": en.empreinte_bivouac(f)}
+        self.assertEqual(en.etat_regle(r, f), (r, ""))
+        self.assertIn("nombre 20", en.etat_regle({**r, "rule": "From 8 pm."}, f)[1])
+        self.assertIn("a changé", en.etat_regle(r, {**f, "regle": "tolere"})[1])
+        self.assertEqual(en.etat_regle(None, f), ({}, "à traduire"))
+        p = {"texte": "Fermé en mai.", "lien": "", "url": "https://ex.fr"}
+        t = {"text": "Closed in May.", "source": "Park", "empreinte": en.empreinte_repere(p)}
+        self.assertEqual(en.etat_repere(p, [t])[1], "")
+        self.assertEqual(en.etat_repere({**p, "texte": "Fermé en juin."}, [t])[1], "à traduire")
+
+    def test_sources_nommees(self):
+        """Un lien nommé en anglais ne s'affiche que si la fiche du jour le cite encore."""
+        corps = CORPS + "\n## Sources\n\n[Park notice](https://parc.fr/a)\n[Old page](https://parc.fr/b)\n"
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(en, "DOSSIER", Path(d)):
+            (Path(d) / "x.md").write_text("---\nempreinte: a\ntitle: b\n---\n\n" + corps, encoding="utf-8")
+            c = {**FR, "source": "[Parc](https://parc.fr/a)"}
+            self.assertEqual(en.officielles(None, c), [("Park notice", "https://parc.fr/a")])
+            self.assertEqual(en.traduction(c)["dates"], "From 11 July 2026 to 7 July 2027.")
 
     def test_typographie(self):
         self.assertEqual(en.typo("Detour: the hut's GR®5, 1.4 km"), "Detour: the hut’s GR<sup>®</sup>5, 1.4\u00a0km")

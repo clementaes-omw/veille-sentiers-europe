@@ -154,6 +154,7 @@ class Contexte:
         self.par_region = par_region
         self.pages_regions = [r for r in b.load_regions() if par_region.get(r["slug"])]
 
+        self.anglais, _ = anglais.charge()
         self.pages_anglaises = anglais.pages_actives(self)
 
         n = len(self.actives)
@@ -250,7 +251,8 @@ LIENS_PIED = (("/comment-savoir-si-un-sentier-est-ferme/", "Savoir si un sentier
 
 
 def liens_pied() -> str:
-    return '<ul class="ar-liens">' + "".join(f'<li><a href="{u}">{x}</a></li>' for u, x in LIENS_PIED) + "</ul>"
+    en = '<li><a href="/en/" hreflang="en" lang="en">English</a></li>' if anglais.charge()[0]["pages"] else ""
+    return '<ul class="ar-liens">' + "".join(f'<li><a href="{u}">{x}</a></li>' for u, x in LIENS_PIED) + en + "</ul>"
 
 
 def pied(haut="", carte=False, chercher="") -> str:
@@ -626,6 +628,7 @@ def page_accueil(ctx) -> str:
         description=(f"GR®, Compostelle, grandes traversées : {nombre(n, 'alerte active', 'alertes actives')} "
                      f"au {ctx.etat_au()}, avec la portion fermée, la déviation, la source et la date. Gratuit."),
         corps=corps, actif="liste", graphe=graphe, affiche=True, fin=pied_photo(),
+        versions={"fr": "/", "en": "/en/"} if ctx.pages_anglaises else None,
         tete_html=f'<script>{REDIRECTIONS}</script>\n')
 
 
@@ -1357,8 +1360,8 @@ def construire(ctx) -> tuple:
     for s in ctx.pages_sentiers:
         pose(f"/sentiers/{s['slug']}/", page_sentier(ctx, s),
              modif_sentier(ctx, s))
-    for p in ctx.pages_anglaises:
-        pose(anglais.url_page(p), anglais.page(ctx, p), anglais.lastmod(ctx, p))
+    for x in anglais.pages_du_site(ctx):
+        pose(*x)
     pose("/regions/", page_index_regions(ctx), ctx.latest)
     for r in ctx.pages_regions:
         pose(f"/regions/{r['slug']}/", page_region(ctx, r),
