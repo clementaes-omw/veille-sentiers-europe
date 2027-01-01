@@ -20,7 +20,8 @@ registre, le courrier et les annonces. Il relance la veille une fois, puis prév
   en ligne. Le lundi : toutes les sources des alertes actives et les versions des composants.
 - **Réseaux sociaux** (nouvelle tâche GitHub, à blanc) : `admin/social.py` écrit le texte depuis la fiche
   et refuse toute phrase ajoutée à la main. `admin/envoi.py` écrit l'état avant d'envoyer, pour ne
-  jamais publier deux fois. Aucun compte n'est branché, et les annonces attendent le positionnement.
+  jamais publier deux fois. Aucun compte n'est branché. Les textes suivent la position choisie ce
+  jour par Clément, « Le réflexe avant de partir ».
 - Chaque PR lance les tests de l'administrateur.
 
 **Carte.** La fiche de l'incendie du Cap Fréhel s'affichait à 84 km du Cap.

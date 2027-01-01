@@ -34,6 +34,8 @@ ALERTE_A = (10, 25)           # le retour est programmé à 10 h 30 ; un peu d'a
 # Âge au-delà duquel une tâche GitHub est muette. Les horaires GitHub glissent de plusieurs heures.
 TACHES = {"pages.yml": 48, "courrier.yml": 36, "watchdog-veille.yml": 36, "audit-qualite.yml": 36,
           "sante.yml": 36, "social.yml": None}              # social : à la demande, jamais « muette »
+MISE_EN_SERVICE = date(2027, 1, 1)
+DEMANDE_TOUS_LES = timedelta(days=7)   # Clément ne reçoit pas une pile de questions
 ENTRETIEN_PAR_PASSAGE = 3     # missions mensuelles ou plus rares
 
 
@@ -184,7 +186,8 @@ def echeance(cadence: str, jour: date):
     if cadence == "jour":
         return jour
     if cadence in ("lundi", "vendredi"):
-        return jour - timedelta(days=(jour.weekday() - (0 if cadence == "lundi" else 4)) % 7)
+        e = jour - timedelta(days=(jour.weekday() - (0 if cadence == "lundi" else 4)) % 7)
+        return e if e >= MISE_EN_SERVICE else None
     if cadence == "mois":
         return jour - timedelta(days=29)
     if cadence == "trimestre":
@@ -207,6 +210,10 @@ def missions_dues(jour: date, missions: list, journal: list) -> dict:
             continue
         (courtes if m_["cadence"] in ("jour", "lundi", "vendredi") else
          demandes if m_.get("autonomie") in ("Demande", "Clément") else entretien).append(m_)
+    recentes = max((fait.get(m_["id"], "") for m_ in missions if m_.get("autonomie") == "Demande"
+                    and m_["cadence"] in ("mois", "trimestre")), default="")
+    if recentes > (jour - DEMANDE_TOUS_LES).isoformat():
+        demandes = []                                     # une question est déjà posée cette semaine
     for liste in (entretien, demandes):
         liste.sort(key=lambda m_: fait.get(m_["id"], ""))
     return {"courtes": courtes, "entretien": entretien[:ENTRETIEN_PAR_PASSAGE],

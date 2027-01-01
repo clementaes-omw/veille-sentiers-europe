@@ -17,12 +17,12 @@ M15;Domaine;Surveiller l'échéance du domaine, le certificat HTTPS et les DNS;m
 M16;Domaine;Renouveler les clés qui expirent et revoir les accès;trimestre;Seul;Aucune clé à moins de 15 jours de son expiration;
 M17;Domaine;Protéger la branche principale du dépôt;trimestre;Demande;Aucune modification sans contrôle vert, et la relève du courrier fonctionne encore;
 M18;Référencement;Suivre les pages indexées et les erreurs Google;lundi;Seul;Chiffre comparé à la semaine précédente, blocage expliqué;
-M19;Référencement;Appliquer une recommandation de l'équipe SEO;lundi;Signale;Recommandation appliquée puis mesurée à 4 semaines;étude de positionnement
-M20;Référencement;Créer ou étoffer la page d'un sentier qui cumule des alertes;evenement;Signale;Chaque fait porte sa source et sa date;étude de positionnement
-M21;Référencement;Préparer trois prises de contact pour faire citer le site;mois;Clément;Brouillons personnalisés prêts à envoyer;étude de positionnement
-M22;Réseaux;Annoncer les alertes rouges officielles;jour;Demande;Annonce conforme à l'arrêté relu le jour même;étude de positionnement
+M19;Référencement;Appliquer une recommandation de l'équipe SEO;lundi;Signale;Recommandation appliquée puis mesurée à 4 semaines;plan de référencement validé par Clément
+M20;Référencement;Créer ou étoffer la page d'un sentier qui cumule des alertes;evenement;Signale;Chaque fait porte sa source et sa date;plan de référencement validé par Clément
+M21;Référencement;Préparer trois prises de contact pour faire citer le site;mois;Clément;Brouillons personnalisés prêts à envoyer;plan de référencement validé par Clément
+M22;Réseaux;Annoncer les alertes rouges officielles;jour;Demande;Annonce conforme à l'arrêté relu le jour même;
 M23;Réseaux;Corriger ou retirer l'annonce d'une alerte levée;jour;Signale;Aucune annonce trompeuse après le passage;
-M24;Réseaux;Publier le récapitulatif de la semaine;vendredi;Demande;Chaque ligne mène à une page du site;étude de positionnement
+M24;Réseaux;Publier le récapitulatif de la semaine;vendredi;Demande;Chaque ligne mène à une page du site;
 M25;Réseaux;Lire les commentaires, en tirer les signalements, préparer les réponses;jour;Clément;Aucun signalement sans suite après 48 h;ouverture des comptes
 M26;Courrier;Relever la boîte, écarter le spam, vérifier les signalements;jour;Seul;Aucun message sans traitement après 48 h;
 M27;Courrier;Préparer les réponses;jour;Clément;Brouillon dans la boîte sous 48 h;
