@@ -7,8 +7,8 @@ itin: Padjelantaleden (Laponie suédoise, embranchement vers la chapelle d'Alkav
 sev: INFO
 validite: pont retiré depuis avril 2026, aucune annonce de remplacement
 detection: 2026-09-23
-verif: 2026-11-15
-statut: ACTIF. verif au 15/11 ; zone hors saison (SCAND-SE en T3), aucune source plus récente au 04/12. À relire sur padjelanta.se / lansstyrelsen.se/norrbotten au prochain passage SCAND-SE pour confirmer si le pont reste retiré.
+verif: 2027-01-01
+statut: ACTIF. 01/01 : padjelanta.se relu, pont toujours donné comme retiré depuis avril 2026, sans remplacement annoncé.
 ordre: 247
 ---
 

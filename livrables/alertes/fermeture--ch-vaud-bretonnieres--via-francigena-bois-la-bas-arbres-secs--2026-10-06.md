@@ -7,7 +7,7 @@ itin: Via Francigena (tronçon suisse, itinéraire 70, étape Orbe ↔ Cossonay,
 sev: MOYENNE
 validite: depuis le 06/10/2026, jusqu'à nouvel avis (échéance administrative au 27/02/2027 dans le flux officiel, id 2603034)
 detection: 2026-12-30
-verif: 2026-12-31
+verif: 2027-01-01
 statut: ACTIF. 31/12 : fichier du jour relu, avis inchangé. Flux officiel, id 2603034, segment 70.2, validé, modifié le 25/12/2026, type fermeture sans tracé de déviation. Signalé par le vérificateur du 29/12. Étape et commune lues sur geo.admin.ch. Source officielle unique.
 ordre: 306
 ---

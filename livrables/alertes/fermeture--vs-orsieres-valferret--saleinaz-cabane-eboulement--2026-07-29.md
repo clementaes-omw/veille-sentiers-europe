@@ -8,7 +8,7 @@ itin: TMB (val Ferret, secteur Praz-de-Fort) ; [HYPOTHÈSE] chemin d'accès à u
 sev: MOYENNE
 validite: fermé depuis le 29/07/2026, sans échéance annoncée par la commune ; le flux officiel Suisse Rando affiche une validité du 01/09/2026 au 31/01/2027
 detection: 2026-09-08
-verif: 2026-12-31
+verif: 2027-01-01
 statut: ACTIF. 31/12 : flux officiel relu (fichier du 31/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 222
 ---

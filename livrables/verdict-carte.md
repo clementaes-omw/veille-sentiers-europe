@@ -1,89 +1,102 @@
-# Verdict carte · 2026-12-31
+# Verdict carte · 2027-01-01
 
-Agent : Vérificateur Carte. Mon périmètre est la correspondance entre la zone d'une alerte et son marqueur (`zones-coords.csv` + `ALIAS_ZONE`). Je ne juge pas le fond des alertes et je n'ai écrit aucune de celles contrôlées.
+Agent : Vérificateur Carte. Mon périmètre est la correspondance entre la zone d'une alerte et son marqueur (`zones-coords.csv` + `ALIAS_ZONE`). Je ne juge pas le fond des alertes et je n'ai écrit aucune de celles contrôlées, ni les lignes du référentiel.
 
-## Verdict global : CONFORME. 0 alerte perdue, 0 centroïde faux, 55 marqueurs attendus, 55 affichés.
+## Verdict global : CONFORME. 0 alerte perdue, 0 centroïde faux, 64 marqueurs attendus, 64 affichés.
 
-- `python3 site/audit_qualite.py` (sans `--ecrire`) : 195 fiches, **0 alerte perdue**, 0 bloquant. Même résultat pour la carte dans `livrables/audit-qualite.md` du 31/12.
-- Recalcul avec les fonctions du build : **102 alertes actives, 55 zones résolues uniques, 0 zone non mappée**.
+- `python3 site/audit_qualite.py` (sans `--ecrire`) : 204 fiches, **0 alerte perdue**, 0 bloquant. Même résultat pour la carte dans `livrables/audit-qualite.md` du 01/01.
+- Recalcul avec les fonctions du build : **110 alertes actives, 64 zones résolues uniques, 0 zone non mappée**.
 - Build relancé vers un dossier temporaire, sans toucher à `_site/` : « OK (QA passée) ». La page carte obtenue est identique à `_site/carte/index.html`.
-- Depuis le 30/12 (96 actives, 49 marqueurs) : +6 alertes, 0 clôture, +6 marqueurs. Dans `zones-coords.csv`, seules les cinq lignes neuves changent ; le sixième marqueur est celui de Trébeurden, déjà au référentiel.
+- Depuis le 31/12 (102 actives, 55 marqueurs) : +9 alertes, 1 clôture (Via Francigena à Saint-Maurice), +9 marqueurs. Saint-Maurice partageait le marqueur CH-VALAIS-VAUD, qui reste affiché pour 4 autres alertes.
 - Un autre agent corrige des fiches en parallèle : si l'une est clôturée ou change de clé, le compte est à refaire.
 - Fichier modifié par moi : ce verdict uniquement.
 
 ## Actions à porter
 
-Aucune action bloquante pour la carte. Une correction est conseillée hors carte : **la forêt de Mormal (Nord) est rangée sur la page « Vosges et Alsace »** (4.a).
+Aucune action bloquante. Une est conseillée : **rattacher la fermeture du Cap Fréhel (incendie de juillet) au nouveau marqueur de Plévenon** (4.a). Elle est affichée à ~84 km du Cap, alors que le bon marqueur existe depuis aujourd'hui.
 
 ## 1. Zones perdues (mission 1)
 
-Aucune, donc aucune ligne ajoutée. Sur les cinq codes créés par l'agent de veille, trois étaient indispensables : sans eux, Brest, Lannion et Batz-sur-Mer ne se rattachent à aucun préfixe ni alias. Les deux autres évitent un marqueur mal placé : Mormal serait tombé par préfixe sur FR-EST, à ~320 km, et Augst sur CH-EST, à ~138 km. Aucune autre fiche ne change de marqueur à cause de ces ajouts.
+Aucune, donc aucune ligne ajoutée par moi. Parmi les neuf codes créés par l'agent de veille, deux étaient indispensables : sans eux, Plévenon et Binic-Étables-sur-Mer n'avaient pas de marqueur. Les sept autres évitent un marqueur trop lointain, sur FR-BRE, FR-NOR ou FR-IDF-CVL.
 
-## 2. Les cinq zones neuves et Trébeurden
+**Aucune autre fiche ne bouge.** J'ai comparé la résolution des 204 fiches, actives et clôturées, avec et sans les neuf codes : seules les neuf alertes neuves changent de marqueur.
 
-Distances à vol d'oiseau entre le marqueur et le repère. Les cinq lignes sont au bon format et dans le bon bloc du CSV.
+## 2. Les neuf zones neuves
 
-| Zone | Marqueur | Repère de contrôle | Distance | Verdict |
-|---|---|---|---|---|
-| Finistere-Brest | 48,38 ; -4,50 | Centre de Brest (OpenStreetMap : 48,391 ; -4,485). Le point tombe à terre, quartier de Recouvrance | 1,7 km | **Juste.** La ville ne donne pas les limites du tronçon fermé. |
-| Cotes-Armor-Lannion | 48,74 ; -3,50 | Chemin de halage (OpenStreetMap), section de Loguivy puis section proche du centre | 0,3 et 2,1 km | **Juste.** |
-| Loire-Atlantique-Batz-sur-Mer | 47,28 ; -2,48 | Bourg (47,277 ; -2,479) et plage Saint-Michel (47,273 ; -2,482), OpenStreetMap | 0,3 et 0,7 km | **Juste.** Baie du Grand Mathieu non trouvée dans OpenStreetMap. |
-| FR-EST-Nord-Mormal | 50,21 ; 3,74 | Locquignol (50,199 ; 3,717), commune au cœur de la forêt. Le point tombe dans cette commune, sur la route d'Hargnies à Hecq | 2,1 km | **Juste.** Distance au GR®122 non mesurée (service de tracés injoignable). |
-| CH-EST-Augst | 47,53 ; 7,70 | Tracé fermé du flux suisse du 31/12, id 2607915 | 0,3 à 1,1 km | **Juste.** |
-| Cotes-Armor-Trebeurden (existante) | 48,77 ; -3,58 | Centre de Trébeurden (OpenStreetMap : 48,769 ; -3,563) | 1,3 km | **Juste.** |
+Distances à vol d'oiseau. Communes et adresses : géocodage de la Géoplateforme et geo.api.gouv.fr, lus le 01/01. Les neuf lignes sont au bon format et dans le bon bloc du CSV.
 
-**Trébeurden : marqueur existant bien réutilisé.** La nouvelle alerte porte exactement le code `Cotes-Armor-Trebeurden`, sans doublon au CSV. Le marqueur ne montre que cette alerte : l'autre fiche de la commune (Pors Mabo, Goas Lagorn) est clôturée. Il est à 6,7 km de celui de Lannion, les deux restent distincts en zoomant.
+| Zone | Marqueur | Repère de contrôle | Verdict |
+|---|---|---|---|
+| FR-BRE-Morbihan | 47,64 ; -3,20 | Tombe dans la commune d'Erdeven, sur le tronçon fermé : Guidel à ~27 km d'un côté, Quiberon à ~18 km de l'autre | **Juste** pour le littoral. L'alerte vise aussi les forêts de tout le département, que le point ne montre pas. |
+| FR-BRE-Finistere-Camaret | 48,27 ; -4,60 | Dans Camaret-sur-Mer, à 1,1 km du centre | **Juste.** |
+| FR-BRE-Finistere-Concarneau | 47,87 ; -3,92 | Dans Concarneau, boulevard Bougainville | **Juste.** |
+| Cotes-Armor-Plevenon | 48,67 ; -2,33 | À 2,5 km du repère de la commune et ~2 km du Cap Fréhel (position du Cap approchée). Aucune adresse proche trouvée par le géocodeur | **Juste.** |
+| Cotes-Armor-Binic-Etables-sur-Mer | 48,61 ; -2,83 | Dans la commune, côté Binic, à 1,1 km de son repère | **Juste.** |
+| FR-NOR-Manche | 49,30 ; -1,67 | À Saint-Rémy-des-Landes (La Haye), à ~7 km de Portbail. Entre les deux bouts de la côte fermée : Hague à ~52 km, Mont-Saint-Michel à ~75 km (positions approchées) | **Juste** à l'échelle de la côte. |
+| FR-NOR-Orne | 48,55 ; 0,07 | Dans la commune du Bouillon, à ~13 km au nord d'Alençon, secteur de la forêt d'Écouves | **Juste** pour les GR®22 et GR®36. Ce n'est pas le centre de l'Orne, dont toutes les forêts sont fermées. Le libellé l'indique. |
+| FR-IDF-CVL-Seine-et-Marne | 48,60 ; 2,90 | Centre du département (repère approché 48,61 ; 2,97), à ~5 km. Melun à ~19 km | **Plausible.** Fontainebleau, massif le plus parcouru, est à ~26 km au sud-ouest. |
+| FR-IDF-CVL-Yvelines | 48,72 ; 1,88 | Rambouillet à ~9 km, Marly-le-Roi à ~23 km | **Juste**, entre les deux forêts citées. |
 
-## Ligne « bretagne » de `regions.csv`
+**Pas de doublon de marqueur.** Les points neufs restent distincts de leurs voisins : Plévenon et Lancieux à ~15 km, Camaret et Brest à ~14 km, Seine-et-Marne et FR-IDF-CVL à ~40 km. Le second porte encore la fiche incendie de Fontainebleau. Un lecteur qui zoome sur ce massif peut donc voir l'incendie sans voir la fermeture de toutes les forêts. Je laisse ce point sans correction : l'interdiction est courte et départementale.
 
-**Correcte.** Les deux codes ajoutés, `Loire-Atlantique-Batz-sur-Mer` et `Finistere-Brest`, étaient nécessaires : sans eux, ces deux alertes n'avaient pas de région. Lannion et Trébeurden sont couverts par `Cotes-Armor`. Les quatre alertes du jour apparaissent sur la page Bretagne (16 alertes). Aucun code n'est déclaré dans deux régions, et aucune fiche n'est sans région.
+## Régions (`regions.csv`)
+
+**Les neuf alertes sont sur la bonne page**, vérifié dans le build temporaire. Aucune ligne à ajouter : les codes déclarés les couvrent par préfixe.
+
+| Page | Alertes neuves | Total |
+|---|---|---|
+| Bretagne et Loire-Atlantique | Morbihan, Camaret, Concarneau (`FR-BRE`) ; Plévenon, Binic (`Cotes-Armor`) | 21 |
+| Normandie et côte picarde | Manche, Orne (`FR-NOR`) | 5 |
+| Île-de-France et Val de Loire | Seine-et-Marne, Yvelines (`FR-IDF-CVL`) | 4 |
+
+Aucun code n'est déclaré dans deux régions, et aucune fiche n'est sans région. La forêt de Mormal est bien passée de « Vosges et Alsace » à « Normandie et côte picarde », comme conseillé le 31/12.
 
 ## 3. Plausibilité des centroïdes actifs (mission 2)
 
-Les 55 zones sont couvertes. Les marqueurs suisses (10 zones, 20 alertes) ont été recalculés aujourd'hui sur les géométries du flux du 31/12, sauf l'alerte d'Orsières, dont la fiche ne porte pas d'identifiant (distance reconduite). Les zones de la section 2 sont contrôlées ci-dessus. Les 40 autres ont des coordonnées inchangées et aucune alerte nouvelle : verdicts du 30/12 reconduits, sans réexamen.
+Les 64 zones sont couvertes : 9 contrôlées en section 2, 55 reconduites du 31/12. Ces 55 lignes sont inchangées au CSV et n'ont reçu aucune alerte nouvelle. Seul Augst a été complété.
 
 | Zones | Verdict |
 |---|---|
-| Les cinq zones neuves et Trébeurden | Justes, voir section 2. |
-| CH-Valais-Arolla | 3 alertes, toutes à moins de 5 km. Juste. |
-| CH-Valais-Simplon, CH-Valais-Gondo | 1 alerte chacun, à 0,1 à 1,4 km et 0,9 à 4 km. Justes. |
-| CH-Vaud-Venoge | 1 alerte, trois tronçons à 3,4 à 6,9 km. Juste. |
-| CH-Vaud-Bretonnieres, CH-Valais-Vernayaz | 1 alerte chacun, à moins de 1 km. Justes. |
-| VS-Orsieres-ValFerret | 1 alerte (Saleinaz), ~10 km. Plausible. |
-| CH-VALAIS-VAUD (46,15 ; 7,30) | 5 alertes : Gryon ~23 km, Saint-Maurice ~24 km, Orsières ~26 km, Europaweg ~39 km, Montreux ~43 km. Plausible à l'échelle de la zone ; trois seraient mieux ailleurs (4.c et 4.g). |
-| CH-EST (46,60 ; 8,90) | 5 alertes : Göschenen ~25 km, Schächental ~36 km, Lauterbrunnen ~76 km, Frutigen ~93 km, Kandersteg ~94 km. Dans la zone, mais **mal centré** (4.d et 4.e). |
+| Les neuf zones neuves | Justes ou plausibles, voir section 2. |
+| CH-EST-Augst | La fiche couvre désormais aussi Rheinlehne, juste à l'ouest : 1,1 à 2,0 km du marqueur, d'après les coordonnées de la fiche. **Juste.** |
+| CH-VALAIS-VAUD (46,15 ; 7,30) | 4 alertes après la clôture de Saint-Maurice : Gryon ~23 km, Orsières ~26 km, Europaweg ~39 km, Montreux ~43 km. Plausible à l'échelle de la zone ; deux seraient mieux ailleurs (4.f). |
+| CH-EST (46,60 ; 8,90) | 5 alertes, de ~25 à ~94 km. Dans la zone, mais **mal centré** (4.c et 4.d). Reconduit. |
+| CH-Valais-Arolla, CH-Valais-Simplon, CH-Valais-Gondo, CH-Valais-Vernayaz, CH-Vaud-Venoge, CH-Vaud-Bretonnieres | Justes. Reconduit. |
+| VS-Orsieres-ValFerret | Plausible (~10 km). Reconduit. |
+| Finistere-Brest, Cotes-Armor-Lannion, Cotes-Armor-Trebeurden, Loire-Atlantique-Batz-sur-Mer, FR-EST-Nord-Mormal | Justes. Reconduit. |
 | UK-Cumbria-Flimby, UK-Wales-Anglesey, UK-Wales-Gwynedd, UK-Wales-Cardiff | Justes. Reconduit. |
 | Cotes-Armor-Lancieux, Loire-Atlantique-Briere, FR-EST-Somme-Ault, FR-IDF-CVL-Montlouis, FR-MC-Sancy, ES-NORTE-Bizkaia-Muskiz, ES-NAV-RIO-ARA-Roncesvalles, IT-Liguria-CinqueTerre, DE-SACHSEN, DE-SW, UK-Cornwall, UK-Wales-Pembrokeshire, UK-Cumbria, PL-SK-TATRAS, FR-974 | Plausibles. Reconduit. |
-| FR-04-05, FR-06, FR-66, FR-34-11, FR-84-26-07, FR-PYR-O, FR-NOR, FR-SO, FR-EST, FR-IDF-CVL | Plausibles à l'échelle de la zone. Approximations reconduites (Lot / GR65 à ~80 km, Vosges du Nord à ~125 km, Aspe à ~95 km). |
-| IT-CENTRE (43,50 ; 11,20) | 3 alertes, dont 2 au nord de Rome (~190 km pour Isola Farnese). Dans la zone, mais **mal centré** (4.f). |
-| FR-BRE | 10 alertes et centroïde dans les terres. Reconduit ; la rade de Brest a désormais un marqueur plus proche (4.b). |
+| FR-04-05, FR-06, FR-66, FR-34-11, FR-84-26-07, FR-PYR-O, FR-NOR, FR-SO, FR-EST, FR-IDF-CVL | Plausibles à l'échelle de la zone. Reconduit (Lot / GR65 à ~80 km, Vosges du Nord à ~125 km, Aspe à ~95 km). |
+| FR-BRE | 10 alertes et centroïde dans les terres. Reconduit ; le Cap Fréhel et la rade de Brest ont un marqueur plus proche (4.a et 4.b). |
+| IT-CENTRE (43,50 ; 11,20) | 3 alertes, dont 2 au nord de Rome. Dans la zone, mais **mal centré** (4.e). Reconduit. |
 | FR-ALPES-N | Chartreuse à ~55 km. Reconduit. |
-| ES-CANARIAS (28,35 ; -16,20) | 1 alerte (Teide), à ~45 km. Point **en mer** (4.i). |
-| UK-Devon | 2 alertes, point entre les deux, à ~3 km au large. Acceptable. |
-| ES-CENTRO, ES-AND, AT, IT-NO, SCAND-SE, IT-DOLOMITES | Limites mais dans leur zone (Montasio à ~125 km d'IT-DOLOMITES). Reconduit. |
+| ES-CANARIAS (28,35 ; -16,20) | Teide à ~45 km, point **en mer** (4.h). Reconduit. |
+| UK-Devon | Point à ~3 km au large, entre ses deux alertes. Acceptable. Reconduit. |
+| ES-CENTRO, ES-AND, AT, IT-NO, SCAND-SE, IT-DOLOMITES | Limites mais dans leur zone. Reconduit. |
 
 **Centroïdes faux : 0.**
 
-Reconduit : une future alerte `UK-Cumbria-…` dans le Lake District tomberait sur St Bees, une alerte en Snowdonia codée `UK-Wales-Gwynedd-…` sur la péninsule de Llŷn. Un autre comté gallois serait perdu sans code neuf.
+Reconduit : une future alerte `UK-Cumbria-…` dans le Lake District tomberait sur St Bees, une alerte en Snowdonia codée `UK-Wales-Gwynedd-…` sur la péninsule de Llŷn. Un autre comté gallois serait perdu sans code neuf. De même, une future alerte `FR-NOR-Orne-…` dans le Perche tomberait sur la forêt d'Écouves.
 
 Remarque hors périmètre, reconduite pour le vérificateur d'alertes : `incendie|FR-IDF-Fontainebleau|foret-fermee-arrete-jusqua-26-07|2026-07-12` reste ACTIVE et porte seule le marqueur FR-IDF-CVL. Je ne juge pas ce statut.
 
 ## Compte de marqueurs (mission 3)
 
-Attendu : **55**. Affiché dans `_site/carte/index.html` : « **55** zones en alerte active ». **Conforme.** Les six marqueurs de plus sont les cinq zones neuves et Trébeurden.
+Attendu : **64**. Affiché dans `_site/carte/index.html` : « **64** zones en alerte active ». **Conforme.**
 
-Le compte devrait vite bouger : Brest, Lannion, Trébeurden et Batz-sur-Mer portent chacun une seule alerte, liée à la tempête Éric. Chaque clôture retirera un marqueur.
+Le compte va vite baisser : les neuf marqueurs neufs ne portent chacun qu'une alerte de la tempête Éric, comme Brest, Lannion, Trébeurden et Batz-sur-Mer. Chaque clôture retirera un marqueur. C'est le fonctionnement attendu.
 
 ## 4. Recommandations laissées (non appliquées)
 
-- **4.a (nouvelle, `regions.csv`)** : `FR-EST-Nord-Mormal` hérite par préfixe de `FR-EST`, donc de la page « Vosges et Alsace », qui compte 3 alertes dont celle du Nord. Ajouter `FR-EST-Nord-Mormal` aux codes de `normandie-picardie`, comme pour Ault. Ajuster aussi son nom et son lieu, par exemple « Normandie et Hauts-de-France » et « en Normandie et dans les Hauts-de-France », sans changer le slug pour garder l'adresse. Rattachement simulé en mémoire : Mormal change de page, Ault et FR-EST ne bougent pas. Sans effet sur la carte.
-- **4.b (nouvelle, alias dans `build_site.py`)** : `"GR34-rade-de-Brest": "Finistere-Brest"` au lieu de `FR-BRE`. Daoulas serait à ~17 km de son marqueur au lieu de ~82. Le marqueur de Brest resterait ainsi affiché après la tempête ; son libellé « Brest » deviendrait alors « Brest et rade de Brest ». Simulé avec 4.c : 55 marqueurs, 0 alerte perdue.
-- **4.c (reconduite, ex-4.a, alias)** : `"CH-VALAIS-VAUD-Saint-Maurice": "CH-Valais-Vernayaz"` (7 à 9 km au lieu de ~24). L'échéance de l'alerte est au 31/12 : sans objet si elle est clôturée.
-- **4.d (reconduite, ex-4.b, CSV seul)** : marqueur pour Uri. Ligne : `CH-EST-Uri;Uri (vallée de la Reuss, Schächental, Schöllenen);46.77;8.67` (repère : vallée de la Reuss à hauteur d'Amsteg, position approchée). Göschenen et Schächental s'y rattacheraient par préfixe, à environ 11 à 15 km au lieu de 25 à 36 km.
-- **4.e (reconduite, ex-4.c, CSV + `build_site.py`)** : marqueur pour l'Oberland bernois. Ligne : `CH-EST-Oberland;Oberland bernois (Via Alpina, Lauterbrunnen, Kandersteg);46.55;7.80`. Alias : `"CH-EST-Lauterbrunnen"`, `"CH-EST-Kandersteg"` et `"CH-EST-Frutigen"` → `"CH-EST-Oberland"`. Avec 4.d, CH-EST n'aurait plus d'alerte et son marqueur disparaîtrait.
-- **4.f (reconduite, ex-4.d, CSV + `build_site.py`)** : marqueur pour la Via Francigena au nord de Rome. Ligne : `IT-CENTRE-Veio;Parco di Veio (Via Francigena, Formello, Isola Farnese);42.02;12.40`. Alias : `"VF-Lazio-Prato-La-Corte": "IT-CENTRE-Veio"` au lieu de `IT-CENTRE`.
-- **4.g (reconduite, ex-4.e, alias)** : `"CH-Europaweg-Randa-Zermatt": "CH-Valais-Randa"` (à ~2 km du tracé au lieu de 39) et `"TMB-CH-Orsieres": "VS-Orsieres-ValFerret"` (7 km au lieu de 26), tous deux au lieu de `CH-VALAIS-VAUD`.
-- **4.h (reconduite, ex-4.f, rangement CSV)** : déplacer `ES-NAV-RIO-ARA-Roncesvalles` dans le bloc Espagne nord ; sans effet sur la carte.
-- **4.i (reconduite, ex-4.g, centroïde ES-CANARIAS)** : proposer 28,27 ; -16,60 (Teide / centre de Tenerife) tant que la zone n'est portée que par Tenerife.
-- **4.j (reconduite et complétée, ex-4.h, `zones-sources.md`)** : ajouter Uri et Bâle-Campagne à la couverture de CH-EST, qui ne cite que l'Oberland bernois, les Grisons et le Tessin.
-- Reconduites sans réexamen : Côte d'Émeraude (alias Dinard et Saint-Briac vers FR-BRE plutôt que Lancieux), Vosges du Nord, Chartreuse, Lot / GR65, FR-BRE dans les terres, renommage facultatif de `Loire-Atlantique-Briere`, libellé de FR-EST (la Somme et le Nord sont en Hauts-de-France), Montasio sous IT-DOLOMITES.
+- **4.a (nouvelle, alias dans `build_site.py`)** : `"GR34-CapFrehel": "Cotes-Armor-Plevenon"` au lieu de `FR-BRE`. Alerte : `incendie|GR34-CapFrehel|fermeture-lande-fort-la-latte|2026-07-15`. Elle serait à ~2 km de son marqueur au lieu de ~84. Le marqueur de Plévenon resterait alors affiché après la tempête. Simulé avec 4.b : 64 marqueurs, 0 alerte perdue.
+- **4.b (reconduite, alias)** : `"GR34-rade-de-Brest": "Finistere-Brest"` au lieu de `FR-BRE`. Daoulas serait à ~17 km au lieu de ~82. Libellé à passer de « Brest » à « Brest et rade de Brest ».
+- **4.c (reconduite, ex-4.d, CSV seul)** : `CH-EST-Uri;Uri (vallée de la Reuss, Schächental, Schöllenen);46.77;8.67`. Göschenen et Schächental s'y rattacheraient par préfixe, à 11 à 15 km environ au lieu de 25 à 36 km.
+- **4.d (reconduite, ex-4.e, CSV + `build_site.py`)** : `CH-EST-Oberland;Oberland bernois (Via Alpina, Lauterbrunnen, Kandersteg);46.55;7.80`. Alias : `"CH-EST-Lauterbrunnen"`, `"CH-EST-Kandersteg"` et `"CH-EST-Frutigen"` → `"CH-EST-Oberland"`. Avec 4.c, le marqueur CH-EST disparaîtrait faute d'alerte.
+- **4.e (reconduite, ex-4.f, CSV + `build_site.py`)** : `IT-CENTRE-Veio;Parco di Veio (Via Francigena, Formello, Isola Farnese);42.02;12.40`. Alias : `"VF-Lazio-Prato-La-Corte": "IT-CENTRE-Veio"` au lieu de `IT-CENTRE`.
+- **4.f (reconduite, ex-4.g, alias)** : `"CH-Europaweg-Randa-Zermatt": "CH-Valais-Randa"` (~2 km au lieu de 39) et `"TMB-CH-Orsieres": "VS-Orsieres-ValFerret"` (7 km au lieu de 26), au lieu de `CH-VALAIS-VAUD`.
+- **4.g (reconduite, ex-4.h, rangement CSV)** : déplacer `ES-NAV-RIO-ARA-Roncesvalles` dans le bloc Espagne nord ; sans effet sur la carte.
+- **4.h (reconduite, ex-4.i, centroïde ES-CANARIAS)** : proposer 28,27 ; -16,60 (Teide / centre de Tenerife) tant que seule Tenerife porte la zone.
+- **4.i (reconduite, ex-4.j, `zones-sources.md`)** : ajouter Uri et Bâle-Campagne à la couverture de CH-EST.
+- **4.j (reste de l'ex-4.a, `regions.csv`)** : la page « Normandie et côte picarde » contient désormais Mormal, dans le Nord. Un nom comme « Normandie et Hauts-de-France » serait plus exact, sans changer le slug.
+- Reconduites sans réexamen : Côte d'Émeraude (alias Dinard et Saint-Briac vers FR-BRE plutôt que Lancieux), Vosges du Nord, Chartreuse, Lot / GR65, FR-BRE dans les terres, renommage facultatif de `Loire-Atlantique-Briere`, libellé de FR-EST, Montasio sous IT-DOLOMITES.
+- Sans objet : l'alias de Saint-Maurice (ex-4.c), alerte clôturée le 01/01.

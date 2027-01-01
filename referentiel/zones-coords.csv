@@ -22,18 +22,27 @@ FR-ALPES-N;Alpes du Nord (38/73/74/01, Vanoise, Mont-Blanc);45.50;6.50
 FR-MC;Massif Central (Aubrac, Volcans, Cévennes nord);45.10;2.85
 FR-MC-Sancy;Massif du Sancy (puy de Sancy, crêtes, Le Mont-Dore);45.53;2.81
 FR-BRE;Bretagne (GR®34 littoral);48.20;-3.20
+FR-BRE-Morbihan;Morbihan, de Guidel à Quiberon (GR®34);47.64;-3.20
+FR-BRE-Finistere-Camaret;Camaret-sur-Mer (GR®34, presqu'île de Crozon, Finistère);48.27;-4.60
+FR-BRE-Finistere-Concarneau;Concarneau (GR®34, Finistère);47.87;-3.92
 Loire-Atlantique-Briere;Marais de Brière (GRP Tour de Brière, Loire-Atlantique);47.36;-2.25
 Loire-Atlantique-Batz-sur-Mer;Batz-sur-Mer (GR®34, Loire-Atlantique);47.28;-2.48
 Cotes-Armor-Trebeurden;Trébeurden (GR®34, Côtes-d'Armor);48.77;-3.58
 Cotes-Armor-Lannion;Lannion (GR®34, Côtes-d'Armor);48.74;-3.50
 Finistere-Brest;Brest (GR®34, Finistère);48.38;-4.50
 Cotes-Armor-Lancieux;Lancieux (GR®34, Côtes-d'Armor);48.61;-2.15
+Cotes-Armor-Plevenon;Plévenon, Cap Fréhel (GR®34, Côtes-d'Armor);48.67;-2.33
+Cotes-Armor-Binic-Etables-sur-Mer;Binic-Étables-sur-Mer (GR®34, Côtes-d'Armor);48.61;-2.83
 FR-NOR;Normandie (GR®21, côte d'Albâtre);49.70;0.35
+FR-NOR-Manche;Manche, côte ouest du Cotentin (GR®223);49.30;-1.67
+FR-NOR-Orne;Orne, forêt d'Écouves (GR®22, GR®36);48.55;0.07
 FR-EST;Grand Est & Jura (Vosges);48.10;6.80
 FR-EST-Somme-Ault;Ault (GR®120, côte picarde, Somme);50.10;1.45
 FR-EST-Nord-Mormal;Forêt de Mormal, Locquignol (GR®122, Nord);50.21;3.74
 FR-SO;Sud-Ouest (Gascogne, Landes, Lot);44.10;0.50
 FR-IDF-CVL;Île-de-France & Centre-Val de Loire (Fontainebleau);48.30;2.60
+FR-IDF-CVL-Seine-et-Marne;Forêts de Seine-et-Marne;48.60;2.90
+FR-IDF-CVL-Yvelines;Forêts des Yvelines (Rambouillet, Marly);48.72;1.88
 FR-IDF-CVL-Montlouis;Montlouis-sur-Loire (GR®3, GR®655, Indre-et-Loire);47.40;0.86
 # --- ESPAGNE & PORTUGAL nord (Caminos) ---
 ES-GAL;Galicia;42.75;-8.00

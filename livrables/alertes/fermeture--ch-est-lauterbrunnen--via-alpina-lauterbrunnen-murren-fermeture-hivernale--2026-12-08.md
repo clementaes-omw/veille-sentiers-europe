@@ -7,7 +7,7 @@ itin: Via Alpina (Suisse, tronçon 1.12, Lauterbrunnen ↔ Mürren, Oberland ber
 sev: MOYENNE
 validite: 08/12/2026 → 21/05/2027 dans le flux officiel (« jusqu'au début de l'été 2027 »), id 2607446
 detection: 2026-12-22
-verif: 2026-12-31
+verif: 2027-01-01
 statut: ACTIF. 31/12 : flux officiel relu (fichier du 31/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 296
 ---
