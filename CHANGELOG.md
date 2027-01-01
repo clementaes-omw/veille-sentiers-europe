@@ -7,15 +7,15 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
-## 2027-01-01 — La page À propos dit qui édite le site
+## 2027-01-01 — Des mentions légales, avec OMW Studio pour éditeur
 
-Le site ne nommait ni son éditeur ni son hébergeur. Clément accepte la phrase « Édité par Clément,
-créateur de l'app OnMyWay », sur la page À propos seulement. Le contrôle qualité n'autorise que cette
-phrase, sur cette page : une alerte qui citerait l'app bloque toujours la mise en ligne.
+Le site ne nommait ni son éditeur ni son hébergeur. La page À propos porte les mentions légales, et un
+lien y mène depuis le pied des pages. Le contrôle qualité n'autorise la société que sur cette ligne :
+une alerte qui la citerait, elle ou son app, bloque toujours la mise en ligne.
 
 ## 2027-01-01 — Les alertes se reprennent, avec un lien vers le site
 
-Clément accepte que les données soient reprises « à condition de mettre un lien vers le site ». La
+Les données peuvent être reprises « à condition de mettre un lien vers le site ». La
 licence CC BY 4.0 le dit dans une forme que les gîtes, les blogs et les moteurs connaissent.
 
 - `LICENCE.md` : ce qui est couvert et ce qui ne l'est pas (sources citées, photos, cartes, code).
@@ -23,7 +23,7 @@ licence CC BY 4.0 le dit dans une forme que les gîtes, les blogs et les moteurs
 
 ## 2027-01-01 — Les titres posent la question du marcheur
 
-Clément a choisi la position du site : « le réflexe avant de partir ». Dans Google, on tape un
+La position du site est choisie : « le réflexe avant de partir ». Dans Google, on tape un
 sentier et « ouvert », « fermé » ou « bivouac interdit ». « Alertes rando » n'apparaît dans aucune
 des 41 recherches relevées par Search Console en décembre.
 

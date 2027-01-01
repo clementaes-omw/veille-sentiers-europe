@@ -10,8 +10,8 @@ conforme ne se déploie pas). La veille quotidienne tourne en **routine cloud cl
 (7h Europe/Paris) qui publie par PR (`git push` de sa branche, puis `gh`) — voir `ROUTINE-PROMPT.md`.
 Tous les chemins d'`agent-prompt.md` sont relatifs à la racine du dépôt.
 
-Site de veille terrain **indépendant de l'app OMW** (une phrase de la page À propos dit que Clément
-édite les deux, et le contrôle bloque toute autre mention) : état des grands sentiers (incendies,
+Site de veille terrain **indépendant de l'app OMW** (les mentions légales de la page À propos nomment
+son éditeur, OMW Studio, et le contrôle bloque toute autre mention) : état des grands sentiers (incendies,
 fermetures, reroutages, réglementation). Périmètre v2 (depuis le 17/07/2026) : **Europe de
 l'Ouest** — France + Réunion, péninsule Ibérique complète, arc alpin (CH/IT/AT), Allemagne,
 Benelux, îles Britanniques, Scandinavie, Islande. 32 zones-sources, cadence étagée.
