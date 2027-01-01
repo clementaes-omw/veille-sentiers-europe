@@ -7,6 +7,14 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2027-01-01 — Une fermeture « de A à B » se trace en entier
+
+La fiche « GR®34 de Guidel à Quiberon » ne montrait qu'un petit trait à Guidel. Un titre « de A à B »
+trace maintenant toute la partie fermée, et la tuile la cadre de plus loin. La presqu'île de Quiberon,
+trop mince, avait disparu du dessin : elle est rétablie. Quiberon, Saint-Pierre-Quiberon, Étel et
+Gâvres entrent dans `lieux-cote.csv`. Les communes à trait d'union ne sont plus coupées sans raison, et
+« Via Francigena » tient dans son galet.
+
 ## 2026-12-31 — Nouveau design : des tuiles, des cartes dessinées, des galets
 
 Le site ressemblait à un tableau de bord. L'accueil ouvre maintenant sur la fermeture qui touche le

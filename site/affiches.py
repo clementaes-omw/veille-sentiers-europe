@@ -72,7 +72,7 @@ def place(c, sentier=None):
         for s in ([sentier] if sentier else b.sentiers_de(c)):
             pts = d.situe(s, b.titre_de(c))
             if pts:
-                loin = abs(pts[0][0] - pts[-1][0]) + abs(pts[0][1] - pts[-1][1]) > 40
+                loin = not m.etendue(b.titre_de(c), b.sentiers_de(c)) and abs(pts[0][0] - pts[-1][0]) + abs(pts[0][1] - pts[-1][1]) > 40
                 _PLACES[cle] = (s, pts[:1] if loin else pts)
                 break
     return _PLACES[cle]
@@ -84,7 +84,7 @@ def _fermeture(c, ech, defaut, mini) -> tuple:
     premiere = re.split(r"(?<=[.])\s", c["portion"].replace("**", ""))[0]
     k = re.search(r"\bsur (?:environ |près de |plus de )?(\d+(?:,\d+)?) km\b", premiere)
     demi = float(k[1].replace(",", ".")) / 2 * ech if k else defaut
-    return place(c)[1], max(mini, demi)
+    return place(c)[1], max(mini, demi), m.etendue(b.titre_de(c), b.sentiers_de(c))
 
 
 def fermee(c) -> bool:
@@ -326,9 +326,13 @@ def tuile_rouge(c, ref, champ) -> str:
         g, gt, go = "belleile", (232, 50), (420, 96)
         bxt = [bt, _boite_galet(g, *gt, 134), (-60, 436, d.TEL_LARGE, 1400)]
         bxo = [bo, _boite_galet(g, *go, 220), (-60, 592, 800, 1400)]
-        p = pts[-1]
-        vt = d.cadre_autour(s, p, 390, 480, 8.6, [(x, y) for x in (110, 150, 190) for y in (120, 180, 240, 290)], bxt)
-        vo = d.cadre_autour(s, p, 720, 640, 13, [(x, y) for x in (170, 230, 300) for y in (170, 250, 330, 400)], bxo)
+        p, et, eo, yt, yo = pts[-1], 8.6, 13, (120, 180, 240, 290), (170, 250, 330, 400)
+        if len(pts) > 1 and m.etendue(b.titre_de(c), sentiers):      # une longue partie : vue de plus loin, au-dessus du numéro
+            p = ((pts[0][0] + p[0]) / 2, (pts[0][1] + p[1]) / 2)
+            k = max(abs(pts[0][0] - pts[-1][0]), abs(pts[0][1] - pts[-1][1]), 1)
+            et, eo, yt, yo = min(et, 180 / k), min(eo, 270 / k), (150, 170), (190, 215)
+        vt = d.cadre_autour(s, p, 390, 480, et, [(x, y) for x in (110, 150, 190) for y in yt], bxt)
+        vo = d.cadre_autour(s, p, 720, 640, eo, [(x, y) for x in (170, 230, 300) for y in yo], bxo)
         svg_t, ft, qt = d.dessine(vt, **_traits([c], vt.ech, 22, 12), boites=bxt, e=1.05)
         svg_o, fo, qo = d.dessine(vo, **_traits([c], vo.ech, 34, 18), boites=bxo, e=1.35)
         lieu = m.decoupe(b.titre_de(c), sentiers)[0]
@@ -360,7 +364,10 @@ def galet_sentiers(c, i) -> str:
         noms = d_coupe(noms[0])
     plus = max(len(x) for x in noms)
     corps = "" if plus <= 7 else f' style="font-size:{max(.52, 7.6 / plus):.2f}em"'
-    return d.galet(ILES_LISTE[i % len(ILES_LISTE)], f'<span{corps}>{"<br>".join(t(x) for x in noms)}</span>')
+    ile = ILES_LISTE[i % len(ILES_LISTE)]
+    if plus > 7 and ile in ("ouessant", "guernesey"):      # un nom long demande un galet large
+        ile = "wight"
+    return d.galet(ile, f'<span{corps}>{"<br>".join(t(x) for x in noms)}</span>')
 
 
 def autres_rouges(cards) -> str:

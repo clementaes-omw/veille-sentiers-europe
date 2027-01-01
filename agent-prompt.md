@@ -247,7 +247,8 @@ sections `##` portent le texte long. PAS de pipe à échapper (le tableau markdo
   nature (fermé → rouvert, dévié → fermé) : un titre « fermé » sur un sentier rouvert est faux.
   Sur le GR®34, le GR®21, le GR®120 et le South West Coast Path, le titre place aussi l'alerte sur
   la carte dessinée : nomme la commune (« GR®34 à Brest : … », « GR®34 à Plomodiern : fermé entre
-  Ty Mark et Kervijen »). Les mots « fermé », « interdit », « coupé » ou « effondré » tracent un trait
+  Ty Mark et Kervijen »). Pour une longue partie, écris « GR®34 de Guidel à Quiberon : … » :
+  tout l'intervalle entre les deux communes est tracé. Les mots « fermé », « interdit », « coupé » ou « effondré » tracent un trait
   plein, les autres un point. Sans nom connu de `referentiel/lieux-cote.csv`, la fiche paraît
   normalement, sans repère. N'invente jamais une commune pour obtenir le repère.
 - **sentiers** = les itinéraires réellement touchés, séparés par « ; », écrits comme dans

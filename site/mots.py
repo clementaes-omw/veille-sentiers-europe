@@ -15,6 +15,7 @@ CAUSES = re.compile(r"incendie|temp[êe]te|tornade|[ée]boulement|glissement|tra
 VERBE = re.compile(r"\b(ferm|interdit|coup[ée]|effondr|impraticable|d[ée]vi[ée]|inutilisable|interrompu)", re.I)
 FERME = re.compile(r"\b(ferm[ée]|interdit|coup[ée]|effondr|[ée]boulement|interrompu|impraticable)", re.I)
 ARTICLE = re.compile(r"^(?:le |la |les |l['’])")      # en minuscules : « L'Argentière » garde le sien
+ETENDUE = re.compile(r" ((?:de |du |des |d['’])[^:]{2,24}? (?:à|au|aux) [^:]{2,24}?) : (.+)$")
 ALIAS = {"Tour du Mont-Blanc": ("TMB",)}
 
 
@@ -49,10 +50,19 @@ def _ouvre(titre: str, sentiers) -> str:
                  if re.match(re.escape(n) + r"(?![\w-])", titre)), "")
 
 
+def etendue(titre: str, sentiers) -> bool:
+    """« GR®34 de Guidel à Quiberon : … » : toute la partie entre les deux communes."""
+    s = _ouvre(titre, sentiers)
+    return bool(s and ETENDUE.match(titre[len(s):]))
+
+
 def _coupe(titre: str, sentiers) -> tuple:
     s = _ouvre(titre, sentiers)
     if s:
         reste = titre[len(s):]
+        m = ETENDUE.match(reste)
+        if m:
+            return maj(m[1]), m[2]
         m = re.match(r"(?: à| au| aux| en| dans les?| dans la| dans l['’]|,) ?(.+?) : (.+)$", reste)
         if m and len(m[1]) <= 34:
             return _nom(m[1]), m[2]

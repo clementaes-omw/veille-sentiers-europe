@@ -7,7 +7,7 @@ JSON : le build reste en Python sans dépendance.
 
     pip install shapely numpy
     npm pack @geo-maps/earth-coastlines-100m      # trait de côte OpenStreetMap, licence ODbL
-    python3 referentiel/outils/tracer_cotes.py chemin/vers/lignes.json
+    python3 referentiel/outils/tracer_cotes.py chemin/vers/lignes.json [sentier]
 
 `lignes.json` est une liste de lignes [[lon, lat], …] ; seules les deux plus longues servent
 (Europe continentale et Grande-Bretagne).
@@ -40,6 +40,9 @@ SENTIERS = {
     "South West Coast Path": ("gb", (-5.8, 49.9, -1.9, 51.3),
                               [(-9, 54, 3, 51.3), (-3.47, 53, 3, 51.05), (-1.95, 51.0, 3, 50)]),
 }
+# Presqu'îles trop minces pour survivre au lissage : (cadre lon/lat, isthme). Elles sont épaissies de
+# quoi laisser passer le sentier des deux côtés, sinon elles disparaissent de la carte.
+PRESQUILES = {"GR®34": [((-3.18, 47.46, -3.085, 47.553), [(-3.135, 47.575), (-3.135, 47.53), (-3.128, 47.49)])]}
 # ferme les rias trop étroites (km), rabote les pointes, arrondit, écarte le sentier de la côte
 NIVEAUX = {"petit": dict(marge=170, fill=.9, cut=.3, sig=.7, inset=1.9, ouvre=1.0, tol=.12),
            "loin": dict(marge=170, fill=.35, cut=.12, sig=.32, inset=.95, ouvre=.8, tol=.06),
@@ -76,10 +79,12 @@ def allege(pts, tol, nd):
     return [[round(x, nd), round(y, nd)] for x, y in LineString(pts).simplify(tol).coords]
 
 
-def main(source):
+def main(source, seul=None):
     brut = sorted(json.loads(Path(source).read_text()), key=len)
-    out = {}
+    out = json.loads(SORTIE.read_text()) if seul else {}
     for nom, (pays, (o, s, e, n), hors) in SENTIERS.items():
+        if seul and nom != seul:
+            continue
         lon0, lat0, ref = PAYS[pays]
         kx = KM * math.cos(math.radians(ref))
         km = lambda lon, lat: ((lon - lon0) * kx, (lat0 - lat) * KM)
@@ -97,7 +102,13 @@ def main(source):
         for niveau, r in NIVEAUX.items():
             m = r["marge"]
             cadre = box(x0 - m, y0 - m, x1 + m, y1 + m)
-            P = gros(gros(terre.intersection(cadre.buffer(8))).buffer(r["fill"])
+            sol = gros(terre.intersection(cadre.buffer(8)))
+            for (a, b, c, d), isthme in PRESQUILES.get(nom, []):
+                bout = sol.intersection(box(*km(a, d), *km(c, b)))
+                large_mini = r["inset"] + r["cut"] + .35
+                sol = sol.union(bout.buffer(r["inset"] * .45)).union(
+                    LineString([km(*q) for q in isthme]).buffer(large_mini))
+            P = gros(gros(sol).buffer(r["fill"])
                      .buffer(-r["fill"] - r["cut"]).buffer(r["cut"]))
             contour = arrondi(list(gros(P.intersection(cadre)).exterior.coords)[:-1], r["sig"], True)
             Q = P
@@ -117,4 +128,4 @@ def main(source):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
