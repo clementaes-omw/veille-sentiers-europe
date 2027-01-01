@@ -8,7 +8,7 @@ from admin import commun  # noqa: F401  (met site/ sur le chemin)
 
 import anglais as en
 
-FR = {"_fichier": "x.md", "titre": "Sentier dévié à Orsières", "validite": "11/07/2026 → 07/07/2027",
+FR = {"_fichier": "x.md", "sentiers": "Tour du Mont-Blanc", "titre": "Sentier dévié à Orsières", "validite": "11/07/2026 → 07/07/2027",
       "portion": "Sentier fermé entre Prayon et Branche (environ 1,4 km) depuis le 11/07/2026.",
       "alternative": "Tracé balisé rive droite. Camping interdit au-dessus de 2500 m."}
 CORPS = """## Closed
