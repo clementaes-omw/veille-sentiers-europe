@@ -506,6 +506,8 @@ FIN = json.loads((ICI / "dessin" / "photo-de-fin.json").read_text(encoding="utf-
 
 
 def photo_de_fin() -> str:
+    # Sans hauteur connue d'avance, la photo « loading=lazy » mesure 0 px au-dessus de son cadre : le
+    # navigateur la croit cachée et ne la charge jamais. D'où `aspect-ratio`.
     out = ""
     for quand, m in (("t", 1), ("o", 1.35)):
         v = FIN[quand]
@@ -513,7 +515,7 @@ def photo_de_fin() -> str:
         out += (f'<div class="ar-photo ar-photo--{quand}" style="aspect-ratio:{w}/{h}">'
                 + image(FIN["fichier"], FIN["tailles"], FIN["alt"] if quand == "o" else "",
                         style=f"left:{-x0 * s / w * 100:.3f}%;top:{-y0 * s / h * 100:.3f}%;"
-                              f"width:{FIN['largeur'] * s / w * 100:.3f}%")
+                              f"width:{FIN['largeur'] * s / w * 100:.3f}%;aspect-ratio:{FIN['largeur']}/{FIN['hauteur']}")
                 + f'<svg viewBox="0 0 {w} {h}" aria-hidden="true"><path class="ar-sol" d="{v["sol"]}"/>'
                   f'<path class="ar-sentier" d="{v["sentier"]}" fill="none" stroke-width="{3.4 * m:.3g}" '
                   f'stroke-linecap="round" stroke-dasharray="0 {8 * m:.4g}"/></svg></div>')
