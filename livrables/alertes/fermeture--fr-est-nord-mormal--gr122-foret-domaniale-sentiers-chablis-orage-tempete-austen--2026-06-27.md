@@ -7,8 +7,8 @@ itin: GR®122, forêt domaniale de Mormal, secteur Le Quesnoy ↔ Locquignol (No
 sev: MOYENNE
 validite: accès limité depuis l'orage du 27/06/2026, aggravé par la tempête Austen du 23/10/2026 ; réouverture progressive ; en septembre, avant la tempête Austen, l'ONF espérait une réouverture totale en janvier 2027
 detection: 2026-12-31
-verif: 2026-12-31
-statut: ACTIF — NOUVEAU (repérée avec six mois de retard). Page ONF lue le 31/12, sans liste des sentiers ; la liste est renvoyée à un groupe Facebook, non lu. État du GR®122 à établir : comité FFRandonnée du Nord en 403.
+verif: 2027-01-01
+statut: ACTIF. 01/01 : page ONF relue, accès toujours limité, réouverture progressive ; l'ONF ajoute un avertissement général pour la tempête Éric. État du GR®122 toujours inconnu (groupe Facebook de l'ONF non lu).
 ordre: 316
 ---
 

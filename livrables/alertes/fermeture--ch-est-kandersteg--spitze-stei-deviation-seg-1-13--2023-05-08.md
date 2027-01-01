@@ -9,7 +9,7 @@ sev: INFO (déviation stable et balisée depuis plus de trois ans, aucun blocage
 validite: 08/05/2023 → 31/10/2027 dans le flux officiel (échéance reconduite le 23/11/2026,
   précédemment 30/11/2026 ; « jusqu'à nouvel ordre »)
 detection: 2026-09-08
-verif: 2026-12-31
+verif: 2027-01-01
 statut: ACTIF. 31/12 : flux officiel relu (fichier du 31/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 225
 ---
