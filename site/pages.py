@@ -240,7 +240,7 @@ CREDITS = ('<a href="https://www.openstreetmap.org/copyright" target="_blank" re
 PRUDENCE_COURTE = ("Gratuit, sans compte ni publicité. L'arrêté, la page du parc ou la carte de la "
                    "préfecture font foi : vérifiez-les avant de partir.")
 LIENS_PIED = (("/comment-savoir-si-un-sentier-est-ferme/", "Savoir si un sentier est fermé"),
-              ("/alertes/", "Toutes les alertes"), ("/rapports/", "Rapports quotidiens"),
+              ("/alertes/", "Liste des alertes"), ("/rapports/", "Rapports quotidiens"),
               ("/a-propos/", "À propos"), ("/a-propos/#contact", "Contact"))
 
 
@@ -337,7 +337,7 @@ def squelette(ctx, *, chemin, titre, description, corps, etapes=None, graphe=Non
 
 LEGENDE = """<ul class="ar-legende">
 <li><span class="ar-niveau n-haute">Alerte rouge</span> étape bloquée ou interdiction</li>
-<li><span class="ar-niveau n-moyenne">Alerte orange</span> impact réel, sans blocage</li>
+<li><span class="ar-niveau n-moyenne">Alerte orange</span> gêne réelle, sans blocage</li>
 <li><span class="ar-niveau n-info">Info</span> bon à savoir avant de partir</li>
 </ul>"""
 
@@ -539,6 +539,11 @@ def lignes_bivouac(fiches) -> str:
 
 # ---------------------------------------------------------------- pages
 
+# La position du site, « le réflexe avant de partir », choisie par Clément le 01/01/2027. Le champ
+# lexical qui en découle est dans docs/fonctionnement.md (« Les mots du site »).
+ACCROCHE = "Sentiers fermés, déviations, bivouac : vérifiez avant de partir"
+
+
 def page_accueil(ctx) -> str:
     n, nr = len(ctx.actives), len(ctx.rouges)
     ref = date.fromisoformat(ctx.latest)
@@ -553,8 +558,9 @@ def page_accueil(ctx) -> str:
         f'<button type="button" class="cat" data-cat="{cat["slug"]}" aria-pressed="false">'
         f'{e(cat["label"])} <span>{compte[cat["slug"]]}</span></button>'
         for cat in b.CATEGORIES if compte.get(cat["slug"]))
-    intro = (f'<div class="ar-intro"><h1 class="ar-titre">Alertes rando : sentiers fermés et déviations '
-             f'au {ctx.etat_au()}</h1>{recherche()}</div>')
+    intro = (f'<div class="ar-intro"><h1 class="ar-titre">{ACCROCHE.replace("vérifiez avant de partir", "<span>vérifiez avant de partir</span>")}</h1><p class="ar-note">'
+             f'{nombre(n, "alerte active", "alertes actives")} au {ctx.etat_au()}, chacune avec sa source.</p>'
+             f'{recherche()}</div>')
     une, montrees = a.une_accueil(ctx, intro)
     reste = [c for c in ctx.rouges if c not in montrees]
     reste.sort(key=lambda c: 0 if a.place(c) else 1 if (b.sentiers_de(c) or [""])[0] in d.photos() else 2)
@@ -572,13 +578,13 @@ def page_accueil(ctx) -> str:
                        + "</div></section>\n")
     corps = f"""{une}
 <div class="ar-hors-liste ar-pile">{f'<div class="ar-paire">{tuiles}</div>' if tuiles else ''}{a.autres_rouges(autres)}{a.tuile_orange(ctx, montre)}{a.tuile_infos(len(infos))}</div>
-<details class="ar-toutes" id="toutes"><summary><span class="ar-titre">Toutes les alertes actives</span><b>{n}</b></summary>
+<details class="ar-toutes" id="toutes"><summary><span class="ar-titre">Liste des alertes actives</span><b>{n}</b></summary>
 <div class="cats" role="group" aria-label="Filtrer par catégorie">{filtres}</div>
 <p id="live" class="ar-cache" role="status" aria-live="polite"></p>
 <div id="noresult" class="noresult" hidden><p>Aucune alerte active ne correspond à cette recherche. Cela ne garantit pas que le sentier est ouvert.</p><p id="suggestions"></p></div>
 {listes}</details>
 <div class="ar-sable ar-hors-liste">
-<section id="par-sentier"><h2 class="ar-titre">État des sentiers, itinéraire par itinéraire</h2>
+<section id="par-sentier"><h2 class="ar-titre">Votre sentier est-il fermé ?</h2>
 <p class="ar-note">Le chiffre est le nombre d'alertes actives. Chaque page garde aussi les alertes closes. <a href="/sentiers/">Tous les sentiers suivis</a>.</p>
 {puces_sentiers(ctx)}</section>
 <section id="par-region"><h2 class="ar-titre">Sentiers fermés par région et par pays</h2>
@@ -587,23 +593,22 @@ def page_accueil(ctx) -> str:
 <p>Une veille automatisée lit chaque jour les arrêtés des préfectures et des mairies, les pages des parcs, de l'ONF et des comités de la FFRandonnée, et la presse locale. Elle date ce qu'elle trouve et garde le lien vers la source. <a href="/a-propos/">Comment le site fonctionne</a>, <a href="/comment-savoir-si-un-sentier-est-ferme/">comment vérifier soi-même qu'un sentier est ouvert</a>.</p>
 {LEGENDE}</section>
 <section><h2 class="ar-titre">Bivouac et anciennes alertes</h2>
-<p><a href="/bivouac/">Les règles de bivouac de {len(ctx.bivouac)} parcs, réserves et pays</a> sont réunies sur une page. Les alertes closes restent consultables dans <a href="/alertes/">la liste complète</a>, et <a href="/rapports/">les rapports quotidiens</a> gardent ce qui a changé jour par jour.</p></section></div></div>"""
+<p><a href="/bivouac/">Les règles de bivouac de {len(ctx.bivouac)} parcs, réserves et pays</a> sont réunies sur une page. Les alertes closes restent consultables dans <a href="/alertes/">la liste des alertes</a>, et <a href="/rapports/">les rapports quotidiens</a> gardent ce qui a changé jour par jour.</p></section></div></div>"""
     graphe = [
         {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": NOM,
          "alternateName": ["Alertes Rando", "alertes-rando.info"], "inLanguage": "fr",
-         "description": "Sentiers fermés, déviations et règles de bivouac sur les grands "
-                        "itinéraires de randonnée d'Europe.",
+         "description": "Vérifier avant de partir si un grand sentier d'Europe est fermé, dévié "
+                        "ou interdit au bivouac, avec la source et la date.",
          "publisher": {"@id": f"{SITE}/#organisation"}},
         ORGANISATION,
         {"@type": "CollectionPage", "@id": f"{SITE}/#page", "url": f"{SITE}/",
-         "name": "Alertes rando : sentiers fermés et déviations", "inLanguage": "fr",
+         "name": ACCROCHE, "inLanguage": "fr",
          "isPartOf": {"@id": f"{SITE}/#site"}, "dateModified": ctx.latest,
          "isAccessibleForFree": True}]
     return squelette(
-        ctx, chemin="/", titre="Alertes rando : sentiers fermés et déviations (GR®, Europe)",
-        description=(f"{n} alertes actives au {ctx.etat_au()} : sentiers fermés, déviations et "
-                     f"interdictions sur les GR®, Compostelle et les grands sentiers d'Europe. "
-                     f"Gratuit."),
+        ctx, chemin="/", titre=ACCROCHE,
+        description=(f"GR®, Compostelle, grandes traversées : {nombre(n, 'alerte active', 'alertes actives')} "
+                     f"au {ctx.etat_au()}, avec la portion fermée, la déviation, la source et la date. Gratuit."),
         corps=corps, actif="liste", graphe=graphe, affiche=True, fin=pied_photo(),
         tete_html=f'<script>{REDIRECTIONS}</script>\n')
 
@@ -756,13 +761,20 @@ def page_alerte(ctx, c) -> str:
 def etat_chiffre(ctx, cards, sujet: str) -> str:
     act = [c for c in cards if not b.est_close(c)]
     if not act:
-        return (f"<strong>{sujet} : aucune alerte active au {ctx.etat_au()}.</strong> Cela ne "
-                f"garantit pas que tout est ouvert : une fermeture peut ne pas être publiée ou "
-                f"nous avoir échappé.")
+        # Pas de « vérifié le » ici : sans fiche active, aucune date ne dit quand ce sentier a été relu.
+        clos = max((x for x in map(b.date_cloture, cards) if x), default="")
+        return (f"<strong>{sujet} : aucune alerte active au {ctx.etat_au()}.</strong> Cela ne veut "
+                f"pas dire que tout est ouvert : une fermeture peut ne pas être publiée ou nous "
+                f"avoir échappé." + (f" Dernière alerte close le {balise_date(clos)}." if clos else ""))
+    tete_act = tri_sev(act)[0]
     r = sum(1 for c in act if sev_de(c) == "haute")
-    rouge = f"dont {nombre(r, 'rouge')}" if r else "aucune n'est rouge"
+    if len(act) == 1:
+        rouge = {"haute": "classée rouge", "moyenne": "classée orange"}.get(sev_de(tete_act), "pour information")
+    else:
+        rouge = f"dont {nombre(r, 'rouge')}" if r else "aucune n'est rouge"
     return (f"<strong>{sujet} : {nombre(len(act), 'alerte active', 'alertes actives')} au "
-            f"{ctx.etat_au()}</strong>, {rouge}. Dernière fiche vérifiée le "
+            f"{ctx.etat_au()}</strong>, {rouge}. À lire{' d’abord' if len(act) > 1 else ''} : "
+            f'<a href="{url_alerte(tete_act)}">{t(b.titre_de(tete_act))}</a>. Dernière vérification le '
             f"{balise_date(modif(act, ctx.latest))}.")
 
 
@@ -795,7 +807,7 @@ def corps_dossier(ctx, texte, cards, bivouac, liens, reperes=(), sentier="") -> 
 
 
 def titre_dossier(base: str, n: int) -> str:
-    """Titre avec le nombre d'alertes s'il tient dans un résultat Google."""
+    """Titre de région, avec le nombre d'alertes s'il tient dans un résultat Google."""
     if n:
         long = f"{base} ({nombre(n, 'alerte')})"
         if len(long) <= TITRE_MAX:
@@ -803,8 +815,29 @@ def titre_dossier(base: str, n: int) -> str:
     return base
 
 
+def titre_sentier(s, n: int) -> str:
+    """« GR®10 : ouvert ou fermé ? 6 alertes, déviations » : la question telle qu'on la tape."""
+    base = f"{s['nom']} : {s['question']}"
+    suites = ((f"{nombre(n, 'alerte')}, déviations", nombre(n, "alerte")) if n
+              else ("Alertes et déviations", "Alertes"))
+    for suite in suites:
+        if len(f"{base} {suite}") <= TITRE_MAX:
+            return f"{base} {suite}"
+    return base
+
+
+def resume_sentier(ctx, s, n: int, total: int) -> str:
+    """Description d'une page de sentier : la réponse courte à la question du titre."""
+    tete_desc = f"{s['nom']} {s['question']}"
+    if n:
+        return (f"{tete_desc} {nombre(n, 'alerte active', 'alertes actives')} au {ctx.etat_au()} : "
+                f"portion fermée, déviation, source et date de vérification.")
+    return (f"{tete_desc} Aucune alerte active au {ctx.etat_au()}, mais ce n'est pas une preuve "
+            f"d'ouverture. Où vérifier, et {nombre(total, 'alerte passée', 'alertes passées')}.")
+
+
 def resume_dossier(ctx, sujet: str, n: int, total: int) -> str:
-    """Description d'une page de sentier ou de région."""
+    """Description d'une page de région."""
     if n:
         return (f"{sujet} : {nombre(n, 'alerte active', 'alertes actives')} au {ctx.etat_au()}. "
                 f"Portion fermée, alternative, date de vérification et source pour chacune.")
@@ -826,17 +859,17 @@ def page_sentier(ctx, s) -> str:
                  f"{puces_regions(ctx, regions)}</section>\n")
     chemin = f"/sentiers/{s['slug']}/"
     une, carte = a.une_sentier(ctx, s, [c for c in cards if not b.est_close(c)],
-                               t(f"{s['titre']} : sentiers fermés et déviations"),
+                               t(f"{s['titre']} : {s['question']}"),
                                f'<p class="ar-texte">{etat_chiffre(ctx, cards, s["nom"])}</p>')
     corps = une + corps_dossier(ctx, t(s["descriptif"]), cards, biv, liens,
                                 ctx.reperes.get(s["slug"], []), s["nom"])
     return squelette(
-        ctx, chemin=chemin, titre=titre_dossier(f"{s['nom']} : sentiers fermés et déviations", n),
-        description=resume_dossier(ctx, s["nom"], n, len(cards)),
+        ctx, chemin=chemin, titre=titre_sentier(s, n),
+        description=resume_sentier(ctx, s, n, len(cards)),
         corps=corps, actif="sentiers", affiche=carte,
         fin=pied(d.action("/carte/", "Voir la carte des alertes"), carte, recherche()),
         etapes=[("Alertes", "/"), ("Sentiers", "/sentiers/"), (s["nom"], chemin)],
-        graphe=[{"@type": "CollectionPage", "name": f"{s['titre']} : sentiers fermés et déviations",
+        graphe=[{"@type": "CollectionPage", "name": f"{s['titre']} : {s['question']}",
                  "url": SITE + chemin, "inLanguage": "fr", "isAccessibleForFree": True,
                  "dateModified": modif_sentier(ctx, s)}])
 
@@ -882,7 +915,7 @@ def page_index_sentiers(ctx) -> str:
         + ", ".join(f'<a href="{url_alerte(c)}">{t(b.titre_de(c))}</a>'
                     + (" (close)" if b.est_close(c) else "") for c in cs) + "</li>"
         for s, cs in autres)
-    tuile = tuile_titre("f-jaune", "État des sentiers : GR®, Compostelle et grands itinéraires",
+    tuile = tuile_titre("f-jaune", "GR®, Compostelle, grandes traversées : votre sentier est-il fermé ?",
                         "Choisissez un itinéraire pour voir ses portions fermées, ses déviations et les alertes "
                         f"passées. Le chiffre est le nombre d'alertes actives au {ctx.etat_au()}.",
                         d.galet("majorque", f"<b>{len(ctx.pages_sentiers)}</b>sentiers", "ar-galet--nb"))
@@ -893,10 +926,10 @@ def page_index_sentiers(ctx) -> str:
 <p class="ar-note">Un itinéraire absent de cette page n'a pas d'alerte au registre. Cela ne garantit pas qu'il est ouvert.</p>
 <section><h2 class="ar-titre">Autres itinéraires touchés par une alerte</h2><ul class="liste">{li}</ul></section>
 <section><h2 class="ar-titre">Par région et par pays</h2>{puces_regions(ctx)}</section></div>"""
-    return squelette(ctx, chemin="/sentiers/", titre="État des sentiers : GR®, Compostelle, Europe",
-                     description=("GR®10, GR®20, GR®34, Tour du Mont-Blanc, Compostelle : l'état des "
-                                  "grands sentiers, itinéraire par itinéraire, avec les portions "
-                                  "fermées et les déviations."),
+    return squelette(ctx, chemin="/sentiers/", titre="GR®, Compostelle, Europe : votre sentier est-il fermé ?",
+                     description=("GR®10, GR®20, GR®34, Tour du Mont-Blanc, Compostelle : vérifiez votre "
+                                  "itinéraire avant de partir, avec les portions fermées, les déviations "
+                                  "et leur source."),
                      corps=corps, actif="sentiers",
                      etapes=[("Alertes", "/"), ("Sentiers", "/sentiers/")])
 
@@ -929,16 +962,16 @@ def page_index_alertes(ctx) -> str:
         mois.setdefault(iso[:7], []).append(c)
     closes = "".join(f'<h3 class="ar-titre">Closes en {date_longue(m)}</h3>{liste_alertes(cs)}'
                      for m, cs in mois.items())
-    tuile = tuile_titre("f-jaune", "Toutes les alertes, actives et closes",
+    tuile = tuile_titre("f-jaune", "Liste des alertes, actives et closes",
                         f"{len(ctx.actives)} alertes actives et {len(ctx.closes)} alertes closes au "
                         f"{ctx.etat_au()}. La veille a commencé en juillet 2026.", galet_compte(len(ctx.actives) + len(ctx.closes)))
     corps = f"""{tuile}<div class="ar-sable"><section><h2 class="ar-titre">Alertes actives, par région</h2>{"".join(blocs)}</section>
 <section><h2 class="ar-titre">Alertes closes</h2>{closes}</section></div>"""
-    return squelette(ctx, chemin="/alertes/", titre="Toutes les alertes rando, actives et closes",
-                     description=(f"La liste complète : {len(ctx.actives)} alertes actives par région et "
+    return squelette(ctx, chemin="/alertes/", titre="Liste des alertes par région, actives et closes",
+                     description=(f"Sentiers fermés et déviations : {len(ctx.actives)} alertes actives par région et "
                                   f"{len(ctx.closes)} alertes closes depuis juillet 2026, avec leur date "
                                   f"et leur source."),
-                     corps=corps, etapes=[("Alertes", "/"), ("Toutes les alertes", "/alertes/")])
+                     corps=corps, etapes=[("Alertes", "/"), ("Liste des alertes", "/alertes/")])
 
 
 def page_carte(ctx) -> str:
@@ -950,7 +983,7 @@ def page_carte(ctx) -> str:
         + "</ul></li>" for z in ctx.zones)
     tuile = tuile_titre("f-foret", "Carte des sentiers fermés et des alertes rando",
                         "Un repère par zone touchée par au moins une alerte active. Il marque le centre "
-                        "indicatif de la zone (département, massif ou région), pas le point exact de l'incident.",
+                        "indicatif de la zone (département, massif ou région), pas l'endroit exact de la fermeture.",
                         d.galet("wight", f"<b>{len(ctx.zones)}</b>{'zones' if len(ctx.zones) > 1 else 'zone'}", "ar-galet--nb"))
     corps = f"""{tuile}<div id="carte-map" class="carte-map" role="application" aria-label="Carte des zones en alerte active"></div>
 <div class="ar-sable"><p class="carte-compte" id="carte-compte">{nombre(len(ctx.zones), 'zone')} en alerte active.</p>
@@ -1041,7 +1074,7 @@ def page_bivouac(ctx) -> str:
         + "\n".join(fiche_bivouac(f) for f in fs) + "</div></section>" for p, fs in pays.items())
     n, dernier = len(ctx.bivouac), max(f["date_verif"] for f in ctx.bivouac)
     tuile = tuile_titre(
-        "f-foret", "Bivouac : où est-il autorisé ? Règles par parc et par pays",
+        "f-foret", "Bivouac autorisé ou interdit ? Règles par parc et par pays",
         f"{n} parcs, réserves et pays, avec la règle, les horaires, les feux et la source officielle. "
         f"{compte.get('interdit', 0)} fiches indiquent une interdiction, {compte.get('tolere', 0)} une "
         f"tolérance sous conditions, {compte.get('autorise', 0)} une autorisation.",
@@ -1054,7 +1087,7 @@ def page_bivouac(ctx) -> str:
 <div id="noresult" class="noresult" hidden><p>Aucune fiche pour cette recherche.</p></div>
 {blocs}</div>"""
     return squelette(ctx, chemin="/bivouac/",
-                     titre="Bivouac : règles par parc national et par pays",
+                     titre="Bivouac autorisé ou interdit ? Règles par parc et pays",
                      description=(f"Bivouac autorisé, toléré ou interdit : les règles de {n} parcs, "
                                   f"réserves et pays d'Europe, avec horaires, feux et source. "
                                   f"Dernière vérification : {b.fr_date(dernier)}."),
@@ -1193,7 +1226,7 @@ def page_apropos(ctx) -> str:
         "gomera", f"<b>{len(ctx.actives)}</b>alertes<br>actives", "ar-galet--nb"))
     corps = f"""{tuile}<div class="ar-sable"><div class="ar-prose">
 <p>Alertes-Rando.info part d'une difficulté que connaissent les marcheurs au long cours : l'information est éparpillée. Un massif fermé par arrêté préfectoral en plein été, un tronçon de GR® dévié après un éboulement, un refuge qui n'accueille plus, un bivouac soudain réglementé… Ces décisions sont bel et bien publiées, mais elles dorment dans des PDF de préfectures, des communiqués de parcs nationaux, des pages de fédérations et des articles de presse locale. Personne ne les rassemblait, et la fermeture se découvrait au pied du panneau, sac sur le dos.</p>
-<p>Alertes-Rando fait cette collecte à votre place. Chaque matin, une veille automatisée parcourt les sources officielles et la presse locale sur les grands itinéraires (GR® français, chemins de Compostelle, grandes traversées européennes), puis recoupe et date ce qu'elle trouve avant de le hiérarchiser : <strong>rouge</strong> pour une étape bloquée ou une interdiction, <strong>orange</strong> pour un impact réel sans blocage, <strong>info</strong> pour ce qui est bon à savoir. Chaque alerte indique la portion concernée, une alternative quand elle existe, et les sources pour vérifier par vous-même.</p>
+<p>Alertes-Rando fait cette collecte à votre place. Chaque matin, une veille automatisée parcourt les sources officielles et la presse locale sur les grands itinéraires (GR® français, chemins de Compostelle, grandes traversées européennes), puis recoupe et date ce qu'elle trouve avant de le hiérarchiser : <strong>rouge</strong> pour une étape bloquée ou une interdiction, <strong>orange</strong> pour une gêne réelle sans blocage, <strong>info</strong> pour ce qui est bon à savoir. Chaque alerte indique la portion concernée, une alternative quand elle existe, et les sources pour vérifier par vous-même.</p>
 <h2 class="ar-titre">Comment lire une alerte</h2>
 <ul>
 <li><strong>Vérifiée le</strong> est la date à laquelle la veille a relu la source ou cherché du nouveau. Les alertes rouges sont relues presque tous les jours, les autres moins souvent, selon leur gravité et la saison.</li>
@@ -1235,7 +1268,7 @@ def page_404(ctx) -> str:
     corps = tuile_titre(
         "f-encre", "Cette page n'existe pas",
         "L'adresse a peut-être été mal recopiée. Les alertes closes ne sont jamais supprimées : "
-        'cherchez-la dans <a href="/alertes/">la liste complète</a>.',
+        'cherchez-la dans <a href="/alertes/">la liste des alertes</a>.',
         d.galet("gomera", "<b>404</b>", "ar-galet--nb")) + sable(
         f'{puces_sentiers(ctx)}<p><a href="/">Voir les {len(ctx.actives)} alertes actives</a></p>')
     return squelette(ctx, chemin="/404.html", titre="Page introuvable",
