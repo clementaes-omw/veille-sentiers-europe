@@ -183,7 +183,7 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 .ar-plaques a { display: block; padding: 0 0 26px; line-height: 1.34; }
 .ar-plaques b { display: block; font: 400 2.125rem/1.05 var(--titres); letter-spacing: -.025em; margin-bottom: 6px; overflow-wrap: break-word; text-wrap: balance; }
 .ar-plaques b.ar-long { font-size: 1.625rem; line-height: 1.1; letter-spacing: -.015em; }
-.ar-plaques span { display: block; } .ar-plaques .ar-change { display: inline-block; }
+.ar-plaques span { display: block; } .ar-plaques .ar-uni { display: inline; } .ar-plaques .ar-change { display: inline-block; }
 .ar-plaques .ar-verif { margin-top: 4px; }
 .ar-plaques .ar-sentiers { margin-bottom: 3px; }
 

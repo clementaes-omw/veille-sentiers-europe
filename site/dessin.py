@@ -271,9 +271,10 @@ def _hors_boites(l, cum, boites, pas=3):
 def dessine(vue: Vue, *, fermes=(), points=(), boites=(), e=1.0, r=6.5, f=7.0, pas=8.0,
             style="") -> tuple:
     """(svg, [positions des fermés], [positions des points]).
-    fermes = [(points km, demi-longueur en unités)…] : un point, ou deux pour « entre A et B »."""
+    fermes = [(points km, demi-longueur en unités)…] : un point, ou deux pour « entre A et B ».
+    Un troisième élément vrai trace tout l'intervalle, quelle que soit sa longueur (« de A à B »)."""
     traits, trous, pos_f, pos_p = [], {}, [], []
-    for lieux_km, demi in fermes:
+    for lieux_km, demi, *entier in fermes:
         ps = [q for q in (vue.pose(p) for p in lieux_km) if q]
         if not ps:
             pos_f.append(None)
@@ -281,7 +282,7 @@ def dessine(vue: Vue, *, fermes=(), points=(), boites=(), e=1.0, r=6.5, f=7.0, p
         i, s, xy = ps[-1]
         l, cum = vue.traces[i]
         a, b = s - demi, s + demi
-        if len(ps) > 1 and ps[0][0] == i and demi < abs(ps[0][1] - s) < 12 * demi:
+        if len(ps) > 1 and ps[0][0] == i and (any(entier) or demi < abs(ps[0][1] - s) < 12 * demi):
             a, b = min(ps[0][1], s), max(ps[0][1], s)
         a, b = max(0, a), min(cum[-1], b)
         trous.setdefault(i, []).append((a, b))
