@@ -299,12 +299,15 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
   .ar-comptes { columns: 2; column-gap: 48px; } .ar-comptes li { break-inside: avoid; }
   .ar-trio, .ar-cote-a-cote { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
   .ar-trio .ar-actions { grid-column: 1 / -1; }
+  .ar-contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: 48px; }
+  .ar-contact > * { grid-column: 1; } .ar-contact > form { grid-column: 2; grid-row: 1 / -1; margin: 6px 0 0; max-width: none; } .ar-contact > form + .ar-note { align-self: end; }
   .ar-photo--t { display: none; } .ar-photo--o { display: block; }
   .ar-plate-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; }
   .ar-signe .ar-galet { --l-galet: 170px; font-size: 1.625rem; } .ar-signe .ar-galet--nb { font-size: 1.4375rem; }
 }
 @media (min-width: 1000px) { .ar-paire:not(:has(> :only-child)) { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 760px) and (max-width: 1179px) {
+  .ar-mentions { grid-column: 1 / -1; max-width: none; }
   .ar-plate--num .ar-plate-in { grid-template-columns: 1fr; gap: 14px; } .ar-plate--num .ar-signe { justify-content: flex-start; gap: 24px; }
   .ar-fin .ar-photo, .ar-fin .ar-photo > svg { overflow: visible; }
   .ar-mot { margin-top: -14vw; display: grid; grid-template-columns: 47vw 1fr; column-gap: 7vw; align-items: start; }

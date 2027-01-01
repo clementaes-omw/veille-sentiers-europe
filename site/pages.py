@@ -1242,9 +1242,10 @@ def page_guide(ctx) -> str:
 def page_apropos(ctx) -> str:
     tuile = tuile_titre("f-petrole", "À propos d'Alertes-Rando.info", signe=d.galet(
         "gomera", f"<b>{len(ctx.actives)}</b>alertes<br>actives", "ar-galet--nb"))
-    corps = f"""{tuile}<div class="ar-sable"><div class="ar-prose">
+    corps = f"""{tuile}<div class="ar-sable"><div class="ar-cote-a-cote"><div class="ar-prose">
 <p>Alertes-Rando.info part d'une difficulté que connaissent les marcheurs au long cours : l'information est éparpillée. Un massif fermé par arrêté préfectoral en plein été, un tronçon de GR® dévié après un éboulement, un refuge qui n'accueille plus, un bivouac soudain réglementé… Ces décisions sont bel et bien publiées, mais elles dorment dans des PDF de préfectures, des communiqués de parcs nationaux, des pages de fédérations et des articles de presse locale. Personne ne les rassemblait, et la fermeture se découvrait au pied du panneau, sac sur le dos.</p>
 <p>Alertes-Rando fait cette collecte à votre place. Chaque matin, une veille automatisée parcourt les sources officielles et la presse locale sur les grands itinéraires (GR® français, chemins de Compostelle, grandes traversées européennes), puis recoupe et date ce qu'elle trouve avant de le hiérarchiser : <strong>rouge</strong> pour une étape bloquée ou une interdiction, <strong>orange</strong> pour une gêne réelle sans blocage, <strong>info</strong> pour ce qui est bon à savoir. Chaque alerte indique la portion concernée, une alternative quand elle existe, et les sources pour vérifier par vous-même.</p>
+</div><div class="ar-prose">
 <h2 class="ar-titre">Comment lire une alerte</h2>
 <ul>
 <li><strong>Vérifiée le</strong> est la date à laquelle la veille a relu la source ou cherché du nouveau. Les alertes rouges sont relues presque tous les jours, les autres moins souvent, selon leur gravité et la saison.</li>
@@ -1254,13 +1255,8 @@ def page_apropos(ctx) -> str:
 <h2 class="ar-titre">Ce que le site contient</h2>
 <p>{len(ctx.actives)} alertes actives et {len(ctx.closes)} alertes closes au {ctx.etat_au()}, <a href="/rapports/">{len(ctx.digests)} rapports quotidiens</a> et <a href="/bivouac/">les règles de bivouac de {len(ctx.bivouac)} parcs, réserves et pays</a>. Tout est gratuit, sans compte et sans publicité. La mesure d'audience ne dépose aucun cookie.</p>
 <p class="ar-note">Ce site aide à préparer, il ne remplace jamais la source officielle. Avant de partir, vérifiez l'arrêté, la carte préfectorale ou la page du parc : elles seules font foi. <a href="/comment-savoir-si-un-sentier-est-ferme/">Où les trouver</a>.</p>
-<h2 class="ar-titre" id="mentions-legales">Mentions légales</h2>
-<ul>
-<li><strong>Éditeur</strong> : {b.EDITEUR}.</li>
-<li><strong>Contact</strong> : <a href="mailto:contact@alertes-rando.info">contact@alertes-rando.info</a>.</li>
-<li><strong>Hébergeur</strong> : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</li>
-</ul>
-</div><section class="ar-bande f-jaune ar-portion ar-contact" id="contact">
+</div></div>
+<section class="ar-bande f-jaune ar-portion ar-contact" id="contact">
 <h2 class="ar-titre">Nous écrire</h2>
 <p class="ar-note">Vous avez croisé une déviation sur le terrain, ou repéré une fermeture que nous avons manquée ? Vous avez vu une erreur à signaler ? Les retours de marcheurs corrigent cette veille, et c'est ce qui la rend fiable.</p>
 <form id="form-contact" action="{b.FORM_ENDPOINT}" method="POST">
@@ -1276,12 +1272,21 @@ def page_apropos(ctx) -> str:
 </form>
 <p class="ar-note">Votre adresse ne sert qu'à vous répondre. Le message transite par le service FormSubmit, qui nous le fait parvenir par e-mail. Ce site ne le stocke pas, ne le transmet à personne et ne l'utilise à aucune autre fin.</p>
 </section>
-<div class="ar-prose"><h2 class="ar-titre" id="reutiliser">Réutiliser les alertes</h2>
+<div class="ar-trio"><div class="ar-prose"><h2 class="ar-titre" id="reutiliser">Réutiliser les alertes</h2>
 <p>Vous tenez un gîte, un blog ou le site d'un comité ? Les alertes et les règles de bivouac se reprennent gratuitement, sous licence <a href="{LICENCE}deed.fr" target="_blank" rel="noopener license">CC BY 4.0</a>. La condition : citer Alertes-Rando.info avec un lien vers la page reprise.</p>
 <p>Une alerte copiée vieillit : reprenez aussi sa date de vérification. La licence ne couvre ni les extraits des sources citées, ni les photos, ni les fonds de carte.</p>
+</div><div class="ar-prose">
 <h2 class="ar-titre">Cartes, photos et caractères</h2>
 <p>Sur les cartes dessinées, le pointillé est le sentier, le trait plein est la partie fermée et un gros point est une alerte orange. Le tracé est indicatif : il suit la côte et situe l'alerte dans sa commune, il ne remplace ni une carte ni le balisage.</p>
-<p>Traits de côte : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licence ODbL. Lieux : <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, licence CC BY 4.0, et contours des communes de l'IGN et de l'INSEE. Caractères : Young Serif, National Park et Roboto, sous licence libre. Photos : Alertes-Rando.info.</p></div></div>"""
+<p>Traits de côte : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licence ODbL. Lieux : <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, licence CC BY 4.0, et contours des communes de l'IGN et de l'INSEE. Caractères : Young Serif, National Park et Roboto, sous licence libre. Photos : Alertes-Rando.info.</p>
+</div><div class="ar-prose ar-mentions">
+<h2 class="ar-titre" id="mentions-legales">Mentions légales</h2>
+<ul>
+<li><strong>Éditeur</strong> : {b.EDITEUR}.</li>
+<li><strong>Contact</strong> : <a href="mailto:contact@alertes-rando.info">contact@alertes-rando.info</a>.</li>
+<li><strong>Hébergeur</strong> : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis.</li>
+</ul>
+</div></div></div>"""
     return squelette(ctx, chemin="/a-propos/", titre="À propos et contact",
                      description=("Qui lit les arrêtés à votre place : comment Alertes-Rando.info relève, "
                                   "date et source les fermetures de sentiers, et comment nous écrire."),

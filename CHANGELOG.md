@@ -18,6 +18,14 @@ pas changé depuis la traduction, et si ses dates, ses nombres et ses lieux s'y 
 renvoie à la source officielle et au français. Le build l'annonce sans s'arrêter : une traduction ne doit
 jamais retarder une alerte.
 
+## 2027-01-01 — La page À propos occupe toute la largeur
+
+Le texte s'arrêtait à 72 caractères et le formulaire à 560 px, calés à gauche : sur ordinateur, la moitié
+droite restait vide. À partir de 760 px, la présentation fait face à « Comment lire une alerte » et
+« Ce que le site contient », et le formulaire fait face à son texte. « Réutiliser », « Cartes, photos et
+caractères » et « Mentions légales » forment la dernière rangée ; les mentions légales passent donc sous
+le formulaire, avec la même ancre. Aucun mot n'a changé.
+
 ## 2027-01-01 — « L'éditeur » dans les documents de travail
 
 Les consignes, les missions et les outils disent « l'éditeur » pour la personne qui décide, comme les
