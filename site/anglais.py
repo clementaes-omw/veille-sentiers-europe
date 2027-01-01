@@ -300,8 +300,9 @@ def page(ctx, p) -> str:
 <div class="ar-plate-in"><div class="ar-intro"><h1 class="ar-titre ar-titre--h1">{g.t(p["h1"])}</h1><p class="ar-texte">{phrase}</p></div>
 <div class="ar-signe">{d.galet("reunion", f"<b>{n}</b>{'alert' if n == 1 else 'alerts'}", "ar-galet--nb")}</div></div></section>"""
     corps = une + "".join(tuile(ctx, [c for c in act if g.sev_de(c) == x], x) for x in ("haute", "moyenne", "info"))
-    corps += g.sable(f'<p class="ar-chapo">{g.t(p["intro"])}</p>' + regles(ctx, p) + (LEGENDE if act else "")
-                     + f'<p class="ar-note">{PRUDENCE}</p>')
+    gauche = f'<p class="ar-chapo">{g.t(p["intro"])}</p>{LEGENDE if act else ""}<p class="ar-note">{PRUDENCE}</p>'
+    droite = regles(ctx, p)
+    corps += g.sable(f'<div class="ar-cote-a-cote"><div class="ar-suite">{gauche}</div>{droite}</div>' if droite else gauche)
     titre = f"{p['titre']}: {nombre(n)}" if act else p["titre"]
     return g.squelette(
         ctx, chemin=url_page(p), titre=titre, description=desc, corps=corps, langue="en",

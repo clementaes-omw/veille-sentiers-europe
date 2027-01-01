@@ -226,6 +226,7 @@ sup { font-size: .52em; vertical-align: .58em; line-height: 0; letter-spacing: 0
 /* ---------- textes sur le sable ---------- */
 .ar-sable { padding: 26px var(--marge) 30px; }
 .ar-sable > * + *, .ar-prose + .ar-bande, .ar-bande + .ar-prose { margin-top: 36px; }
+.ar-suite > * + * { margin-top: 36px; }
 .ar-sable > .ar-titre + *, .ar-sable section > * + * { margin-top: 12px; }
 .ar-sable section > .ar-titre ~ .ar-titre { margin-top: 30px; }
 .ar-sable .ar-titre { font-size: 1.75rem; }
