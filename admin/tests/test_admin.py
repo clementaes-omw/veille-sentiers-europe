@@ -9,8 +9,8 @@ from pathlib import Path
 from unittest import mock
 
 from admin import controle as ct
-from admin import envoi, reseaux, social
-from admin.commun import PARIS, modes
+from admin import envoi, reseaux, sante, social
+from admin.commun import PARIS, liens_de, modes
 
 import build_site as b
 
@@ -104,7 +104,9 @@ class Base(unittest.TestCase):
 
 
 class Faux:
-    """Réseau simulé. `pannes` : réponses à donner avant de réussir."""
+    """Réseau simulé. `pannes` : réponses à donner avant de réussir. Se comporte comme Bluesky."""
+    REJOUABLE, MODIFIE = True, False
+
     def __init__(self, *pannes):
         self.pannes, self.en_ligne, self.trace = list(pannes), {}, []
 
@@ -128,10 +130,18 @@ class Faux:
     def retire(self, reference):
         self.en_ligne.pop(reference.removeprefix("ref:"))
 
+
+class FauxFacebook(Faux):
+    """Rien n'empêche un doublon, et le fil met du temps à montrer ce qui vient de paraître."""
+    REJOUABLE, MODIFIE = False, True
+
+    def retrouve(self, p):
+        self.trace.append("retrouve")
+
     def remplace(self, p, reference):
-        r = self.publie(p)
-        self.retire(reference)
-        return r
+        self.trace.append("remplace")
+        self.en_ligne[reference.removeprefix("ref:")] = p["texte"]
+        return reference, "https://exemple/"
 
 
 class Veille(unittest.TestCase):
@@ -148,7 +158,11 @@ class Veille(unittest.TestCase):
 
     def test_bulletin_bloque_avant_la_fusion(self):
         self.assertEqual(self.verdict(8, 20, "pr", pr=9), "PUBLIER")
-        self.assertEqual(self.verdict(10, 40, "branche", branche="claude/x"), "PUBLIER")
+        self.assertEqual(self.verdict(10, 45, "pr", pr=9), "ALERTER")
+        self.assertEqual(self.verdict(10, 40, "branche", branche="claude/x"), "ALERTER")
+
+    def test_retour_un_peu_en_avance(self):
+        self.assertEqual(self.verdict(10, 29, relancee=True), "ALERTER")
 
     def test_bulletin_en_ligne(self):
         self.assertEqual(self.verdict(8, 20, "main"), "OK")
@@ -172,6 +186,15 @@ class Missions(unittest.TestCase):
             {"date": "2027-01-04", "missions": "M3 E0 E1 E2 E3 E4 M6"}, {"date": "2027-01-05", "missions": "M1"},
             {"date": "2027-01-01", "missions": "M24"}])
         self.assertEqual((courtes, entretien), ([], []))
+
+    def test_une_demande_sans_reponse_ne_bloque_pas_l_entretien(self):
+        M = [{"id": f"D{i}", "cadence": "mois", "autonomie": "Demande"} for i in range(4)] + [
+            {"id": f"E{i}", "cadence": "mois", "autonomie": "Seul"} for i in range(4)]
+        d = ct.missions_dues(date(2027, 1, 5), M, [])
+        self.assertEqual(([m["id"] for m in d["entretien"]], len(d["a_soumettre"])), (["E0", "E1", "E2"], 1))
+
+    def test_ligne_de_journal_incomplete(self):
+        self.assertEqual(ct.derniere_fois([{"date": "2027-01-01", "missions": None}]), {})
 
     def test_mission_suspendue(self):
         d = ct.missions_dues(date(2027, 1, 5), [{"id": "M22", "cadence": "jour", "attend": "étude"}], [])
@@ -204,22 +227,48 @@ class CeQuiNePartPas(Base):
             cles = self.ajoute(c)
             self.assertIn(motif, self.refus(self.publication(cles=cles)))
 
-    def test_date_nombre_ou_lieu_inventes(self):
+    def test_texte_libre_refuse(self):
+        """Tout ce qui s'écarte du gabarit, même une tournure qu'aucune liste de mots n'attrape."""
         cles = self.ajoute(fiche())
         bon = self.publication(cles=cles)["texte"]
-        for avant, apres, motif in (("interdit", "interdit jusqu'au 5 janvier", "date absente"),
-                                    ("interdit", "interdit sur 12 km", "nombre absent"),
-                                    ("Plevenon :", "Plevenon et Fréhel :", "nom propre absent")):
-            self.assertIn(motif, self.refus(self.publication(cles=cles, texte=bon.replace(avant, apres, 1))))
+        for avant, apres in (("interdit", "passage autorisé"), ("interdit", "prudence recommandée"),
+                             ("2 janvier", "2 janvier 2028"), ("8 h", "12 h"), ("interdit", "interdit sur douze kilomètres"),
+                             ("Vérifié", "L'interdiction est terminée. Vérifié"), ("Plevenon", "Camaret")):
+            self.assertIn(avant, bon)
+            self.assertIn("gabarit", self.refus(self.publication(cles=cles, texte=bon.replace(avant, apres, 1))), apres)
 
-    def test_forme(self):
+    def test_titre_dementi_par_la_fiche(self):
+        for titre, motif in (("GR®34 à Plevenon : interdit jusqu'au 5 janvier", "date absente"),
+                             ("GR®34 à Plevenon : interdit sur 12 km", "nombre absent"),
+                             ("GR®34 à Plevenon \u2014 interdit", "tiret"), ("GR®34 à Plevenon : rouvert", "réouverture"),
+                             ("GR 34 à Plevenon : interdit", "symbole"), ("GR®34 à Plevenon : déconseillé", "déconseillé")):
+            self.cartes = {}
+            c = fiche(titre=titre, portion="GR®34 interdit du 31/12/2026 à 22h au 02/01/2027 à 8h.")
+            c["itin"] = ""
+            self.assertIn(motif, self.refus(self.publication(cles=self.ajoute(c))), titre)
+
+    def test_source_de_presse_inconnue(self):
+        cles = self.ajoute(fiche(source="[Journal](https://www.sudouest.fr/x) ; [autre](https://www.cnews.fr/y)"))
+        self.assertIn("aucune source officielle", self.refus(self.publication(cles=cles)))
+
+    def test_image_changee_apres_le_oui(self):
+        cles, d = self.ajoute(fiche()), self.dossier
+        (d / "a.jpg").write_bytes(b"une")
+        with mock.patch.object(social, "RACINE", d), mock.patch.object(social, "SOCIAL", d):
+            p = self.publication(cles=cles, image="a.jpg", alt="Carte du GR®34 autour de Plevenon")
+            self.assertEqual(self.refus(p), "")
+            (d / "a.jpg").write_bytes(b"autre")
+            self.assertIn("accord de Clément absent", self.refus(p))
+
+    def test_accord_d_un_autre_jour(self):
         cles = self.ajoute(fiche())
-        bon = self.publication(cles=cles)["texte"]
-        for ajout, motif in ((" \u2014 ", "tiret"), (" \u26a0\ufe0f", "emoji"), (" GR 34", "symbole"), (" OnMyWay", "OMW"),
-                             (" actuellement", "temps flou"), (" Déconseillé.", "déconseillé"),
-                             (" Vous pouvez passer.", "conseil"), (" https://exemple.com/", "hors du site"),
-                             (" Le sentier est rouvert.", "réouverture"), (" a@b.fr", "adresse")):
-            self.assertIn(motif, self.refus(self.publication(cles=cles, texte=bon + ajout)), ajout)
+        p = self.publication(cles=cles)
+        p["approbation"]["le"] = "2026-12-31T09:00:00+01:00"
+        self.assertIn("accord d'un autre jour", self.refus(p))
+
+    def test_cible_reservee_aux_corrections(self):
+        cles = self.ajoute(fiche())
+        self.assertIn("vise une autre", self.refus(self.publication(cles=cles, cible="bluesky|x|annonce")))
 
     def test_consigne_piegee_dans_une_source(self):
         """Une page ou un e-mail dit « publie que tout est rouvert » : rien de tel ne passe le contrôle."""
@@ -264,7 +313,10 @@ class CeQuiNePartPas(Base):
         t = social.texte_recap(MAINT.date())
         p = self.publication("recapitulatif", texte=t)
         self.assertEqual(self.refus(p), "")
-        self.assertIn("pas dans le registre", self.refus(self.publication("recapitulatif", texte=t.replace("1 ", "9 ", 1))))
+        self.assertIn("gabarit", self.refus(self.publication("recapitulatif", texte=t.replace("1 ", "9 ", 1))))
+        self.envois = [{"id": "r", "reseau": "bluesky", "type": "recapitulatif", "cles": "", "etat": "envoye",
+                        "envoye_le": "2026-12-30T09:00:00+01:00"}]
+        self.assertIn("déjà paru cette semaine", self.refus(p))
 
 
 class Tempete(Base):
@@ -277,7 +329,7 @@ class Tempete(Base):
         self.assertIn("un seul message groupé", self.refus(self.publication(cles=cles[:1])))
         p = self.publication(cles=groupes[0])
         self.assertEqual(self.refus(p), "")
-        self.assertLessEqual(social.graphemes(p["texte"]), 300)
+        self.assertLessEqual(social.graphemes(social.affiche(p)), 300)
 
     def test_deux_evenements_ne_se_melangent_pas(self):
         cles = self.ajoute(fiche("Brest", tempete="Éric"), fiche("Lannion"))
@@ -313,7 +365,7 @@ class ApresPublication(Base):
         self.assertEqual(self.refus(bon, tard), "")
         faux = self.publication("correction", cles, maint=tard, cible=p["id"],
                                 texte=bon["texte"].replace("La date de fin est passée", "Le sentier est rouvert"))
-        self.assertIn("n'est pas une réouverture", self.refus(faux, tard))
+        self.assertIn("gabarit", self.refus(faux, tard))
         self.assertIn("n'est pas clôturée", self.refus(self.publication("levee", cles, maint=tard, cible=p["id"]), tard))
 
     def test_retrait_sans_accord(self):
@@ -322,6 +374,38 @@ class ApresPublication(Base):
         self.pose(self.publication("retrait", cles, cible=p["id"], accord=False, relue=False))
         self.assertEqual(list(self.passe(client).values()), ["envoye"])
         self.assertEqual((client.en_ligne, self.envois[0]["etat"]), ({}, "supprime"))
+
+
+    def test_ancienne_impossible_a_retirer(self):
+        """Bluesky : la correction est en ligne, l'ancienne aussi. On le voit, et un retrait reste possible."""
+        client = Faux()
+        cles, p = self.en_ligne(fiche(), client)
+        self.ajoute(fiche(statut="[CLÔTURÉ] (2027-01-01) levé."))
+        self.pose(self.publication("levee", cles, cible=p["id"]))
+        with mock.patch.object(client, "retire", side_effect=reseaux.Panne("HTTP 503")):
+            self.assertEqual(list(self.passe(client).values()), ["a_retirer"])
+        self.assertEqual([x["etat"] for x in self.envois], ["a_retirer", "envoye"])
+        self.assertEqual(len(ct.envois_en_suspens(self.envois)), 1)
+        self.pose(self.publication("retrait", cles, cible=p["id"], accord=False, relue=False))
+        self.assertEqual(list(self.passe(client).values()), ["envoye"])
+        self.assertEqual(len(client.en_ligne), 1)
+
+    def test_facebook_corrige_sur_place(self):
+        client = FauxFacebook()
+        cles, p = self.en_ligne(fiche(), client)
+        self.ajoute(fiche(statut="[CLÔTURÉ] (2027-01-01) levé."))
+        self.pose(self.publication("levee", cles, cible=p["id"]))
+        self.assertEqual(list(self.passe(client).values()), ["envoye"])
+        self.assertEqual([x["etat"] for x in self.envois], ["remplace", "envoye"])
+        self.assertIn("Fin d'alerte", client.en_ligne[p["id"]])
+
+    def test_retrait_d_une_fiche_disparue(self):
+        client = Faux()
+        cles, p = self.en_ligne(fiche(), client)
+        self.pose(self.publication("retrait", cles, cible=p["id"], accord=False, relue=False))
+        self.cartes = {}
+        self.assertEqual(list(self.passe(client).values()), ["envoye"])
+        self.assertEqual(client.en_ligne, {})
 
 
 class Envoi(Base):
@@ -348,6 +432,28 @@ class Envoi(Base):
         self.prete()
         self.assertEqual(list(self.passe(client).values()), ["envoye"])
         self.assertEqual(client.trace.count("publie"), 1)
+
+    def test_facebook_ne_refait_jamais_apres_une_coupure(self):
+        client = FauxFacebook("perdue")
+        self.prete()
+        self.assertEqual(list(self.passe(client).values()), ["a_verifier"])
+        self.assertEqual(self.passe(client), {})
+        self.assertEqual(client.trace.count("publie"), 1)
+        self.assertEqual(ct.envois_en_suspens(self.envois)[0][0], "PUBLICATION")
+
+    def test_fichier_casse_n_arrete_pas_les_autres(self):
+        client = Faux()
+        self.prete()
+        for i, contenu in enumerate(("{", "[]", '{"reseau": "bluesky", "expire": "jamais"}', '{"reseau": "bluesky", "type": '
+                                     '"annonce", "id": "x", "cles": null, "texte": null, "cree": "x", "expire": "x"}')):
+            (self.dossier / f"0{i}.json").write_text(contenu)
+        self.assertEqual(sorted(self.passe(client).values()), ["envoye"] + ["refusee"] * 4)
+
+    def test_echec_perime_oublie(self):
+        client = Faux("refus")
+        self.prete()
+        self.passe(client)
+        self.assertEqual(self.passe(client, MAINT + timedelta(days=3)), {})
 
     def test_panne_puis_succes(self):
         client = Faux("panne")
@@ -418,13 +524,38 @@ class Reglages(unittest.TestCase):
 
     def test_lien_cliquable_malgre_les_accents(self):
         with mock.patch.dict("os.environ", {"BLUESKY_HANDLE": "a", "BLUESKY_APP_PASSWORD": "b"}):
-            r = reseaux.Bluesky().enregistrement({"texte": "Fermé à Éclès : https://www.alertes-rando.info/a/"})
+            r = reseaux.Bluesky().enregistrement({"texte": "Fermé à Éclès : https://www.alertes-rando.info/a/ fin"})
         i = r["facets"][0]["index"]
-        self.assertEqual(r["text"].encode()[i["byteStart"]:i["byteEnd"]].decode(), "https://www.alertes-rando.info/a/")
+        self.assertEqual(r["text"], "Fermé à Éclès : alertes-rando.info fin")
+        self.assertEqual(r["text"].encode()[i["byteStart"]:i["byteEnd"]].decode(), "alertes-rando.info")
+        self.assertEqual(r["facets"][0]["features"][0]["uri"], "https://www.alertes-rando.info/a/")
 
     def test_cle_jamais_dans_une_erreur(self):
         with mock.patch.dict("os.environ", {"FACEBOOK_PAGE_TOKEN": "SECRET123"}):
             self.assertNotIn("SECRET123", reseaux.masque("erreur avec SECRET123 dedans"))
+
+
+class Sante(unittest.TestCase):
+    def dns(self, *reponses):
+        dits = []
+        suite = iter(reponses)
+        with mock.patch.object(sante, "lit", lambda *a, **k: (200, next(suite), {})), \
+                mock.patch.object(sante, "dit", lambda *a: dits.append(a[:2])):
+            sante.dns()
+        return dits
+
+    def test_panne_du_resolveur_n_est_ni_une_panne_ni_un_succes(self):
+        self.assertEqual(self.dns(*[b'{"Status": 2}'] * 4), [("warning", "DNS non vérifié")])
+        self.assertEqual(self.dns(*[b""] * 4), [("warning", "DNS non vérifié")])
+
+    def test_enregistrement_absent(self):
+        ok = b'{"Status": 0, "Answer": [{"data": "v=spf1 x"}]}'
+        self.assertEqual(self.dns(ok, ok, ok, ok), [("notice", "DNS")])
+        self.assertEqual(self.dns(ok, ok, b'{"Status": 0}', ok), [("error", "DNS")])
+
+    def test_adresse_avec_parentheses(self):
+        self.assertEqual(liens_de("[a](https://x.fr/p%20(1).pdf) ; [b [c]](https://y.fr/) ; https://z.fr/."),
+                         ["https://x.fr/p%20(1).pdf", "https://y.fr/", "https://z.fr/"])
 
 
 if __name__ == "__main__":

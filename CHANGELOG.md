@@ -18,8 +18,8 @@ registre, le courrier et les annonces. Il relance la veille une fois, puis prév
 - `admin/controle.py` fait l'état du matin. `admin/missions.csv` liste les 32 missions et leur cadence.
 - **Santé du site** (nouvelle tâche GitHub) : pages clés, poids, certificat, domaine, DNS après chaque mise
   en ligne. Le lundi : toutes les sources des alertes actives et les versions des composants.
-- **Réseaux sociaux** (nouvelle tâche GitHub, à blanc) : `admin/social.py` refuse une annonce dont une date,
-  un nombre ou un lieu n'est pas dans la fiche. `admin/envoi.py` écrit l'état avant d'envoyer, pour ne
+- **Réseaux sociaux** (nouvelle tâche GitHub, à blanc) : `admin/social.py` écrit le texte depuis la fiche
+  et refuse toute phrase ajoutée à la main. `admin/envoi.py` écrit l'état avant d'envoyer, pour ne
   jamais publier deux fois. Aucun compte n'est branché, et les annonces attendent le positionnement.
 - Chaque PR lance les tests de l'administrateur.
 

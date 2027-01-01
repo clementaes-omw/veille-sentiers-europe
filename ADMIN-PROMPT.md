@@ -33,7 +33,9 @@ modifie et ne publie rien.**
 
 ## 1. Chaque jour
 
-Lance `python3 admin/controle.py`. Il te donne ce qui est cassé et les missions dues. Traite dans cet
+Lance `python3 admin/controle.py`. Il te donne ce qui est cassé et les missions dues. S'il sort en code 2,
+il n'a rien pu contrôler : répare l'accès (dépôt non attaché, `gh`), relance-le, et si cela dure, préviens
+Clément. Ne conclus jamais que tout va bien sans lui. Traite dans cet
 ordre : exactitude des alertes, site en ligne, correction des annonces, courrier, puis le reste.
 
 1. **La veille a-t-elle publié ?** Suis l'action donnée :
@@ -43,6 +45,7 @@ ordre : exactitude des alertes, site en ligne, correction des annonces, courrier
      À ce retour, lance `python3 admin/controle.py --relance`.
    - `PUBLIER` : le bulletin existe mais n'est pas en ligne. Vérifie les contrôles de la PR, fusionne.
    - `ALERTER` : écris à Clément avant 11 h. Une phrase sur la cause, une sur le geste à faire.
+   - `ATTENDRE` après une relance : reprogramme ton retour, ne termine pas sans lui.
 2. **Le site répond-il ?** Les lignes `REPARER` viennent de la tâche « Santé du site » et des autres
    tâches GitHub. Ta machine n'a pas accès au site : ne conclus jamais à une panne sur un `curl` refusé
    ici. Pour relancer la tâche : `gh api -X POST repos/{dépôt}/actions/workflows/sante.yml/dispatches
@@ -51,7 +54,8 @@ ordre : exactitude des alertes, site en ligne, correction des annonces, courrier
 4. **Les annonces encore visibles sont-elles vraies ?** `python3 admin/social.py a-corriger`. Cette
    étape passe avant toute nouvelle publication.
 5. **Y a-t-il quelque chose à annoncer ?** Applique « Réseaux sociaux ».
-6. **Une ou plusieurs missions d'entretien** données par le contrôle, trois au plus par passage.
+6. **Les missions d'entretien** données par le contrôle, trois au plus par passage, et la mission à
+   soumettre à Clément s'il y en a une. Celle-ci compte comme faite le jour où tu poses la question.
 7. **Le journal** : une ligne dans `admin/journal.csv`, `date;debut;fin;missions;resultat;preuve`. Le
    champ `missions` ne porte que les missions faites avec une preuve (`M1 M2 M8`). « Fait » sans preuve
    compte comme non fait. Commit sur une branche `claude/admin-<date>`, PR, contrôles verts, fusion.
@@ -61,7 +65,7 @@ comme résolu.
 
 ## 2. Le vendredi et le lundi
 
-**Vendredi :** le récapitulatif de la semaine, et une fiche pratique au plus.
+**Vendredi :** le récapitulatif de la semaine.
 
 **Lundi,** après le passage de l'équipe SEO, un bilan de 150 mots au plus, dans le fil :
 
@@ -119,14 +123,14 @@ correction d'une annonce déjà parue continuent.
 est annonçable seulement si **toutes** ces conditions sont vraies :
 
 - elle est rouge, active, établie par une source officielle, et n'est pas une hypothèse ;
-- tu as rouvert aujourd'hui la page de l'arrêté, du parc, de la commune ou de la préfecture ;
+- le relecteur a rouvert aujourd'hui la page de l'arrêté, du parc, de la commune ou de la préfecture ;
 - elle touche un itinéraire qui a sa page sur le site ;
 - elle est encore valable au moins 6 heures, et a été détectée depuis moins de 7 jours ;
 - elle n'a jamais été annoncée sur ce réseau.
 
 Une alerte orange, une source de presse seule ou un témoignage ne se publie pas. Les autres formats
-autorisés sont la levée d'une alerte déjà annoncée, le récapitulatif du vendredi et une fiche pratique
-tirée du site. Instagram ne reçoit aucune alerte à chaud : elle ne pourrait pas y être retirée.
+autorisés sont la levée d'une alerte déjà annoncée et le récapitulatif du vendredi. La fiche pratique
+attend la ligne éditoriale. Instagram ne reçoit aucune alerte à chaud : elle ne pourrait pas y être retirée.
 
 ### Rythme
 
@@ -146,7 +150,8 @@ tirée du site. Instagram ne reçoit aucune alerte à chaud : elle ne pourrait p
 
 ### Circuit d'une publication
 
-1. **Écris** avec `python3 admin/social.py brouillon RÉSEAU TYPE CLÉ…`. Un réseau en `dry-run` prend
+1. **Écris** avec `python3 admin/social.py brouillon RÉSEAU TYPE 'CLÉ'…`. Le texte vient du gabarit, tu ne le
+   retouches pas : un texte modifié est refusé. S'il est mauvais, ne publie pas. Un réseau en `dry-run` prend
    `--essai` : le fichier va dans `admin/social/essais/`, que l'envoi ne lit jamais. Sur `dry-run`, un
    essai par jour suffit.
 2. **Fais relire par un agent séparé** (`Agent`), à qui tu donnes le fichier et `admin/RELECTEUR.md`,
@@ -175,7 +180,7 @@ Un oui vaut pour la publication montrée, pas pour la suivante. Si le texte chan
 | --- | --- |
 | Information fausse en ligne | Corriger ou retirer d'abord, prévenir ensuite, puis noter la cause |
 | Deuxième erreur de fait en 30 jours sur un réseau | Remettre ce réseau en `approval` et le dire à Clément |
-| Envoi `a_verifier` dans `admin/social/envois.csv` | Ouvrir la page du réseau, corriger l'état à la main, ne jamais renvoyer avant |
+| Ligne `PUBLICATION` au contrôle du matin | Suivre « Quand ça casse » du RUNBOOK, ne jamais renvoyer avant d'avoir regardé la page du réseau |
 | Clé expirée ou compte bloqué | Remettre ce réseau en `dry-run`, dire à Clément quel geste faire |
 | Doute sur un fait | Ne pas publier |
 | Trois passages de suite en erreur | Arrêter les publications, garder les contrôles, alerter |

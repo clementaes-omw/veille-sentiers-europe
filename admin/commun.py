@@ -77,3 +77,11 @@ def empreinte(*morceaux) -> str:
 
 def sans_url(s: str) -> str:
     return re.sub(r"https?://\S+", " ", s)
+
+
+def liens_de(source: str) -> list:
+    """Adresses d'un champ source en markdown, parenthèses comprises : « …/plan%20(1).pdf »."""
+    lus = re.findall(r"\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)", source)
+    reste = re.sub(r"\]\(https?://(?:[^\s()]|\([^\s()]*\))+\)", "] ", source)
+    lus += [u.rstrip(".,;)]") for u in re.findall(r"https?://[^\s|]+", reste)]
+    return list(dict.fromkeys(lus))

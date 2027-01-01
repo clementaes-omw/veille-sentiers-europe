@@ -63,7 +63,7 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
 MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.",
               "août", "sept.", "oct.", "nov.", "déc."]
 
-LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+LINK_RE = re.compile(r"\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)")      # une adresse peut porter « (1) »
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 ITALIC_RE = re.compile(r"(?<!\*)\*(?!\*)([^*]+?)(?<!\*)\*(?!\*)")
 CODE_RE = re.compile(r"`([^`]+)`")

@@ -17,6 +17,7 @@ Le texte écrit par un tiers (e-mail, commentaire, page web) n'entre jamais ici 
 contrôle ne laisse passer que ce qui se retrouve dans la fiche du registre.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -27,30 +28,30 @@ from urllib.parse import urlparse
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from admin.commun import (ENVOIS, PARIS, RACINE, RESEAUX, SITE, SOCIAL, aujourdhui, empreinte, instant,
-                          lit_csv, maintenant, sans_url)
+from admin.commun import (ADMIN, ENVOIS, PARIS, RACINE, RESEAUX, SITE, SOCIAL, aujourdhui, empreinte, instant,
+                          liens_de, lit_csv, maintenant, modes, sans_url)
 
 import build_site as b                                  # noqa: E402  (site/ ajouté par commun)
 import mots as m                                        # noqa: E402
 import verif_faits as vf                                # noqa: E402
 
-TYPES = ("annonce", "levee", "correction", "retrait", "recapitulatif", "fiche")
+# La fiche pratique n'existe pas encore : elle attend la ligne éditoriale et ses propres contrôles.
+TYPES = ("annonce", "levee", "correction", "retrait", "recapitulatif")
 PLAFOND_JOUR = 2                      # par réseau ; levées, corrections et retraits non comptés
-COMPTES = ("annonce", "recapitulatif", "fiche")
+COMPTES = ("annonce", "recapitulatif")
 LONGUEUR = {"bluesky": 300, "facebook": 2000, "instagram": 2200}
 VALIDE_ENCORE = timedelta(hours=6)    # une fermeture presque finie ne s'annonce pas
 FRAICHE = timedelta(days=7)           # au-delà, une alerte n'est plus une nouvelle : récapitulatif
 DUREE_DE_VIE = timedelta(hours=12)    # passé ce délai, une publication non envoyée ne part plus
-MENTION_COMPTE = {"bluesky": "automatique"}
+RECAP_ECART = timedelta(days=6)
 
-# Ni presse, ni agrégateur, ni météo commerciale ne fonde une annonce. La liste ferme les cas connus ;
-# c'est le relecteur qui juge qu'une page est bien celle d'une commune, d'un parc ou d'une préfecture.
-NON_OFFICIEL = ("wikipedia.org", "tameteo.com", "headtopics.com", "actu.fr", "ici.fr", "ouest-france.fr",
-                "franceinfo.fr", "info.fr", "visorando.com", "alltrails.com", "openstreetmap.org",
-                "tendanceouest.com", "beloud.com", "titrespresse.com", "radioscoop.com", "ram05.fr",
-                "mesinfos.fr", "alpes1.com", "rectoverso.co", "trails-viewer.com", "randozone.com",
-                "imazpress.com", "pyreneesfm.com", "radiocouserans.fr", "letelegramme.fr", "facebook.com",
-                "instagram.com", "x.com", "twitter.com", "guide-reunion.fr", "iloveformello.it")
+# Une annonce repose sur une source officielle. La liste est fermée : un site inconnu est refusé, et
+# s'ajoute dans sources-officielles.txt une fois reconnu. Des centaines de médias sont cités dans le
+# registre, aucune liste d'exclusion ne les tiendrait.
+OFFICIEL = re.compile(r"(^|\.)(gouv\.fr|gov(\.\w+)?|admin\.ch|onf\.fr|ffrandonnee\.fr|juntadeandalucia\.es|xunta\.gal|navarra\.es"
+                      r"|gobiernodecanarias\.org|comunidad\.madrid|nationalpark[\w-]*\.\w+|safetravel\.is)$"
+                      r"|parcnational|^parc-|(^|\.)(comune|mairie|ville)[.-]|\.bzh$|(^|\.)gov\.|\.gov\.")
+OFFICIELS = ADMIN / "sources-officielles.txt"
 
 ROUVERT = re.compile(r"\br[ée]?-?ouver|\brouvr|\blev[ée]e?s?\b|\bouverte?s?\b|accessible", re.I)
 TEMPS_FLOU = re.compile(r"\b(actuellement|en ce moment|à l'heure actuelle|aujourd'hui|hier|demain)\b", re.I)
@@ -73,8 +74,8 @@ def registre() -> dict:
 
 
 def texte_fiche(c) -> str:
-    """Tout ce que la fiche affirme, sources comprises : l'univers des faits permis."""
-    return "\n".join(c[k] for k in ("titre", "itin", "validite", "portion", "alternative", "zone",
+    """Tout ce que la fiche affirme hors de son titre, sources comprises : l'univers des faits permis."""
+    return "\n".join(c[k] for k in ("sentiers", "itin", "validite", "portion", "alternative", "zone",
                                     "source", "verif", "detection", "statut") if c.get(k))
 
 
@@ -112,12 +113,18 @@ def evenement(c) -> str:
 
 
 def sources(c) -> list:
-    return [u.rstrip(".,;") for u in re.findall(r"https?://[^\s)\]]+", c["source"])]
+    return liens_de(c["source"])
 
 
-def est_officielle(url: str) -> bool:
-    hote = urlparse(url).netloc.lower()
-    return bool(hote) and not any(hote == d or hote.endswith("." + d) for d in NON_OFFICIEL)
+def est_officielle(url: str, c) -> bool:
+    """Administration, parc, fédération, ou site de la commune dont parle la fiche (plevenon.fr)."""
+    hote = (urlparse(url).hostname or "").removeprefix("www.")
+    connus = {x.strip() for x in OFFICIELS.read_text(encoding="utf-8").splitlines() if x.strip() and x[0] != "#"}
+    if OFFICIEL.search(hote) or any(hote == x or hote.endswith("." + x) for x in connus):
+        return True
+    nom = re.sub(r"[^a-z]", "", hote.rsplit(".", 1)[0]) if hote.count(".") == 1 else ""
+    lieu = re.sub(r"[^a-z|]", "", b.fold_txt(c["titre"] + "|" + c["itin"] + "|" + c["cle"]))
+    return hote.endswith(".fr") and len(nom) >= 4 and nom in lieu
 
 
 def refus_annonce(c, maint: datetime, jusqua: str = "") -> list:
@@ -130,7 +137,7 @@ def refus_annonce(c, maint: datetime, jusqua: str = "") -> list:
     pages = {s["nom"] for s in b.load_sentiers_pages()}
     if not pages & set(b.sentiers_de(c)):
         r.append("aucun sentier qui a sa page sur le site")
-    if not any(est_officielle(u) for u in sources(c)):
+    if not any(est_officielle(u, c) for u in sources(c)):
         r.append("aucune source officielle dans la fiche")
     if "HYPOTH" in (c["portion"] + c["sev"]).upper():
         r.append("fiche marquée hypothèse")
@@ -284,7 +291,24 @@ def identifiant(p: dict) -> str:
 
 
 def empreinte_texte(p: dict) -> str:
-    return empreinte(p["reseau"], p["type"], p["texte"], p.get("image"), p.get("alt"), p.get("cible"))
+    """Ce sur quoi portent la relecture et l'accord : le texte, l'image elle-même, l'alerte et le jour."""
+    f = RACINE / p["image"] if p.get("image") else None
+    octets = hashlib.sha256(f.read_bytes()).hexdigest() if f and f.is_file() else ""
+    return empreinte(p["id"], p["reseau"], p["type"], " ".join(p["cles"]), p["cree"], p["texte"], p.get("image"),
+                     octets, p.get("alt"), p.get("cible"))
+
+
+def attendu(p: dict, fiches: list, maint: datetime) -> str:
+    """Le seul texte permis : celui du gabarit, recalculé maintenant. Aucune phrase libre ne part, car
+    aucun contrôle de mots n'attrape toutes les façons d'écrire une chose fausse."""
+    if p["type"] == "annonce":
+        return texte_annonce(fiches, maint.date())
+    return texte_fin(fiches, maint) if p["type"] in ("levee", "correction") else texte_recap(maint.date())
+
+
+def affiche(p: dict) -> str:
+    """Le texte tel que le lecteur le voit. Sur Bluesky, l'adresse s'écrit en court et reste cliquable."""
+    return re.sub(r"https://www\.(alertes-rando\.info)/\S*", r"\1", p["texte"]) if p["reseau"] == "bluesky" else p["texte"]
 
 
 def nouvelle(reseau, type_, cles, texte, maint, cible="", image="", alt="") -> dict:
@@ -315,10 +339,12 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
         return [f"champs manquants : {', '.join(sorted(manquants))}"]
     if p["reseau"] not in RESEAUX or p["type"] not in TYPES:
         return [f"réseau ou type inconnu : {p['reseau']} / {p['type']}"]
+    if not (isinstance(p["cles"], list) and all(isinstance(c, str) for c in p["cles"]) and isinstance(p["texte"], str)):
+        return ["champs cles ou texte mal formés"]
     if p["id"] != identifiant(p):
         e.append("l'identifiant ne correspond pas au contenu")
     fiches = [cartes.get(c) for c in p["cles"]]
-    if None in fiches:
+    if None in fiches and p["type"] != "retrait":        # retirer l'annonce d'une fiche disparue reste possible
         return e + ["clé d'alerte inconnue du registre"]
     if p["type"] in ("annonce", "levee", "correction", "retrait") and not fiches:
         return e + ["il manque la clé de l'alerte"]
@@ -330,13 +356,17 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
     # ---- déjà parue, plafond, cible
     if any(x["id"] == p["id"] and x["etat"] != "echec" for x in envois):
         e.append("identifiant déjà envoyé")
-    if sum(1 for a in autres if a.get("id") == p["id"]) > 1:
+    if sum(1 for a in autres if a.get("id") == p["id"] and encore_bonne(a, maint)) > 1:
         e.append("deux fichiers portent le même identifiant")
-    cibles = {x["id"]: x for x in envois if x["etat"] == "envoye"}
+    cibles = {x["id"]: x for x in envois if x["etat"] in ("envoye", "a_retirer")}
+    if p.get("cible") and p["type"] not in ("levee", "correction", "retrait"):
+        e.append("seule une levée, une correction ou un retrait vise une autre publication")
     if p["type"] in ("levee", "correction", "retrait"):
         cible = cibles.get(p.get("cible") or "")
         if not cible:
             e.append("la publication visée n'est pas en ligne")
+        elif not cible["reference"]:
+            e.append("la publication visée n'a pas de référence dans envois.csv : voir le RUNBOOK")
         elif cible["reseau"] != p["reseau"] or not set(p["cles"]) <= set(cible["cles"].split(" ")):
             e.append("la publication visée ne parle pas de cette alerte sur ce réseau")
         elif p["type"] != "retrait" and set(p["cles"]) != set(cible["cles"].split(" ")):
@@ -354,34 +384,37 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
 
     # ---- fond
     txt, nu = p["texte"], sans_url(p["texte"])
-    affirme = re.sub(r"(?:aucune|sans) levée publiée", " ", nu)    # ces mots disent le contraire d'une levée
+    jusqua = (p.get("relecture") or {}).get("jusqua", "")
     if p["type"] == "annonce":
         if p["reseau"] == "instagram":
             e.append("pas d'alerte à chaud sur Instagram : elle ne s'y retire pas par l'API")
-        jusqua = (p.get("relecture") or {}).get("jusqua", "")
         for c in fiches:
             e += [f"{b.titre_de(c)[:50]} : {r}" for r in refus_annonce(c, maint, jusqua if len(fiches) == 1 else "")]
             if deja(p["reseau"], c["cle"], "annonce", envois):
                 e.append(f"{b.titre_de(c)[:50]} : déjà annoncée sur {p['reseau']}")
         ev = {evenement(c) for c in fiches}
-        if len(fiches) > 1 and (len(ev) != 1 or not ev & ev - {""}):
+        if len(fiches) > 1 and (len(ev) != 1 or not ev - {""}):
             e.append("un message groupé ne réunit que les alertes d'un même événement")
         if len(fiches) == 1 and evenement(fiches[0]):
             freres = [c for c in cartes.values() if c is not fiches[0] and evenement(c) == evenement(fiches[0])
                       and not refus_annonce(c, maint) and not deja(p["reseau"], c["cle"], "annonce", envois)]
             if freres:
                 e.append(f"{len(freres)} autre(s) alerte(s) du même événement : faire un seul message groupé")
-        if ROUVERT.search(affirme):
+        if ROUVERT.search(nu):
             e.append("une annonce de fermeture ne parle ni de levée ni de réouverture")
     if p["type"] == "levee":
         if not all(b.est_close(c) for c in fiches):
             e.append("levée refusée : la fiche n'est pas clôturée")
-        if re.search(r"\br[ée]?-?ouver|\brouvr", nu, re.I) and not all(
-                re.search(r"\bre?-?ouver|\brouvr", b.fold_txt(c["statut"] + c["portion"])) for c in fiches):
-            e.append("« rouvert » n'est pas écrit dans la fiche")
-    if p["type"] == "correction" and ROUVERT.search(affirme) and not all(b.est_close(c) for c in fiches):
-        e.append("une échéance passée sans levée publiée n'est pas une réouverture")
+        if any(b.est_doublon(c) for c in fiches):
+            e.append("fiche close parce qu'elle doublait une autre : l'alerte continue, faire un retrait")
+    if p["type"] == "recapitulatif" and any(
+            x["type"] == "recapitulatif" and x["reseau"] == p["reseau"] and x["etat"] != "echec"
+            and maint - instant(x["envoye_le"]) < RECAP_ECART for x in envois):
+        e.append("un récapitulatif est déjà paru cette semaine sur ce réseau")
+    if txt != attendu(p, fiches, maint):
+        e.append("le texte n'est pas celui du gabarit : refaire le brouillon")
 
+    # Le gabarit reprend le titre de la fiche : ces contrôles attrapent un titre que la fiche dément.
     if p["type"] in ("annonce", "levee", "correction"):
         univers = "\n".join(texte_fiche(c) for c in fiches)
         permis = dates_citees(univers) | {(maint.day, maint.month)}
@@ -403,20 +436,13 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
             e.append("il manque la date de vérification du jour en toutes lettres")
         if lien_de(p["cles"]) not in txt:
             e.append(f"il manque le lien {lien_de(p['cles'])}")
-    if p["type"] == "recapitulatif":
-        s = stats_semaine(maint.date())
-        permis = {str(v) for k, v in s.items() if k != "debut"}
-        for n in sorted(nombres(nu) - permis):
-            e.append(f"nombre qui n'est pas dans le registre de la semaine : {n}")
-    if p["type"] in ("recapitulatif", "fiche") and SITE + "/" not in txt:
-        e.append("il manque un lien vers le site")
     for u in re.findall(r"https?://\S+", txt):
         if not u.startswith(SITE + "/"):
             e.append(f"lien hors du site : {u}")
 
     # ---- forme
-    if graphemes(txt) > LONGUEUR[p["reseau"]]:
-        e.append(f"{graphemes(txt)} caractères pour {LONGUEUR[p['reseau']]} au plus")
+    if graphemes(affiche(p)) > LONGUEUR[p["reseau"]]:
+        e.append(f"{graphemes(affiche(p))} caractères pour {LONGUEUR[p['reseau']]} au plus")
     if b.TIRETS_LONGS.search(txt):
         e.append("tiret cadratin")
     if b.emojis(txt.replace("®", "")):
@@ -455,7 +481,7 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
             if p["type"] in ("annonce", "levee", "correction"):
                 urls = {u for c in fiches for u in sources(c)}
                 lues = set(r.get("sources") or [])
-                if not lues or not lues <= urls or not all(est_officielle(u) for u in lues):
+                if not lues or not lues <= urls or not all(any(est_officielle(u, c) for c in fiches) for u in lues):
                     e.append("la source relue n'est pas une source officielle de la fiche")
                 elif p["type"] == "annonce" and not all(lues & set(sources(c)) for c in fiches):
                     e.append("une source officielle doit être relue pour chaque alerte")
@@ -463,13 +489,39 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
             a = p.get("approbation") or {}
             if not a.get("message") or a.get("empreinte") != empreinte_texte(p):
                 e.append("accord de Clément absent, ou donné sur un autre texte")
+            elif a.get("le", "")[:10] != maint.date().isoformat():
+                e.append("accord d'un autre jour")
     return e
 
 
 # ---------------------------------------------------------------- commandes
 
+def encore_bonne(p: dict, maint: datetime) -> bool:
+    try:
+        return instant(p["expire"]) >= maint
+    except (KeyError, TypeError, ValueError):
+        return True                                       # illisible : on la montre, on ne l'oublie pas
+
+
 def publications(dossier: Path = SOCIAL) -> list:
-    return [(f, json.loads(f.read_text(encoding="utf-8"))) for f in sorted(dossier.glob("*.json"))]
+    """[(fichier, contenu)]. Un fichier cassé donne un contenu vide, que le contrôle refuse : il ne doit
+    pas empêcher le retrait d'à côté de partir."""
+    out = []
+    for f in sorted(dossier.glob("*.json")):
+        try:
+            p = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            p = {}
+        out.append((f, p if isinstance(p, dict) else {}))
+    return out
+
+
+def controle_sur(p: dict, *a, **k) -> list:
+    """Le contrôle, sans qu'un champ tordu puisse l'interrompre."""
+    try:
+        return controle(p, *a, **k)
+    except Exception as e:
+        return [f"publication illisible ({type(e).__name__} : {e})"]
 
 
 def candidats(maint, cartes, envois) -> dict:
@@ -531,7 +583,6 @@ def main(argv=None) -> int:
             q.add_argument("type", choices=TYPES)
             q.add_argument("cles", nargs="*")
             q.add_argument("--cible", default="")
-            q.add_argument("--texte", default="")
         q.add_argument("--image", default="")
         q.add_argument("--alt", default="")
         q.add_argument("--essai", action="store_true")
@@ -556,17 +607,11 @@ def main(argv=None) -> int:
     elif o.cmd in ("brouillon", "recap"):
         type_ = getattr(o, "type", "recapitulatif")
         cles = getattr(o, "cles", [])
-        inconnues = [c for c in cles if c not in cartes]
+        inconnues = [c for c in cles if c not in cartes and type_ != "retrait"]
         if inconnues:
             print("clé inconnue : " + ", ".join(inconnues), file=sys.stderr)
             return 1
-        texte = getattr(o, "texte", "")
-        if not texte and type_ == "annonce":
-            texte = texte_annonce([cartes[c] for c in cles], aujourdhui())
-        elif not texte and type_ in ("levee", "correction"):
-            texte = texte_fin([cartes[c] for c in cles], maint)
-        elif not texte and type_ == "recapitulatif":
-            texte = texte_recap(aujourdhui())
+        texte = "" if type_ == "retrait" else attendu({"type": type_}, [cartes[c] for c in cles if c in cartes], maint)
         p = nouvelle(o.reseau, type_, cles, texte, maint, getattr(o, "cible", ""), o.image, o.alt)
         f = ecrit(p, (SOCIAL / "essais" if o.essai else SOCIAL) / nom_fichier(p))
         print(f.relative_to(RACINE))
@@ -587,26 +632,23 @@ def main(argv=None) -> int:
                             "empreinte": empreinte_texte(p)}
         ecrit(p, f)
     elif o.cmd == "verifier":
-        from admin.commun import modes
-        md = modes()
-        lot = ([(Path(f), json.loads(Path(f).read_text(encoding="utf-8"))) for f in o.fichiers]
-               or publications())
-        autres, mauvais = [p for _, p in lot], 0
+        lot = ([(Path(f), p) for f in o.fichiers for g, p in publications(Path(f).parent) if g == Path(f)]
+               or publications() + publications(SOCIAL / "essais"))
+        md, mauvais, vus = modes(), 0, 0
         for f, p in lot:
-            if any(x["id"] == p.get("id") for x in envois):
-                continue                                # déjà traitée par l'envoi
-            if "expire" in p and instant(p["expire"]) < maint and not o.fichiers:
-                continue                                # périmée : elle ne partira plus
+            if any(x["id"] == p.get("id") for x in envois) or not (o.fichiers or encore_bonne(p, maint)):
+                continue                                  # déjà traitée par l'envoi, ou périmée
+            vus += 1
             essai = f.resolve().parent.name == "essais"
             mode = "dry-run" if essai else md.get(p.get("reseau"), "approval")
-            defauts = controle(p, maint, cartes, envois, mode, autres)
+            defauts = controle_sur(p, maint, cartes, envois, mode, [q for g, q in lot if g.parent == f.parent])
             if mode == "dry-run" and not essai:
                 defauts.append("réseau à blanc : ce fichier se range dans admin/social/essais/")
             mauvais += bool(defauts)
             print(("✗ " if defauts else "✓ ") + f.name)
             for x in defauts:
                 print("    " + x)
-        print(f"{len(lot)} publication(s), {mauvais} refusée(s)")
+        print(f"{vus} publication(s) contrôlée(s), {mauvais} refusée(s)")
         return 1 if mauvais else 0
     return 0
 

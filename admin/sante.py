@@ -11,6 +11,7 @@ l'administrateur n'a pas accès au site. Le résultat se lit dans les annotation
 Code 1 quand le site lui-même est en défaut. Un lien mort chez un tiers n'est qu'un avertissement.
 """
 import gzip
+import http.client
 import json
 import os
 import re
@@ -26,12 +27,13 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from admin.commun import RACINE, SITE, aujourdhui
+from admin.commun import RACINE, SITE, aujourdhui, liens_de
 
 import build_site as b                                  # noqa: E402
 
 DOMAINE = "alertes-rando.info"
 POIDS_MAX = 100 * 1024
+ATTENTE = 75
 AGENT = "Mozilla/5.0 (compatible; alertes-rando-controle; +https://www.alertes-rando.info/)"
 echecs = 0
 
@@ -50,12 +52,12 @@ def lit(url: str, essais: int = 2, methode: str = "GET", limite: int = None, ent
         try:
             req = urllib.request.Request(url, method=methode, headers={
                 "User-Agent": AGENT, "Accept": "*/*", "Accept-Encoding": "gzip", **(entetes or {})})
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 return r.status, r.read(limite) if limite else r.read(), r.headers
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or i == essais - 1:
                 return e.code, b"", e.headers
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, http.client.HTTPException) as e:
             raison = getattr(e, "reason", e)
             if i == essais - 1:
                 return (0 if isinstance(raison, socket.gaierror) else -1), b"", {}
@@ -80,13 +82,16 @@ def pages_cles() -> None:
     if (RACINE / "livrables" / f"digest_{jour}.md").exists():
         chemins.append(f"/rapports/{jour}/")
     chemins += [f"/alertes/{b.slug_cle(c['cle'])}/" for c in du_jour]
-    mauvaises = []
-    for ch in chemins:
+    def defaut(ch):
         code, corps, _ = page(ch)
         if code != 200:
-            mauvaises.append(f"{ch} répond {code}")
-        elif ch.endswith("/") and "</html>" not in corps:
-            mauvaises.append(f"{ch} est tronquée")
+            return f"{ch} répond {code}"
+        return f"{ch} est tronquée" if ch.endswith("/") and "</html>" not in corps else ""
+    with ThreadPoolExecutor(6) as ex:
+        mauvaises = [(ch, d) for ch, d in zip(chemins, ex.map(defaut, chemins)) if d]
+        if mauvaises:                                     # une mise en ligne est peut-être en cours
+            time.sleep(ATTENTE)
+            mauvaises = [d for d in ex.map(defaut, [ch for ch, _ in mauvaises]) if d]
     if mauvaises:
         dit("error", "Pages", ", ".join(mauvaises))
     else:
@@ -139,26 +144,30 @@ def dns() -> None:
         if h and h.get("Content-Encoding") == "gzip":
             corps = gzip.decompress(corps)
         try:
-            return [r["data"] for r in json.loads(corps).get("Answer", [])]
+            d = json.loads(corps)
+            # 0 : réponse ; 3 : ce nom n'existe pas. Toute autre valeur est une panne du résolveur.
+            return [r["data"] for r in d.get("Answer", [])] if d.get("Status") in (0, 3) else None
         except ValueError:
             return None
-    manques = []
+    manques, illisibles = [], []
     for nom, type_, quoi in (("www." + DOMAINE, "A", "site"), (DOMAINE, "A", "racine"),
                              (DOMAINE, "MX", "courrier"), (DOMAINE, "TXT", "anti-usurpation")):
         r = resout(nom, type_)
         if r is None:
-            dit("warning", "DNS", f"{quoi} : réponse illisible")
+            illisibles.append(quoi)
         elif not r or (type_ == "TXT" and not any("v=spf1" in x for x in r)):
             manques.append(f"{quoi} ({type_} de {nom})")
+    if illisibles:
+        dit("warning", "DNS non vérifié", ", ".join(illisibles) + " : résolveur sans réponse claire")
     if manques:
         dit("error", "DNS", "manquant : " + ", ".join(manques))
-    else:
+    elif not illisibles:
         dit("notice", "DNS", "site, racine, courrier et SPF en place")
 
 
 def juge_lien(url: str) -> tuple:
     """mort : la page n'existe plus. indecis : le serveur refuse les robots ou est en panne."""
-    code, _, _ = lit(url, limite=2048)
+    code, _, _ = lit(url, essais=1, limite=2048)
     return ("mort" if code in (404, 410, 0) else "ok" if 200 <= code < 400 else "indecis"), code, url
 
 
@@ -166,10 +175,12 @@ def liens() -> None:
     urls = {}
     for c in b.load_alertes():
         if not b.est_close(c):
-            for u in re.findall(r"https?://[^\s)\]|]+", c["source"]):
-                urls.setdefault(u.rstrip(".,;"), []).append(c["cle"])
-    with ThreadPoolExecutor(8) as ex:
+            for u in liens_de(c["source"]):
+                urls.setdefault(u, []).append(c["cle"])
+    with ThreadPoolExecutor(24) as ex:
         res = list(ex.map(juge_lien, urls))
+        # une seconde chance, plus tard, pour tout ce qui n'a pas répondu : un raté isolé n'est pas une mort
+        res = [x for x in res if x[0] == "ok"] + list(ex.map(juge_lien, [u for e, _, u in res if e != "ok"]))
     par = {k: [(c, u) for e, c, u in res if e == k] for k in ("mort", "indecis", "ok")}
     dit("notice", "Liens des sources", f"{len(urls)} liens : {len(par['ok'])} répondent, {len(par['mort'])} morts, "
         f"{len(par['indecis'])} indécis (refus des robots ou panne : à rouvrir à la main)")

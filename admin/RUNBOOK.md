@@ -26,14 +26,20 @@
 | Alertes annonçables, et pourquoi les autres non | `python3 admin/social.py candidats` |
 | Annonces à corriger | `python3 admin/social.py a-corriger` |
 | Écrire un brouillon | `python3 admin/social.py brouillon bluesky annonce CLÉ [CLÉ…] [--essai]` |
-| Corriger ou lever | `python3 admin/social.py brouillon bluesky correction CLÉ… --cible ID` |
+| Corriger, lever ou retirer | `python3 admin/social.py brouillon bluesky correction CLÉ… --cible ID` (ou `levee`, `retrait`) |
 | Récapitulatif | `python3 admin/social.py recap instagram --image F --alt T [--essai]` |
+| Tout contrôler, essais compris | `python3 admin/social.py verifier` |
 | Enregistrer la relecture | `python3 admin/social.py relecture F PASS --source URL --motif T [--jusqua ISO]` |
 | Enregistrer l'accord | `python3 admin/social.py approuver F --message ID` |
-| Tout contrôler | `python3 admin/social.py verifier` |
 | Image d'une page | `node admin/visuel.js _site /alertes/…/ admin/social/images/NOM.jpg` |
-| Accessibilité | `npm pack axe-core` ailleurs, puis `node admin/accessibilite.js _site CHEMIN/axe.min.js` |
+| Accessibilité | dans un dossier temporaire, `npm pack axe-core && tar xzf axe-core-*.tgz`, puis `node admin/accessibilite.js _site CHEMIN/package/axe.min.js` |
 | Tests | `python3 -m unittest discover -s admin/tests -t .` |
+
+Une clé d'alerte contient des `|` : toujours l'écrire entre guillemets simples, comme
+`'fermeture|Cotes-Armor-Plevenon|…|2026-12-31'`. Un identifiant de publication aussi.
+
+Le texte d'une publication vient toujours du gabarit de `admin/social.py`. Une phrase écrite à la main est
+refusée : pour changer une tournure, changer le gabarit, par une PR que Clément valide.
 
 Dans GitHub, onglet Actions : « Santé du site » relance le contrôle complet, liens et versions compris.
 « Réseaux sociaux » vérifie les clés sans rien publier (case cochée par défaut).
@@ -50,13 +56,21 @@ officielle n'a pas pu être lue le 1er janvier 2027.
 
 ## Quand ça casse
 
-- **Une publication est `a_verifier`.** Le réseau n'a pas répondu et la publication est introuvable.
-  Ouvrir la page du compte. Présente : écrire `envoye` et son adresse dans `admin/social/envois.csv`.
-  Absente : supprimer la ligne, puis refaire un brouillon.
-- **Une publication est `echec`.** Le réseau a dit non, rien n'est parti. La raison est dans la tâche
-  « Réseaux sociaux ». Elle repart une fois à l'envoi suivant.
-- **Un passage a été coupé.** Relancer la tâche du matin : elle repart de l'état du dépôt. Rien n'est
-  envoyé deux fois, car l'état est écrit avant l'envoi.
+Le contrôle du matin affiche `PUBLICATION` pour chacun des quatre premiers cas.
+
+- **`a_verifier`** dans `admin/social/envois.csv` : le réseau n'a pas répondu, la publication est peut-être
+  en ligne. Ouvrir la page du compte. Présente : remplir `etat` (`envoye`), `url` **et** `reference`, sans
+  quoi elle ne pourra pas être corrigée. La référence est `at://<did>/app.bsky.feed.post/<fin de
+  l'adresse>` sur Bluesky, l'identifiant de la publication chez Meta. Absente : supprimer la ligne, puis
+  refaire un brouillon.
+- **`echec`** : le réseau a dit non, rien n'est parti. La raison est dans la tâche « Réseaux sociaux ». Elle
+  repart une fois au prochain envoi, dans les 12 heures.
+- **`a_retirer`** : la correction est en ligne, l'ancienne annonce aussi. Faire un `retrait` de l'ancienne.
+- **`en_cours`** : l'envoi a été coupé. Relancer : `gh api -X POST
+  repos/clementaes-omw/veille-sentiers-europe/actions/workflows/social.yml/dispatches -f ref=main -F
+  'inputs[acces]=false'`. La publication est d'abord recherchée, jamais refaite en double.
+- **Une source officielle est refusée à tort** : ajouter le domaine à
+  `admin/sources-officielles.txt`, après avoir vérifié que c'est un organisme public ou le gestionnaire.
 - **Le site est tombé après une fusion.** Annuler par une PR qui défait le commit. Le site précédent
   reste en ligne tant que le build échoue.
 - **Reconstruire sans GitHub.** `git clone alertes-rando.bundle site && cd site && python3

@@ -1,6 +1,6 @@
 """
 Un client par réseau, en bibliothèque standard. Chaque client sait : vérifier son accès, publier,
-remplacer, retirer, et retrouver une publication déjà partie (c'est ce qui évite un doublon après
+modifier, retirer, et retrouver une publication déjà partie (c'est ce qui évite un doublon après
 une coupure réseau).
 
 Sources lues le 01/01/2027 :
@@ -12,6 +12,7 @@ Sources lues le 01/01/2027 :
   la page officielle n'a pas été relue.
 """
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -23,6 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from admin.commun import DEPOT, RACINE, instant
+from admin.social import affiche
 
 # Secrets GitHub, collés par Clément dans les réglages du dépôt. Jamais ailleurs.
 SECRETS = {"bluesky": ("BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD"),
@@ -63,7 +65,7 @@ def appel(methode: str, url: str, corps=None, entetes=None, brut: bytes = None) 
         if 400 <= e.code < 500 and e.code != 429:
             raise Refus(f"HTTP {e.code} : {detail}") from None
         raise Panne(f"HTTP {e.code} : {detail}") from None
-    except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
+    except (OSError, http.client.HTTPException, ValueError) as e:
         raise Panne(masque(f"{type(e).__name__} : {getattr(e, 'reason', e)}")) from None
 
 
@@ -86,6 +88,8 @@ def dimensions_jpeg(octets: bytes) -> tuple:
 
 class Bluesky:
     HOTE = "https://bsky.social/xrpc/"
+    REJOUABLE = True      # la clé fixe (rkey) interdit un doublon : un second essai est sans danger
+    MODIFIE = False       # une publication ne s'y modifie pas : la nouvelle part, puis l'ancienne est retirée
     COLLECTION = "app.bsky.feed.post"
     ALPHABET = "234567abcdefghijklmnopqrstuvwxyz"
 
@@ -123,12 +127,16 @@ class Bluesky:
         return rep["blob"], dimensions_jpeg(octets)
 
     def enregistrement(self, p: dict) -> dict:
-        txt = p["texte"]
-        facettes = []
-        for t in re.finditer(r"https?://\S+", txt):
-            debut = len(txt[:t.start()].encode())
-            facettes.append({"index": {"byteStart": debut, "byteEnd": debut + len(t[0].encode())},
+        """Le texte affiché écrit l'adresse en court ; le lien complet est dans la facette."""
+        txt, facettes, fin = "", [], 0
+        for t in re.finditer(r"https?://\S+", p["texte"]):
+            txt += p["texte"][fin:t.start()]
+            court = affiche({"reseau": "bluesky", "texte": t[0]})
+            debut = len(txt.encode())
+            facettes.append({"index": {"byteStart": debut, "byteEnd": debut + len(court.encode())},
                              "features": [{"$type": "app.bsky.richtext.facet#link", "uri": t[0]}]})
+            txt, fin = txt + court, t.end()
+        txt += p["texte"][fin:]
         return {"$type": self.COLLECTION, "text": txt, "langs": ["fr"], "facets": facettes,
                 "createdAt": datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")}
 
@@ -165,15 +173,11 @@ class Bluesky:
             "repo": self._session()["did"], "collection": self.COLLECTION,
             "rkey": reference.rsplit("/", 1)[1]}, self._auth())
 
-    def remplace(self, p: dict, reference: str) -> tuple:
-        """Une publication Bluesky ne se modifie pas : la nouvelle part d'abord, l'ancienne est retirée ensuite."""
-        res = self.retrouve(p) or self.publie(p)
-        self.retire(reference)
-        return res
-
 
 class Graph:
     """Ce que Facebook et Instagram ont en commun."""
+    REJOUABLE = False     # rien n'y empêche un doublon : après une coupure, on cherche et on ne refait pas
+    MODIFIE = True
     hote = ""
 
     def _g(self, methode, chemin, **params):

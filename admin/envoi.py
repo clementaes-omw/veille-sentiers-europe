@@ -7,8 +7,9 @@ dans envois.csv AVANT l'envoi, et un essai raté est d'abord recherché sur le r
     python3 admin/envoi.py            envoie ce qui peut l'être
     python3 admin/envoi.py --acces    vérifie les clés sans rien publier
 
-États dans envois.csv : en_cours, envoye, remplace, supprime, echec (le réseau a dit non),
-a_verifier (issue inconnue : un humain ou le passage du matin regarde la page).
+États dans envois.csv : en_cours, envoye, remplace, supprime, echec (le réseau a dit non, rien n'est
+parti), a_verifier (issue inconnue : regarder la page du réseau), a_retirer (remplacée par une nouvelle,
+mais encore en ligne). controle.py montre les quatre qui demandent un geste.
 """
 import subprocess
 import sys
@@ -18,10 +19,11 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from admin import reseaux, social
-from admin.commun import ARRET, COL_ENVOIS, ENVOIS, RACINE, RESEAUX, ecrit_csv, empreinte, instant, lit_csv, maintenant, modes
+from admin.commun import ARRET, COL_ENVOIS, ENVOIS, RACINE, RESEAUX, ecrit_csv, empreinte, lit_csv, maintenant, modes
 
 ESSAIS = 2
 PAUSE = 20
+MAUVAIS = ("echec", "a_verifier", "a_retirer", "refusee", "sans cle")
 
 
 def git(*a):
@@ -48,33 +50,51 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
     """Envoie une publication et rend son état final."""
     ligne = next((x for x in envois if x["id"] == p["id"]), None)
     if ligne is None:
-        fiches = [cartes[c] for c in p["cles"]]
+        fiches = [cartes[c] for c in p["cles"] if c in cartes]
         ligne = {**dict.fromkeys(COL_ENVOIS, ""), "id": p["id"], "reseau": p["reseau"], "type": p["type"],
                  "cles": " ".join(p["cles"]), "essais": "0", "empreinte_texte": social.empreinte_texte(p),
                  "empreinte_fiche": empreinte(*map(social.empreinte_fiche, fiches))}
         envois.append(ligne)
-    cible = next((x for x in envois if x["id"] == p.get("cible")), None) if p.get("cible") else None
+    cible = next((x for x in envois if x["id"] == p["cible"]), None) if p.get("cible") else None
+    sur_place = p["type"] == "retrait" or (cible is not None and client.MODIFIE)
+    rejouable = sur_place or client.REJOUABLE               # refaire ne peut pas créer de doublon
 
     def conclut(etat, ref="", url=""):
         ligne.update(etat=etat, reference=ref or ligne["reference"], url=url or ligne["url"])
         if etat == "envoye" and cible:
-            cible["etat"] = "supprime" if p["type"] == "retrait" else "remplace"
+            # tant que l'ancienne publication Bluesky n'est pas retirée, les deux sont en ligne
+            cible["etat"] = "supprime" if p["type"] == "retrait" else "remplace" if sur_place else "a_retirer"
         persiste(envois, f"Réseaux : {p['id']} {etat}")
+        if etat == "envoye" and cible and cible["etat"] == "a_retirer":
+            try:
+                client.retire(cible["reference"])
+            except (reseaux.Refus, reseaux.Panne) as e:
+                print(f"  la nouvelle est en ligne, l'ancienne n'a pas pu être retirée : {e}")
+                return "a_retirer"
+            cible["etat"] = "remplace"
+            persiste(envois, f"Réseaux : {cible['id']} remplacée")
         return etat
 
-    def deja_parti():
-        """Une publication neuve se cherche ; remplacer ou retirer se refait sans risque."""
-        return client.retrouve(p) if p["type"] not in ("levee", "correction", "retrait") else None
+    def retrouve():
+        """(issue, résultat) : trouvee, absente ou inconnue."""
+        if sur_place:
+            return "absente", None                          # rien de neuf à chercher : on refait le geste
+        try:
+            res = client.retrouve(p)
+            return ("trouvee", res) if res else ("absente", None)
+        except (reseaux.Refus, reseaux.Panne) as e:
+            print(f"  impossible de savoir si la publication est partie : {e}")
+            return "inconnue", None
 
-    while int(ligne["essais"]) < ESSAIS:
-        if ligne["etat"] == "en_cours":
-            try:
-                trouve = deja_parti()
-            except (reseaux.Refus, reseaux.Panne) as e:
-                print(f"  impossible de savoir si la publication est partie : {e}")
+    while True:
+        if ligne["etat"] == "en_cours":                     # un essai précédent n'a pas eu de réponse
+            issue, res = retrouve()
+            if issue == "trouvee":
+                return conclut("envoye", *res)
+            if issue == "inconnue" or not rejouable or int(ligne["essais"]) >= ESSAIS:
                 return conclut("a_verifier")
-            if trouve:
-                return conclut("envoye", *trouve)
+        if int(ligne["essais"]) >= ESSAIS:
+            return conclut("a_verifier")
         ligne.update(etat="en_cours", essais=str(int(ligne["essais"]) + 1),
                      envoye_le=maintenant().isoformat(timespec="seconds"))
         persiste(envois, f"Réseaux : {p['id']} en cours")
@@ -82,7 +102,7 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
             if p["type"] == "retrait":
                 client.retire(cible["reference"])
                 res = (cible["reference"], cible["url"])
-            elif p["type"] in ("levee", "correction"):
+            elif sur_place:
                 res = client.remplace(p, cible["reference"])
             else:
                 res = client.publie(p)
@@ -94,14 +114,6 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
             time.sleep(pause)
             continue
         return conclut("envoye", *res)
-    if ligne["etat"] == "en_cours":
-        try:
-            trouve = deja_parti()
-            if trouve:
-                return conclut("envoye", *trouve)
-        except (reseaux.Refus, reseaux.Panne):
-            pass
-    return conclut("a_verifier")
 
 
 def passe(clients=None, persiste=pousse, pause=PAUSE, maint=None, md=None, dossier=None, envois=None, arret=None) -> dict:
@@ -123,15 +135,19 @@ def passe(clients=None, persiste=pousse, pause=PAUSE, maint=None, md=None, dossi
         if ligne and ligne["etat"] not in ("en_cours", "echec"):
             continue
         reseau = p.get("reseau")
+        if not p or reseau not in RESEAUX:
+            print(f"✗ {f.name} : fichier illisible ou réseau inconnu")
+            bilan[f.name] = "refusee"
+            continue
         mode = md.get(reseau, "dry-run")
         if mode == "dry-run":
             print(f"· {f.name} : réseau à blanc, rien n'est envoyé")
             bilan[f.name] = "a blanc"
             continue
-        if not ligne and "expire" in p and instant(p["expire"]) < maint:
-            continue                                     # jamais partie, périmée : on l'oublie
+        if (not ligne or ligne["etat"] == "echec") and not social.encore_bonne(p, maint):
+            continue                                     # rien n'est parti et c'est périmé : on l'oublie
         # Les conditions sont rejugées maintenant, sur le registre de main, pas sur celui du brouillon.
-        defauts = social.controle(p, maint, cartes, [x for x in envois if x is not ligne], mode, autres)
+        defauts = social.controle_sur(p, maint, cartes, [x for x in envois if x is not ligne], mode, autres)
         reprise = ligne and ligne["etat"] == "en_cours"
         if defauts and not reprise:
             print(f"✗ {f.name}\n    " + "\n    ".join(defauts))
@@ -171,5 +187,5 @@ if __name__ == "__main__":
         sys.exit(acces())
     resultat = passe()
     for nom, etat in resultat.items():
-        print(f"::{'error' if etat in ('echec', 'a_verifier', 'refusee', 'sans cle') else 'notice'} title={nom}::{etat}")
-    sys.exit(any(e in ("echec", "a_verifier", "refusee", "sans cle") for e in resultat.values()))
+        print(f"::{'error' if etat in MAUVAIS else 'notice'} title={nom}::{etat}")
+    sys.exit(any(e in MAUVAIS for e in resultat.values()))
