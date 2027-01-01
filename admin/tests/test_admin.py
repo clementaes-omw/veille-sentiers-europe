@@ -595,10 +595,18 @@ class Lecture(unittest.TestCase):
     def test_refus_respectes(self):
         self.assertEqual(self.lit(robots=(200, b"User-agent: *\nDisallow: /", {}))["etat"], "refusee")
         self.assertEqual(self.lit(robots=(200, b"User-agent: *\nDisallow: /prive/", {}))["etat"], "lue")
-        for code in (-1, 403, 500):
-            self.assertEqual(self.lit(robots=(code, b"", {}))["etat"], "refusee", code)
+        for code, etat in ((-1, "refusee"), (429, "refusee"), (500, "refusee"), (403, "lue")):   # RFC 9309
+            self.assertEqual(self.lit(robots=(code, b"", {}))["etat"], etat, code)
+        self.assertEqual(self.lit(page=(403, b"", {}), robots=(403, b"", {}))["etat"], "refusee")
         for code, etat in ((403, "refusee"), (429, "refusee"), (404, "disparue"), (503, "panne"), (-1, "panne")):
             self.assertEqual(self.lit(page=(code, b"", {}))["etat"], etat)
+
+    def test_page_longue(self):
+        menu = "\n".join(f"Rubrique {i}" for i in range(900))
+        txt, omises = lecture.essentiel(menu + "\nSentiers côtiers\nFermés jusqu'au 2 janvier à 9 h.\n" + menu)
+        self.assertIn("2 janvier à 9 h", txt)
+        self.assertIn("Sentiers côtiers", txt)
+        self.assertGreater(omises, 1700)
 
     def test_mur_et_page_vide(self):
         html = {"Content-Type": "text/html"}

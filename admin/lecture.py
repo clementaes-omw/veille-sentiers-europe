@@ -10,7 +10,7 @@ les ouvre vraiment (lecture.yml) et en écrit le texte brut, avec l'heure, dans 
 
 Sans clé : les sources officielles de toutes les alertes annonçables aujourd'hui.
 
-Un refus est respecté : robots.txt, 401, 403, 429 ou page de vérification. Il n'y a ni navigateur
+Un refus est respecté : robots.txt qui interdit, page en 401, 403 ou 429, page de vérification. Il n'y a ni navigateur
 déguisé, ni nouvel essai par un autre chemin. La source est alors « refusée », et l'alerte ne s'annonce pas.
 """
 import argparse
@@ -38,10 +38,13 @@ from admin import sante, social
 DEPOT = "repos/clementaes-omw/veille-sentiers-europe"
 ROBOT = "alertes-rando-controle"
 LIENS_MAX = 40
-TEXTE_MAX = 9000
+TEXTE_MAX = 6000                      # au-delà, on ne garde que les phrases et les dates
+TEXTE_LONG = 20000
 TEXTE_MIN = 200                       # en dessous : page vide, mur de cookies ou vérification anti-robot
 MUR = re.compile(r"captcha|verify you are human|enable javascript and cookies|checking your browser|"
                  r"access denied|acc[eè]s refus[ée] à cette page", re.I)
+PARLANT = re.compile(r"\b\d{1,2}\s?h(?:\d\d)?\b|\b\d{1,2}(?:er)? (?:janv|f[ée]vr|mars|avril|mai|juin|juil|ao[uû]t|sept|oct|nov|d[ée]c)|"
+                     r"jusqu|interdi|lev[ée]e|rouv|arr[êe]t[ée]|ordinanza|divieto|fino a", re.I)
 _robots = {}
 
 
@@ -77,6 +80,17 @@ def propre(txt: str) -> str:
     return "\n".join(x for x in lignes if x)
 
 
+def essentiel(txt: str) -> tuple:
+    """(extrait, lignes omises). Une page longue est surtout faite de menus et de listes de titres : on garde
+    ses phrases, les lignes qui portent une date ou une heure, et leurs voisines."""
+    lignes = txt.splitlines()
+    if len(txt) <= TEXTE_MAX:
+        return txt, 0
+    forts = {i for i, x in enumerate(lignes) if len(x) >= 70 or PARLANT.search(x)}
+    garde = sorted({j for i in forts for j in (i - 1, i, i + 1) if 0 <= j < len(lignes)})
+    return "\n".join(lignes[i] for i in garde), len(lignes) - len(garde)
+
+
 def texte_html(corps: bytes, entete: str = "") -> str:
     m = re.search(r"charset=[\"']?([\w-]+)", entete) or re.search(rb"charset=[\"']?([\w-]+)", corps[:3000])
     jeu = (m[1].decode() if m and isinstance(m[1], bytes) else m[1]) if m else "utf-8"
@@ -110,7 +124,8 @@ def decompresse(corps: bytes, h) -> bytes:
 
 
 def refus_robots(url: str) -> str:
-    """Vide si robots.txt permet la page. Absent (404) : permis. Injoignable : interdit, comme le veut RFC 9309."""
+    """Vide si robots.txt permet la page. RFC 9309, 2.3.1.3 et 2.3.1.4 : fichier non servi
+    (4xx) : rien n'est interdit, et c'est la réponse de la page qui décide. Panne ou 429 : tout est interdit."""
     u = urlparse(url)
     racine = f"{u.scheme}://{u.netloc}"
     if racine not in _robots:
@@ -118,7 +133,7 @@ def refus_robots(url: str) -> str:
         rp, pourquoi = RobotFileParser(), "robots.txt interdit la page"
         if 200 <= code < 300:
             rp.parse(decompresse(corps, h).decode("utf-8", "replace").splitlines())
-        elif code in (404, 410):
+        elif 400 <= code < 500 and code != 429:
             rp.allow_all = True
         else:
             rp.disallow_all, pourquoi = True, f"robots.txt injoignable (réponse {code})"
@@ -191,9 +206,11 @@ def rapport(cles: list, maint: datetime) -> None:
     for u, x in lues.items():
         if x["etat"] == "lue":
             print(f"\n=== TEXTE {u}\n=== lu le {x['lu_le']}, {x['detail']}, {len(x['texte'])} caractères")
-            print("\n".join("| " + y for y in x["texte"][:TEXTE_MAX].splitlines()))
-            if len(x["texte"]) > TEXTE_MAX:
-                print(f"| [coupé à {TEXTE_MAX} caractères]")
+            extrait_, omises = essentiel(x["texte"])
+            print("\n".join("| " + y for y in extrait_[:TEXTE_LONG].splitlines()))
+            if omises or len(extrait_) > TEXTE_LONG:
+                print(f"=== page longue : {omises} lignes courtes omises"
+                      + (f", coupée à {TEXTE_LONG} caractères" if len(extrait_) > TEXTE_LONG else ""))
     print("=== FIN")
     print(f"::{jeton}::")
 
