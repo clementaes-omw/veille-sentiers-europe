@@ -8,6 +8,7 @@ Ne modifie rien.
     python3 admin/controle.py --a 2027-01-02T08:20   simule une autre heure de Paris (test de panne)
     python3 admin/controle.py --json                 même chose, pour un programme
     python3 admin/controle.py tirage                 les 5 alertes à contre-vérifier cette semaine
+    python3 admin/controle.py liens                  les liens morts et indécis du dernier contrôle long
     python3 admin/controle.py missions               les missions dues aujourd'hui
 
 Code de sortie : 0 rien à faire, 1 au moins une action, 2 contrôle impossible.
@@ -160,10 +161,12 @@ def courrier_en_retard(maint: datetime) -> list:
     return out
 
 
-def envois_en_suspens(envois: list) -> list:
+def envois_en_suspens(envois: list, maint: datetime) -> list:
     gestes = {"en_cours": "envoi coupé : relancer la tâche Réseaux sociaux", "echec": "refusé par le réseau : lire la tâche",
               "a_verifier": "peut-être en ligne : ouvrir la page du réseau", "a_retirer": "remplacée mais encore en ligne : la retirer"}
-    return [("PUBLICATION", f"{x['id']} : {gestes[x['etat']]}") for x in envois if x["etat"] in gestes]
+    return [("PUBLICATION", f"{x['id']} : {gestes[x['etat']]}") for x in envois if x["etat"] in gestes
+            # un refus n'a rien mis en ligne : passé le délai d'envoi, il n'y a plus rien à faire
+            and not (x["etat"] == "echec" and maint - instant(x["envoye_le"]) > timedelta(hours=24))]
 
 
 # ---------------------------------------------------------------- missions
@@ -244,7 +247,7 @@ def rapport(maint: datetime, relancee: bool) -> dict:
             note("CORRIGER", f"{cle} : {msg}")
     for a, p in courrier_en_retard(maint):
         note(a, p)
-    for a, p in envois_en_suspens(lit_csv(ENVOIS)):
+    for a, p in envois_en_suspens(lit_csv(ENVOIS), maint):
         note(a, p)
     for x in gh("issues?state=open&per_page=50"):
         sorte = "PR" if "pull_request" in x else "issue"
@@ -260,7 +263,7 @@ def rapport(maint: datetime, relancee: bool) -> dict:
 
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description="Contrôle du matin d'Alertes Rando")
-    a.add_argument("cmd", nargs="?", choices=("tirage", "missions"))
+    a.add_argument("cmd", nargs="?", choices=("tirage", "missions", "liens"))
     a.add_argument("--a", help="heure de Paris à simuler, ISO")
     a.add_argument("--relance", action="store_true")
     a.add_argument("--json", action="store_true")
@@ -269,6 +272,11 @@ def main(argv=None) -> int:
     if o.cmd == "tirage":
         for c in tirage(maint.date()):
             print(f"- {b.titre_de(c)}\n    {c['fichier'] if 'fichier' in c else c['cle']}\n    {c['source']}")
+        return 0
+    if o.cmd == "liens":
+        for _, p in annotations_sante():
+            if p.startswith("Liens"):
+                print(p + "\n")
         return 0
     if o.cmd == "missions":
         print(json.dumps(rapport_missions(maint.date()), ensure_ascii=False, indent=2))

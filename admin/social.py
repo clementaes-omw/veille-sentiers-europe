@@ -9,7 +9,7 @@ Sinon dans admin/social/.
     python3 admin/social.py a-corriger                    publications en ligne que le registre contredit désormais
     python3 admin/social.py brouillon RESEAU TYPE [CLE…] [--cible ID] [--essai] [--image F --alt T]
     python3 admin/social.py recap RESEAU [--essai]        récapitulatif des sept derniers jours
-    python3 admin/social.py relecture FICHIER PASS|FAIL --source URL [--jusqua ISO] --motif TEXTE
+    python3 admin/social.py relecture FICHIER PASS|FAIL --source URL --motif TEXTE
     python3 admin/social.py approuver FICHIER --message ID   oui de Clément sur ce texte exact
     python3 admin/social.py verifier [FICHIER…]           contrôle tout (code 1 si une publication est refusée)
 
@@ -50,7 +50,7 @@ RECAP_ECART = timedelta(days=6)
 # registre, aucune liste d'exclusion ne les tiendrait.
 OFFICIEL = re.compile(r"(^|\.)(gouv\.fr|gov(\.\w+)?|admin\.ch|onf\.fr|ffrandonnee\.fr|juntadeandalucia\.es|xunta\.gal|navarra\.es"
                       r"|gobiernodecanarias\.org|comunidad\.madrid|nationalpark[\w-]*\.\w+|safetravel\.is)$"
-                      r"|parcnational|^parc-|(^|\.)(comune|mairie|ville)[.-]|\.bzh$|(^|\.)gov\.|\.gov\.")
+                      r"|parcnational|(^|\.)gov\.|\.gov\.")
 OFFICIELS = ADMIN / "sources-officielles.txt"
 
 ROUVERT = re.compile(r"\br[ée]?-?ouver|\brouvr|\blev[ée]e?s?\b|\bouverte?s?\b|accessible", re.I)
@@ -84,14 +84,13 @@ def empreinte_fiche(c) -> str:
     return empreinte(b.sev_class(c["sev"]), c["validite"], b.est_close(c), b.titre_de(c))
 
 
-def fin_connue(c, jusqua: str = ""):
+def fin_connue(c):
     """Fin de validité (heure de Paris), ou None si l'alerte n'a pas de date de fin.
-    Lève ValueError quand la fiche a plusieurs échéances : un humain ou le relecteur doit trancher."""
-    if jusqua:
-        fin = instant(jusqua)
-        if (fin.day, fin.month) not in dates_citees(c["validite"]):
-            raise ValueError(f"la fin {fin:%d/%m/%Y} n'est pas dans la validité de la fiche")
-        return fin
+    ValueError quand la fiche a plusieurs échéances (« littoral jusqu'à 15 h ; forêts jusqu'au 2 ») : une
+    phrase courte en oublierait une, et un randonneur croirait que tout rouvre à la première."""
+    _, _, suite = c["validite"].partition(";")
+    if dates_citees(suite):
+        raise ValueError("plusieurs échéances dans la validité : une annonce courte tromperait")
     d = m.lit_dates(c["validite"])
     if d.fin:
         h = re.match(r"(\d+) h(?: (\d+))?", d.h2 or "")
@@ -100,7 +99,7 @@ def fin_connue(c, jusqua: str = ""):
                        else timedelta(hours=23, minutes=59))
     if d.ouvert:
         return None
-    raise ValueError("fin de validité ambiguë : la donner avec --jusqua après lecture de la source")
+    raise ValueError("fin de validité ambiguë : une annonce courte tromperait")
 
 
 def evenement(c) -> str:
@@ -122,12 +121,14 @@ def est_officielle(url: str, c) -> bool:
     connus = {x.strip() for x in OFFICIELS.read_text(encoding="utf-8").splitlines() if x.strip() and x[0] != "#"}
     if OFFICIEL.search(hote) or any(hote == x or hote.endswith("." + x) for x in connus):
         return True
-    nom = re.sub(r"[^a-z]", "", hote.rsplit(".", 1)[0]) if hote.count(".") == 1 else ""
-    lieu = re.sub(r"[^a-z|]", "", b.fold_txt(c["titre"] + "|" + c["itin"] + "|" + c["cle"]))
-    return hote.endswith(".fr") and len(nom) >= 4 and nom in lieu
+    # brest.fr, mairie-die.fr, comune.borcadicadore.bl.it : le nom de la commune est dans la zone de la clé
+    t = re.fullmatch(r"(?:(?:mairie|ville)-)?([a-z-]+)\.(?:fr|bzh|corsica)|comune\.([a-z]+)\.(?:[a-z]{2}\.)?it", hote)
+    nom = re.sub(r"[^a-z]", "", (t[1] or t[2]) if t else "")
+    zone = re.sub(r"[^a-z]", "", b.fold_txt((c["cle"].split("|") + [""])[1]))
+    return len(nom) >= 3 and nom in zone
 
 
-def refus_annonce(c, maint: datetime, jusqua: str = "") -> list:
+def refus_annonce(c, maint: datetime) -> list:
     """Pourquoi une alerte ne s'annonce pas. Liste vide : elle est annonçable."""
     r = []
     if b.est_close(c):
@@ -146,7 +147,7 @@ def refus_annonce(c, maint: datetime, jusqua: str = "") -> list:
     if (c["verif"] or "")[:10] != maint.date().isoformat():
         r.append(f"fiche vérifiée le {c['verif'][:10]}, pas aujourd'hui")
     try:
-        fin = fin_connue(c, jusqua)
+        fin = fin_connue(c)
         if fin and fin - maint < VALIDE_ENCORE:
             r.append(f"valable jusqu'au {fin:%d/%m à %Hh%M}, moins de 6 heures")
     except ValueError as e:
@@ -384,12 +385,11 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
 
     # ---- fond
     txt, nu = p["texte"], sans_url(p["texte"])
-    jusqua = (p.get("relecture") or {}).get("jusqua", "")
     if p["type"] == "annonce":
         if p["reseau"] == "instagram":
             e.append("pas d'alerte à chaud sur Instagram : elle ne s'y retire pas par l'API")
         for c in fiches:
-            e += [f"{b.titre_de(c)[:50]} : {r}" for r in refus_annonce(c, maint, jusqua if len(fiches) == 1 else "")]
+            e += [f"{b.titre_de(c)[:50]} : {r}" for r in refus_annonce(c, maint)]
             if deja(p["reseau"], c["cle"], "annonce", envois):
                 e.append(f"{b.titre_de(c)[:50]} : déjà annoncée sur {p['reseau']}")
         ev = {evenement(c) for c in fiches}
@@ -402,11 +402,11 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
                 e.append(f"{len(freres)} autre(s) alerte(s) du même événement : faire un seul message groupé")
         if ROUVERT.search(nu):
             e.append("une annonce de fermeture ne parle ni de levée ni de réouverture")
+    if p["type"] in ("levee", "correction") and len(fiches) == 1 and b.est_doublon(fiches[0]):
+        e.append("fiche close parce qu'elle doublait une autre : l'alerte continue, faire un retrait")
     if p["type"] == "levee":
         if not all(b.est_close(c) for c in fiches):
             e.append("levée refusée : la fiche n'est pas clôturée")
-        if any(b.est_doublon(c) for c in fiches):
-            e.append("fiche close parce qu'elle doublait une autre : l'alerte continue, faire un retrait")
     if p["type"] == "recapitulatif" and any(
             x["type"] == "recapitulatif" and x["reseau"] == p["reseau"] and x["etat"] != "echec"
             and maint - instant(x["envoye_le"]) < RECAP_ECART for x in envois):
@@ -590,7 +590,6 @@ def main(argv=None) -> int:
     q.add_argument("fichier")
     q.add_argument("verdict", choices=("PASS", "FAIL"))
     q.add_argument("--source", action="append", default=[])
-    q.add_argument("--jusqua", default="")
     q.add_argument("--motif", required=True)
     q = s.add_parser("approuver")
     q.add_argument("fichier")
@@ -613,6 +612,10 @@ def main(argv=None) -> int:
             return 1
         texte = "" if type_ == "retrait" else attendu({"type": type_}, [cartes[c] for c in cles if c in cartes], maint)
         p = nouvelle(o.reseau, type_, cles, texte, maint, getattr(o, "cible", ""), o.image, o.alt)
+        suspens = next((x for x in envois if x["id"] == p["id"] and x["etat"] in ("en_cours", "a_verifier")), None)
+        if suspens and not o.essai:
+            print(f"envoi {suspens['etat']} pour cet identifiant : le régler d'abord (RUNBOOK)", file=sys.stderr)
+            return 1
         f = ecrit(p, (SOCIAL / "essais" if o.essai else SOCIAL) / nom_fichier(p))
         print(f.relative_to(RACINE))
         print(p["texte"])
@@ -622,7 +625,7 @@ def main(argv=None) -> int:
         f = Path(o.fichier)
         p = json.loads(f.read_text(encoding="utf-8"))
         p["relecture"] = {"verdict": o.verdict, "le": maint.isoformat(timespec="seconds"),
-                          "sources": o.source, "jusqua": o.jusqua, "motif": o.motif,
+                          "sources": o.source, "motif": o.motif,
                           "empreinte": empreinte_texte(p)}
         ecrit(p, f)
     elif o.cmd == "approuver":

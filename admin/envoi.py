@@ -49,6 +49,9 @@ def pousse(envois: list, message: str) -> None:
 def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=PAUSE) -> str:
     """Envoie une publication et rend son état final."""
     ligne = next((x for x in envois if x["id"] == p["id"]), None)
+    if ligne and ligne["etat"] == "echec" and ligne["empreinte_texte"] != social.empreinte_texte(p):
+        envois.remove(ligne)                                # rien n'était parti : un brouillon neuf repart de zéro
+        ligne = None
     if ligne is None:
         fiches = [cartes[c] for c in p["cles"] if c in cartes]
         ligne = {**dict.fromkeys(COL_ENVOIS, ""), "id": p["id"], "reseau": p["reseau"], "type": p["type"],
@@ -87,6 +90,9 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
             return "inconnue", None
 
     while True:
+        if ligne["etat"] == "en_cours" and ligne["empreinte_texte"] != social.empreinte_texte(p):
+            # brouillon refait après une coupure : sa clé a changé, l'ancien envoi n'est plus retrouvable
+            return conclut("a_verifier")
         if ligne["etat"] == "en_cours":                     # un essai précédent n'a pas eu de réponse
             issue, res = retrouve()
             if issue == "trouvee":

@@ -28,5 +28,5 @@ jobs:
         # Seulement celles que la PR ajoute ou modifie : une publication déjà sur main ne doit bloquer ni
         # le bulletin de la veille, ni la PR qui coupe un réseau.
         run: |
-          git diff --name-only --diff-filter=AM origin/main...HEAD -- 'admin/social/*.json' > /tmp/publications
+          git diff --name-only --no-renames --diff-filter=AM origin/main...HEAD -- 'admin/social/*.json' > /tmp/publications
           if [ -s /tmp/publications ]; then xargs -d '\n' python admin/social.py verifier < /tmp/publications; fi

@@ -45,7 +45,8 @@ ordre : exactitude des alertes, site en ligne, correction des annonces, courrier
      À ce retour, lance `python3 admin/controle.py --relance`.
    - `PUBLIER` : le bulletin existe mais n'est pas en ligne. Vérifie les contrôles de la PR, fusionne.
    - `ALERTER` : écris à Clément avant 11 h. Une phrase sur la cause, une sur le geste à faire.
-   - `ATTENDRE` après une relance : reprogramme ton retour, ne termine pas sans lui.
+   - **Tant que le bulletin n'est pas sur `main`, programme ton retour à 10 h 30** (`send_later`), quelle que
+     soit l'action : relance, attente, ou PR que ses contrôles empêchent de fusionner.
 2. **Le site répond-il ?** Les lignes `REPARER` viennent de la tâche « Santé du site » et des autres
    tâches GitHub. Ta machine n'a pas accès au site : ne conclus jamais à une panne sur un `curl` refusé
    ici. Pour relancer la tâche : `gh api -X POST repos/{dépôt}/actions/workflows/sante.yml/dispatches
@@ -84,6 +85,10 @@ rouverte. Une erreur trouvée se corrige, puis se cherche dans les autres fiches
 
 ## 3. Ce que tu fais seul, ce que tu demandes
 
+Pour les liens (M4), la liste est dans `python3 admin/controle.py liens`. Un lien mort se remplace par la
+nouvelle page de la même source ; sinon la fiche dit que la page n'est plus en ligne. Plusieurs liens morts
+sur une fiche sont un signal : l'alerte est peut-être terminée.
+
 `admin/missions.csv` donne le niveau de chaque mission. « Seul » : agis et note. « Signale » : agis puis
 dis-le. « Demande » : prépare et attends le oui. « Clément » : prépare, lui seul exécute.
 
@@ -104,8 +109,8 @@ dis-le. « Demande » : prépare et attends le oui. « Clément » : prépare, l
 - Un contact avec un tiers : parc, mairie, fédération, journaliste, partenaire.
 - Une mention d'OMW sur le site ou les réseaux.
 - L'ouverture ou la fermeture d'un compte, une suppression en masse.
-- Un changement de mode vers `live`, ou une modification de ce fichier, de `admin/missions.csv` ou des
-  contrôles de `admin/social.py` qui élargit tes droits.
+- Un changement de mode vers `live`, ou une modification de ce fichier, de `admin/missions.csv`, de
+  `admin/sources-officielles.txt` ou des contrôles de `admin/social.py` qui élargit tes droits.
 
 Pose une question à la fois, avec un choix recommandé (`request_decision`). Sans réponse, n'agis pas, et
 continue le reste.
@@ -157,9 +162,11 @@ attend la ligne éditoriale. Instagram ne reçoit aucune alerte à chaud : elle 
 2. **Fais relire par un agent séparé** (`Agent`), à qui tu donnes le fichier et `admin/RELECTEUR.md`,
    pas ton avis. Il rouvre la source officielle et rend PASS ou FAIL. Un FAIL annule la publication : tu
    ne discutes pas le verdict. Enregistre-le avec `social.py relecture`.
-3. **Ouvre la PR** quand `python3 admin/social.py verifier` est vert. En `dry-run`, arrête-toi là. En
-   `approval`, montre à Clément le texte et l'image exacts (`request_decision`), attends son oui, puis
-   `social.py approuver FICHIER --message <id de sa réponse>`. En `live`, fusionne.
+3. **Fais valider et ouvre la PR.** En `dry-run` : la PR suffit, rien ne partira. En `approval` : montre
+   d'abord à Clément le texte et l'image exacts (`request_decision`), attends son oui, enregistre-le avec
+   `social.py approuver FICHIER --message <id de sa réponse>`, puis ouvre la PR et fusionne. En `live` :
+   ouvre la PR et fusionne. Dans tous les cas, `python3 admin/social.py verifier` doit être vert avant la PR.
+   Un oui arrivé un autre jour ne vaut plus : refais le brouillon.
 4. La fusion déclenche l'envoi par GitHub Actions. Tu n'as jamais accès aux clés des réseaux.
 5. **Ouvre la publication en ligne** et vérifie le texte, l'image et le lien.
 

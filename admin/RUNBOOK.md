@@ -23,13 +23,14 @@
 | État du site et missions dues | `python3 admin/controle.py` |
 | Simuler une autre heure | `python3 admin/controle.py --a 2027-01-02T08:20` |
 | Les 5 alertes à contre-vérifier | `python3 admin/controle.py tirage` |
+| Liens morts et indécis | `python3 admin/controle.py liens` |
 | Alertes annonçables, et pourquoi les autres non | `python3 admin/social.py candidats` |
 | Annonces à corriger | `python3 admin/social.py a-corriger` |
 | Écrire un brouillon | `python3 admin/social.py brouillon bluesky annonce CLÉ [CLÉ…] [--essai]` |
 | Corriger, lever ou retirer | `python3 admin/social.py brouillon bluesky correction CLÉ… --cible ID` (ou `levee`, `retrait`) |
 | Récapitulatif | `python3 admin/social.py recap instagram --image F --alt T [--essai]` |
 | Tout contrôler, essais compris | `python3 admin/social.py verifier` |
-| Enregistrer la relecture | `python3 admin/social.py relecture F PASS --source URL --motif T [--jusqua ISO]` |
+| Enregistrer la relecture | `python3 admin/social.py relecture F PASS --source URL --motif T` |
 | Enregistrer l'accord | `python3 admin/social.py approuver F --message ID` |
 | Image d'une page | `node admin/visuel.js _site /alertes/…/ admin/social/images/NOM.jpg` |
 | Accessibilité | dans un dossier temporaire, `npm pack axe-core && tar xzf axe-core-*.tgz`, puis `node admin/accessibilite.js _site CHEMIN/package/axe.min.js` |
@@ -67,7 +68,7 @@ Le contrôle du matin affiche `PUBLICATION` pour chacun des quatre premiers cas.
   repart une fois au prochain envoi, dans les 12 heures.
 - **`a_retirer`** : la correction est en ligne, l'ancienne annonce aussi. Faire un `retrait` de l'ancienne.
 - **`en_cours`** : l'envoi a été coupé. Relancer : `gh api -X POST
-  repos/clementaes-omw/veille-sentiers-europe/actions/workflows/social.yml/dispatches -f ref=main -F
+  repos/clementaes-omw/veille-sentiers-europe/actions/workflows/social.yml/dispatches -f ref=main -f
   'inputs[acces]=false'`. La publication est d'abord recherchée, jamais refaite en double.
 - **Une source officielle est refusée à tort** : ajouter le domaine à
   `admin/sources-officielles.txt`, après avoir vérifié que c'est un organisme public ou le gestionnaire.

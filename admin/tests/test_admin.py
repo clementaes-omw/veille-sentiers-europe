@@ -84,7 +84,7 @@ class Base(unittest.TestCase):
         p = {**social.nouvelle(reseau, type_, list(cles), texte, maint, cible), **plus}
         e = social.empreinte_texte(p)
         if relue:
-            p["relecture"] = {"verdict": "PASS", "le": maint.isoformat(), "jusqua": "", "motif": "test",
+            p["relecture"] = {"verdict": "PASS", "le": maint.isoformat(), "motif": "test",
                               "empreinte": e, "sources": [u for c in fiches for u in social.sources(c)]}
         if accord:
             p["approbation"] = {"message": "cmsg_test", "le": maint.isoformat(), "empreinte": e}
@@ -251,6 +251,19 @@ class CeQuiNePartPas(Base):
         cles = self.ajoute(fiche(source="[Journal](https://www.sudouest.fr/x) ; [autre](https://www.cnews.fr/y)"))
         self.assertIn("aucune source officielle", self.refus(self.publication(cles=cles)))
 
+    def test_plusieurs_echeances(self):
+        c = fiche()
+        c["validite"] = "littoral : vendredi 01/01/2027 de 6h à 15h ; forêts : jusqu'au samedi 02/01/2027 à 10h"
+        self.assertIn("plusieurs échéances", self.refus(self.publication(cles=self.ajoute(c))))
+
+    def test_domaines_officiels(self):
+        c = fiche("Plevenon")
+        for hote, attendu in (("www.plevenon.fr", True), ("mairie-plevenon.fr", True), ("www.cotes-d-armor.gouv.fr", True),
+                              ("cotes-d-armor.ffrandonnee.fr", True), ("fermeture.fr", False), ("littoral.fr", False),
+                              ("actu.bzh", False), ("mairie-infos.com", False), ("ville-ideale.fr", False),
+                              ("plevenon.fr.pirate.com", False), ("faux-gouv.fr", False)):
+            self.assertEqual(social.est_officielle(f"https://{hote}/x", c), attendu, hote)
+
     def test_image_changee_apres_le_oui(self):
         cles, d = self.ajoute(fiche()), self.dossier
         (d / "a.jpg").write_bytes(b"une")
@@ -385,7 +398,7 @@ class ApresPublication(Base):
         with mock.patch.object(client, "retire", side_effect=reseaux.Panne("HTTP 503")):
             self.assertEqual(list(self.passe(client).values()), ["a_retirer"])
         self.assertEqual([x["etat"] for x in self.envois], ["a_retirer", "envoye"])
-        self.assertEqual(len(ct.envois_en_suspens(self.envois)), 1)
+        self.assertEqual(len(ct.envois_en_suspens(self.envois, MAINT)), 1)
         self.pose(self.publication("retrait", cles, cible=p["id"], accord=False, relue=False))
         self.assertEqual(list(self.passe(client).values()), ["envoye"])
         self.assertEqual(len(client.en_ligne), 1)
@@ -439,7 +452,7 @@ class Envoi(Base):
         self.assertEqual(list(self.passe(client).values()), ["a_verifier"])
         self.assertEqual(self.passe(client), {})
         self.assertEqual(client.trace.count("publie"), 1)
-        self.assertEqual(ct.envois_en_suspens(self.envois)[0][0], "PUBLICATION")
+        self.assertEqual(ct.envois_en_suspens(self.envois, MAINT)[0][0], "PUBLICATION")
 
     def test_fichier_casse_n_arrete_pas_les_autres(self):
         client = Faux()
@@ -448,6 +461,26 @@ class Envoi(Base):
                                      '"annonce", "id": "x", "cles": null, "texte": null, "cree": "x", "expire": "x"}')):
             (self.dossier / f"0{i}.json").write_text(contenu)
         self.assertEqual(sorted(self.passe(client).values()), ["envoye"] + ["refusee"] * 4)
+
+    def test_brouillon_refait_apres_une_coupure(self):
+        """Le job meurt après l'envoi, puis l'agent refait le brouillon : la clé change, on ne renvoie pas."""
+        client = Faux()
+        p = self.prete()
+        self.envois.append({"id": p["id"], "reseau": "bluesky", "type": "annonce", "cles": p["cles"][0], "url": "",
+                            "reference": "", "envoye_le": MAINT.isoformat(), "etat": "en_cours", "essais": "1",
+                            "empreinte_texte": social.empreinte_texte(p)})
+        self.pose(self.publication(cles=p["cles"], maint=MAINT + timedelta(minutes=9)))
+        self.assertEqual(list(self.passe(client).values()), ["a_verifier"])
+        self.assertNotIn("publie", client.trace)
+
+    def test_brouillon_neuf_apres_deux_refus(self):
+        client = Faux("refus", "refus")
+        p = self.prete()
+        self.passe(client)
+        self.passe(client)
+        self.pose(self.publication(cles=p["cles"], maint=MAINT + timedelta(minutes=30)))
+        self.assertEqual(list(self.passe(client).values()), ["envoye"])
+        self.assertEqual(len(self.envois), 1)
 
     def test_echec_perime_oublie(self):
         client = Faux("refus")
@@ -480,7 +513,8 @@ class Envoi(Base):
         p = self.prete()
         client.en_ligne[p["id"]] = p["texte"]
         self.envois.append({"id": p["id"], "reseau": "bluesky", "type": "annonce", "cles": p["cles"][0],
-                            "reference": "", "url": "", "envoye_le": MAINT.isoformat(), "etat": "en_cours", "essais": "1"})
+                            "reference": "", "url": "", "envoye_le": MAINT.isoformat(), "etat": "en_cours", "essais": "1",
+                            "empreinte_texte": social.empreinte_texte(p)})
         self.assertEqual(list(self.passe(client).values()), ["envoye"])
         self.assertNotIn("publie", client.trace)
 
