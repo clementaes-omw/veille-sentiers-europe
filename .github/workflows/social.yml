@@ -1,0 +1,54 @@
+name: Réseaux sociaux
+
+# Envoie les publications prêtes de admin/social/. Seul endroit qui connaît les clés des comptes :
+# elles sont dans les secrets GitHub, jamais dans le dépôt. Une publication n'arrive ici que par une
+# fusion sur main, après relecture, et avec l'accord de Clément tant que le réseau est en « approval ».
+# Tout couper : créer le fichier admin/ARRET, ou désactiver cette tâche dans l'onglet Actions.
+on:
+  push:
+    branches: [main]
+    paths: ["admin/social/*.json"]
+  workflow_dispatch:
+    inputs:
+      acces:
+        description: "Vérifier seulement les clés, sans rien publier"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+# Un envoi en cours va jusqu'au bout : l'interrompre ferait perdre la trace de ce qui est parti.
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+      BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+      FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+      FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Vérifier les clés
+        if: inputs.acces
+        run: python admin/envoi.py --acces
+      - name: Envoyer
+        if: ${{ !inputs.acces }}
+        run: |
+          git config user.name "reseaux-bot"
+          git config user.email "reseaux-bot@users.noreply.github.com"
+          python admin/envoi.py

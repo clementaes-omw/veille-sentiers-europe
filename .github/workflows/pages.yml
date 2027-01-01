@@ -18,19 +18,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # historique complet : le garde-fou d'intégrité compare chaque fiche à sa version
           # git précédente (détection d'effondrement du registre).
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # build_site.py inclut le contrôle qualité : s'il échoue (exit 2),
       # le job échoue et le site précédent reste en ligne.
       - name: Build du site (avec boucle QA)
         run: python site/build_site.py
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -42,7 +42,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # Bing et les moteurs qui lisent IndexNow apprennent les pages modifiées le jour même.
   # Hors du job de déploiement et non bloquant : une panne chez eux ne concerne pas le site.
@@ -53,5 +53,5 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 site/indexnow.py

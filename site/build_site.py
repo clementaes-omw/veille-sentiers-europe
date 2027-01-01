@@ -63,7 +63,7 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
 MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.",
               "août", "sept.", "oct.", "nov.", "déc."]
 
-LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+LINK_RE = re.compile(r"\[([^\]]+)\]\(((?:[^()]|\([^()]*\))+)\)")      # une adresse peut porter « (1) »
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 ITALIC_RE = re.compile(r"(?<!\*)\*(?!\*)([^*]+?)(?<!\*)\*(?!\*)")
 CODE_RE = re.compile(r"`([^`]+)`")
@@ -115,8 +115,9 @@ def md_to_html(md: str, skip_h1: bool = True) -> str:
 
     def close_lists(to_level=-1):
         while list_stack and list_stack[-1] > to_level:
-            parts.append("</ul>")
             list_stack.pop()
+            # une sous-liste vit dans le <li> qui la précède : il se referme après elle
+            parts.append("</ul></li>" if list_stack else "</ul>")
 
     def flush_para():
         if para:
@@ -170,6 +171,8 @@ def md_to_html(md: str, skip_h1: bool = True) -> str:
             flush_para()
             indent = len(m.group(1)) // 2
             if not list_stack or indent > list_stack[-1]:
+                if list_stack:
+                    parts[-1] = parts[-1].removesuffix("</li>")
                 parts.append("<ul>")
                 list_stack.append(indent)
             else:
@@ -218,7 +221,7 @@ def render_table(rows):
     th = "".join(f"<th>{inline(c)}</th>" for c in header)
     trs = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in cells) + "</tr>"
                   for cells in body)
-    return f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+    return f'<div class="table-wrap" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 
 # ---------------------------------------------------------------- registre
@@ -538,7 +541,7 @@ ALIAS_ZONE = {
     "ES-ARA-Huesca-Riglos": "ES-NAV-RIO-ARA",
     "ES-NAV-Roncal-Urzainki": "ES-NAV-RIO-ARA",
     # Ouest / Nord
-    "GR34-CapFrehel": "FR-BRE", "GR34-Finistère": "FR-BRE", "GR34-rade-de-Brest": "FR-BRE",
+    "GR34-CapFrehel": "Cotes-Armor-Plevenon", "GR34-Finistère": "FR-BRE", "GR34-rade-de-Brest": "FR-BRE",
     "Ille-et-Vilaine-Dinard": "FR-BRE", "Ille-et-Vilaine-Saint-Briac-sur-Mer": "FR-BRE",
     "Loire-Atlantique-Piriac-sur-Mer": "FR-BRE", "Finistere-Plomodiern": "FR-BRE",
     "GR21-Loges-Bénouville": "FR-NOR", "Pierrefiques-76": "FR-NOR",

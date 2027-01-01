@@ -1,0 +1,11 @@
+# Sites officiels que la règle générale ne reconnaît pas seule (voir est_officielle dans social.py).
+# Un domaine par ligne. N'ajouter qu'un organisme public ou gestionnaire du sentier, jamais un média.
+parcodiveio.it
+comcom-crozon.com
+southwestcoastpath.org.uk
+paysdiois.fr
+sancy.com
+reunion-mafate.com
+parc-chartreuse.net
+mairie-acheres78.fr
+ville-argentiere.fr

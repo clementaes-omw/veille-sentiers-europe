@@ -14,11 +14,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python site/build_site.py
       - run: python site/audit_qualite.py
+      - name: Tests de l'administrateur
+        run: python -m unittest discover -s admin/tests -t . -v
+      - name: Publications proposées
+        # Seulement celles que la PR ajoute ou modifie : une publication déjà sur main ne doit bloquer ni
+        # le bulletin de la veille, ni la PR qui coupe un réseau.
+        run: |
+          git diff --name-only --no-renames --diff-filter=AM origin/main...HEAD -- 'admin/social/*.json' > /tmp/publications
+          if [ -s /tmp/publications ]; then xargs -d '\n' python admin/social.py verifier < /tmp/publications; fi
