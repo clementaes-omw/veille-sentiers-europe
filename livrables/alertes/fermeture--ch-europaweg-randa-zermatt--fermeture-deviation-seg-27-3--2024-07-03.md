@@ -14,7 +14,7 @@ ordre: 106
 
 ## Portion concernée
 
-Europaweg, sur le versant est du Mattertal (Valais), tronçon **Springelboden ↔ Eggenstadel**, entre Randa/St-Niklaus et Zermatt. Raison : [FAIT] chutes de pierres, source officielle Suisse Rando (flux data.geo.admin.ch, segment 27.3).
+Europaweg, sur le versant est du Mattertal (Valais), tronçon **Springelboden ↔ Eggenstadel**, entre Randa/St-Niklaus et Zermatt. Raison : [FAIT] chutes de pierres, source officielle Suisse Rando (flux data.geo.admin.ch, segment 27.3). S'y ajoute la fermeture hivernale : la commune de Randa annonce l'Europaweg et le sentier du pont suspendu Charles Kuonen fermés à partir du 28 octobre. Le pont ne se traverse pas en hiver et rouvre au printemps, sans date précise.
 
 ## Alternative
 
@@ -27,3 +27,5 @@ Une déviation figure dans les données cartographiques officielles, mais leur p
 ## Source
 
 [CSV officiel data.geo.admin.ch](https://data.geo.admin.ch/ch.astra.wanderland-sperrungen_umleitungen/csv/2056/ch.astra.wanderland-sperrungen_umleitungen_line.csv) (id 2596502, segment 27.3, dernière validation Suisse Rando 29/07/2026)
+
+[Commune de Randa, pont suspendu Charles Kuonen](https://www.randa.ch/en/tourism/the-charles-kuonen-suspension-bridge-on-the-europaweg/) (fermeture hivernale, page relue le 01/01/2027)

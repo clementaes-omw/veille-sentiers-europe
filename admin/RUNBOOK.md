@@ -76,4 +76,5 @@ Le contrôle du matin affiche `PUBLICATION` pour chacun des quatre premiers cas.
 - **Le site est tombé après une fusion.** Annuler par une PR qui défait le commit. Le site précédent
   reste en ligne tant que le build échoue.
 - **Reconstruire sans GitHub.** `git clone alertes-rando.bundle site && cd site && python3
-  site/build_site.py`. La copie est dans les fichiers du projet, sous `alertes-rando/sauvegardes/`.
+  site/build_site.py`. La copie est dans les fichiers du projet, sous
+  `alertes-rando/passation/alertes-rando-2027-01-01.bundle`.
