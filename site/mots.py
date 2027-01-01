@@ -6,7 +6,8 @@ nombre. Chaque fonction ici rend la forme courte quand elle est sûre, et sinon 
 d'origine : jamais une forme inventée.
 """
 import re
-from datetime import date
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import build_site as b
 
@@ -152,6 +153,37 @@ def lit_dates(validite: str) -> Dates:
     if f and not ouvert:
         return Dates(debut, h1, _date(*f.groups()[:3]), _heure(*f.groups()[3:5]))
     return Dates(debut, h1, ouvert=ouvert) if ouvert or debut else Dates()
+
+
+PARIS = ZoneInfo("Europe/Paris")
+DATE_FR = r"(\d{1,2})/(\d{1,2})/(\d{4})"
+JOUR_SEMAINE = r"(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) )?"
+HEURE = r"(?: à (\d{1,2}) ?h ?(\d{2})?)?"
+# « aucune levée publiée au 24/12/2026 » n'est pas une fin : il faut « jusqu'au », « → » ou « du … au … »
+FIN = re.compile(rf"(?:jusqu'au|→|\bdu {JOUR_SEMAINE}\d{{1,2}}/\d{{1,2}}(?:/\d{{4}})?(?: à \d{{1,2}} ?h ?(?:\d{{2}})?)? au) {JOUR_SEMAINE}{DATE_FR}{HEURE}")
+# « vendredi 01/01/2027 de 6h à 15h », « toute la journée du vendredi 01/01/2027 »
+MEME_JOUR = re.compile(rf"{DATE_FR} de \d{{1,2}} ?h ?(?:\d{{2}})? à (\d{{1,2}}) ?h ?(\d{{2}})?|journée du {JOUR_SEMAINE}{DATE_FR}")
+SUITE_OUVERTE = re.compile(r"nouvel ordre|sans (?:date|fin|échéance|limite)|ind[ée]termin|durable|pérenne|jusqu'en ", re.I)
+
+
+def fins(validite: str) -> list:
+    """Toutes les échéances écrites, à l'heure de Paris. Sans heure : la fin du jour."""
+    out, v = [], validite.replace("’", "'")
+    jour_meme = [(*g[:5],) if g[0] else (*g[5:8], "", "") for g in MEME_JOUR.findall(v)]
+    for j, mo, a, h, mn in FIN.findall(v) + jour_meme:
+        try:
+            d = datetime(int(a), int(mo), int(j), tzinfo=PARIS)
+        except ValueError:
+            continue
+        out.append(d + (timedelta(hours=int(h), minutes=int(mn or 0)) if h else timedelta(hours=23, minutes=59)))
+    return out
+
+
+def fin_seche(c):
+    """La dernière échéance, si la fiche n'en laisse aucune ouverte. None dans le doute : le site n'écrit « fin
+    dépassée » que quand plus rien, dans la validité, ne dit que l'interdiction continue."""
+    dates = fins(c["validite"])
+    return max(dates) if dates and not SUITE_OUVERTE.search(c["validite"]) else None
 
 
 def jour(d: date, ref: date, court=False) -> str:

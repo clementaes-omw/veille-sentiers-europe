@@ -54,6 +54,14 @@ class Echeances(unittest.TestCase):
         self.assertEqual([], r.fins("jusqu'à nouvel ordre, aucune levée publiée au 24/12/2026"))
 
 
+    def test_le_site_n_annonce_une_fin_que_sans_suite(self):
+        m = r.m
+        self.assertEqual(18, m.fin_seche(une("du jeudi 31/12/2026 à 12h au vendredi 01/01/2027 à 18h")).hour)
+        for v in ("littoral : vendredi 01/01/2027 de 6h à 20h ; forêts : jusqu'à nouvel ordre", "jusqu'à nouvel ordre",
+                  "fermeture durable, jusqu'en 2029 ; réservations jusqu'au 17/10/2026"):
+            self.assertIsNone(m.fin_seche(une(v)), v)
+
+
 class Levees(unittest.TestCase):
     def test_titres_reels_reconnus(self):
         for titre in ("Final areas of Glenmore Forest Park reopen after 2026 wildfire recovery",

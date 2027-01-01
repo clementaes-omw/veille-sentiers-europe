@@ -37,7 +37,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from admin import lecture, sante, social
 from admin.commun import ADMIN, PARIS, ecrit_csv, empreinte, lit_csv
-from admin.social import b
+from admin.social import b, m
 
 JUGES = ADMIN / "reouvertures.csv"
 DERNIER = Path(tempfile.gettempdir()) / "alertes-rando-reouvertures.json"     # le relevé que `juger` relit
@@ -58,16 +58,10 @@ LEVEE = re.compile(
     r"|re-?open|now open|(?:closure|restriction|diversion)s? (?:has|have) been (?:lifted|removed)"
     # slovaque, polonais, scandinave
     r"|opäť otvoren|znovu otvoren|ponownie otwart|otwarcie szlak|gjenåpn|återöppn|öppen igen", re.I)
-DATE = r"(\d{1,2})/(\d{1,2})/(\d{4})"
-JOUR = r"(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) )?"
-HEURE = r"(?: à (\d{1,2}) ?h ?(\d{2})?)?"
-# « aucune levée publiée au 24/12/2026 » n'est pas une fin : il faut « jusqu'au », « → » ou « du … au … »
-FIN = re.compile(rf"(?:jusqu'au|→|\bdu {JOUR}\d{{1,2}}/\d{{1,2}}(?:/\d{{4}})?(?: à \d{{1,2}} ?h ?(?:\d{{2}})?)? au) {JOUR}{DATE}{HEURE}")
+DATE = m.DATE_FR
 # « levée de l'interdiction d'accès aux massifs forestiers » ne nomme aucun lieu : sur une page locale, le sujet suffit
 SUJET = re.compile(r"for[êe]ts?\b|foresti|massif|\bbois[ée]|sentier|randonn|littoral|chemin|passerelle|\bGRP?\b|trail|\bpath|"
                    r"sentier[oi]|sender|camino|\bweg|wander|szlak|chodník|stig\b|leden\b", re.I)
-# « vendredi 01/01/2027 de 6h à 15h », « toute la journée du vendredi 01/01/2027 »
-MEME_JOUR = re.compile(rf"{DATE} de \d{{1,2}} ?h ?(?:\d{{2}})? à (\d{{1,2}}) ?h ?(\d{{2}})?|journée du {JOUR}{DATE}")
 # mots à capitale qui ne désignent pas un lieu : ils feraient correspondre n'importe quelle page
 VAGUES = {"sentier", "sentiers", "chemin", "raison", "fait", "hypothese", "fermeture", "france", "suisse", "espagne", "italie",
           "allemagne", "bretagne", "via", "tour", "grande", "grand", "parc", "national", "office", "commune", "mairie",
@@ -80,17 +74,7 @@ VAGUES = {"sentier", "sentiers", "chemin", "raison", "fait", "hypothese", "ferme
 
 # ---------------------------------------------------------------- ce que dit la fiche
 
-def fins(validite: str) -> list:
-    """Toutes les échéances écrites, à l'heure de Paris. Sans heure : la fin du jour."""
-    out, v = [], validite.replace("’", "'")
-    jour_meme = [(*g[:5],) if g[0] else (*g[5:8], "", "") for g in MEME_JOUR.findall(v)]
-    for j, mo, a, h, mn in FIN.findall(v) + jour_meme:
-        try:
-            d = datetime(int(a), int(mo), int(j), tzinfo=PARIS)
-        except ValueError:
-            continue
-        out.append(d + (timedelta(hours=int(h), minutes=int(mn or 0)) if h else timedelta(hours=23, minutes=59)))
-    return out
+fins = m.fins
 
 
 def sans_fin(c) -> bool:
@@ -161,8 +145,8 @@ def lit_tout(urls) -> dict:
 # ---------------------------------------------------------------- signaux
 
 def extrait(ligne: str) -> str:
-    m = LEVEE.search(ligne)
-    debut, fin = max(0, m.start() - 160), min(len(ligne), m.end() + 160)
+    x = LEVEE.search(ligne)
+    debut, fin = max(0, x.start() - 160), min(len(ligne), x.end() + 160)
     return ("…" if debut else "") + ligne[debut:fin].strip() + ("…" if fin < len(ligne) else "")
 
 

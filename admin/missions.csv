@@ -31,3 +31,4 @@ M29;Légal;Tenir les mentions légales et l'information sur les données personn
 M30;Légal;Vérifier les droits des photos, des cartes et de la marque GR®;evenement;Seul;Auteur et licence connus, position retirée de la photo;
 M31;Pilotage;Mesurer l'audience et envoyer le bilan du lundi;lundi;Seul;150 mots, mauvais chiffres d'abord, une seule action proposée;
 M32;Pilotage;Revoir ses erreurs, son temps de passage et ses consignes, tenir le vault à jour;mois;Seul;Trois changements au plus, chacun lié à une erreur constatée;
+M33;Veille;Relire les signaux de réouverture laissés par la veille (admin/reouvertures.py);jour;Seul;Aucune levée officielle de plus de 24 h encore affichée fermée;
