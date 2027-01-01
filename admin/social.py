@@ -84,14 +84,28 @@ def empreinte_fiche(c) -> str:
     return empreinte(b.sev_class(c["sev"]), c["validite"], b.est_close(c), b.titre_de(c))
 
 
+def apres(jour_mois: tuple, fin) -> bool:
+    """Un « 03/01 » sans année tombe-t-il après la fin ? On prend l'année la plus proche de la fin."""
+    dates = []
+    for an in (fin.year - 1, fin.year, fin.year + 1):
+        try:
+            dates.append(datetime(an, jour_mois[1], jour_mois[0]).date())
+        except ValueError:
+            pass
+    return bool(dates) and min(dates, key=lambda x: abs((x - fin).days)) > fin
+
+
 def fin_connue(c):
     """Fin de validité (heure de Paris), ou None si l'alerte n'a pas de date de fin.
     ValueError quand la fiche a plusieurs échéances (« littoral jusqu'à 15 h ; forêts jusqu'au 2 ») : une
     phrase courte en oublierait une, et un randonneur croirait que tout rouvre à la première."""
     _, _, suite = c["validite"].partition(";")
-    if dates_citees(suite):
-        raise ValueError("plusieurs échéances dans la validité : une annonce courte tromperait")
     d = m.lit_dates(c["validite"])
+    nu = re.sub(r"\([^)]*\)", " ", c["validite"])
+    if dates_citees(suite) or d.fin and (
+            re.search(r"nouvel ordre|sans date|ind[ée]termin", nu, re.I)
+            or any(apres(x, d.fin) for x in dates_citees(nu))):
+        raise ValueError("plusieurs échéances dans la validité : une annonce courte tromperait")
     if d.fin:
         h = re.match(r"(\d+) h(?: (\d+))?", d.h2 or "")
         base = datetime(d.fin.year, d.fin.month, d.fin.day, tzinfo=PARIS)
@@ -402,7 +416,7 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
                 e.append(f"{len(freres)} autre(s) alerte(s) du même événement : faire un seul message groupé")
         if ROUVERT.search(nu):
             e.append("une annonce de fermeture ne parle ni de levée ni de réouverture")
-    if p["type"] in ("levee", "correction") and len(fiches) == 1 and b.est_doublon(fiches[0]):
+    if p["type"] in ("levee", "correction") and any(b.est_doublon(c) for c in fiches):
         e.append("fiche close parce qu'elle doublait une autre : l'alerte continue, faire un retrait")
     if p["type"] == "levee":
         if not all(b.est_close(c) for c in fiches):

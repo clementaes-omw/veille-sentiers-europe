@@ -252,9 +252,21 @@ class CeQuiNePartPas(Base):
         self.assertIn("aucune source officielle", self.refus(self.publication(cles=cles)))
 
     def test_plusieurs_echeances(self):
-        c = fiche()
-        c["validite"] = "littoral : vendredi 01/01/2027 de 6h à 15h ; forêts : jusqu'au samedi 02/01/2027 à 10h"
-        self.assertIn("plusieurs échéances", self.refus(self.publication(cles=self.ajoute(c))))
+        debut = "du jeudi 31/12/2026 à 22h au samedi 02/01/2027 à 8h"
+        for validite in ("littoral : vendredi 01/01/2027 de 6h à 15h ; forêts : jusqu'au samedi 02/01/2027 à 10h",
+                         debut + " ; forêts jusqu'à nouvel ordre", debut + ", puis du 03/01/2027 au 05/01/2027",
+                         debut + " sur le littoral et jusqu'au 04/01/2027 en forêt"):
+            c = fiche()
+            c["validite"] = validite
+            self.assertIn("plusieurs échéances", self.refus(self.publication(cles=self.ajoute(c))), validite)
+        c["validite"] = debut + " (arrêté du 31/12/2026, affiché jusqu'au 28/02/2027)"
+        self.assertEqual(self.refus(self.publication(cles=self.ajoute(c))), "")
+
+    def test_doublon_dans_un_groupe(self):
+        cles = self.ajoute(fiche("Brest", tempete="Éric", statut="[CLÔTURÉ] (2027-01-01) doublon de la fiche Finistère."),
+                           fiche("Lannion", tempete="Éric", statut="[CLÔTURÉ] (2027-01-01) levé."))
+        for type_ in ("levee", "correction"):
+            self.assertIn("doublait une autre", self.refus(self.publication(type_, cles)))
 
     def test_domaines_officiels(self):
         c = fiche("Plevenon")
