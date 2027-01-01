@@ -52,6 +52,13 @@ avec deux différences structurantes :
   `site/dessin/LISEZMOI.md` — provenance et licences des dessins.
 - `referentiel/sentiers-pages.csv` et `referentiel/regions.csv` — les sentiers et les régions qui
   ont leur page.
+- **Les mots du site.** Position choisie par Clément le 01/01/2027 : « le réflexe avant de partir ».
+  Une page répond à une question sur un lieu. Employer : fermé, dévié, rouvert, interdit, accès
+  réglementé ; ouvert ou fermé, autorisé ou interdit ; le nom usuel du sentier, la commune, le
+  massif, le col ; arrêté, source, vérifié le. Éviter : perturbation, impacté, incident, zone ou
+  secteur seuls ; et toute promesse que la veille ne tient pas (« toutes les alertes », « temps
+  réel », « n° 1 », « la référence »). « Ouvert » ne s'affirme que si une source officielle le dit.
+  Sans alerte, la page écrit qu'il n'y en a pas et que cela ne veut pas dire ouvert.
 - `referentiel/sentiers-reperes.csv` — la partie « Avant de partir » d'une page de sentier : qui
   décide et balise, où lire l'état du jour, périodes à surveiller. Une ligne vaut un fait lu sur
   une page, avec son adresse, sa date et le jour de lecture. Elle ne dit jamais qu'un sentier est
