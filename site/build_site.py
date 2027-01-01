@@ -1038,8 +1038,17 @@ def qa_check(cards, bivouac=None):
     return errs
 
 
+# La seule phrase du site qui nomme l'app, et la seule page où elle a le droit d'être
+# (accord de Clément du 01/01/2027). Ailleurs, et surtout dans une alerte, le contrôle bloque.
+PHRASE_EDITEUR = "Édité par Clément, créateur de l'app OnMyWay"
+PAGE_EDITEUR = "/a-propos/"
 TEXTE_HORS_SCRIPT = re.compile(r"<(script|style)\b.*?</\1>", re.S)
 LIEN_INTERNE = re.compile(r'(?:href|src)="(/[^"]*)"')
+
+
+def sans_phrase_editeur(h: str) -> str:
+    """La page sans sa phrase d'éditeur, quelle que soit la forme de l'apostrophe."""
+    return h.replace("’", "'").replace(PHRASE_EDITEUR, "", 1)
 
 
 def qa_pages(pages: dict, plan: dict, fichiers: set, cards) -> tuple:
@@ -1050,7 +1059,7 @@ def qa_pages(pages: dict, plan: dict, fichiers: set, cards) -> tuple:
     ancres = {u: set(re.findall(r'\bid="([^"]+)"', h)) for u, h in pages.items()}
     for url, h in pages.items():
         nu = TEXTE_HORS_SCRIPT.sub("", h)
-        if "OMW" in h or "OnMyWay" in h:
+        if re.search(r"OMW|On ?My ?Way", sans_phrase_editeur(h) if url == PAGE_EDITEUR else h):
             errs.append(f"[page] mention OMW/OnMyWay dans {url}")
         for motif, nom in (("**", "markdown gras"), ("\\|", "pipe échappé"), ("[[", "wikilien"),
                            ("]]", "wikilien")):

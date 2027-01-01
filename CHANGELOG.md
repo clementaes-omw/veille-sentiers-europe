@@ -7,6 +7,12 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2027-01-01 — La page À propos dit qui édite le site
+
+Le site ne nommait ni son éditeur ni son hébergeur. Clément accepte la phrase « Édité par Clément,
+créateur de l'app OnMyWay », sur la page À propos seulement. Le contrôle qualité n'autorise que cette
+phrase, sur cette page : une alerte qui citerait l'app bloque toujours la mise en ligne.
+
 ## 2027-01-01 — Les alertes se reprennent, avec un lien vers le site
 
 Clément accepte que les données soient reprises « à condition de mettre un lien vers le site ». La
