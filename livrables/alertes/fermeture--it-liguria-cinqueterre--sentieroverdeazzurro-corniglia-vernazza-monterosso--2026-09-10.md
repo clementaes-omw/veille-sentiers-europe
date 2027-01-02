@@ -10,6 +10,8 @@ detection: 2026-09-12
 verif: 2026-11-21
 statut: [CLÔTURÉ] (2026-11-21) détail de l'avis du parc du 14/11/2026 lu le 21/11 : Monterosso ↔ Vernazza rouvert sans anomalie, Vernazza ↔ Corniglia ouvert avec un point de vigilance (pan de mur aval effondré, passage non compromis) ; communiqué du parc du 20/11 concordant. Aucun avis de réouverture formel entre le 10/09 et le 14/11 (pages 1 et 2 de la liste lues : seul l'avis du 10/09 traite du SVA en septembre). Les fermetures des sentiers 587 et 586 sont suivies dans une fiche distincte (clé fermeture|IT-Liguria-CinqueTerre|sentieri-587-586-Corniglia-CasePianca-Volastra|2026-11-16).
 ordre: 226
+motif_fin: rouvert
+levee: 2026-11-14 | Sentiero Verde Azzurro, de Corniglia à Monterosso | Parc national des Cinque Terre | https://www.parks.it/parco.nazionale.cinque.terre/dettaglio.php?id=88867
 ---
 
 ## Portion concernée

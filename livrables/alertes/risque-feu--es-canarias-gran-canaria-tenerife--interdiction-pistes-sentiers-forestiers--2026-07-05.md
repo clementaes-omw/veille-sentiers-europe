@@ -10,6 +10,7 @@ detection: 2026-07-31
 verif: 2026-11-15
 ordre: 62
 statut: [CLÔTURÉ] (2026-11-15) : régime estival de risque incendie terminé. Page des alertes du gouvernement canarien relue le 15/11 (dernière entrée 15/11 15h) : aucune alerte ni préalerte incendies forestiers, seule une préalerte éboulements du 10/11 18h reste active. Levée de l'interdiction INFOGRAN de Gran Canaria (pistes et sentiers >400-600 m) jamais retrouvée en propres termes (recherche du 15/11 sans résultat postérieur à septembre) : clôture par fin de régime, pas par levée confirmée. Réouverture des sentiers de La Palma fermés le 14/09 non confirmée non plus. Fermetures liées aux intempéries de novembre : hors de cette fiche.
+motif_fin: date-passee
 ---
 
 ## Portion concernée

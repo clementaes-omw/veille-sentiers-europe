@@ -10,6 +10,7 @@ detection: 2027-01-01
 verif: 2027-01-02
 statut: [CLÔTURÉ] (2027-01-01) : interdiction d'un jour échue. 02/01 au matin : avis retiré du site de la ville (404), aucune prolongation dans ses actualités. État du sentier non publié.
 ordre: 324
+motif_fin: date-passee
 ---
 
 ## Portion concernée

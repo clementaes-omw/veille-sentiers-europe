@@ -20,6 +20,7 @@ statut: "[CLÔTURÉ] (2026-09-21) — le feu est formellement déclaré éteint 
   (étape voisine Isaba-Zuriza) est resté une hypothèse de proximité géographique, jamais
   confirmée par une source dédiée aux itinéraires de randonnée."
 ordre: 232
+motif_fin: termine
 ---
 
 ## Portion concernée

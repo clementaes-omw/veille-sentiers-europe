@@ -10,6 +10,7 @@ detection: 2026-12-31
 verif: 2027-01-02
 statut: [CLÔTURÉ] (2027-01-01) : échéance du 01/01 à 18h passée. 02/01 au matin : page de Brest métropole relue (mise à jour affichée 01/01), mêmes heures, aucune prolongation ; aucun avis de réouverture ni état du sentier publié.
 ordre: 312
+motif_fin: date-passee
 ---
 
 ## Portion concernée

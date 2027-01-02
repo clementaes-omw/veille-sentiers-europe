@@ -10,6 +10,7 @@ detection: 2026-07-03
 verif: 2026-09-20
 statut: [CLÔTURÉ] (2026-07-04) — retirer l'alerte temporaire GR®51/98 ; vigilance saisonnière continue. INCHANGÉ 14/09 : épisode ancien, sans nouvel élément. INCHANGÉ 18/09 : idem. INCHANGÉ 20/09 : idem.
 ordre: 8
+motif_fin: date-passee
 ---
 
 ## Portion concernée

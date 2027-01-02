@@ -10,6 +10,7 @@ detection: 2026-08-29
 verif: 2026-11-17
 statut: [CLÔTURÉ] (17/11/2026) : safetravel.is, relu le 17/11, n'affiche plus aucune alerte (« No alerts at this time ») ; l'avertissement de l'été 2026 sur le Fimmvörðuháls est retiré et la traversée est hors saison. Les dangers décrits (crevasses, ponts de neige) ne sont pas déclarés résolus : à rouvrir sous une nouvelle clé si un avertissement est republié à l'ouverture de la saison 2027.
 ordre: 212
+motif_fin: avis-retire
 ---
 
 ## Portion concernée

@@ -10,6 +10,7 @@ detection: 2026-09-29
 verif: 2026-12-18
 statut: [CLÔTURÉ] (18/12/2026) : entrées id 2599154 et id 2602060 absentes du flux officiel data.geo.admin.ch du 18/12/2026 (CSV modifié le 18/12/2026 à 05:36 GMT), jour de leur échéance, sans nouvelle prolongation ; aucune annonce de réouverture de la commune lue, à rouvrir si un avis réapparaît.
 ordre: 260
+motif_fin: avis-retire
 ---
 
 ## Portion concernée

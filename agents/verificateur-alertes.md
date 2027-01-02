@@ -62,7 +62,8 @@ Tu NE corriges PAS, tu signales :
   l'acte, tu appliques la règle du prompt — MOYENNE + mention explicite de ce qui n'est pas
   publié. Cette règle-là n'est pas un jugement, c'est une consigne.
 - une suppression : tu ne supprimes JAMAIS une fiche. Une alerte qui n'a plus lieu d'être
-  se clôture (`statut: [CLÔTURÉ] (date)`), elle ne disparaît pas.
+  se clôture (`statut: [CLÔTURÉ] (date)` et `motif_fin:`, voir agents/veilleur-reouvertures.md), elle
+  ne disparaît pas.
 
 ## CONTRÔLES — chacun donne PASS ou FAIL
 
@@ -82,13 +83,16 @@ Tu NE corriges PAS, tu signales :
    réel sans blocage. Une alerte rouge sans interdiction sourcée est un FAIL.
 6. **TON** — les champs publics s'adressent-ils au randonneur et non au journal de bord de
    la veille ? (cf. `agent-prompt.md` § TON.)
-7. **SOURCE VIVANTE** — l'URL citée répond-elle encore, et porte-t-elle bien l'information
+7. **« ROUVERT » PROUVÉ** — pour chaque fiche close depuis le dernier verdict avec `motif_fin: rouvert`, ouvre
+   le lien de sa ligne `levee:`. Dit-il que CE passage est rouvert, à cette date, par l'organisme nommé ? FAIL
+   bloquant sinon : un « rouvert » faux envoie quelqu'un sur un sentier fermé.
+8. **SOURCE VIVANTE** — l'URL citée répond-elle encore, et porte-t-elle bien l'information
    annoncée ? Contrôle au moins les sources des alertes ROUGES. Une source morte sous une
    alerte rouge est un FAIL bloquant : le lecteur ne peut pas vérifier.
 
 ## RÈGLE DE SORTIE
 
-- FAIL sur les contrôles 1, 2, 3 ou 7 → tu corriges si c'est dans ton périmètre, sinon tu
+- FAIL sur les contrôles 1, 2, 3, 7 ou 8 → tu corriges si c'est dans ton périmètre, sinon tu
   l'inscris en tête du verdict comme **à traiter au prochain run**, avec la clé de la fiche
   et l'action précise attendue.
 - FAIL sur 4 ou 5 → recommandation motivée (clôture, dégradation), jamais appliquée

@@ -10,6 +10,8 @@ detection: 2026-07-22
 verif: 2026-12-09
 statut: [CLÔTURÉ] (2026-12-09). Actualité Forestry and Land Scotland « Final areas of Glenmore Forest Park reopen after 2026 wildfire recovery » du 04/12/2026 lue : tous les sentiers et équipements de Glenmore rouverts, parking d'Allt Mor et Lodge Trail compris. cairngorms.co.uk/alerts relue le 09/12 : plus aucune fermeture liée à l'incendie.
 ordre: 43
+motif_fin: rouvert
+levee: 2026-12-04 | Tous les sentiers de la forêt de Glenmore | Forestry and Land Scotland | https://forestryandland.gov.scot/news/final-areas-of-glenmore-forest-park-reopen-after-2026-wildfire-recovery
 ---
 
 ## Portion concernée

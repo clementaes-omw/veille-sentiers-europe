@@ -10,6 +10,7 @@ detection: 2026-07-14 (feu du 04/07)
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : feu officiellement éteint depuis le 07/08 (communiqué préfectoral), aucun arrêté d'interdiction ni de mise en défens jamais publié sur la zone brûlée ; le régime quotidien de fermeture des massifs du 66 est clos depuis le 05/10 (fiche dédiée). Page Pyrénées-Orientales de feuxdeforet.fr relue le 13/11 : rien de postérieur au 11/07 sur ce feu, aucune interdiction d'accès mentionnée. pyrenees-orientales.gouv.fr non relu ce jour. État du GR®36 et de son balisage dans la zone brûlée toujours non documenté.
 ordre: 21
+motif_fin: termine
 ---
 
 ## Portion concernée

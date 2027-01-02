@@ -10,6 +10,7 @@ detection: 2026-08-18
 verif: 2026-11-15
 statut: [CLÔTURÉ] (2026-11-15) : deux feux d'août sans suite connue depuis trois mois, aucune fermeture de sentier ni de route jamais documentée. Extinction non attestée en propres termes : la page Savoie de feuxdeforet.fr (relue le 15/11) liste La Chapelle (15/08) comme dernier feu du département, sans statut ni surface, et ne liste pas Saint-Pierre-de-Belleville. Aucun point de situation postérieur au 16/08 retrouvé pour Saint-Pierre-de-Belleville.
 ordre: 172
+motif_fin: termine
 ---
 
 ## Portion concernée

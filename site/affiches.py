@@ -504,7 +504,7 @@ def ordre_du_sentier(cards, nom) -> list:
 def une_alerte(c, champ, niveau, titre) -> tuple:
     """(html, a une carte)."""
     galets = {"f-rouge": "guernesey", "f-orange": "reunion", "f-petrole": "minorque"}
-    ile = galets.get(champ, "ouessant")
+    ile = "reunion" if niveau.startswith("Rouvert") else galets.get(champ, "ouessant")
     lo = len(textwrap.wrap(titre, 17))
     p = place(c)
     if not p:

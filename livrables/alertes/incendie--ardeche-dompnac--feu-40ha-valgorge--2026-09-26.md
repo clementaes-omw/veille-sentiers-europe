@@ -12,6 +12,7 @@ detection: 2026-09-28
 verif: 2026-11-12
 statut: [CLÔTURÉ] (2026-11-12) : feu affiché « éteint » sur feuxdeforet.fr (relu le 12/11, date d'extinction non précisée, dernière mise à jour de la page fin octobre), aucun arrêté ni fermeture de sentier jamais retrouvé. ardeche.gouv.fr non relu ce jour. Écart noté : feuxdeforet.fr donne le feu fixé le 27/09 à 15h34 (40 ha), la fiche le disait fixé le 26/09 au soir.
 ordre: 255
+motif_fin: termine
 ---
 
 ## Portion concernée

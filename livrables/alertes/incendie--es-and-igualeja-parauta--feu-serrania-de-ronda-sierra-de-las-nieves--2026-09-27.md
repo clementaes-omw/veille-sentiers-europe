@@ -12,6 +12,7 @@ detection: 2026-09-28
 verif: 2026-11-12
 statut: [CLÔTURÉ] (2026-11-12) : feu contrôlé depuis le 28/09 (Plan Infoca via El Español), aucune reprise ni fermeture de sentier dans la recherche du jour ; déclaration formelle « extinguido » non retrouvée (site INFOCA non lu). Lien avec le GR®249 resté en [HYPOTHÈSE]. Dates rectifiées : départ le samedi 26/09 à 22h19, stabilisé le dimanche 27/09, contrôlé le lundi 28/09 (la fiche décalait tout d'un jour ; la clé garde 2026-09-27). Surface : 467 ha (EFFIS au 28/09), 589 ha selon un agrégateur non officiel.
 ordre: 258
+motif_fin: termine
 ---
 
 ## Portion concernée

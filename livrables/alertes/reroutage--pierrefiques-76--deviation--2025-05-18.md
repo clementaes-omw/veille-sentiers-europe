@@ -10,6 +10,7 @@ detection: 2025-05-18
 verif: 2026-11-15
 statut: [CLÔTURÉ] (2026-11-15) : échéance annoncée du 18/09/2026 dépassée depuis près de deux mois, sans prolongation publiée. Réouverture du chemin de la Dragonnerie non attestée : aucune source ne confirme la fin du chantier. Site FFRando Seine-Maritime relu le 15/11 (accueil et page GR®21, lecture partielle : 100 000 premiers caractères de chaque page, le reste non lu) : aucune mention de la déviation Beaurepaire↔Pierrefiques. À rouvrir si une source signale une prolongation.
 ordre: 4
+motif_fin: date-passee
 ---
 
 ## Portion concernée

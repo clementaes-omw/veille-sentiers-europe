@@ -10,6 +10,7 @@ detection: 2026-07-30
 verif: 2026-12-04
 statut: [CLÔTURÉ] (04/12/2026) : clôture faute d'acte, recommandée par le vérificateur qualité (4e fois le 03/12). Dernière lecture ciblée le 04/12 (recherche sur pyrenees-orientales.gouv.fr) : seuls les CP n°7 à 9 des 28-30/07/2026 remontent, aucun acte de levée ni mention postérieure au 31/07. À rouvrir si un texte réapparaît.
 ordre: 58
+motif_fin: sans-source
 ---
 
 ## Portion concernée

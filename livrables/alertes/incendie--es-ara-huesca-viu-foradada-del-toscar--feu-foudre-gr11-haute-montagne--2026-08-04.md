@@ -15,6 +15,7 @@ statut: [CLÔTURÉ] (2026-08-12) — dernière confirmation d'activité officiel
   le modèle déjà appliqué à La Baña/Encinedo. Le GR®11 n'a jamais été signalé fermé ni
   dévié à aucun moment de l'épisode.
 ordre: 104
+motif_fin: sans-source
 ---
 
 ## Portion concernée

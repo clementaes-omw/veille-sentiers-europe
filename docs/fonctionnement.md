@@ -86,6 +86,9 @@ avec deux différences structurantes :
   une URL ou un nom propre. Le style d'une alerte se retouche ; ses faits, non. Utilisé
   lors du passage de la skill `humanizer` sur le registre (08/08/2026) et à relancer après
   toute réécriture de texte existant.
+- `agents/veilleur-reouvertures.md` — **l'autre moitié de la veille** : cherche ce qui a rouvert, en sous-agent distinct, avant la
+  recherche des fermetures. S'appuie sur `admin/reouvertures.py` (signaux), `admin/calendrier.py` (quand relire, selon la cause) et
+  `admin/recueils.py` (arrêtés des préfectures). Jugements dans `admin/reouvertures.csv`, recueils lus dans `admin/recueils-lus.csv`.
 - `agents/verificateur-alertes.md` — **agent relecteur qualité**, exécuté en sous-agent
   DISTINCT à chaque run (l'agent de veille ne relit pas son propre travail). Il ne cherche
   pas d'événement nouveau : il audite l'existant à partir du rapport ci-dessus, corrige les

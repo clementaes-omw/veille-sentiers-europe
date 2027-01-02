@@ -16,6 +16,7 @@ statut: [CLÔTURÉ] (date exacte non publiée, constatée au plus tard le 2026-0
   la disparition de la mention dans la liste officielle des fermetures actives, pas sur un
   communiqué de levée explicite.
 ordre: 61
+motif_fin: avis-retire
 ---
 
 ## Portion concernée

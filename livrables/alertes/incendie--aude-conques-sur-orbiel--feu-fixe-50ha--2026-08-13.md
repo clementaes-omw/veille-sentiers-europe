@@ -14,6 +14,7 @@ statut: [CLÔTURÉ] (2026-08-16) — feu ÉTEINT : feuxdeforet.fr annonce l'exti
   nommément Conques-sur-Orbiel, mais aucun arrêté ni communiqué de fermeture de sentier n'a
   jamais été trouvé.
 ordre: 117
+motif_fin: termine
 ---
 
 ## Portion concernée

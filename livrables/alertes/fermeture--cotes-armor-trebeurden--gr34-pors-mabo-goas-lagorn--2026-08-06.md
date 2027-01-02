@@ -10,6 +10,7 @@ detection: 2026-08-19
 verif: 2026-11-11
 statut: [CLÔTURÉ] (2026-11-11) : l'avis FFRando 22 du 06/08 est retiré (URL en 404) et Trébeurden ne figure plus dans « Alertes sentiers » au 11/11 ; aucun avis explicite de réouverture retrouvé.
 ordre: 175
+motif_fin: avis-retire
 ---
 
 ## Portion concernée

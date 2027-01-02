@@ -11,6 +11,7 @@ detection: 2026-09-28
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : période à haut risque échue le 31/10/2026 après une seconde prolongation (note de la Xunta du 14/10/2026, relue le 13/11, année vérifiée sur la page). Aucune prolongation ultérieure trouvée ; pas d'acte de fin, la période s'éteint à son terme.
 ordre: 259
+motif_fin: date-passee
 ---
 
 ## Portion concernée

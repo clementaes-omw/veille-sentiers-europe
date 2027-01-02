@@ -25,8 +25,10 @@
 | Les 5 alertes à contre-vérifier | `python3 admin/controle.py tirage` |
 | Liens morts, en panne ou fermés aux robots | `python3 admin/controle.py liens` |
 | Ce que disent les sources officielles en ce moment | `python3 admin/lecture.py --lancer` |
-| Ce qui laisse penser qu'un sentier a rouvert (une minute) | `python3 admin/reouvertures.py` |
-| Classer un de ces signaux, avec son motif | `python3 admin/reouvertures.py juger ecarte ID --motif T` (ou `a_confirmer`, `leve`) |
+| Ce qui a pu rouvrir, et ce qu'il est temps de relire (deux minutes) | `python3 admin/reouvertures.py` |
+| Classer un de ces signaux, avec son motif | `python3 admin/reouvertures.py juger ecarte ID --motif T` (ou `a_confirmer`, `leve`, `toujours_ferme`) |
+| Combien de jours entre une levée et sa mise en ligne | `python3 admin/reouvertures.py --delais` |
+| Ce que publient les recueils d'arrêtés | `python3 admin/recueils.py --liste` |
 | Alertes annonçables, et pourquoi les autres non | `python3 admin/social.py candidats` |
 | Annonces à corriger | `python3 admin/social.py a-corriger` |
 | Écrire un brouillon | `python3 admin/social.py brouillon bluesky annonce CLÉ [CLÉ…] [--essai]` |

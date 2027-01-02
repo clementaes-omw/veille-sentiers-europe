@@ -19,6 +19,7 @@ statut: "[CLÔTURÉ] (2026-08-21) — le feu est déclaré officiellement étein
   21h00 par plusieurs sources de presse concordantes. Aucune fermeture de sentier balisé
   n'a jamais été documentée sur l'ensemble de l'épisode."
 ordre: 105
+motif_fin: termine
 ---
 
 ## Portion concernée

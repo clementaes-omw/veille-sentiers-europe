@@ -10,6 +10,7 @@ detection: 2026-07-09
 verif: 2026-11-12
 statut: [CLÔTURÉ] (2026-11-12) : la carte du 30/09 était annoncée comme la dernière de la saison 2026 (varactu.fr, 29/09) et aucune carte ni fermeture postérieure n'a été retrouvée le 12/11 (deux recherches : var.gouv.fr, varactu.fr, presseagence.fr, frequence-sud.fr). Échéance dépassée sans reprise ; pas de communiqué de fin de saison lu sur var.gouv.fr (carte JS).
 ordre: 20
+motif_fin: date-passee
 ---
 
 ## Portion concernée

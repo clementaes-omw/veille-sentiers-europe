@@ -10,6 +10,7 @@ detection: 2026-07-18
 verif: 2026-12-04
 statut: [CLÔTURÉ] (04/12/2026) : clôture faute d'acte, recommandée par le vérificateur qualité (4e fois le 03/12). Recherche du 04/12 : seuls des articles de juillet 2026 et le communiqué de prolongation de l'arrêté sur l'emploi du feu jusqu'au 18/10/2026 (ne visant pas Illarata) remontent ; aucun acte de levée de l'arrêté du 30/07/2026. Article info.fr « réouverture partielle du massif d'Illarata sous surveillance » non lu, probablement des 20-23/07. À rouvrir si un texte réapparaît.
 ordre: 30
+motif_fin: sans-source
 ---
 
 ## Portion concernée

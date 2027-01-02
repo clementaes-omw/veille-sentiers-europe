@@ -44,6 +44,7 @@ statut: "[CLÔTURÉ] (2026-08-27) — 18 jours sans aucune source postérieure a
   reconsidérer la clôture par convention si le silence se prolonge, comme pour les fiches
   Castropodame/La Baña et Murias de Ponjos."
 ordre: 103
+motif_fin: sans-source
 ---
 
 ## Portion concernée

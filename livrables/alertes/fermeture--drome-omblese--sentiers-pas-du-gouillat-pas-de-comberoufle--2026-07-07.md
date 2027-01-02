@@ -15,6 +15,7 @@ statut: "[CLÔTURÉ] (2026-09-20) : les deux bases réglementaires citées par c
   DDT-SEF-2026-0176, expiré le 15/09) sans qu'une prolongation ait été retrouvée. Aucune
   restriction en vigueur documentée sur ce secteur à cette date."
 ordre: 171
+motif_fin: date-passee
 ---
 
 ## Portion concernée

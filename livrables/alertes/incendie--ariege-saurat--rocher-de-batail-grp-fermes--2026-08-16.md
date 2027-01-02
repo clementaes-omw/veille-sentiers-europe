@@ -10,6 +10,8 @@ detection: 2026-08-24
 verif: 2026-11-12
 statut: [CLÔTURÉ] (2026-11-12) : réouverture du chemin col de Cabus ↔ col de Port (GRP Tour du Pic des Trois Seigneurs) publiée par la FFRandonnée le 27/10/2026, d'après actu.fr ; l'article cite au passé une interdiction d'accès de la mairie de Saurat sur la zone du Rocher de Batail. Non retrouvés : le texte et les dates de cet acte municipal, la date exacte de réouverture, une déclaration d'extinction (feu encore actif au 01/10). cdrp09.com relu : seul l'avis de réouverture d'août y figure. À rouvrir si une reprise ou une nouvelle interdiction est publiée.
 ordre: 178
+motif_fin: rouvert
+levee: 2026-10-27 | Rocher de Batail, du col de Cabus au col de Port | FFRandonnée | https://www.ffrandonnee.fr/s-informer/actualites/en-ariege-le-sentier-des-trois-seigneurs-de-nouveau-accessible
 ---
 
 ## Portion concernée

@@ -10,6 +10,7 @@ detection: 2026-08-15
 verif: 2026-11-15
 statut: [CLÔTURÉ] (2026-11-15) : feu éteint (feuxdeforet.fr, constat du 20/08), aucune fermeture de sentier ni arrêté jamais retrouvé, trois mois sans reprise signalée. La page Var de feuxdeforet.fr (relue le 15/11) liste toujours le feu du 14/08, sans statut ni mention de route ; dernier feu listé dans le Var : Montfort-sur-Argens, 29/09. Réouverture de la RD30 entre les intersections RD70 et RD23 documentée par aucune source.
 ordre: 112
+motif_fin: termine
 ---
 
 ## Portion concernée

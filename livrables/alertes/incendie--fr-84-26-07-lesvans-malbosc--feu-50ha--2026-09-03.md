@@ -10,6 +10,7 @@ detection: 2026-09-05
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : feu affiché « éteint » sur feuxdeforet.fr (relu le 13/11, fiche commune aux deux foyers, page mise à jour « il y a 1 mois », extinction de Malbosc non datée). Aucun arrêté ni fermeture de sentier jamais retrouvé. ardeche.gouv.fr non relu ce jour. Écart de surface : 25 à 30 ha (préfecture) contre 50 ha (feuxdeforet.fr).
 ordre: 218
+motif_fin: termine
 ---
 
 ## Portion concernée

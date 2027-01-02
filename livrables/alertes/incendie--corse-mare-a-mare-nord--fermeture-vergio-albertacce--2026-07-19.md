@@ -17,6 +17,8 @@ statut: "[CLÔTURÉ] (2026-08-05) — Mare a Mare Nord entièrement rouvert (3 �
   INCHANGÉ 18/09 : toujours aucune source ne signale de nouvelle reprise. INCHANGÉ 20/09 :
   idem."
 ordre: 37
+motif_fin: rouvert
+levee: 2026-08-04 | Mare a Mare Nord, refuge de la Sega compris | Parc naturel régional de Corse | https://www.pnr.corsica/gr20/securite/
 ---
 
 ## Portion concernée

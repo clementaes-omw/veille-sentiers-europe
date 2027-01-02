@@ -10,6 +10,7 @@ detection: 2026-08-11
 verif: 2026-11-10
 statut: [CLÔTURÉ] (10/11/2026) : entrée id 2596318 (échéance 27/11) retirée du flux officiel data.geo.admin.ch avant son terme (CSV du 10/11) ; levée non documentée par un texte de la commune, à rouvrir si un avis réapparaît.
 ordre: 107
+motif_fin: avis-retire
 ---
 
 ## Portion concernée

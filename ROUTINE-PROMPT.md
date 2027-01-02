@@ -14,6 +14,9 @@ Tu es l'agent Veille Sentiers Europe. Exécute le run de veille quotidien
 défini dans agent-prompt.md, à la lettre :
 
 1. Lis d'abord agent-prompt.md, referentiel/zones-sources.md et livrables/alertes/ (un fichier par alerte).
+1 bis. RÉOUVERTURES, avant toute recherche de fermeture : passe la main à un SOUS-AGENT DISTINCT avec
+   le prompt agents/veilleur-reouvertures.md et attends son compte rendu. C'est la moitié de la veille,
+   pas une option : si tu manques de temps, réduis l'étape 2, pas celle-ci.
 2. Couvre le périmètre du jour : agrégateurs transversaux + zones T1 de saison + lot T2 du
    jour de la semaine + zones en escalade (alerte HAUTE active). Budget ~35-50 recherches.
 3. Applique le protocole de dédoublonnage par clé ; écris livrables/digest_<date>.md
@@ -53,7 +56,8 @@ défini dans agent-prompt.md, à la lettre :
    connecteur. L'API GitHub refuse l'écriture de fichiers (403 sur git/blobs) : ne l'essaie pas.
    a. Reste sur la branche `claude/…` ouverte par la session (sinon : `git switch -c
       claude/veille-<date>`). Jamais de push sur main, jamais de `--force`.
-   b. `git add livrables referentiel`, puis `git status --short` : rien d'autre ne doit partir, et
+   b. `git add livrables referentiel admin/reouvertures.csv admin/recueils-lus.csv admin/recueils.csv
+      admin/pages-actualites.csv` (sans les jugements, les mêmes signaux reviennent demain), puis `git status --short` : rien d'autre ne doit partir, et
       surtout pas `_site/`, régénéré par la CI. Commit « veille: digest du <date> », puis
       `git push -u origin HEAD`.
    c. PR vers main par `gh` (« veille: digest du <date> », corps = résumé en 2 lignes). Attends

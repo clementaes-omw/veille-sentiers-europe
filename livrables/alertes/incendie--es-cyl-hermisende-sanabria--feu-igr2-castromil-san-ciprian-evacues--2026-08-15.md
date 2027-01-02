@@ -20,6 +20,7 @@ statut: "[CLÔTURÉ] (2026-08-18) — la Protección Civil portugaise déclare l
   Clôturée faute d'évolution ultérieure attendue et en l'absence de tout impact confirmé
   sur le Camino Sanabrés à aucun moment de l'épisode."
 ordre: 169
+motif_fin: termine
 ---
 
 ## Portion concernée

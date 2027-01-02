@@ -12,6 +12,7 @@ detection: 2026-07-04
 verif: 2026-10-04
 statut: [CLÔTURÉ] (2026-10-04) — arrêté préfectoral d'accès aux massifs en vigueur du 15/06 au 15/09/2026 (gard.gouv.fr), terminé ; dernier classement rouge lu : 21/09. L'interdiction de l'emploi du feu (AP du 16/09) relève d'un autre texte.
 ordre: 15
+motif_fin: date-passee
 ---
 
 ## Portion concernée

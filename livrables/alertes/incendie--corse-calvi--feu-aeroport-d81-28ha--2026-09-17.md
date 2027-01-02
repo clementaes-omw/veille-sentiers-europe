@@ -15,6 +15,7 @@ statut: "[CLÔTURÉ] (2026-09-23) — aucune reprise signalée depuis le 17/09, 
   nouveau sur ce secteur. Alerte clôturée sur le même modèle que les feux mineurs déjà
   traités cet été (Cagnano, Ginasservis)."
 ordre: 240
+motif_fin: termine
 ---
 
 ## Portion concernée

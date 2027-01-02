@@ -10,6 +10,7 @@ detection: 2026-08-09
 verif: 2026-10-05
 statut: [CLÔTURÉ] (2026-10-05) : période réglementaire d'accès aux massifs terminée, aucune restriction publiée depuis la dernière carte connue. Absence de signal, pas levée explicite.
 ordre: 102
+motif_fin: date-passee
 ---
 
 ## Portion concernée

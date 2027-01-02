@@ -10,6 +10,8 @@ detection: 2026-08-24
 verif: 2026-12-28
 statut: [CLÔTURÉ] (28/12/2026) : abrogation lue au recueil n°65-2026-299 du 21/08/2026 (arrêté 65-2026-08-21-00008), effet le 21/08/2026 à 18h. L'arrêté du 30/07 avait lui-même abrogé et remplacé celui du 24/07 (article 1). Fiche restée active quatre mois à tort, le recueil n'ayant pas été consulté. Recueils 290 à 419 fouillés sauf le 398 (absent de la copie) ; 420 à 444 non lus. Seule restriction postérieure trouvée : incendie de Bareilles, Ferrère et Jézeau, accès interdit le 05/09 (65-2026-09-05-00001), abrogé le 21/09 (65-2026-09-21-00005).
 ordre: 179
+motif_fin: rouvert
+levee: 2026-08-21 | Massifs forestiers des Hautes-Pyrénées | Préfecture des Hautes-Pyrénées | https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/24649/174906/file/recueil-65-2026-299-recueil-des-actes-administratifs-special.pdf
 ---
 
 ## Portion concernée

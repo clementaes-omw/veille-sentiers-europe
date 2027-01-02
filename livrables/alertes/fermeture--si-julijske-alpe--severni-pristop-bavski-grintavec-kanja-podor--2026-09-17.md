@@ -10,6 +10,7 @@ detection: 2026-09-24
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) Clôture motivée, troisième passage sans confirmation : stanje-poti.pzs.si lu en entier le 13/11 (28 sentiers fermés, page datée « petek, 13. november 2026 »), ni Bavški Grintavec ni Kanja n'y figurent ; aucune publication PZS sur cette fermeture depuis le 18/09 ; aucune levée publiée. Ce n'est PAS une réouverture confirmée. verif porté au 13/11 (lecture complète de la liste PZS et clôture). À rouvrir si la PZS ou le PD Jesenice republie.
 ordre: 249
+motif_fin: avis-retire
 ---
 
 ## Portion concernée

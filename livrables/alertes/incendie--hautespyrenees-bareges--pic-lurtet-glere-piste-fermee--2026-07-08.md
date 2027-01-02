@@ -10,6 +10,7 @@ detection: 2026-07-21
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : feu éteint depuis fin août (deux sources recoupées le 31/08) ; la fermeture de la piste de la Glère n'a jamais été attestée par un acte ni par un article, elle n'était que présumée. Aucune source relue ce jour : la fiche feuxdeforet.fr du feu répond 404 le 13/11, pas d'autre lecture faute de budget. Clôture demandée par le contrôle qualité, faute de restriction attestée ; état de la piste et du refuge de la Glère non documenté.
 ordre: 39
+motif_fin: termine
 ---
 
 ## Portion concernée

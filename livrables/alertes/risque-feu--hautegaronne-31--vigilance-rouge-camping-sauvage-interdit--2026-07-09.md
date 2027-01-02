@@ -10,6 +10,7 @@ detection: 2026-08-24
 verif: 2026-11-16
 statut: [CLÔTURÉ] (2026-11-16) : texte intégral de l'arrêté du 09/07/2026 lu (copie numérisée hébergée par melles750.fr), article 2 = validité jusqu'au 1er septembre 2026 ; expiration par le texte, pas de levée ni de prolongation publiée. Page haute-garonne.gouv.fr du 30/07 en 404 les 15 et 16/11. À rouvrir sous une nouvelle clé si un arrêté 2027 est pris.
 ordre: 180
+motif_fin: date-passee
 ---
 
 ## Portion concernée

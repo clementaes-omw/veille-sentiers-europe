@@ -10,6 +10,7 @@ detection: 2026-09-07
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) Clôture motivée, deuxième passage sans source : recherche du 13/11 (arrêté d'Etsaut ou de Cette-Eygun, préfecture 64, réouverture du GR®10) sans résultat, ni acte ni annonce de réouverture ; dernière publication = lasemainedespyrenees.fr du 10/09. Ce n'est PAS une levée confirmée. verif porté au 13/11 (recherche du jour et clôture). À rouvrir (HAUTE possible) si un arrêté ou une information de terrain est publié.
 ordre: 221
+motif_fin: sans-source
 ---
 
 ## Portion concernée

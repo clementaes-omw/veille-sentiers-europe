@@ -16,6 +16,7 @@ statut: "[CLÔTURÉ] (2026-08-10) — le feu de Veguellina (Villafranca del Bier
   suivi. Un nouveau foyer distinct est apparu le 09/08 à Barjas (frontière avec la Galice,
   sur le Camino de Invierno) : voir la fiche dédiée `incendie|ES-CYL-Barjas-Quintela|…`."
 ordre: 97
+motif_fin: termine
 ---
 
 ## Portion concernée

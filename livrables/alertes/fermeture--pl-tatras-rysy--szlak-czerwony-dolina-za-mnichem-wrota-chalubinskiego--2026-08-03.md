@@ -14,6 +14,8 @@ statut: [CLÔTURÉ] (2026-08-13). Le TPN a publié le 12/08/2026 l'annonce « Sz
   durée indicative de 3 semaines annoncée le 06/08, vraisemblablement grâce à une météo
   favorable.
 ordre: 101
+motif_fin: rouvert
+levee: 2026-08-13 | Sentier rouge de Wrota Chałubińskiego | Parc national des Tatras (TPN) | https://tpn.gov.pl/aktualnosci/szlak-na-wrota-chalubinskiego-ponownie-otwarty
 ---
 
 ## Portion concernée

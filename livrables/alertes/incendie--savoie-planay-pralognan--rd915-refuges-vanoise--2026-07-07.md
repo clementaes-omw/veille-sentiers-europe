@@ -11,6 +11,7 @@ detection: 2026-07-21
 verif: 2026-12-16
 statut: [CLÔTURÉ] (2026-12-16) : échéance annoncée du chantier (fin novembre, décalage d'une semaine compris) dépassée, page de calendrier retirée (404 depuis le 13/12), aucune source ne documente une prolongation. Recherche du 16/12 (savoie.fr, presse) : rien après juillet, le « point de situation » savoie.fr est le communiqué du 10/07. Fin de chantier non confirmée en propres termes ; clôture recommandée par le vérificateur les 13 et 15/12. À rouvrir si une fermeture de la RD915 est publiée.
 ordre: 40
+motif_fin: date-passee
 ---
 
 ## Portion concernée

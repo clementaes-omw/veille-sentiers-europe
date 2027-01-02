@@ -10,6 +10,7 @@ detection: 2026-08-13
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : feu fixé depuis le 06/08, sans reprise signalée depuis plus de trois mois, aucune fermeture de sentier ni arrêté jamais retrouvé. Extinction non attestée en propres termes : la page Aude de feuxdeforet.fr (relue le 13/11) ne cite ce feu que par son titre du 06/08 (« le feu est contenu ») et ne liste aucun feu dans le département après le 27/09. aude.gouv.fr non relu sur ce feu. Réouverture des RD61, RD123 et RD423 non documentée.
 ordre: 110
+motif_fin: termine
 ---
 
 ## Portion concernée

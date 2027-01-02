@@ -10,6 +10,7 @@ detection: 2026-06-29
 verif: 2026-10-19
 statut: [CLÔTURÉ] (2026-10-19) échéance du 18/10 passée, aucune prolongation retrouvée (corsenetinfos, prefectures-regions.gouv.fr/corse, recherche ciblée du 19/10). Rouvrir si un nouvel arrêté paraît.
 ordre: 2
+motif_fin: date-passee
 ---
 
 ## Portion concernée

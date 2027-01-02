@@ -10,6 +10,7 @@ detection: 2026-09-24
 verif: 2026-11-12
 statut: [CLÔTURÉ] (2026-11-12) : maîtrisé depuis le 20/09, plus aucun foyer à Arganil le 27/09, et api.fogos.pt/new/fires renvoie une liste vide le 12/11 (aucun incendie en cours) ; aucune fermeture du GR®22 jamais publiée. Déclaration formelle « extinto » non retrouvée.
 ordre: 250
+motif_fin: termine
 ---
 
 ## Portion concernée
