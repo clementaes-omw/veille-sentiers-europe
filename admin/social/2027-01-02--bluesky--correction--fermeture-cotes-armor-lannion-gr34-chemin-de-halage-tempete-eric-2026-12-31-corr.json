@@ -1,0 +1,41 @@
+{
+  "id": "bluesky|fermeture|Cotes-Armor-Lannion|GR34-chemin-de-halage-tempete-Eric|2026-12-31|correction|2027-01-02",
+  "reseau": "bluesky",
+  "type": "correction",
+  "cles": [
+    "fermeture|Cotes-Armor-Lannion|GR34-chemin-de-halage-tempete-Eric|2026-12-31",
+    "fermeture|Cotes-Armor-Trebeurden|GR34-ensemble-des-sentiers-tempete-Eric|2027-01-01",
+    "fermeture|FR-IDF-CVL-Seine-et-Marne|toutes-forets-tempete-Eric|2026-12-31",
+    "fermeture|FR-IDF-CVL-Yvelines|bois-et-forets-tempete-Eric|2027-01-01",
+    "fermeture|FR-NOR-Orne|massifs-forestiers-tempete-Eric|2027-01-01",
+    "fermeture|Cotes-Armor-Plevenon|GR34-Greves-d-en-Bas-Cap-Frehel-Port-Nieux-tempete-Eric|2026-12-31",
+    "fermeture|FR-BRE-Finistere-Camaret|GR34-sentiers-cotiers-tempete-Eric|2026-12-31"
+  ],
+  "texte": "Mise à jour. Tempête Éric : 4 alertes en cours (Lannion, Trébeurden, Seine-et-Marne (forêts), Orne (forêts)), 3 à échéance passée, sans levée publiée (Yvelines (forêts), Plévenon (Cap Fréhel), Camaret-sur-Mer). Vérifié le 2 janvier.\nDétails et source : https://www.alertes-rando.info/",
+  "image": "",
+  "alt": "",
+  "cible": "bluesky|fermeture|Cotes-Armor-Lannion|GR34-chemin-de-halage-tempete-Eric|2026-12-31|annonce",
+  "cree": "2027-01-02T12:12:50+01:00",
+  "expire": "2027-01-03T00:12:50+01:00",
+  "relecture": {
+    "verdict": "PASS",
+    "le": "2027-01-02T12:17:57+01:00",
+    "sources": [
+      "https://www.lannion.bzh/",
+      "https://www.trebeurden.fr/actualite/arrete-244-interdiction-circulation-ensemble-des-sentiers/",
+      "https://www.seine-et-marne.gouv.fr/actualites/alerte-meteo/tempete-eric-vigilance-orange-et-interdiction-dacces-aux-massifs-forestiers",
+      "https://www.orne.gouv.fr/system/files/2026-12/Sp%C3%A9cial%20n%C2%B0%2021%20du%20jeudi%2031%20d%C3%A9cembre%202026.pdf",
+      "https://mairie-acheres78.fr/wp-content/uploads/2026/12/20261231_ap_interdiction_acces_foret_tempete_eric_raa_2.pdf",
+      "https://www.plevenon.fr/tempete-eric-vigilance-meteo-et-fermeture-du-gr-34-et-du-camping-du-cap-frehel/",
+      "https://www.comcom-crozon.com/actualites/vents-violents-les-sentiers-cotiers-et-la-voie-verte-interdits-dacces-a-camaret-sur-mer/"
+    ],
+    "motif": "Lecture 53289453879, 2 janvier 12 h 14 : 4 mesures en vigueur, 3 à échéance passée, aucune levée ni prolongation trouvée. Lieux et nombres exacts.",
+    "empreinte": "3085f5416e651121"
+  },
+  "approbation": {
+    "message": "cmsg_01VfG1MnExCKmjFBzFZX6tioPrTTSfhYaZJqfpwxZ3fb66",
+    "le": "2027-01-02T12:17:58+01:00",
+    "empreinte": "3085f5416e651121"
+  },
+  "en_reponse": true
+}
