@@ -205,6 +205,9 @@ class Missions(unittest.TestCase):
         courtes, _ = self.ids(date(2027, 1, 5), [{"date": "2027-01-01", "missions": "M1 M3 M24"}])
         self.assertEqual(courtes, ["M1", "M3"])
 
+    def test_jeudi_seulement(self):
+        self.assertEqual([ct.echeance("jeudi", date(2027, 1, j)) for j in (6, 7, 8)], [None, date(2027, 1, 7), None])
+
     def test_fait_ne_revient_pas(self):
         courtes, entretien = self.ids(date(2027, 1, 5), [
             {"date": "2027-01-04", "missions": "M3 E0 E1 E2 E3 E4 M6"}, {"date": "2027-01-05", "missions": "M1"},
@@ -590,6 +593,88 @@ class ApresPublication(Base):
         self.cartes = {}
         self.assertEqual(list(self.passe(client).values()), ["envoye"])
         self.assertEqual(client.en_ligne, {})
+
+
+class Jeudi(Base):
+    """Les règles de bivouac : un texte validé d'avance, une source relue le jour même."""
+    J = datetime(2027, 1, 7, 9, 0, tzinfo=PARIS)
+
+    def setUp(self):
+        super().setUp()
+        self.r = {"id": "ici", "jeudi": "2027-01-07", "titre": "Ici ? Non.", "lignes": ["Ni", "Ni"], "galet": "a|b", "source": "Parc",
+                  "court": "Non. Règle lue le {date}.\nAutres : {lien}", "long": "Non, vraiment. Règle lue le {date}. {lien}",
+                  "preuves": {"https://www.parc.fr/": ["bivouac interdit toute l’année"]}}
+        self.r["approbation"] = {"message": "cmsg", "le": "2027-01-02T18:00:00+01:00", "empreinte": social.empreinte_regle(self.r)}
+        self.suivante = {**self.r, "id": "la", "jeudi": "2027-01-14"}
+        self.suivante["approbation"] = {**self.r["approbation"], "empreinte": social.empreinte_regle(self.suivante)}
+        p = mock.patch.object(social, "regles", lambda: {"regle|ici": self.r, "regle|la": self.suivante})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def post(self, cle="regle|ici", maint=None, reseau="bluesky", sources=None):
+        maint = maint or self.J
+        p = social.nouvelle(reseau, "regle", [cle], social.texte_regle(social.regles()[cle], reseau, maint.date()), maint)
+        p["relecture"] = {"verdict": "PASS", "le": maint.isoformat(), "motif": "test", "empreinte": social.empreinte_texte(p),
+                          "sources": ["https://www.parc.fr/"] if sources is None else sources}
+        return p
+
+    def test_part_sans_nouvel_accord(self):
+        p = self.post()
+        self.assertEqual(self.refus(p, self.J), "")
+        self.assertIn("Règle lue le 7 janvier 2027", p["texte"])
+        client = Faux()
+        self.pose(p)
+        self.assertEqual(list(self.passe(client, self.J).values()), ["envoye"])
+        self.assertIn("déjà", self.refus(self.post(), self.J))
+        self.assertIn("image", self.refus(self.post(reseau="instagram"), self.J))
+
+    def test_refus(self):
+        mercredi = self.J - timedelta(days=1)
+        self.assertIn("un jeudi", self.refus(self.post(maint=mercredi), mercredi))
+        self.assertIn("à partir du 2027-01-14", self.refus(self.post("regle|la"), self.J))
+        self.assertIn("doit être relue", self.refus(self.post(sources=[]), self.J))
+        self.assertIn("relecture", self.refus({**self.post(), "relecture": None}, self.J))
+        self.assertIn("gabarit", self.refus({**self.post(), "texte": "Oui."}, self.J))
+        tard = self.J + timedelta(days=70)
+        self.assertIn("plus de 60 jours", self.refus(self.post(maint=tard), tard))
+        for champ, valeur in (("court", "Oui. {date}"), ("preuves", {"https://www.parc.fr/": ["oui"]}), ("approbation", None)):
+            avant = self.r[champ]
+            self.r[champ] = valeur
+            for mode in ("approval", "live"):
+                self.assertIn("accord de l'éditeur absent", self.refus(self.post(), self.J, mode))
+            self.r[champ] = avant
+
+    def test_un_jeudi_manque_decale_la_file(self):
+        self.assertEqual(social.regle_due("bluesky", self.J, []), "regle|ici")
+        envoi_ = {"id": "x", "reseau": "bluesky", "type": "regle", "cles": "regle|ici", "etat": "envoye"}
+        apres = self.J + timedelta(days=7)
+        self.assertEqual(social.regle_due("bluesky", apres, []), "regle|ici")
+        le7, le14 = {**envoi_, "envoye_le": self.J.isoformat()}, {**envoi_, "envoye_le": apres.isoformat()}
+        self.assertEqual(social.regle_due("bluesky", apres, [le7]), "regle|la")
+        self.assertEqual(social.regle_due("bluesky", apres, [le14]), "")
+        self.assertEqual(social.regle_due("facebook", self.J, [le7]), "regle|ici")
+
+    def test_preuves(self):
+        page = "Le\nbivouac interdit, toute l'année !"
+        self.assertEqual(lecture.preuves_absentes(["bivouac interdit toute l’année"], page), [])
+        self.assertEqual(lecture.preuves_absentes(["du 15 décembre au 30 juin"], page), ["du 15 décembre au 30 juin"])
+
+
+class Bibliotheque(unittest.TestCase):
+    def test_textes_ecrits_d_avance(self):
+        vus = set()
+        for r in social.regles().values():
+            j = date.fromisoformat(r["jeudi"])
+            self.assertEqual(j.weekday(), social.JEUDI, r["id"])
+            self.assertNotIn(j, vus)
+            vus.add(j)
+            self.assertTrue(r["preuves"] and all(r["preuves"].values()))
+            # le jour et le mois les plus longs : le texte doit tenir même si le post glisse
+            for reseau in social.RESEAUX:
+                p = {"reseau": reseau, "texte": social.texte_regle(r, reseau, date(2027, 9, 30))}
+                self.assertLessEqual(social.graphemes(social.affiche(p)), social.LONGUEUR[reseau], r["id"])
+                self.assertIn("{date}", r["court"] + r["long"])
+                self.assertNotRegex(p["texte"], r"(?i)toutes les alertes|temps réel|n° ?1|\bOMW\b|déconseill|[—–]|\bouverte?s?\b")
 
 
 class Envoi(Base):

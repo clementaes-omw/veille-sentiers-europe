@@ -9,6 +9,8 @@ Sinon dans admin/social/.
     python3 admin/social.py a-corriger                    publications en ligne que le registre contredit désormais
     python3 admin/social.py brouillon RESEAU TYPE [CLE…] [--cible ID] [--essai] [--image F --alt T]
     python3 admin/social.py recap RESEAU [--essai]        récapitulatif des sept derniers jours
+    python3 admin/social.py regles                        posts du jeudi : textes, accord, et celui qui est dû aujourd'hui
+    python3 admin/social.py approuver-regles ID… --message ID   oui de l'éditeur sur un lot de textes
     python3 admin/social.py relecture FICHIER PASS|FAIL --source URL --motif TEXTE
     python3 admin/social.py approuver FICHIER --message ID   oui de l'éditeur sur ce texte exact
     python3 admin/social.py verifier [FICHIER…]           contrôle tout (code 1 si une publication est refusée)
@@ -30,23 +32,24 @@ from urllib.parse import urlparse
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from admin.commun import (ADMIN, ENVOIS, PARIS, RACINE, RESEAUX, SITE, SOCIAL, aujourdhui, empreinte, instant,
+from admin.commun import (ADMIN, ENVOIS, PARIS, RACINE, REGLES, RESEAUX, SITE, SOCIAL, aujourdhui, empreinte, instant,
                           liens_de, lit_csv, maintenant, modes, sans_url)
 
 import build_site as b                                  # noqa: E402  (site/ ajouté par commun)
 import mots as m                                        # noqa: E402
 import verif_faits as vf                                # noqa: E402
 
-# La fiche pratique n'existe pas encore : elle attend la ligne éditoriale et ses propres contrôles.
-TYPES = ("annonce", "levee", "correction", "retrait", "recapitulatif")
+TYPES = ("annonce", "levee", "correction", "retrait", "recapitulatif", "regle")
 PLAFOND_JOUR = 2                      # par réseau ; levées, corrections et retraits non comptés
-COMPTES = ("annonce", "recapitulatif")
+COMPTES = ("annonce", "recapitulatif", "regle")
 FONDS = ("jaune", "rouge", "foret", "sable")     # champs de couleur de style.css
 LONGUEUR = {"bluesky": 300, "facebook": 2000, "instagram": 2200}
 VALIDE_ENCORE = timedelta(hours=6)    # une fermeture presque finie ne s'annonce pas
 FRAICHE = timedelta(days=7)           # au-delà, une alerte n'est plus une nouvelle : récapitulatif
 DUREE_DE_VIE = timedelta(hours=12)    # passé ce délai, une publication non envoyée ne part plus
 RECAP_ECART = timedelta(days=6)
+JEUDI = 3
+ACCORD_REGLE = timedelta(days=60)     # un texte validé plus tôt se remontre à l'éditeur
 
 # Une annonce repose sur une source officielle. La liste est fermée : un site inconnu est refusé, et
 # s'ajoute dans sources-officielles.txt une fois reconnu. Des centaines de médias sont cités dans le
@@ -349,6 +352,65 @@ def texte_recap(maint: datetime) -> str:
             f"Pas d'alerte ne veut pas dire ouvert : vérifiez avant de partir.\nPar sentier : {SITE}/sentiers/")
 
 
+# ---------------------------------------------------------------- posts du jeudi
+
+def regles(chemin: Path = None) -> dict:
+    """{clé: règle} : les textes écrits d'avance, avec les phrases de la source qui les prouvent."""
+    return {f"regle|{r['id']}": r for r in json.loads((chemin or REGLES).read_text(encoding="utf-8"))}
+
+
+def texte_regle(r: dict, reseau: str, ref) -> str:
+    """Le texte validé, mot pour mot. Seule la date de lecture change."""
+    return (r["court" if reseau == "bluesky" else "long"].replace("{date}", f"{jour(ref)} {ref.year}")
+            .replace("{lien}", f"{SITE}/bivouac/"))
+
+
+def empreinte_regle(r: dict) -> str:
+    """Ce que l'éditeur a validé. Changer un mot, une source, une preuve ou le premier jeudi annule son accord."""
+    return empreinte(json.dumps({k: v for k, v in r.items() if k != "approbation"}, ensure_ascii=False, sort_keys=True))
+
+
+def refus_regle(cle: str, reseau: str, maint: datetime, envois: list) -> list:
+    """Pourquoi un post du jeudi ne part pas. Liste vide : il peut partir."""
+    r = regles().get(cle)
+    if not r:
+        return ["règle inconnue de admin/regles.json"]
+    e, a = [], r.get("approbation") or {}
+    if maint.weekday() != JEUDI or maint.date().isoformat() < r["jeudi"]:
+        e.append(f"cette règle part un jeudi, à partir du {r['jeudi']}")
+    if not a.get("message") or a.get("empreinte") != empreinte_regle(r):
+        e.append("accord de l'éditeur absent, ou donné sur un autre texte")
+    elif maint - instant(a["le"]) > ACCORD_REGLE:
+        e.append(f"accord donné il y a plus de {ACCORD_REGLE.days} jours")
+    if any(x["type"] == "regle" and x["reseau"] == reseau and x["etat"] != "echec"
+           and (maint - instant(x["envoye_le"]) < RECAP_ECART or cle in x["cles"].split(" ")) for x in envois):
+        e.append("règle déjà parue, ou une autre cette semaine, sur ce réseau")
+    return e
+
+
+def regle_due(reseau: str, maint: datetime, envois: list) -> str:
+    """La règle à publier aujourd'hui. Un jeudi manqué décale la file, il ne la saute pas."""
+    for cle, _ in sorted(regles().items(), key=lambda x: x[1]["jeudi"]):
+        if not refus_regle(cle, reseau, maint, envois):
+            return cle
+    return ""
+
+
+def visuel_regle(r: dict, maint: datetime, site: Path = RACINE / "_site", fond: str = "sable") -> tuple:
+    """(image, description) d'un post du jeudi, au dessin des annonces."""
+    sortie = SOCIAL / "images" / f"{maint.date()}--regle-{r['id']}.jpg"
+    x = subprocess.run(["node", str(ADMIN / "visuel.js"), str(site), "/bivouac/", str(sortie), f"--date={maint.date()}",
+                        f"--fond={fond}", f"--titre={re.sub(' ([:?])', chr(160) + chr(92) + '1', r['titre'])}",
+                        f"--lieux={'|'.join(r['lignes'])}", f"--galet={r['galet']}", f"--source={r['source']}"],
+                       capture_output=True, text=True)
+    if x.returncode:
+        raise ValueError(f"visuel impossible : {x.stderr.strip()[-300:]}")
+    # une ligne qui commence par une minuscule continue la précédente
+    lignes = re.sub(r"\n(?=[a-zà-ÿ])", " ", "\n".join(r["lignes"])).replace("\n", ". ")
+    return str(sortie.relative_to(RACINE)), (f"Affiche d'Alertes Rando. {r['titre']}{'' if r['titre'][-1] in '.?' else '.'} {lignes}. "
+                                             f"Source : {r['source']}, lue le {jour(maint.date())} {maint.year}.")
+
+
 # ---------------------------------------------------------------- publication
 
 def identifiant(p: dict) -> str:
@@ -371,6 +433,8 @@ def attendu(p: dict, fiches: list, maint: datetime, cartes: dict = None, envois:
     aucun contrôle de mots n'attrape toutes les façons d'écrire une chose fausse."""
     if p["type"] == "annonce":
         return texte_annonce(fiches, maint.date())
+    if p["type"] == "regle":
+        return texte_regle(regles()[p["cles"][0]], p["reseau"], maint.date())
     if p["type"] == "levee":
         return texte_de_levee(p, fiches, cartes or {}, envois, {q.get("id"): q.get("texte", "") for _, q in publications()})
     return texte_fin(fiches, maint) if p["type"] == "correction" else texte_recap(maint)
@@ -447,7 +511,11 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
         return ["champs cles ou texte mal formés"]
     if p["id"] != identifiant(p):
         e.append("l'identifiant ne correspond pas au contenu")
-    fiches = [cartes.get(c) for c in p["cles"]]
+    fiches = [cartes.get(c) for c in p["cles"]] if p["type"] != "regle" else []
+    if p["type"] == "regle":
+        if len(p["cles"]) != 1 or p["cles"][0] not in regles():
+            return e + ["un post du jeudi porte une seule règle de admin/regles.json"]
+        e += refus_regle(p["cles"][0], p["reseau"], maint, envois)
     if None in fiches and p["type"] != "retrait":        # retirer l'annonce d'une fiche disparue reste possible
         return e + ["clé d'alerte inconnue du registre"]
     if p["type"] in ("annonce", "levee", "correction", "retrait") and not fiches:
@@ -596,6 +664,8 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
                 e.append("le texte a changé depuis la relecture")
             if r.get("le", "")[:10] != maint.date().isoformat():
                 e.append("relecture d'un autre jour")
+            if p["type"] == "regle" and set(r.get("sources") or []) != set(regles()[p["cles"][0]]["preuves"]):
+                e.append("chaque source de la règle doit être relue, et elle seule")
             if p["type"] in ("annonce", "levee", "correction"):
                 levees = {(b.levee_de(c) or {}).get("url") for c in fiches}
                 urls = levees if p["type"] == "levee" else {u for c in fiches for u in sources(c)}
@@ -606,7 +676,7 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
                     e.append("la source de chaque levée doit être relue")
                 elif p["type"] == "annonce" and not all(lues & set(sources(c)) for c in fiches):
                     e.append("une source officielle doit être relue pour chaque alerte")
-        if mode == "approval":
+        if mode == "approval" and p["type"] != "regle":      # l'accord d'une règle est dans admin/regles.json
             a = p.get("approbation") or {}
             if not a.get("message") or a.get("empreinte") != empreinte_texte(p):
                 e.append("accord de l'éditeur absent, ou donné sur un autre texte")
@@ -709,6 +779,10 @@ def main(argv=None) -> int:
     s = a.add_subparsers(dest="cmd", required=True)
     s.add_parser("candidats")
     s.add_parser("a-corriger")
+    s.add_parser("regles")
+    q = s.add_parser("approuver-regles")
+    q.add_argument("ids", nargs="+")
+    q.add_argument("--message", required=True, help="identifiant du message où l'éditeur dit oui au lot")
     for nom in ("brouillon", "recap"):
         q = s.add_parser(nom)
         q.add_argument("reseau", choices=RESEAUX)
@@ -740,10 +814,27 @@ def main(argv=None) -> int:
         print(json.dumps(candidats(maint, cartes, envois), ensure_ascii=False, indent=2))
     elif o.cmd == "a-corriger":
         print(json.dumps(a_corriger(maint, cartes, envois), ensure_ascii=False, indent=2))
+    elif o.cmd == "regles":
+        for cle, r in sorted(regles().items(), key=lambda x: x[1]["jeudi"]):
+            a = r.get("approbation") or {}
+            etat = "validée" if a.get("empreinte") == empreinte_regle(r) else "à valider"
+            print(f"{r['jeudi']}  {etat}  {cle}  {r['titre']}")
+        for reseau in RESEAUX:
+            print(f"due aujourd'hui sur {reseau} : {regle_due(reseau, maint, envois) or 'aucune'}")
+    elif o.cmd == "approuver-regles":
+        toutes = regles()
+        inconnues = [i for i in o.ids if f"regle|{i}" not in toutes]
+        if inconnues:
+            print("règle inconnue : " + ", ".join(inconnues), file=sys.stderr)
+            return 1
+        for i in o.ids:
+            r = toutes[f"regle|{i}"]
+            r["approbation"] = {"message": o.message, "le": maint.isoformat(timespec="seconds"), "empreinte": empreinte_regle(r)}
+        REGLES.write_text(json.dumps(list(toutes.values()), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     elif o.cmd in ("brouillon", "recap"):
         type_ = getattr(o, "type", "recapitulatif")
         cles = getattr(o, "cles", [])
-        inconnues = [c for c in cles if c not in cartes and type_ != "retrait"]
+        inconnues = [c for c in cles if c not in (regles() if type_ == "regle" else cartes) and type_ != "retrait"]
         if inconnues:
             print("clé inconnue : " + ", ".join(inconnues), file=sys.stderr)
             return 1
@@ -754,7 +845,10 @@ def main(argv=None) -> int:
             if o.reseau == "instagram" and type_ == "annonce" and not o.image:
                 fond = fond_suivant(identifiant({"reseau": o.reseau, "type": type_, "cles": cles}), envois)
                 o.image, o.alt = visuel([cartes[c] for c in cles], maint, fond=fond)
-        except ValueError as x:
+            if type_ == "regle" and not o.image:
+                fond = fond_suivant(identifiant({"reseau": "instagram", "type": type_, "cles": cles}), envois)
+                o.image, o.alt = visuel_regle(regles()[cles[0]], maint, fond=fond)
+        except (ValueError, IndexError) as x:
             print(x, file=sys.stderr)
             return 1
         p = nouvelle(o.reseau, type_, cles, texte, maint, getattr(o, "cible", ""), o.image, o.alt)
