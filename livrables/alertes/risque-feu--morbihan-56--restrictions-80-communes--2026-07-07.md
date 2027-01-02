@@ -10,6 +10,7 @@ detection: 2026-07-11
 verif: 2026-07-17
 statut: [CLÔTURÉ] (2026-07-17, expiration 15/07 + retour vert 16/07) — retirer/alléger la note GR®34-56 ; [HYPOTHÈSE faible] levée explicite AP massifs non lue (confirmation possible en run assisté)
 ordre: 22
+motif_fin: date-passee
 ---
 
 ## Portion concernée

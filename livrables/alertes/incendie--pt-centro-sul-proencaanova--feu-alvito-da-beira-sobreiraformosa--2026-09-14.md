@@ -12,6 +12,7 @@ detection: 2026-09-14
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : api.fogos.pt/new/fires interrogée le 13/11 renvoie une liste vide (aucun foyer en cours dans le pays) ; les deux foyers étaient en « Vigilância » depuis le 17/09. Aucune déclaration d'extinction datée retrouvée, aucune fermeture de sentier jamais documentée. fogos.pt n'est pas un site officiel ; prociv.gov.pt non relu ce jour.
 ordre: 234
+motif_fin: termine
 ---
 
 ## Portion concernée

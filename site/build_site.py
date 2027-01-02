@@ -235,11 +235,11 @@ ALERTES_DIR = LIVRABLES / "alertes"
 # sentiers auxquels la rattacher. `sentiers: aucun` = aucun itinéraire suivi n'est touché ;
 # champ absent = repli sur la détection automatique dans `itin:`.
 CHAMPS_ENTETE = ["cle", "titre", "sentiers", "type", "itin", "sev", "validite", "detection",
-                 "verif", "statut"]
+                 "verif", "statut", "motif_fin", "levee"]
 CHAMPS_SECTION = {"portion concernée": "portion", "alternative": "alternative",
                   "zone (détails)": "zone", "source": "source"}
 TOUS_CHAMPS = ["cle", "titre", "sentiers", "type", "portion", "alternative", "zone", "itin",
-               "sev", "validite", "detection", "verif", "source", "statut"]
+               "sev", "validite", "detection", "verif", "source", "statut", "motif_fin", "levee"]
 
 
 def parse_alerte(md: str) -> dict:
@@ -420,6 +420,45 @@ def date_cloture(c):
         return date(int(a or a2), int(mo or mo2), int(j or j2)).isoformat()
     except ValueError:
         return None
+
+
+# Pourquoi une alerte est close. Seul « rouvert » dit que le passage est rendu, et il lui faut une source, un lien et une date.
+MOTIFS_FIN = {
+    "rouvert": "une source écrit que le passage est rouvert ou l'interdiction levée",
+    "date-passee": "la date de fin est passée, sans prolongation trouvée ; aucune réouverture écrite",
+    "avis-retire": "l'organisme a retiré son avis ; aucune réouverture écrite",
+    "termine": "l'événement est fini et aucune fermeture de sentier n'était connue (un feu éteint)",
+    "sans-source": "plus aucune source ne suit cette fermeture",
+    "remplacee": "une autre fiche ou une autre règle a pris la suite",
+}
+
+
+def levee_de(c):
+    """{date, quoi, selon, url} d'une fiche rouverte, lu dans `levee: AAAA-MM-JJ | ce qui est rouvert | organisme | https://…`."""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})\s*\|\s*([^|]{5,70}?)\s*\|\s*([^|]{3,80}?)\s*\|\s*(https?://[^\s|]+)$", c.get("levee", "").strip())
+    if c.get("motif_fin") != "rouvert" or not est_close(c) or not m:
+        return None
+    try:
+        date.fromisoformat(m[1])
+    except ValueError:
+        return None
+    return {"date": m[1], "quoi": m[2], "selon": m[3], "url": m[4]}
+
+
+def defaut_fin(c) -> str:
+    """Ce qui manque à une fiche close pour dire honnêtement pourquoi elle l'est."""
+    if not est_close(c):
+        return "motif_fin ou levee sur une fiche encore active" if c["motif_fin"] or c["levee"] else ""
+    if c["motif_fin"] not in MOTIFS_FIN:
+        return f"motif_fin « {c['motif_fin']} » absent ou inconnu (attendu : {', '.join(MOTIFS_FIN)})"
+    if c["motif_fin"] != "rouvert":
+        return "une levee est écrite : motif_fin doit être « rouvert »" if c["levee"] else ""
+    x = levee_de(c)
+    if not x:
+        return "rouvert sans « levee: AAAA-MM-JJ | ce qui est rouvert | organisme | https://… » : sans source, lien et date, ce n'est pas une réouverture"
+    if x["date"] > (date_cloture(c) or "9999"):
+        return f"levee du {x['date']} postérieure à la clôture"
+    return ""
 
 
 _CLES_DU_JOUR = None
@@ -986,6 +1025,8 @@ def qa_check(cards, bivouac=None):
                 errs.append(f"[badge] fragment interdit « {b} » pour {ref}")
             if len(b) > 30:
                 errs.append(f"[badge] trop long ({len(b)}) « {b} » pour {ref}")
+        if defaut_fin(c):
+            errs.append(f"[clôture] {defaut_fin(c)} pour {ref}")
         if not c["portion"].strip():
             errs.append(f"[portion] vide pour {ref}")
         if not c["alternative"].strip():

@@ -10,6 +10,8 @@ detection: 2026-07-24
 verif: 2026-11-23
 statut: [CLÔTURÉ] (2026-11-23) : la page DFCI Aquitaine « Restrictions d'accès et d'activités en forêt », lue le 23/11 (« Informations du 26/10/2026 à 09h00 »), donne le niveau vert 1/5 pour les Landes « dès le samedi 17 octobre 2026 inclus » et pour la Gironde « à partir du mercredi 20 octobre 2026 inclus » (le 20/10/2026 est un mardi : bascule le 20 ou le 21, les autres jours cités sont cohérents avec 2026). landes.gouv.fr, communiqués 2026 page 1 (07/10 au 21/11) : aucun communiqué feux de forêt. Non clos par une source : interdiction d'accès aux secteurs brûlés (Saumos/Le Porge, Biscarrosse/Gastes/Sainte-Eulalie-en-Born), tronçon GR®8, passerelle du pont de Castets-en-Dorthe (RD15) ; à rouvrir en fiche propre si un acte les confirme. Le texte du règlement interdépartemental n'a pas été lu.
 ordre: 47
+motif_fin: rouvert
+levee: 2026-10-20 | Forêts des Landes de Gascogne | DFCI Aquitaine | https://www.dfci-aquitaine.fr/prevention/restrictions-dacces-et-dactivites-en-foret
 ---
 
 ## Portion concernée

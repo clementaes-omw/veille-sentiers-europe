@@ -10,6 +10,7 @@ detection: 2026-11-24
 verif: 2026-12-04
 statut: [CLÔTURÉ] (04/12/2026) : entrée id 2606740 (échéance 31/12) retirée du flux officiel data.geo.admin.ch avant son terme (CSV modifié le 04/12/2026 à 05:36 GMT) ; aucune annonce de réouverture de la commune ni de Suisse Rando lue, à rouvrir si un avis réapparaît.
 ordre: 282
+motif_fin: avis-retire
 ---
 
 ## Portion concernée

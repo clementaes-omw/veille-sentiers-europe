@@ -14,6 +14,7 @@ statut: [CLÔTURÉ] (2026-09-01) — les arrêtés municipaux des six communes f
   et aucune prolongation n'a été trouvée sur les sites des mairies concernées ni sur
   haute-savoie.gouv.fr. Massif traité comme rouvert par expiration de terme.
 ordre: 108
+motif_fin: date-passee
 ---
 
 ## Portion concernée

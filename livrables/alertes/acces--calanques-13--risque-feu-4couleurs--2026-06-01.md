@@ -10,6 +10,7 @@ detection: 2026-06-01
 verif: 2026-10-04
 statut: [CLÔTURÉ] (2026-10-04) — période réglementée d'accès aux massifs terminée le 30/09/2026 (parc national des Calanques, ot-cassis.com) ; dernier classement lu : vert intégral le 27/09.
 ordre: 7
+motif_fin: date-passee
 ---
 
 ## Portion concernée

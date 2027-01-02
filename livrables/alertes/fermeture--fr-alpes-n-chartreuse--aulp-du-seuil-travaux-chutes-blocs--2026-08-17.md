@@ -10,6 +10,7 @@ detection: 2026-09-29
 verif: 2026-10-04
 statut: [CLÔTURÉ] (2026-10-04) — échéance du 30/09 atteinte ; la page de la mairie du Plateau des Petites Roches (publiée le 13/08) ne porte aucune prolongation. Réouverture non confirmée par un avis explicite.
 ordre: 261
+motif_fin: date-passee
 ---
 
 ## Portion concernée

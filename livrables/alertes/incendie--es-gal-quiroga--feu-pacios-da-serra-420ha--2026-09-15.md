@@ -10,6 +10,7 @@ detection: 2026-09-18
 verif: 2026-09-29
 statut: [CLÔTURÉ] (2026-09-29) feu déclaré éteint le 27/09/2026 à 13h55 (elprogreso.es, infobae, galiciapress). Aucune fermeture du Camino de Invierno n'a été documentée pendant l'épisode.
 ordre: 235
+motif_fin: termine
 ---
 
 ## Portion concernée

@@ -10,6 +10,7 @@ detection: 2026-08-23
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : feu affiché « éteint » sur feuxdeforet.fr (relu le 13/11, 263 ha, date d'extinction non précisée, page mise à jour « il y a 1 mois »). Aucun arrêté ni fermeture de sentier jamais retrouvé ; tronçon GR®70 La Bastide-Puylaurent↔Chasseradès jamais cité par une source. Réouverture de la RD151 (Baumes↔Pradillou) non documentée. lozere.gouv.fr non relu ce jour.
 ordre: 177
+motif_fin: termine
 ---
 
 ## Portion concernée

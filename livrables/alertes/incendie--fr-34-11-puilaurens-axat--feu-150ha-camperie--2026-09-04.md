@@ -10,6 +10,7 @@ detection: 2026-09-05
 verif: 2026-11-15
 statut: [CLÔTURÉ] (2026-11-15) : feu fixé depuis le 08/09, sans reprise signalée depuis plus de deux mois, aucun arrêté de fermeture de sentier jamais retrouvé. Page d'accueil de rando-pyreneesaudoises.com relue le 15/11 : article le plus récent du 05/10 (travaux Voie Verte), ni l'incendie ni l'avis du 05/09 n'y sont mentionnés, aucune levée publiée. Extinction non attestée (feuxdeforet.fr et aude.gouv.fr non relus ce jour). Fin de la restriction de circulation sur la D117 non documentée.
 ordre: 217
+motif_fin: termine
 ---
 
 ## Portion concernée

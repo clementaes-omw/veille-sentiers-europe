@@ -11,6 +11,7 @@ detection: 2026-09-25
 verif: 2026-11-12
 statut: [CLÔTURÉ] (2026-11-12) : dominado le 25/09 à 07h55 puis « Vigilância », et api.fogos.pt/new/fires renvoie une liste vide le 12/11 (aucun incendie en cours) ; aucune fermeture de sentier jamais publiée (Rota Vicentina, Via Algarviana). Déclaration formelle « extinto » non retrouvée ; mapa de avisos de la Rota Vicentina non relu ce jour. Lien avec les deux itinéraires resté en [HYPOTHÈSE].
 ordre: 251
+motif_fin: termine
 ---
 
 ## Portion concernée

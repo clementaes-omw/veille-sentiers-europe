@@ -11,6 +11,7 @@ detection: 2026-09-28
 verif: 2026-11-12
 statut: [CLÔTURÉ] (2026-11-12) : feu éteint le 06/10/2026 selon feuxdeforet.fr (non officiel, relu le 12/11) ; aucun arrêté préfectoral ou municipal jamais retrouvé, aucun GR® nommé. L'avis « fortement déconseillé » du 28/09 (12h42) n'a pas de levée explicite. Surface : 38 à 55 ha selon la page (la fiche portait 50 ha brûlés et plus de 60 touchés). Recherche presse du jour sans résultat daté d'octobre.
 ordre: 257
+motif_fin: termine
 ---
 
 ## Portion concernée

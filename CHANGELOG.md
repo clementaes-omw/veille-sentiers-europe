@@ -7,6 +7,22 @@ design du 08/08 s'est retrouvé embarqué dans des commits dont le message parle
 chose, et rien n'expliquait plus pourquoi le générateur définit `--surface-invert` ou
 pourquoi le champ de recherche est figé à 16 px.
 
+## 2027-01-02 — L'autre moitié de la veille : les réouvertures
+
+La veille cherchait ce qui ferme. Rien ne fixait quand chercher ce qui rouvre : 77 alertes actives sur 110 n'avaient pas de date
+de fin, et le site affichait pareil une réouverture prouvée et une fiche abandonnée faute de nouvelles.
+
+- **Un agent distinct** (`agents/veilleur-reouvertures.md`) passe chaque matin avant la recherche des fermetures, avec son budget.
+- **Un calendrier** (`admin/calendrier.py`) : une levée se cherche le lendemain d'une tempête, chaque semaine après un incendie, chaque
+  mois après un éboulement, et jamais à plus de trois jours pour une alerte rouge. Le verdict `toujours_ferme` dit où l'on a cherché.
+- **Les recueils d'arrêtés** des préfectures (`admin/recueils.py`), où les interdictions s'abrogent sans communiqué. Une partie des
+  préfectures refuse les robots : elles sont listées, pas contournées.
+- **La raison de chaque clôture** (`motif_fin:`), contrôlée au build. « Rouvert » exige la ligne `levee:` : date, passage, organisme, lien.
+  Les 94 alertes closes ont été classées à la lecture de leur statut : 14 réouvertures prouvées, 80 autres fins.
+- **Le site le montre** : bandeau « Rouvert ces deux derniers mois », page `/reouvertures/`, fiche verte si la réouverture a moins de
+  60 jours. Une fiche close pour une autre raison dit laquelle, et que personne n'a écrit que c'est rouvert.
+- `python3 admin/reouvertures.py --delais` mesure le retard entre une levée et sa mise en ligne.
+
 ## 2027-01-01 — Neuf autres pages en anglais
 
 L'anglais couvre maintenant huit sentiers, avec un accueil (`/en/`) et une page sur le bivouac

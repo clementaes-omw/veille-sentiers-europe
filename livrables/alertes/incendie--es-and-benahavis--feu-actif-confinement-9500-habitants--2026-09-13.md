@@ -18,6 +18,7 @@ statut: "[CLÔTURÉ] (2026-09-21) — l'Infoca déclare le feu de Benahavís ét
   chauds et écarté tout risque de reprise. Bilan final : 378 hectares parcourus. Aucune
   fermeture de sentier balisé n'a été documentée à aucun moment de l'épisode."
 ordre: 230
+motif_fin: termine
 ---
 
 ## Portion concernée

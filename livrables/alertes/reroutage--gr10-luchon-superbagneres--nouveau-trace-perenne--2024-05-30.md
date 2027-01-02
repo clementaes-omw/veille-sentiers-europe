@@ -10,6 +10,7 @@ detection: 2026-07-07
 verif: 2026-11-22
 statut: [CLÔTURÉ] (2026-11-23) : la déviation par le bassin d'Arbesquens est le tracé officiel pérenne du GR®10 depuis son balisage de 2024 (FFRandonnée, 30/05/2024, relu le 22/11) ; aucune fermeture ni restriction en cours. Ce n'est plus une alerte mais un état permanent. Clôture recommandée par le vérificateur le 22/11, arbitrée par la veille le 23/11, sans nouvelle lecture de source ce jour (verif laissée au 22/11).
 ordre: 23
+motif_fin: remplacee
 ---
 
 ## Portion concernée

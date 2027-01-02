@@ -10,6 +10,7 @@ detection: 2026-07-30
 verif: 2026-11-12
 statut: [CLÔTURÉ] (2026-11-12) : toutes les échéances sont passées (01/09 8h pour les feux d'artifice et feux festifs, 30/09 pour le feu en forêt et l'alerte sécheresse renforcée). vosges.gouv.fr, page « Mesures de protection contre les incendies de forêts », mise à jour le 14/09/2026 et relue le 12/11/2026 : aucune prolongation ni arrêté complémentaire au-delà du 30/09. Aucune fermeture de sentier ni de massif n'a été documentée pendant l'épisode. La période annuelle d'interdiction (15/03 au 30/09) est une règle de fond, pas une alerte.
 ordre: 60
+motif_fin: date-passee
 ---
 
 ## Portion concernée

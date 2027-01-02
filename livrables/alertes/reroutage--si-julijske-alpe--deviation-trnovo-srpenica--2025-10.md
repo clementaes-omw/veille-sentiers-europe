@@ -10,6 +10,7 @@ detection: 2026-07-23
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) Clôture motivée, troisième passage sans confirmation. Source d'origine retrouvée et lue le 13/11 : soca-valley.com, avis du 16/10/2025 (Juliana Trail 13 / Alpe Adria Trail 25), sans date de fin, sans motif pour Trnovo ↔ Srpenica, jamais mis à jour ; il ne dit pas « pérenne » ni « dégâts de terrain » (qualifications de la fiche non sourcées). stanje-poti.pzs.si lu en entier le 13/11 : ni Trnovo ni Srpenica. Aucune levée publiée : ce n'est PAS un retour confirmé au tracé normal. verif porté au 13/11 (avis d'origine et liste PZS lus, clôture).
 ordre: 45
+motif_fin: sans-source
 ---
 
 ## Portion concernée

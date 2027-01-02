@@ -10,6 +10,7 @@ detection: 2026-07-02
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : fiche saisonnière échue. La page source du parc (datée du 24/06/2026) répond 404 le 13/11 : plus aucune source en ligne pour ces conditions de début d'été. Travaux d'automne du col du Vallon et déviation du Lauvitel : état non vérifié. Fermeture du GR®54A (Bois Noir) suivie par sa fiche dédiée, toujours active au 12/11.
 ordre: 12
+motif_fin: sans-source
 ---
 
 ## Portion concernée

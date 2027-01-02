@@ -12,6 +12,8 @@ statut: [CLÔTURÉ] (2026-08-14) — pont rouvert à la circulation piétonne et
   14/08/2026 à 6h, confirmé par deux sources datées du jour même (Rádio Metropolitana
   Porto, viva-porto.pt reprenant l'APDL). Aucune fermeture postérieure signalée au 06/09.
 ordre: 29
+motif_fin: rouvert
+levee: 2026-08-14 | Pont mobile de Matosinhos, sur le Camino de la côte | Autorité portuaire APDL, citée par Viva Porto | https://viva-porto.pt/ponte-movel-de-leixoes-reabre-hoje-um-mes-mais-cedo-do-que-estava-previsto/
 ---
 
 ## Portion concernée

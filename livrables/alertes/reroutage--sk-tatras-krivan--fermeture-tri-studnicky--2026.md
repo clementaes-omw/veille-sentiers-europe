@@ -8,8 +8,10 @@ sev: MOYENNE
 validite: terminée : le sentier Tri studničky ↔ Kriváň a rouvert le 09/10/2026 après travaux ; depuis le 01/11/2026 s'applique la fermeture saisonnière du TANAP (fiche dédiée)
 detection: 2026-07-23
 verif: 2026-11-12
-statut: [CLÔTURÉ] (2026-10-09) : tanap.sk a annoncé le 09/10/2026 la réouverture du sentier rénové de Tri studničky au Kriváň (article relu le 12/11/2026). L'article ne cite pas séparément le tronçon sommital Krivánsky žľab ↔ sommet, dont les fermetures ponctuelles étaient bornées à fin septembre ; aucune fermeture résiduelle n'est publiée. Relais : la fermeture saisonnière du 01/11 au 31/05 est portée par la fiche reglementation|PL-SK-TATRAS-TANAP|fermeture-saisonniere-sentiers-haute-montagne|2026-11-01.
+statut: [CLÔTURÉ] (2026-11-12) : tanap.sk a annoncé le 09/10/2026 la réouverture du sentier rénové de Tri studničky au Kriváň (article relu le 12/11/2026). L'article ne cite pas séparément le tronçon sommital Krivánsky žľab ↔ sommet, dont les fermetures ponctuelles étaient bornées à fin septembre ; aucune fermeture résiduelle n'est publiée. Relais : la fermeture saisonnière du 01/11 au 31/05 est portée par la fiche reglementation|PL-SK-TATRAS-TANAP|fermeture-saisonniere-sentiers-haute-montagne|2026-11-01.
 ordre: 46
+motif_fin: rouvert
+levee: 2026-10-09 | Sentier de Tri studničky au Kriváň | Parc national des Tatras (TANAP) | https://www.tanap.sk/obnoveny-chodnik-na-krivan-z-troch-studniciek-je-od-dnes-opat-otvoreny-9388/
 ---
 
 ## Portion concernée

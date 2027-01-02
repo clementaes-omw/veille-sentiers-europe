@@ -10,6 +10,8 @@ detection: 2026-07-02
 verif: 2026-07-04
 statut: [CLÔTURÉ] (2026-07-04) — aucun impact GR®34 confirmé
 ordre: 14
+motif_fin: rouvert
+levee: 2026-06-29 | Massifs forestiers de l'est et du nord du Morbihan | Préfecture du Morbihan | https://www.morbihan.gouv.fr/Actualites/Actus/Vigilance-orange-Canicule
 ---
 
 ## Portion concernée

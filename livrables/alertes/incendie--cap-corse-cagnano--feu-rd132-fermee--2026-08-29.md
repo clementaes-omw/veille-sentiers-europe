@@ -17,6 +17,7 @@ statut: "[CLÔTURÉ] (2026-08-30) — INCHANGÉ 18/09 : recherche générale sur
   a rouvert dès la soirée du 29/08. Aucun blessé, aucune habitation touchée. Aucun itinéraire
   de grande randonnée référencé n'était concerné. INCHANGÉ 20/09 : aucune reprise signalée."
 ordre: 213
+motif_fin: termine
 ---
 
 ## Portion concernée

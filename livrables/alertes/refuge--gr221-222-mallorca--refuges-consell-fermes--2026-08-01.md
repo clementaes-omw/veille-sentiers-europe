@@ -16,6 +16,7 @@ statut: [CLÔTURÉ] (2026-08-30) — l'avis de fermeture affiché sur caminsdepe
   d'un communiqué de reconduction qui aurait dû être visible sur cette page si la fermeture
   se poursuivait.
 ordre: 27
+motif_fin: date-passee
 ---
 
 ## Portion concernée

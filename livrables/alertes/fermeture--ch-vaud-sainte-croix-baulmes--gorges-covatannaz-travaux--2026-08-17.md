@@ -10,6 +10,7 @@ detection: 2026-08-18
 verif: 2026-11-10
 statut: [CLÔTURÉ] (10/11/2026) : échéance du 06/11 dépassée, entrée id 2602192 absente du flux officiel data.geo.admin.ch (CSV téléchargé le 10/11) ; aucune annonce communale de réouverture lue, à rouvrir si un nouvel avis apparaît.
 ordre: 174
+motif_fin: avis-retire
 ---
 
 ## Portion concernée

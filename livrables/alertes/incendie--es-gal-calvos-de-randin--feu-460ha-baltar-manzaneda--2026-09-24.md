@@ -13,6 +13,7 @@ detection: 2026-09-27
 verif: 2026-09-29
 statut: [CLÔTURÉ] (2026-09-29) feu déclaré éteint par la Xunta le 27/09/2026 à 22h24 (laregion.es, eldebate.com, galiciapress, 28/09). Aucune fermeture de sentier documentée.
 ordre: 252
+motif_fin: termine
 ---
 
 ## Portion concernée

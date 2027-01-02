@@ -10,6 +10,7 @@ detection: 2026-08-15
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : feu fixé depuis le 17/08, sans reprise signalée depuis près de trois mois, aucune fermeture de sentier ni arrêté d'accès jamais retrouvé pour ce secteur. Extinction non attestée en propres termes : la page Drôme de feuxdeforet.fr (relue le 13/11) liste le feu sans statut et ne recense aucun feu dans le département après le 22/09. drome.gouv.fr non relu ce jour.
 ordre: 118
+motif_fin: termine
 ---
 
 ## Portion concernée

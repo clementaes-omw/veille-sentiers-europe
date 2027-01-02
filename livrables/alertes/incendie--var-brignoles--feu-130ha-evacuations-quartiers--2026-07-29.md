@@ -14,6 +14,7 @@ statut: [CLÔTURÉ] (2026-08-10) — plus de 15 jours sans aucune source évoqua
   INCHANGÉ 08/09 : aucun signal nouveau. INCHANGÉ 18/09 : aucun signal nouveau. INCHANGÉ 20/09 :
   aucun signal nouveau.
 ordre: 59
+motif_fin: termine
 ---
 
 ## Portion concernée

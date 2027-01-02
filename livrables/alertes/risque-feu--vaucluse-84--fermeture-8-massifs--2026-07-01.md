@@ -10,6 +10,7 @@ detection: 2026-07-18
 verif: 2026-10-04
 statut: [CLÔTURÉ] (2026-10-04) — période réglementée du 15/06 au 15/09 terminée (vaucluse.gouv.fr, page « Réglementation de l'accès aux massifs forestiers ») ; aucun communiqué quotidien depuis celui du 02/09 pour le 03/09.
 ordre: 33
+motif_fin: date-passee
 ---
 
 ## Portion concernée

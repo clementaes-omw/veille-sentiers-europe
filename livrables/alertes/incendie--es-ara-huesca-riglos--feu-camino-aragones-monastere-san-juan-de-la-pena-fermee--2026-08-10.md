@@ -12,6 +12,8 @@ detection: 2026-08-17
 verif: 2026-12-06
 statut: [CLÔTURÉ] (2026-12-06) Levée sur source officielle : monasteriosanjuan.com (site du conjunto monumental, Gobierno de Aragón) annonce la réouverture du 31/10 « tras la recuperación de los accesos » (article du 06/11) et n'affiche plus qu'un avis de travaux routiers (accès par la N-240 et Santa Cruz de la Serós). Échéance A-1603 du 30/11 passée sans prolongation trouvée. Un guide de voyage (lamaletainquieta.com, MAJ 20/11) annonce une nouvelle coupure de l'A-1603 pour travaux début décembre et en février-mars 2027, côté Bernués, déviation par l'A-1205 : route seule, non confirmé par une source officielle, hors critères.
 ordre: 170
+motif_fin: rouvert
+levee: 2026-10-31 | San Juan de la Peña, accès et monastères | Gouvernement d'Aragon, site du monastère | https://www.monasteriosanjuan.com/
 ---
 
 ## Portion concernée

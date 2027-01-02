@@ -10,6 +10,7 @@ detection: 2026-07-18
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : régime saisonnier échu depuis le 30/09, aucune prolongation publiée six semaines après. Page PNR relue le 13/11 : toujours datée du 01/09/26, mêmes 12 communes, aucune mention de fin. Aucun arrêté de levée retrouvé commune par commune : clôture pour échéance saisonnière, pas pour levée actée. Beaufort-sur-Gervanne (arrêté n°2026-59, sans échéance) non relu. À rouvrir si une commune publie une prolongation.
 ordre: 32
+motif_fin: date-passee
 ---
 
 ## Portion concernée

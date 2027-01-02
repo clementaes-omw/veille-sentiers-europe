@@ -10,6 +10,7 @@ detection: 2026-08-02
 verif: 2026-09-25
 statut: "[CLÔTURÉ] (2026-08-19) — extinction officielle déclarée par la Junta de Castilla y León."
 ordre: 96
+motif_fin: termine
 ---
 
 ## Portion concernée

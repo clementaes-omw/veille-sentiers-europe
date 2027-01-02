@@ -15,6 +15,7 @@ statut: "[CLÔTURÉ] (2026-08-07) — Castropodame confirmé « controlado » le
   confirmation de résolution par convention, faute de source dédiée prononant
   explicitement l'extinction de ce foyer précis"
 ordre: 80
+motif_fin: termine
 ---
 
 ## Portion concernée

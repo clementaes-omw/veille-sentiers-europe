@@ -10,6 +10,8 @@ detection: 2026-11-13
 verif: 2026-12-04
 statut: [CLÔTURÉ] (04/12/2026) : réouverture de Masca lue le 04/12 sur la page d'état du sentier de la plateforme de réservation (caminobarrancodemasca.new.volcanoteide.com/en/masca-today/, page datée « Fri, Dec 04, 2026, 08:56 AM », horodatage peut-être celui du bloc météo) : sentier et embarcadère ouverts. Date exacte de réouverture inconnue (fermé au 29/11, ouvert au 04/12) ; aucun communiqué du Cabildo lu.
 ordre: 270
+motif_fin: rouvert
+levee: 2026-12-04 | Barranco de Masca, à Tenerife | Billetterie officielle du barranco de Masca | https://caminobarrancodemasca.new.volcanoteide.com/en/masca-today/
 ---
 
 ## Portion concernée

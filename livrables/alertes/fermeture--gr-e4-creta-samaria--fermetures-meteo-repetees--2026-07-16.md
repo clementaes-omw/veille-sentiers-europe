@@ -10,6 +10,7 @@ detection: 2026-07-24
 verif: 2026-11-12
 statut: [CLÔTURÉ] (2026-11-12) : saison 2026 close, la billetterie officielle samaria-tickets.necca.gov.gr affiche le parc fermé du 01/11/2026 au 09/04/2027 (hors saison). Non retrouvé : une réouverture entre l'alerte rouge du 01-04/10 et la fermeture d'hiver (presse crétoise muette après le 01/10 dans deux recherches du jour). Le 09/04/2027 est la fin de la période affichée, pas une date d'ouverture annoncée (ouverture 2026 : 19/05). Fiche neuve à créer si les fermetures au jour le jour reprennent en 2027.
 ordre: 49
+motif_fin: remplacee
 ---
 
 ## Portion concernée

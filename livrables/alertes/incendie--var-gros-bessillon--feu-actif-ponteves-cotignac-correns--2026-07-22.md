@@ -14,6 +14,7 @@ statut: [CLÔTURÉ] (2026-08-19) — le feu du Gros Bessillon, le plus long de l
   depuis le 12/08. INCHANGÉ 08/09 : aucune reprise signalée. INCHANGÉ 18/09 : aucune reprise
   signalée. INCHANGÉ 20/09 : aucune reprise signalée.
 ordre: 50
+motif_fin: termine
 ---
 
 ## Portion concernée

@@ -12,6 +12,7 @@ statut: "[CLÔTURÉ] (2026-08-24) — feu ÉTEINT : feuxdeforet.fr affiche déso
   du feu le 09/08/2026 à 16h31, sans reprise depuis. Aucun arrêté d'interdiction d'accès ni
   fermeture de sentier n'a jamais été documenté au-delà de l'état ponctuel de la RD67."
 ordre: 111
+motif_fin: termine
 ---
 
 ## Portion concernée

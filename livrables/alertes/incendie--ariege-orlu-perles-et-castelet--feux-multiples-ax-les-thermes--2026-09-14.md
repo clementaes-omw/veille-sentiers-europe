@@ -11,6 +11,7 @@ detection: 2026-09-28
 verif: 2026-11-15
 statut: [CLÔTURÉ] (2026-11-15) : aucune reprise signalée depuis celle du 26/09, aucune fermeture de sentier ni arrêté d'accès jamais retrouvé. Extinction non attestée en propres termes : la page Ariège de feuxdeforet.fr (relue le 15/11) liste Orlu au 14/09 sans statut, ne marque aucun feu comme en cours, et son feu le plus récent est Arnave (15/10). Perles-et-Castelet n'y figure pas pour 2026. ariege.gouv.fr non relu.
 ordre: 256
+motif_fin: termine
 ---
 
 ## Portion concernée

@@ -10,6 +10,8 @@ detection: 2026-09-24
 verif: 2026-11-22
 statut: [CLÔTURÉ] (2026-11-22) réouverture annoncée par le Grand Site Concors Sainte-Victoire le vendredi 20/11/2026 (actualité « Réouverture du sentier entre le Prieuré et la Croix de Provence », lue le 22/11) : sentier réhabilité, tronçon rouvert une semaine avant l'échéance du 27/11. Date effective de réouverture non précisée par l'article. Page de la ville d'Aix (fin au 31/12) non relue.
 ordre: 248
+motif_fin: rouvert
+levee: 2026-11-20 | GR®9 du Prieuré à la Croix de Provence | Grand Site Concors Sainte-Victoire | https://www.grandsitesaintevictoire.com/actualites/reouverture-du-sentier-entre-le-prieure-et-la-croix-de-provence/
 ---
 
 ## Portion concernée

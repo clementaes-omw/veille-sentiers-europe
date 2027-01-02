@@ -168,26 +168,12 @@ BOUCLE D'ENRICHISSEMENT DES PISTES (remplace l'ancien « à vérifier manuelleme
 - Piste NON résolue → incrémente [tentative N]. À la 5e tentative infructueuse : déplace-la
   sous « ## Pistes abandonnées » avec la raison, et n'y reviens plus sauf signal nouveau.
 
-RÉOUVERTURES (à chaque run, AVANT de chercher du neuf) : une alerte restée affichée après la levée fait
-renoncer un marcheur pour rien, et lui apprend à ne plus nous croire.
-1. Lance `python3 admin/reouvertures.py` (une minute environ). Il relit les sources des alertes actives et les pages
-   d'actualités de `admin/pages-actualites.csv`, et liste ce qui laisse penser qu'une fermeture est finie.
-2. Traite les signaux dans l'ordre affiché. Ouvre la source, compare à la fiche, puis :
-   - levée écrite par une source officielle → [CLÔTURÉ] ou portion récrite, et la date de la LEVÉE dans la
-     chronologie, pas seulement celle où tu l'as lue ;
-   - réouverture annoncée par une source non officielle (entreprise, presse, office privé) → la fiche le DIT dans sa
-     portion : « réouverture annoncée le … par …, à confirmer ». Ne l'écarte jamais en silence ;
-   - échéance passée → cherche la levée ou la prolongation. Rien trouvé : « fin annoncée le …, aucune
-     prolongation trouvée au … ». N'écris jamais « ouvert » sur une simple échéance ;
-   - sans rapport ou déjà dans la fiche → ne change rien.
-   Classe chaque signal : `python3 admin/reouvertures.py juger ecarte|a_confirmer|leve ID --motif "…"`.
-3. « À RECONFIRMER » (pas de date de fin, aucune source datée depuis 90 jours) et « AUCUNE SOURCE LISIBLE » : cinq
-   fiches par run, les plus anciennes d'abord. Cherche la levée avec le nom du lieu et « rouvert », « levée »,
-   « abrogé » dans la langue du pays, sans oublier le recueil des actes administratifs. Rien de neuf : classe en
-   `ecarte`, motif « cherché le … dans … », et la fiche écrit la date de la dernière confirmation datée.
-4. Relire une page inchangée prouve que la page est inchangée, pas que le sentier est fermé. Dans la portion,
-   donne la date du dernier constat, pas seulement celle de ta lecture.
-5. Un organisme qui publie des levées et n'est pas dans `admin/pages-actualites.csv` s'y ajoute.
+RÉOUVERTURES (à chaque run, AVANT de chercher du neuf) : l'autre moitié de la veille, à égalité avec les fermetures. Passe la
+main à un SOUS-AGENT DISTINCT avec le prompt agents/veilleur-reouvertures.md, et attends sa réponse avant de toucher aux
+fiches. Il relève ce qui a pu rouvrir, cherche les levées, clôt ou met à jour les fiches, et te rend de quoi écrire
+« Levées ou expirées ». Il a son propre budget (30 fiches environ), qui ne se prend pas sur tes recherches.
+Si tu apprends une levée en chemin, applique les mêmes règles, écrites dans ce prompt-là : une source, un lien et une date
+pour « rouvert », jamais « ouvert » sur une simple échéance.
 
 PROTOCOLE DE DÉDOUBLONNAGE (déterministe — le cœur du job) :
 1. CLÉ stable par constat = `type|zone|objet|date-d'effet` (ex.
@@ -197,8 +183,9 @@ PROTOCOLE DE DÉDOUBLONNAGE (déterministe — le cœur du job) :
    précise ce qui a changé) / INCHANGÉ (rien n'a bougé).
 3. RÈGLE D'OR : le digest ne contient QUE les NOUVEAU et CHANGÉ. Les INCHANGÉS voient
    seulement leur « Dernière vérif » mise à jour au registre.
-4. Restriction expirée/levée → [CLÔTURÉ] (date) au registre + une seule mention en section
-   « Levées ou expirées » du digest.
+4. Restriction expirée/levée → [CLÔTURÉ] (jour de la clôture) + `motif_fin:` au registre, et une
+   seule mention en section « Levées ou expirées » du digest : rouvert (source et date), ou simplement
+   expiré. Ne mélange pas les deux : le lecteur doit voir ce qui est prouvé.
 
 CONTENU DU DIGEST (digest_AAAA-MM-JJ.md) :
 - Titre : `# Digest Veille Sentiers — AAAA-MM-JJ`, puis DIRECTEMENT la première section.
@@ -350,7 +337,11 @@ qui te dit si l'alerte existe déjà.
   Exception : si la portion parle encore d'un état antérieur (« confirmée ce jour »,
   « en cours de recoupement », un constat daté d'il y a plus de deux semaines), remets-la
   au présent même sans changement de fond — INCHANGÉ décrit le terrain, pas le texte.
-- Levé/expiré → `statut: [CLÔTURÉ] (date)` dans son fichier — ne SUPPRIME JAMAIS un fichier.
+- Levé/expiré → `statut: [CLÔTURÉ] (date)` dans son fichier — ne SUPPRIME JAMAIS un fichier. La date
+  est le jour de la clôture, pas celui de la levée : l'écart entre les deux mesure notre retard.
+  Ajoute la ligne `motif_fin:` (rouvert, date-passee, avis-retire, termine, sans-source, remplacee) ;
+  pour `rouvert`, aussi `levee: AAAA-MM-JJ | ce qui est rouvert | organisme | https://…`. Le build bloque sans elles.
+  Le sens de chaque mot est dans agents/veilleur-reouvertures.md. Une fiche active n'a ni l'une ni l'autre.
 - ⚠️ UN RUN NE TOUCHE QUE LES FICHIERS CONCERNÉS. Tu n'as aucune raison de réécrire le
   dossier entier : chaque alerte est isolée dans son fichier, précisément pour que tu puisses
   la mettre à jour sans risquer les autres. Sur un fichier que tu réécris, conserve le texte

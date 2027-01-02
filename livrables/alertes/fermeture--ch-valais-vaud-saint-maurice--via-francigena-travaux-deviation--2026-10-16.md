@@ -10,6 +10,7 @@ detection: 2026-11-24
 verif: 2027-01-01
 statut: [CLÔTURÉ] (2027-01-01) — avis id 2603430 absent du flux officiel du 01/01/2027, au lendemain de son échéance, sans prolongation.
 ordre: 283
+motif_fin: avis-retire
 ---
 
 ## Portion concernée

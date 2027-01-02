@@ -10,6 +10,7 @@ detection: 2026-09-05
 verif: 2026-09-05
 statut: [CLÔTURÉ] (2026-09-03)
 ordre: 220
+motif_fin: date-passee
 ---
 
 ## Portion concernée

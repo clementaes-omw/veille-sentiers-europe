@@ -10,6 +10,7 @@ detection: 2026-08-29
 verif: 2026-11-13
 statut: [CLÔTURÉ] (2026-11-13) : feu affiché « éteint » sur feuxdeforet.fr (relu le 13/11, date d'extinction non précisée, page mise à jour « il y a 1 mois »). Aucune fermeture du GR®20 ni arrêté d'accès jamais retrouvé. haute-corse.gouv.fr et gr20-infos.com non relus ce jour.
 ordre: 181
+motif_fin: termine
 ---
 
 ## Portion concernée

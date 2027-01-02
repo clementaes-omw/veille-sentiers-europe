@@ -19,6 +19,7 @@ statut: "[CLÔTURÉ] (2026-08-16) — feu ÉTEINT : feuxdeforet.fr (fiche Saint-
   d'accès aux massifs trouvé pour ce secteur au-delà du régime quotidien déjà suivi dans
   `risque-feu|Hérault-34|…`. Aucune fermeture de sentier n'a jamais été documentée."
 ordre: 116
+motif_fin: termine
 ---
 
 ## Portion concernée

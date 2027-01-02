@@ -15,6 +15,7 @@ statut: [CLÔTURÉ] (2026-09-14) doublon : cette fiche décrit le même éboulem
   la fiche active et à jour pour cette fermeture ; celle-ci est close pour éviter le doublon
   sur le site, son contenu est conservé pour mémoire.
 ordre: 228
+motif_fin: remplacee
 ---
 
 ## Portion concernée

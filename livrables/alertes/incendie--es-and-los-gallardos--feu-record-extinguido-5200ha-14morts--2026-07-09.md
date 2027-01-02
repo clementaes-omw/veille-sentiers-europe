@@ -15,6 +15,7 @@ statut: "[CLÔTURÉ] (2026-08-07) — clôturée faute d'arrêté d'interdiction
   déclaration de « zone catastrophe » (ZAGEPC) relève de l'aide à la reconstruction, pas
   d'une réglementation d'accès — clôture motivée par le seul fait établi."
 ordre: 81
+motif_fin: termine
 ---
 
 ## Portion concernée
