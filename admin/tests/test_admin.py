@@ -545,6 +545,20 @@ class ApresPublication(Base):
         self.assertEqual(social.a_corriger(plus_tard, self.cartes, self.envois), [])
         self.assertIn("ne vaut que pour", self.refus(self.publication("levee", cles, maint=plus_tard, cible=c["id"], en_reponse=True), plus_tard))
 
+    def test_instagram_alterne_les_couleurs(self):
+        envois = [{"id": f"instagram|{i}|annonce", "reseau": "instagram", "type": "annonce"} for i in range(40)]
+        envois += [{"id": "instagram|0|levee", "reseau": "instagram", "type": "levee"},
+                   {"id": "bluesky|0|annonce", "reseau": "bluesky", "type": "annonce"}]
+        suite = [social.fond_suivant("neuf", envois[:n]) for n in range(41)]
+        self.assertEqual(set(suite), set(social.FONDS))
+        for i, f in enumerate(suite):
+            self.assertNotIn(f, suite[max(0, i - 1):i] + (suite[i - 3:i - 2] if i > 2 else []))
+        self.assertEqual(social.fond_suivant("neuf", envois), suite[40])               # ni levée ni autre réseau
+        self.assertEqual(social.fond_suivant("instagram|39|annonce", envois), suite[39])  # refaire garde sa couleur
+        css = (social.RACINE / "site/statique/style.css").read_text(encoding="utf-8")
+        for f in social.FONDS:
+            self.assertIn(f".f-{f} {{", css)
+
     def test_instagram_levee_en_commentaire(self):
         """Le post reste tel quel ; la levée est un commentaire, jamais posté deux fois après une coupure."""
         class FauxInstagram(Faux):

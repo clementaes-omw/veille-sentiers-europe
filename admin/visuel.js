@@ -1,14 +1,15 @@
 // Image carrée haute (1080 × 1350) d'une page d'alerte, pour les réseaux. La page doit être construite.
-//   node admin/visuel.js _site /alertes/<adresse>/ admin/social/images/<nom>.jpg [--date=AAAA-MM-JJ] [--titre=… --lieux=A|B|…]
+//   node admin/visuel.js _site /alertes/<adresse>/ admin/social/images/<nom>.jpg [--date=AAAA-MM-JJ] [--titre=… --lieux=A|B|…] [--fond=jaune]
 // Avec --date, un bandeau sous le titre écrit les dates de la mesure et « Vérifié le … », lus sur la page ; une
 // page vérifiée un autre jour est refusée. --titre et --lieux servent aux annonces groupées (social.py les fournit).
+// --fond change le champ de couleur de la charte (.f-… de style.css) ; le galet « Alerte rouge » reste, avec sa couleur.
 // Instagram l'exige : l'image y reste en ligne après la levée, et doit rester vraie ce jour-là.
 // L'image reprend le haut de la page tel quel : titre, sentier, carte. Aucun texte n'est refait à la main,
 // donc rien ne peut y contredire la fiche.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const option = n => (process.argv.find(x => x.startsWith(`--${n}=`)) || '').slice(n.length + 3);
-const datee = option('date'), titre = option('titre'), lieux = option('lieux').split('|').filter(Boolean);
+const datee = option('date'), titre = option('titre'), fond = option('fond'), lieux = option('lieux').split('|').filter(Boolean);
 const [racine, adresse, sortie] = process.argv.slice(2).filter(x => !x.startsWith('--'));
 if (!sortie) { console.error('usage : node admin/visuel.js <_site> </alertes/…/> <sortie.jpg>'); process.exit(2); }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
@@ -32,9 +33,14 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await p.evaluate(() => document.fonts.ready);
     // Le premier bandeau remplit l'image : rien de la bande suivante n'est coupé au bord.
     await p.addStyleTag({ content: '.ar-nav,.ar-loupe,main .ar-cherche{visibility:hidden!important}' });
-    await p.evaluate(([h, datee, titre, lieux]) => {
+    await p.evaluate(([h, datee, titre, lieux, fond]) => {
       const bande = document.querySelector('main .ar-bande');
       if (!bande) throw new Error('page sans bandeau');
+      if (fond) {
+        for (const x of [bande, document.querySelector('.ar-tete')]) if (x) {
+          x.className = x.className.replace(/\bf-[a-z]+/g, '').trim() + ' f-' + fond;
+        }
+      }
       const marge0 = bande.getBoundingClientRect().left;
       if (titre) {                                       // annonce groupée : un titre et des lieux, sans carte
         const galet = bande.querySelector('.ar-galet'), r = galet && galet.getBoundingClientRect();
@@ -113,7 +119,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
           if (g) g.style.cssText += `;transform-origin:0 0;transform:scale(${1 / k});left:${(r.left - c.left) / k}px;top:${4 / k}px`;
         }
       }
-    }, [540, datee, titre, lieux]);
+    }, [540, datee, titre, lieux, fond]);
     await p.waitForTimeout(600);
     fs.mkdirSync(path.dirname(sortie), { recursive: true });
     for (const quality of [88, 75, 60]) {

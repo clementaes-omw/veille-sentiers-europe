@@ -32,7 +32,7 @@
 | Alertes annonçables, et pourquoi les autres non | `python3 admin/social.py candidats` |
 | Annonces à corriger | `python3 admin/social.py a-corriger` |
 | Écrire un brouillon | `python3 admin/social.py brouillon bluesky annonce CLÉ [CLÉ…] [--essai]` |
-| Annonce Instagram | même commande avec `instagram`, site construit : l'image datée est fabriquée toute seule |
+| Annonce Instagram | même commande avec `instagram`, site construit : l'image datée est fabriquée toute seule, jaune, rouge, verte ou sable, au hasard mais jamais comme un post voisin |
 | Signaler une levée | `python3 admin/social.py brouillon bluesky levee CLÉ… --cible ID` : l'annonce reste en ligne ; sur Instagram, c'est un commentaire |
 | Corriger ou retirer | `python3 admin/social.py brouillon bluesky correction CLÉ… --cible ID` (ou `retrait`) ; `--en-reponse` garde l'annonce et publie dessous (Bluesky ; seule forme possible sur Instagram) |
 | Récapitulatif | `python3 admin/social.py recap instagram --image F --alt T [--essai]` |

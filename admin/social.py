@@ -19,6 +19,7 @@ contrôle ne laisse passer que ce qui se retrouve dans la fiche du registre.
 import argparse
 import hashlib
 import json
+import random
 import re
 import subprocess
 import sys
@@ -40,6 +41,7 @@ import verif_faits as vf                                # noqa: E402
 TYPES = ("annonce", "levee", "correction", "retrait", "recapitulatif")
 PLAFOND_JOUR = 2                      # par réseau ; levées, corrections et retraits non comptés
 COMPTES = ("annonce", "recapitulatif")
+FONDS = ("jaune", "rouge", "foret", "sable")     # champs de couleur de style.css
 LONGUEUR = {"bluesky": 300, "facebook": 2000, "instagram": 2200}
 VALIDE_ENCORE = timedelta(hours=6)    # une fermeture presque finie ne s'annonce pas
 FRAICHE = timedelta(days=7)           # au-delà, une alerte n'est plus une nouvelle : récapitulatif
@@ -393,11 +395,28 @@ def nom_fichier(p: dict) -> str:
     return f"{p['cree'][:10]}--{p['reseau']}--{p['type']}--{b.slug_texte(p['id'].split('|', 1)[1])[:80]}.json"
 
 
-def visuel(fiches: list, maint: datetime, site: Path = RACINE / "_site") -> tuple:
+def fond_suivant(id_: str, envois: list) -> str:
+    """Le champ de couleur du prochain post Instagram, tiré au hasard, mais jamais celui du post voisin dans la
+    grille de trois colonnes, à côté ou au-dessous. Le tirage dépend du seul rang : refaire un brouillon garde
+    sa couleur, et les brouillons en attente comptent. L'orange veut dire « alerte
+    orange » sur le site : il n'y est pas."""
+    faits = {x["id"] for x in envois if x["reseau"] == "instagram" and x["type"] in COMPTES}
+    for f in SOCIAL.glob("*--instagram--*.json"):
+        p = json.loads(f.read_text(encoding="utf-8"))
+        if p["type"] in COMPTES:
+            faits.add(p["id"])
+    suite = []
+    for rang in range(len(faits - {id_}) + 1):
+        voisins = {suite[-1] if suite else "", suite[-3] if rang > 2 else ""}
+        suite.append(random.Random(f"fond {rang}").choice([f for f in FONDS if f not in voisins]))
+    return suite[-1]
+
+
+def visuel(fiches: list, maint: datetime, site: Path = RACINE / "_site", fond: str = "rouge") -> tuple:
     """(image, description) d'une annonce : la page du site, avec la date de vérification écrite dessus. Le
     site doit être construit. visuel.js refuse une page vérifiée un autre jour."""
     sortie = SOCIAL / "images" / f"{maint.date()}--{b.slug_cle(fiches[0]['cle'])[:80]}.jpg"
-    options = [f"--date={maint.date()}"]
+    options = [f"--date={maint.date()}", f"--fond={fond}"]
     if len(fiches) > 1:
         options += [f"--titre={nom_evenement(fiches).replace(' :', chr(160) + ':')}{len(fiches)} fermetures ou interdictions",
                     "--lieux=" + "|".join(lieux([c]) for c in fiches)]
@@ -406,7 +425,7 @@ def visuel(fiches: list, maint: datetime, site: Path = RACINE / "_site") -> tupl
     if r.returncode:
         raise ValueError(f"visuel impossible : {r.stderr.strip()[-300:]}")
     texte = re.sub(r"\s+", " ", texte_annonce(fiches, maint.date()).split("\n")[0])
-    return str(sortie.relative_to(RACINE)), f"Affiche rouge d'Alertes Rando. {texte}"
+    return str(sortie.relative_to(RACINE)), f"Affiche d'Alertes Rando. {texte}"
 
 
 def ecrit(p: dict, chemin: Path) -> Path:
@@ -733,7 +752,8 @@ def main(argv=None) -> int:
                 {"type": type_, "reseau": o.reseau, "cles": cles, "cible": getattr(o, "cible", "")},
                 [cartes[c] for c in cles if c in cartes], maint, cartes, envois)
             if o.reseau == "instagram" and type_ == "annonce" and not o.image:
-                o.image, o.alt = visuel([cartes[c] for c in cles], maint)
+                fond = fond_suivant(identifiant({"reseau": o.reseau, "type": type_, "cles": cles}), envois)
+                o.image, o.alt = visuel([cartes[c] for c in cles], maint, fond=fond)
         except ValueError as x:
             print(x, file=sys.stderr)
             return 1
