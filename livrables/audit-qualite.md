@@ -1,6 +1,6 @@
-# Audit qualité du registre — 2027-01-01
+# Audit qualité du registre — 2027-01-02
 
-110 alertes actives · 0 fiches avec au moins un constat · **0 bloquant(s)**, 0 alerte(s), 0 info(s).
+108 alertes actives · 0 fiches avec au moins un constat · **0 bloquant(s)**, 0 alerte(s), 0 info(s).
 
 Carte : **0 bloquant(s)**, 0 alerte(s) (cohérence carte/registre, voir la section dédiée).
 

@@ -7,8 +7,8 @@ itin: GR®34, traversée de Trébeurden (Côtes-d'Armor)
 sev: HAUTE
 validite: à compter du vendredi 01/01/2027 et jusqu'à nouvel ordre (arrêté municipal n°244)
 detection: 2026-12-31
-verif: 2027-01-01
-statut: ACTIF. 01/01 au matin : page de l'arrêté n°244 relue, inchangée, pas d'acte de levée. À relire le 02/01. Pleumeur-Bodou : rien sur le site de la mairie.
+verif: 2027-01-02
+statut: ACTIF. 02/01 au matin : page de l'arrêté n°244 et actualités relues, inchangées, pas d'acte de levée. À relire chaque jour.
 ordre: 314
 ---
 

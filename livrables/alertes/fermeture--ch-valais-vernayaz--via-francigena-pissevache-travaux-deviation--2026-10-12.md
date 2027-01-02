@@ -7,7 +7,7 @@ itin: Via Francigena (tronçon suisse, itinéraire 70, étape Saint-Maurice ↔ 
 sev: MOYENNE
 validite: depuis le 12/10/2026, durée indéterminée (échéance administrative au 31/01/2027 dans le flux officiel, id 2603239)
 detection: 2026-12-30
-verif: 2027-01-01
+verif: 2027-01-02
 statut: ACTIF. 31/12 : fichier du jour relu, avis inchangé. Flux officiel, id 2603239, segment 70.7, validé, modifié le 11/11/2026, avec tracé de déviation, sans texte. Signalé par le vérificateur du 29/12. Source officielle unique. À relire fin janvier.
 ordre: 307
 ---

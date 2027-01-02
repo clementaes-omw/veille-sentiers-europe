@@ -7,8 +7,8 @@ itin: GR®1 et GR®22 en forêt de Rambouillet, GR®1 en forêt de Marly, et tou
 sev: HAUTE
 validite: du vendredi 01/01/2027 à 6h au samedi 02/01/2027 à 12h (arrêté préfectoral du 31/12/2026)
 detection: 2027-01-01
-verif: 2027-01-01
-statut: ACTIF — NOUVEAU. AP du 31/12 lu en entier. À clôturer le 02/01 après 12h sauf prolongation.
+verif: 2027-01-02
+statut: ACTIF. 02/01 au matin : page d'Achères relue, aucune prolongation ni levée. À clôturer après 12h.
 ordre: 321
 ---
 

@@ -7,8 +7,8 @@ itin: GRP Haut-Languedoc et Vignobles (Hérault, boucles de Saint-Pons-de-Thomi�
 sev: INFO (itinéraire supprimé et débalisé, aucune interdiction d'accès)
 validite: durable, retrait définitif : homologation retirée, balisage et signalétique enlevés (annonce publiée le 23/12/2026, date des travaux non précisée)
 detection: 2026-12-25
-verif: 2026-12-25
-statut: ACTIF. NOUVEAU le 25/12. Article ffrandonnee.fr du 23/12/2026 lu ; il cite en référence l'infolettre du comité 34 de novembre-décembre 2025 : le débalisage peut donc être antérieur à l'annonce. L'article écrit « Tours dans le Pays au Languedoc et Vignobles », rapproché du « Tours dans le pays Haut-Languedoc et vignobles » présenté par la fédération en 2020 (quatre boucles, 300 km). Site du comité 34 en 403. À clôturer après quelques semaines d'information.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : article de la fédération relu par le vérificateur, inchangé. Article ffrandonnee.fr du 23/12/2026 lu ; il cite en référence l'infolettre du comité 34 de novembre-décembre 2025 : le débalisage peut donc être antérieur à l'annonce. L'article écrit « Tours dans le Pays au Languedoc et Vignobles », rapproché du « Tours dans le pays Haut-Languedoc et vignobles » présenté par la fédération en 2020 (quatre boucles, 300 km). Site du comité 34 en 403. À clôturer après quelques semaines d'information.
 ordre: 298
 ---
 
@@ -28,4 +28,4 @@ Aucun itinéraire de remplacement n'est publié. Ne pas compter sur les marques 
 
 ## Source
 
-[ffrandonnee.fr, Dans l'Hérault, un GR de Pays perd son homologation, 23/12/2026 (lu le 25/12/2026)](https://www.ffrandonnee.fr/s-informer/actualites/dans-l-herault-un-gr-de-pays-perd-son-homologation) ; [ffrandonnee.fr, À pied dans les piémonts et les coteaux viticoles du Haut-Languedoc, 31/01/2020 (lu le 25/12/2026)](https://www.ffrandonnee.fr/s-informer/actualites/a-pied-dans-les-piemonts-et-les-coteaux-viticoles-du-haut-languedoc)
+[ffrandonnee.fr, Dans l'Hérault, un GR de Pays perd son homologation, 23/12/2026 (lu le 25/12/2026, relu le 02/01/2027)](https://www.ffrandonnee.fr/s-informer/actualites/dans-l-herault-un-gr-de-pays-perd-son-homologation) ; [ffrandonnee.fr, À pied dans les piémonts et les coteaux viticoles du Haut-Languedoc, 31/01/2020 (lu le 25/12/2026)](https://www.ffrandonnee.fr/s-informer/actualites/a-pied-dans-les-piemonts-et-les-coteaux-viticoles-du-haut-languedoc)

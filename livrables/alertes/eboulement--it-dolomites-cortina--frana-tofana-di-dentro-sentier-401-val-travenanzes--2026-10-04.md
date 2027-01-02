@@ -7,14 +7,14 @@ itin: Sentier CAI 401 (Val Travenanzes, Cortina d'Ampezzo, Dolomites), hors trac
 sev: MOYENNE
 validite: fermeture par ordonnance n°171 du 04/10/2026, valable jusqu'à nouvel ordre, sans date de levée annoncée
 detection: 2026-10-17
-verif: 2026-12-26
-statut: ACTIF. 26/12 : ordonnance n°171 du 04/10/2026 lue en entier sur le site de la commune, en vigueur « fino a diversa nuova comunicazione ». Première page des avis de Cortina relue (jusqu'à l'ordonnance n°224 du 23/12) : aucune révocation. Albo pretorio non consulté.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : ordonnance n°171 du 04/10/2026 toujours en ligne ; première page des avis de Cortina relue (dernier avis : ordonnance n°224 du 23/12), aucune révocation. Albo pretorio non consulté.
 ordre: 262
 ---
 
 ## Portion concernée
 
-**Sentier CAI 401 du Val Travenanzes et ses accès, avec la zone de la Cengia Paolina, sous la face nord de la Tofana di Dentro (Cortina d'Ampezzo, Belluno).** Raison : un grand éboulement de roche s'est détaché de la face nord le 04/10/2026 en début d'après-midi et a coulé vers le Val Travenanzes ; des chutes de matériaux restaient actives lors des premières reconnaissances, et le maire a fermé la zone par ordonnance. L'ordonnance n°171 du 04/10/2026 vaut jusqu'à nouvelle communication. Au 26/12/2026, elle est toujours en ligne sur le site de la commune et aucune révocation n'a été trouvée parmi ses avis.
+**Sentier CAI 401 du Val Travenanzes et ses accès, avec la zone de la Cengia Paolina, sous la face nord de la Tofana di Dentro (Cortina d'Ampezzo, Belluno).** Raison : un grand éboulement de roche s'est détaché de la face nord le 04/10/2026 en début d'après-midi et a coulé vers le Val Travenanzes ; des chutes de matériaux restaient actives lors des premières reconnaissances, et le maire a fermé la zone par ordonnance. L'ordonnance n°171 du 04/10/2026 vaut jusqu'à nouvelle communication. Au 02/01/2027, elle est toujours en ligne sur le site de la commune et aucune révocation n'a été trouvée parmi ses avis.
 
 ## Alternative
 

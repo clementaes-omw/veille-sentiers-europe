@@ -10,8 +10,8 @@ itin: Aucun P1 confirmé ; [HYPOTHÈSE] la GTA (Grande Traversata delle Alpi) tr
 sev: MOYENNE (remontée INFO → MOYENNE le 05/12/2026 : l'ordonnance de Coggiola n°44 du 01/12/2026 confirme que les sentiers G04 et G07 restent fermés)
 validite: sentiers G04 et G07 fermés au transit piéton jusqu'à nouvel ordre (ordonnance de Coggiola n°44 du 01/12/2026, sans échéance) ; sentier G08 rouvert depuis le 01/12/2026 ; Rifugio Monte Barone rouvert le 17/10/2026 ; incendie éteint depuis le 21/08/2026
 detection: 2026-08-29
-verif: 2026-12-26
-statut: ACTIF. 26/12 : page d'accueil de la commune de Coggiola relue, l'ordonnance n°44 du 01/12/2026 (réouverture du G08) reste la dernière sur les sentiers ; G04 et G07 toujours fermés. Non lus : texte complet de l'ordonnance n°34 (zone de l'Alpe Ponasca), albo de Postua et de Curino ; état de G1, G1A, G10A, G5 et H31 non publié.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : page d'accueil de la commune de Coggiola relue, l'ordonnance n°44 du 01/12/2026 (réouverture du G08) reste la dernière sur les sentiers ; G04 et G07 toujours fermés. Non lus : texte complet de l'ordonnance n°34 (zone de l'Alpe Ponasca), albo de Postua et de Curino ; état de G1, G1A, G10A, G5 et H31 non publié.
 ordre: 211
 ---
 

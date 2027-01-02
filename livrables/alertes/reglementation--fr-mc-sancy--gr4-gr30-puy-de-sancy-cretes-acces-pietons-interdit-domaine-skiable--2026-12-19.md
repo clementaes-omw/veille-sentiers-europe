@@ -7,14 +7,14 @@ itin: GR®4 et GR®30 (puy de Sancy et crêtes du Sancy, Le Mont-Dore)
 sev: HAUTE (interdiction d'accès à pied et en raquettes en vigueur sur tout le domaine skiable de Super-Besse depuis le 19/12/2026 et sur celui du Mont-Dore depuis son ouverture le 22/12/2026)
 validite: Super-Besse : du 19/12/2026 au 21/03/2027 sur tout le domaine skiable ; Mont-Dore : pendant l'ouverture du domaine skiable, ouvert depuis le 22/12/2026 et annoncé jusqu'au 21/03/2027 ; fréquentation des secteurs d'altitude fortement déconseillée sans crampons (plaques de neige verglacées, page de l'office du 15/12/2026)
 detection: 2026-12-08
-verif: 2027-01-01
-statut: ACTIF. 31/12 : page des chemins de l'office de tourisme relue (toujours datée du 15/12), interdictions inchangées au Mont-Dore (domaine ouvert depuis le 22/12) et à Super-Besse (depuis le 19/12).
+verif: 2027-01-02
+statut: ACTIF. 02/01 : page des chemins de l'office de tourisme relue (toujours datée du 15/12), interdictions inchangées au Mont-Dore (domaine ouvert depuis le 22/12) et à Super-Besse (depuis le 19/12).
 ordre: 290
 ---
 
 ## Portion concernée
 
-**Tout le domaine skiable de Super-Besse, sur l'autre versant du puy de Sancy (1 885 m) par rapport au Mont-Dore : accès à pied et en raquettes interdit du 19/12/2026 au 21/03/2027. Domaine skiable du Mont-Dore, secteur du puy de Sancy : même interdiction depuis l'ouverture du domaine, le 22/12/2026.** Raison : l'ouverture des domaines skiables, d'après l'office de tourisme du massif ; l'arrêté municipal du Mont-Dore auquel renvoie l'office de tourisme interdit les pistes de ski aux piétons et aux raquettes. Le domaine du Mont-Dore a ouvert le 22/12/2026, jusqu'au 21/03/2027 selon les dates annoncées : l'interdiction s'y applique donc désormais. La page de l'office de tourisme maintient les deux interdictions au 01/01/2027. Les crêtes du Sancy, la vallée de Chaudefour, le GR®4 et le GR®30 ne sont pas interdits hors des domaines skiables, à l'exception, dans la réserve naturelle de Chaudefour, du sentier de la crête de Coq jusqu'au puy de Cacadogne, interdit par arrêté préfectoral ; l'office signale sur ces secteurs d'importantes plaques de neige verglacées et en déconseille fortement la fréquentation sans crampons d'alpinisme ni équipement de montagne.
+**Tout le domaine skiable de Super-Besse, sur l'autre versant du puy de Sancy (1 885 m) par rapport au Mont-Dore : accès à pied et en raquettes interdit du 19/12/2026 au 21/03/2027. Domaine skiable du Mont-Dore, secteur du puy de Sancy : même interdiction depuis l'ouverture du domaine, le 22/12/2026.** Raison : l'ouverture des domaines skiables, d'après l'office de tourisme du massif ; l'arrêté municipal du Mont-Dore auquel renvoie l'office de tourisme interdit les pistes de ski aux piétons et aux raquettes. Le domaine du Mont-Dore a ouvert le 22/12/2026, jusqu'au 21/03/2027 selon les dates annoncées : l'interdiction s'y applique donc désormais. La page de l'office de tourisme maintient les deux interdictions au 02/01/2027. Les crêtes du Sancy, la vallée de Chaudefour, le GR®4 et le GR®30 ne sont pas interdits hors des domaines skiables, à l'exception, dans la réserve naturelle de Chaudefour, du sentier de la crête de Coq jusqu'au puy de Cacadogne, interdit par arrêté préfectoral ; l'office signale sur ces secteurs d'importantes plaques de neige verglacées et en déconseille fortement la fréquentation sans crampons d'alpinisme ni équipement de montagne.
 
 ## Alternative
 

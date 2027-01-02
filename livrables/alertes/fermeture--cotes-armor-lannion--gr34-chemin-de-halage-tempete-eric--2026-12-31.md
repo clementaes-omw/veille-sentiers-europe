@@ -7,8 +7,8 @@ itin: GR®34, traversée de Lannion (Côtes-d'Armor)
 sev: HAUTE
 validite: du jeudi 31/12/2026 à 19h jusqu'à la sécurisation des sites, sans date de fin annoncée
 detection: 2026-12-31
-verif: 2027-01-01
-statut: ACTIF. 01/01 au matin : bandeau de lannion.bzh relu, inchangé ; arrêté non trouvé. À relire le 02/01 : réouverture.
+verif: 2027-01-02
+statut: ACTIF. 02/01 au matin : bandeau de lannion.bzh relu, inchangé, aucune réouverture ; arrêté non trouvé. À relire chaque jour.
 ordre: 313
 ---
 

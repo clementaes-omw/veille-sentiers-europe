@@ -7,8 +7,8 @@ itin: Aucun P1 ; Rifugio De Doo (San Nicolò di Comelico, Belluno), hors tracé 
 sev: INFO
 validite: fermé pour l'hiver 2026-2027 ; réouverture espérée pour l'été 2027, sans date
 detection: 2026-12-05
-verif: 2026-12-26
-statut: ACTIF. 26/12 : une recherche, aucune publication nouvelle. Source unique : il Dolomiti du 03/12/2026, qui reprend la publication des gérants ; aucun avis du propriétaire ni de la commune lu. INFO : refuge isolé, hors itinéraire de longue distance suivi.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : recherche ciblée, aucune publication nouvelle. Source unique : il Dolomiti du 03/12/2026, qui reprend la publication des gérants ; aucun avis du propriétaire ni de la commune lu. INFO : refuge isolé, hors itinéraire de longue distance suivi.
 ordre: 288
 ---
 

@@ -8,14 +8,14 @@ sev: MOYENNE
 validite: éboulement du 10/09/2026 ; route et parking restent fermés jusqu'à nouvel ordre, le
   temps des vérifications de sécurité, sans échéance de réouverture annoncée à ce jour
 detection: 2026-09-12
-verif: 2026-12-26
-statut: ACTIF. 26/12 : ordonnance n°16 du 10/08 lue. Son plan ne comprend pas le parking (hors de la zone, à l'ouest, au-delà du sentier 472) : l'interdiction du parking repose sur les propos du maire (il nordest, 13/09), aucun autre acte trouvé. Aucune réouverture trouvée. État hivernal de la route inconnu.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : recherche ciblée, aucune réouverture trouvée. Ordonnance n°16 du 10/08 : son plan ne comprend pas le parking, l'interdiction repose sur les propos du maire (il nordest, 13/09), aucun autre acte trouvé. État hivernal de la route inconnu.
 ordre: 227
 ---
 
 ## Portion concernée
 
-**Route et parking du Passo Staulanza, commune de Borca di Cadore (Belluno), au pied du Monte Pelmo.** Raison : un éboulement survenu le 10/09/2026 en fin d'après-midi a recouvert une partie du parking et de la route forestière menant au Rifugio Città di Fiume. Le 13/09/2026, le maire indique qu'une nouvelle coulée a atteint le parking et que celui-ci est compris dans la zone interdite par son ordonnance sur le versant nord-ouest du Pelmo, fermée par une barrière. Aucune réouverture n'est publiée au 26/12/2026. Le plan de l'ordonnance du 10/08/2026 ne comprend pas le parking, et aucun acte ultérieur qui l'ajoute n'a été trouvé.
+**Route et parking du Passo Staulanza, commune de Borca di Cadore (Belluno), au pied du Monte Pelmo.** Raison : un éboulement survenu le 10/09/2026 en fin d'après-midi a recouvert une partie du parking et de la route forestière menant au Rifugio Città di Fiume. Le 13/09/2026, le maire indique qu'une nouvelle coulée a atteint le parking et que celui-ci est compris dans la zone interdite par son ordonnance sur le versant nord-ouest du Pelmo, fermée par une barrière. Aucune réouverture n'est publiée au 02/01/2027. Le plan de l'ordonnance du 10/08/2026 ne comprend pas le parking, et aucun acte ultérieur qui l'ajoute n'a été trouvé.
 
 ## Alternative
 

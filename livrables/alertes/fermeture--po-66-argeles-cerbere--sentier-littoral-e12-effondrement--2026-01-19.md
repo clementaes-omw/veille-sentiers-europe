@@ -8,7 +8,7 @@ sev: MOYENNE
 validite: sentier fermé jusqu'à nouvel ordre entre Bernardi et Paulilles (Port-Vendres) depuis le 16/10/2026, avec détour, toujours affiché le 27/12/2026 ; Criques de Porteils ↔ plage de l'Ouille (Argelès) annoncé rouvert par le comité FFRandonnée le 19/09/2026, avis de fermeture d'août toujours en ligne ; Grandes Elmes (Banyuls, itinéraire bis) et Aloès ↔ RD914 (Cerbère) sans levée officielle publiée depuis le communiqué préfectoral du 08/06/2026
 detection: 2026-07-26
 verif: 2026-12-27
-statut: ACTIF — CHANGÉ. 27/12 : avis du comité FFRandonnée 66 du 19/09/2026 enfin lu (localisation : Criques de Porteils, entre le Racou et Collioure ; « à nouveau ouvert », « d'Argelès à Cerbère ») ; avis de la CC ACVI lu aussi (publié le 07/08, modifié le 18/08/2026 d'après les métadonnées), antérieur : c'est lui que cotepo.fr citait le 10/10 comme non daté. Fiche OT Port-Vendres relue, bandeau Paulilles ↔ Bernardi inchangé. Reste : arrêtés municipaux d'Argelès (Porteils), Banyuls (Grandes Elmes), Cerbère (Aloès) ; ville-cerbere.fr injoignable.
+statut: ACTIF. 27/12 : avis du comité FFRandonnée 66 du 19/09/2026 enfin lu (localisation : Criques de Porteils, entre le Racou et Collioure ; « à nouveau ouvert », « d'Argelès à Cerbère ») ; avis de la CC ACVI lu aussi (publié le 07/08, modifié le 18/08/2026 d'après les métadonnées), antérieur : c'est lui que cotepo.fr citait le 10/10 comme non daté. Fiche OT Port-Vendres relue, bandeau Paulilles ↔ Bernardi inchangé. Reste : arrêtés municipaux d'Argelès (Porteils), Banyuls (Grandes Elmes), Cerbère (Aloès) ; ville-cerbere.fr injoignable.
 ordre: 55
 ---
 

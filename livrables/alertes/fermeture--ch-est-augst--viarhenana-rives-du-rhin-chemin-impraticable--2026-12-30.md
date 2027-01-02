@@ -7,8 +7,8 @@ itin: ViaRhenana (Suisse, itinéraire 60, étape 10, Rheinfelden ↔ Basel)
 sev: MOYENNE
 validite: 30/12/2026 → 31/01/2027 (flux officiel id 2607915) ; site de Rheinlehne, juste à l'ouest : 20/01/2026 → 29/01/2027 (id 2596246)
 detection: 2026-12-31
-verif: 2027-01-01
-statut: ACTIF — CHANGÉ. 01/01 : avis 2596246 (Rheinlehne) ajouté, contigu à l'avis 2607915, relu sans changement. Cause contradictoire à Augst entre les versions allemande et française ; aucun avis communal trouvé.
+verif: 2027-01-02
+statut: ACTIF. 01/01 : avis 2596246 (Rheinlehne) ajouté, contigu à l'avis 2607915, relu sans changement. Cause contradictoire à Augst entre les versions allemande et française ; aucun avis communal trouvé.
 ordre: 317
 ---
 
