@@ -278,12 +278,17 @@ def texte_fin(fiches: list, maint: datetime) -> str:
     return f"Mise à jour. {nom_evenement(fiches)}{', '.join(morceaux)}. {fin}"
 
 
-def stats_semaine(ref) -> dict:
-    """Les chiffres du récapitulatif, comptés dans le registre."""
+def stats_semaine(maint: datetime) -> dict:
+    """Les chiffres du récapitulatif, comptés dans le registre. « En cours » exclut une interdiction échue
+    et une interdiction qui n'a pas commencé : le site les suit, mais elles ne s'appliquent pas ce jour-là."""
+    ref = maint.date()
     debut, cartes = ref - timedelta(days=6), list(registre().values())
     def dans(iso):
         return bool(iso) and debut.isoformat() <= iso[:10] <= ref.isoformat()
-    actives = [c for c in cartes if not b.est_close(c)]
+    def commencee(c):
+        d = m.lit_dates(c["validite"]).debut
+        return not d or d <= ref
+    actives = [c for c in situation(cartes, maint)["en_cours"] if commencee(c)]
     neuves = [c for c in cartes if dans(c["detection"]) and not b.est_doublon(c)]
     return {"debut": debut, "actives": len(actives), "neuves": len(neuves),
             "rouges": sum(b.sev_class(c["sev"]) == "haute" for c in actives),
@@ -291,8 +296,9 @@ def stats_semaine(ref) -> dict:
                           and dans(b.date_cloture(c)))}
 
 
-def texte_recap(ref) -> str:
-    s = stats_semaine(ref)
+def texte_recap(maint: datetime) -> str:
+    ref = maint.date()
+    s = stats_semaine(maint)
     def n(k, un, plusieurs):
         return f"{s[k] or 'aucune'} {un if s[k] < 2 else plusieurs}"
     return (f"Sentiers d'Europe, semaine du {jour(s['debut'])} au {jour(ref)} : "
@@ -324,7 +330,7 @@ def attendu(p: dict, fiches: list, maint: datetime) -> str:
     aucun contrôle de mots n'attrape toutes les façons d'écrire une chose fausse."""
     if p["type"] == "annonce":
         return texte_annonce(fiches, maint.date())
-    return texte_fin(fiches, maint) if p["type"] in ("levee", "correction") else texte_recap(maint.date())
+    return texte_fin(fiches, maint) if p["type"] in ("levee", "correction") else texte_recap(maint)
 
 
 def affiche(p: dict) -> str:
