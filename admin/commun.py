@@ -24,6 +24,7 @@ JOURNAL = ADMIN / "journal.csv"
 MISSIONS = ADMIN / "missions.csv"
 SOCIAL = ADMIN / "social"
 ENVOIS = SOCIAL / "envois.csv"
+REGLES = ADMIN / "regles.json"       # textes des posts du jeudi, montrés à l'éditeur par lots
 
 RESEAUX = ("bluesky", "facebook", "instagram")
 MODES = ("dry-run", "approval", "live")

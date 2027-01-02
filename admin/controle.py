@@ -185,6 +185,8 @@ def echeance(cadence: str, jour: date):
     """Date à partir de laquelle la mission est due si elle n'a pas été faite depuis. None : sur événement."""
     if cadence == "jour":
         return jour
+    if cadence == "jeudi":                                # un jeudi manqué ne se rattrape pas le lendemain
+        return jour if jour.weekday() == 3 else None
     if cadence in ("lundi", "vendredi"):
         e = jour - timedelta(days=(jour.weekday() - (0 if cadence == "lundi" else 4)) % 7)
         return e if e >= MISE_EN_SERVICE else None
@@ -208,7 +210,7 @@ def missions_dues(jour: date, missions: list, journal: list) -> dict:
         e = echeance(m_["cadence"], jour)
         if m_.get("attend") or e is None or fait.get(m_["id"], "") >= e.isoformat():
             continue
-        (courtes if m_["cadence"] in ("jour", "lundi", "vendredi") else
+        (courtes if m_["cadence"] in ("jour", "lundi", "jeudi", "vendredi") else
          demandes if m_.get("autonomie") in ("Demande", "Éditeur") else entretien).append(m_)
     recentes = max((fait.get(m_["id"], "") for m_ in missions if m_.get("autonomie") == "Demande"
                     and m_["cadence"] in ("mois", "trimestre")), default="")

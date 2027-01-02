@@ -2,6 +2,7 @@
 //   node admin/visuel.js _site /alertes/<adresse>/ admin/social/images/<nom>.jpg [--date=AAAA-MM-JJ] [--titre=… --lieux=A|B|…] [--fond=jaune]
 // Avec --date, un bandeau sous le titre écrit les dates de la mesure et « Vérifié le … », lus sur la page ; une
 // page vérifiée un autre jour est refusée. --titre et --lieux servent aux annonces groupées (social.py les fournit).
+// Un post du jeudi (règle de bivouac) part de la page /bivouac/, avec --galet=Haut|bas et --source=…, et dit « Règle lue le ».
 // --fond change le champ de couleur de la charte (.f-… de style.css) ; le galet « Alerte rouge » reste, avec sa couleur.
 // Instagram l'exige : l'image y reste en ligne après la levée, et doit rester vraie ce jour-là.
 // L'image reprend le haut de la page tel quel : titre, sentier, carte. Aucun texte n'est refait à la main,
@@ -9,7 +10,7 @@
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const option = n => (process.argv.find(x => x.startsWith(`--${n}=`)) || '').slice(n.length + 3);
-const datee = option('date'), titre = option('titre'), fond = option('fond'), lieux = option('lieux').split('|').filter(Boolean);
+const datee = option('date'), titre = option('titre'), fond = option('fond'), etiquette = option('galet'), source = option('source'), lieux = option('lieux').split('|').filter(Boolean);
 const [racine, adresse, sortie] = process.argv.slice(2).filter(x => !x.startsWith('--'));
 if (!sortie) { console.error('usage : node admin/visuel.js <_site> </alertes/…/> <sortie.jpg>'); process.exit(2); }
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
@@ -34,7 +35,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     // Le premier bandeau remplit l'image : rien de la bande suivante n'est coupé au bord.
     await p.addStyleTag({ content: '.ar-nav,.ar-loupe,main .ar-cherche{visibility:hidden!important}' });
     // Le galet à garder est celui qui porte un texte : les autres sont des roches de décor.
-    await p.evaluate(([h, datee, titre, lieux, fond]) => {
+    await p.evaluate(([h, datee, titre, lieux, fond, etiquette, source]) => {
       const bande = document.querySelector('main .ar-bande');
       if (!bande) throw new Error('page sans bandeau');
       if (fond) {
@@ -44,7 +45,18 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
       }
       const marge0 = bande.getBoundingClientRect().left;
       if (titre) {                                       // annonce groupée : un titre et des lieux, sans carte
-        const galet = [...bande.querySelectorAll('.ar-galet')].find(x => x.textContent.trim()), r = galet && galet.getBoundingClientRect();
+        let galet = [...bande.querySelectorAll('.ar-galet')].find(x => x.textContent.trim()), r = galet && galet.getBoundingClientRect();
+        if (etiquette) {                                 // le galet le plus rond du décor, habillé
+          const sombre = fond === 'foret', i = document.createElement('i');
+          galet = bande.querySelectorAll('.ar-roches .ar-galet')[2].cloneNode(true);
+          r = { width: 104, height: 97 };
+          galet.querySelector('i').remove();
+          galet.querySelector('svg').style.cssText = `position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:${sombre ? '#FFC629' : '#17251C'}`;
+          i.className = 'ar-titre';
+          i.append(...etiquette.split('|').flatMap((x, n) => n ? [document.createElement('br'), x] : [x]));
+          i.style.cssText = `position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-style:normal;font-size:16px;line-height:1.05;translate:none;color:${sombre ? '#17251C' : '#fff'}`;
+          galet.append(i);
+        }
         for (const x of [...bande.children]) if (!x.querySelector('.ar-titre--h1') && !x.matches('.ar-roches')) x.remove();
         for (const x of bande.querySelectorAll('.ar-signe')) x.remove();      // le numéro d'un seul sentier ne vaut pas pour tous
         const h = bande.querySelector('.ar-titre--h1'), liste = document.createElement('ul');
@@ -52,12 +64,18 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
         liste.style.cssText = `list-style:none;margin:16px 0 0;padding:0;font-weight:600;font-size:${lieux.length > 5 ? 15 : 18}px;line-height:1.4`;
         const vus = lieux.length > 7 ? [...lieux.slice(0, 6), `et ${lieux.length - 6} autres lieux`] : lieux;   // tous sont dans la légende
         for (const x of vus) liste.append(Object.assign(document.createElement('li'), { textContent: x }));
+        if (etiquette) while (h.nextSibling) h.nextSibling.remove();          // le chapeau et la recherche de /bivouac/
         h.after(liste);
         if (galet) {
           const cadre = document.createElement('div');       // même repère de taille que l'affiche du site
           cadre.style.cssText = `position:fixed;right:${marge0 + 14}px;bottom:${marge0 + 112}px;width:${r.width}px;height:${r.height}px;z-index:2`;
           galet.style.cssText += ';position:static;width:100%;height:100%';
           cadre.append(galet); bande.append(cadre);
+          const c = cadre.getBoundingClientRect(), gene = [...liste.children].some(x => {
+            const t = document.createRange(); t.selectNodeContents(x); const q = t.getBoundingClientRect();
+            return q.right > c.left && q.bottom > c.top;
+          });
+          if (etiquette && gene) throw new Error('le galet couvre une ligne : raccourcir le titre ou les lignes');
         }
       }
       // « L’ / Argentière », « sud- / ouest » : un mot composé ne se coupe pas en fin de ligne
@@ -74,17 +92,17 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
       const marge = bande.getBoundingClientRect().left;
       let bas = h - marge;
       if (datee) {
-        const lu = [...document.querySelectorAll('.ar-dl div')].find(x => /^Vérifiée le/.test(x.textContent));
+        const lu = !source && [...document.querySelectorAll('.ar-dl div')].find(x => /^Vérifiée le/.test(x.textContent));
         const jour = lu && lu.querySelector('time');
-        if (!jour || jour.dateTime !== datee) throw new Error(`alerte vérifiée le ${jour && jour.dateTime}, pas le ${datee}`);
+        if (!source && (!jour || jour.dateTime !== datee)) throw new Error(`alerte vérifiée le ${jour && jour.dateTime}, pas le ${datee}`);
         const pied = document.createElement('section');
         pied.className = 'ar-bande f-encre';
         pied.style.cssText = `position:fixed;left:${marge}px;right:${marge}px;bottom:${marge}px;margin:0;padding:18px 20px 20px;z-index:9;min-height:0`;
         const MOIS = { janv: 'janvier', 'févr': 'février', avr: 'avril', juil: 'juillet', sept: 'septembre', oct: 'octobre', nov: 'novembre', 'déc': 'décembre' };
-        const dates = titre ? 'Dates et sources : alertes-rando.info' : [...document.querySelectorAll('.ar-dates > div')].map(x => [...x.children].map(y => y.textContent.trim()).join(' ')).join(', ')
+        const dates = source ? 'Source : ' + source : titre ? 'Dates et sources : alertes-rando.info' : [...document.querySelectorAll('.ar-dates > div')].map(x => [...x.children].map(y => y.textContent.trim()).join(' ')).join(', ')
           .replace(', au ', ' au ').replace(/(janv|févr|avr|juil|sept|oct|nov|déc)\./g, (_, x) => MOIS[x]);
         for (const [texte, style] of [[dates && dates[0].toUpperCase() + dates.slice(1), 'font-weight:600;font-size:16px;line-height:1.3;margin:0 0 4px'],
-          ['Vérifié le ' + jour.textContent.trim(), '']]) {
+          [source ? 'Règle lue le ' + new Date(datee + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ') : 'Vérifié le ' + jour.textContent.trim(), '']]) {
           if (!texte) continue;
           const e = document.createElement('p');
           e.textContent = texte;
@@ -121,7 +139,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
           if (g) g.style.cssText += `;transform-origin:0 0;transform:scale(${1 / k});left:${(r.left - c.left) / k}px;top:${4 / k}px`;
         }
       }
-    }, [540, datee, titre, lieux, fond]);
+    }, [540, datee, titre, lieux, fond, etiquette, source]);
     await p.waitForTimeout(600);
     fs.mkdirSync(path.dirname(sortie), { recursive: true });
     for (const quality of [88, 75, 60]) {

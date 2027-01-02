@@ -1,0 +1,85 @@
+[
+  {
+    "id": "haut-jura",
+    "jeudi": "2027-01-07",
+    "titre": "Haut-Jura : votre tente a une saison",
+    "lignes": ["Oui, de 19 h à 9 h, près des sentiers balisés", "Non du 15 décembre au 30 juin", "dans les forêts d’altitude protégées"],
+    "galet": "Selon|la date",
+    "source": "Parc naturel régional du Haut-Jura",
+    "court": "Haut-Jura : votre tente a une saison. Bivouac autorisé de 19 h à 9 h tout près des sentiers balisés, mais interdit du 15 décembre au 30 juin dans cinq forêts d’altitude, dont le Massacre et le Risoux. Règle lue le {date} sur le site du parc.\nLes autres parcs : {lien}",
+    "long": "Haut-Jura : votre tente a une saison.\n\nLe parc autorise le bivouac, de 19 h à 9 h, tout près des sentiers balisés, des villages ou des refuges. Mais du 15 décembre au 30 juin, il est interdit dans cinq forêts d’altitude : le Massacre, le Bois de Ban-Arobiers, le Risoux, la Haute-Joux et la Combe Noire.\n\nLa Réserve naturelle de la Haute Chaîne du Jura a sa propre règle : la nuit s’y passe sans tente.\n\nAvant de partir, regardez dans quelle forêt tombe votre nuit.\n\nRègle lue le {date} sur le site du Parc naturel régional du Haut-Jura. Les autres parcs : {lien}",
+    "preuves": {
+      "https://www.parc-haut-jura.fr/tourisme/le-bivouac/": [
+        "le bivouac se pratique entre 19h et 9h du matin",
+        "Autorisé dans le Parc naturel régional du Haut-Jura",
+        "à proximité immédiate des sentiers balisés, des villages ou des refuges",
+        "du 15 décembre au 30 juin : Forêts du Massacre, du Bois de Ban-Arobiers, du Risoux, de la Haute-Joux, et de la Combe Noire",
+        "Réglementé dans la Réserve naturelle nationale de la Haute-Chaîne du Jura",
+        "se faire sans abri"
+      ]
+    },
+    "approbation": null
+  },
+  {
+    "id": "calanques",
+    "jeudi": "2027-01-14",
+    "titre": "Dormir dans les Calanques ? Non.",
+    "lignes": ["Ni en été, ni en hiver", "Ni sous tente, ni à la belle étoile", "Ni au bord des routes du cœur de parc"],
+    "galet": "Bivouac|interdit",
+    "source": "Parc national des Calanques",
+    "court": "Dormir dans les Calanques ? Non. Ni en été, ni en hiver, ni sous tente, ni à la belle étoile, ni en véhicule. L’interdiction vaut toute l’année dans le cœur du parc. Règle lue le {date} sur le site du parc national.\nLes autres parcs : {lien}",
+    "long": "Dormir dans les Calanques ? Non.\n\nNi en été, ni en hiver. Ni sous tente, ni à la belle étoile, ni dans un véhicule. L’interdiction vaut toute l’année dans le cœur du parc national, et au bord des routes qui le traversent.\n\nPrévoyez votre nuit en dehors, et gardez les Calanques pour la journée.\n\nRègle lue le {date} sur le site du Parc national des Calanques. Les autres parcs : {lien}",
+    "preuves": {
+      "https://www.calanques-parcnational.fr/fr/actualites/camping-sauvage-et-bivouac-rappel-des-reglementations-et-des-bons-gestes": [
+        "les interdictions suivantes, valables toute l’année",
+        "Bivouaquer et camper par tout moyen : à la belle étoile, sous tente, dans un véhicule",
+        "les abords des routes traversant le cœur du Parc national"
+      ]
+    },
+    "approbation": null
+  },
+  {
+    "id": "haute-chaine-du-jura",
+    "jeudi": "2027-01-21",
+    "titre": "Haute Chaîne du Jura : la nuit, oui. La tente, non.",
+    "lignes": ["De 19 h à 9 h, une seule nuit par site", "À 20 mètres au plus d’un sentier balisé", "Hors zones de quiétude actives"],
+    "galet": "Sans|tente",
+    "source": "arrêté préfectoral du 16 octobre 2017",
+    "court": "Haute Chaîne du Jura : la nuit, oui. La tente, non. Bivouac sans abri, de 19 h à 9 h, à 20 mètres au plus d’un sentier balisé, hors alpages occupés et zones de quiétude actives. Arrêté préfectoral de 2017, lu le {date}.\nLes autres parcs : {lien}",
+    "long": "Haute Chaîne du Jura : la nuit, oui. La tente, non.\n\nDans la réserve naturelle, l’arrêté du préfet autorise le bivouac de 19 h à 9 h, une seule nuit par site, à 20 mètres au plus d’un sentier balisé autorisé et hors des alpages occupés par le bétail. Tente, bâche et véhicule sont interdits. Seule exception : la nécessité absolue, comme une météo dangereuse.\n\nLe piège : les zones de quiétude de la faune. Quand elles sont actives, on n’y dort pas du tout. Regardez leur carte avant de choisir votre étape.\n\nLes chiens sont interdits dans la réserve, même en laisse.\n\nArrêté préfectoral du 16 octobre 2017, lu le {date} sur le site de la réserve. Les autres parcs : {lien}",
+    "preuves": {
+      "https://www.rnn-hautechainedujura.fr/composants/uploads/2017/10/AP-bivouac-signe.pdf": [
+        "sans abri (sauf en cas de nécessité absolue : conditions météorologiques et sécurité de la personne",
+        "19h00 le soir à 9h00 le matin",
+        "pour une seule et unique nuitée par site",
+        "à une distance maximale de vingt mètres des sentiers balisés autorisés",
+        "en dehors des alpages occupés par le bétail",
+        "L’utilisation de tout abri, tente, tarp, véhicule ou autre, est strictement interdite",
+        "Il est interdit de bivouaquer dans les zones de quiétude de la faune sauvage (ZQFS) lorsque celles-ci sont actives"
+      ],
+      "https://www.rnn-hautechainedujura.fr/reglementation/interdits-en-rnn/": [
+        "l’Arrêté préfectoral du 16 octobre 2017 fixe les conditions de la pratique du bivouac",
+        "Les chiens sont interdits et ce, même tenus en laisse"
+      ]
+    },
+    "approbation": null
+  },
+  {
+    "id": "qui-decide",
+    "jeudi": "2027-01-28",
+    "titre": "Bivouac : qui décide vraiment ?",
+    "lignes": ["Le parc national", "La réserve naturelle, biologique ou de chasse", "L’arrêté de protection de biotope", "La commune"],
+    "galet": "Bon|réflexe",
+    "source": "Parc du Haut-Languedoc, page de 2024",
+    "court": "Bivouac : qui décide vraiment ? Un parc national, une réserve, un arrêté de protection de biotope. Et la commune, qu’on oublie souvent : si le site du parc ne dit rien, appelez la mairie. Liste lue le {date} sur le site du parc du Haut-Languedoc.\nLes règles par parc : {lien}",
+    "long": "Bivouac : qui décide vraiment ?\n\nUn parc national. Une réserve naturelle, biologique ou de chasse. Un arrêté de protection de biotope. Et la commune, qu’on oublie souvent.\n\nMême sans règle locale, il faut l’accord du propriétaire ou du gestionnaire du terrain.\n\nSi le site du parc ne dit rien, appelez la mairie du lieu où vous comptez dormir.\n\nListe lue le {date} sur le site du Parc naturel régional du Haut-Languedoc. Les règles par parc : {lien}",
+    "preuves": {
+      "https://www.parc-haut-languedoc.fr/actualites/legislation-bivouac-feu": [
+        "avec l'accord du propriétaire ou gestionnaire du terrain",
+        "Le bivouac peut être réglementé (par arrêté ou décret) par : Les parcs nationaux Les réserves naturelles Les réserves biologiques Les réserves nationales de chasse et de faune sauvage Les arrêtés de protection du biotope Les communes",
+        "Contacter les mairies"
+      ]
+    },
+    "approbation": null
+  }
+]

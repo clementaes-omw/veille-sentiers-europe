@@ -36,6 +36,10 @@
 | Signaler une levée | `python3 admin/social.py brouillon bluesky levee CLÉ… --cible ID` : l'annonce reste en ligne ; sur Instagram, c'est un commentaire |
 | Corriger ou retirer | `python3 admin/social.py brouillon bluesky correction CLÉ… --cible ID` (ou `retrait`) ; `--en-reponse` garde l'annonce et publie dessous (Bluesky ; seule forme possible sur Instagram) |
 | Récapitulatif | `python3 admin/social.py recap instagram --image F --alt T [--essai]` |
+| Posts du jeudi : textes, accord, règle due | `python3 admin/social.py regles` |
+| Relire les sources d'une règle | `python3 admin/lecture.py --lancer 'regle|ID'` |
+| Écrire le post du jeudi | `python3 admin/social.py brouillon bluesky regle 'regle|ID' [--essai]` |
+| Enregistrer l'accord sur un lot | `python3 admin/social.py approuver-regles ID… --message ID` |
 | Tout contrôler, essais compris | `python3 admin/social.py verifier` |
 | Enregistrer la relecture | `python3 admin/social.py relecture F PASS --source URL --motif T` |
 | Enregistrer l'accord | `python3 admin/social.py approuver F --message ID` |

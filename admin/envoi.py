@@ -133,7 +133,8 @@ def passe(clients=None, persiste=pousse, pause=PAUSE, maint=None, md=None, dossi
     lot = social.publications(dossier) if dossier else social.publications()
     autres, bilan, ouverts = [p for _, p in lot], {}, {}
     # une correction passe avant une annonce : d'abord ne plus tromper
-    lot.sort(key=lambda fp: fp[1].get("type") in social.COMPTES)
+    # une règle du jeudi passe en dernier : si deux alertes prennent la journée, elle attend le jeudi suivant
+    lot.sort(key=lambda fp: (fp[1].get("type") in social.COMPTES, fp[1].get("type") == "regle"))
     for f, p in lot:
         if (arret or ARRET).exists():
             print("Interrupteur admin/ARRET présent : rien ne part.")

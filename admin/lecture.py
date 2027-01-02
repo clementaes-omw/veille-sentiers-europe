@@ -9,6 +9,7 @@ les ouvre vraiment (lecture.yml) et en écrit le texte brut, avec l'heure, dans 
     python3 admin/lecture.py [CLÉ…]            lit ici (c'est ce que fait GitHub Actions)
 
 Sans clé : les sources officielles de toutes les alertes annonçables aujourd'hui.
+Une clé `regle|…` lit les sources d'un post du jeudi et y cherche, mot pour mot, les phrases qui le prouvent.
 
 Un refus est respecté : robots.txt qui interdit, page en 401, 403 ou 429, page de vérification. Il n'y a ni navigateur
 déguisé, ni nouvel essai par un autre chemin. La source est alors « refusée », et l'alerte ne s'annonce pas.
@@ -189,8 +190,16 @@ def cibles(cles: list, maint: datetime) -> dict:
     if not cles:
         tous = social.candidats(maint, cartes, [])["annoncables"]
         cles = sorted({c for groupes in tous.values() for g in groupes for c in g})
-    return {k: [u for u in a_relire(cartes[k]) if social.est_officielle(u, cartes[k])] if k in cartes else []
+    return {k: list(social.regles()[k]["preuves"]) if k in social.regles() else
+            [u for u in a_relire(cartes[k]) if social.est_officielle(u, cartes[k])] if k in cartes else []
             for k in cles}
+
+
+def preuves_absentes(attendues: list, texte: str) -> list:
+    """Les phrases de la règle que la page ne contient plus. Seuls la ponctuation et les blancs peuvent différer."""
+    plat = lambda t: " " + " ".join(re.findall(r"\w+", b.fold_txt(t))) + " "
+    page = plat(texte)
+    return [x for x in attendues if plat(x) not in page]
 
 
 def sur_accueil(cartes: dict, cles: list) -> dict:
@@ -218,6 +227,7 @@ def rapport(cles: list, maint: datetime) -> None:
     print(f"::stop-commands::{jeton}")
     print("=== LECTURE " + maint.isoformat(timespec="seconds"))
     for k, us in par_cle.items():
+        absentes = 0
         bonnes = [u for u in us if lues.get(u, {}).get("etat") == "lue"]
         print(f"{'RELISIBLE' if bonnes else 'NON RELUE'}  {k}")
         for u in us:
@@ -226,6 +236,13 @@ def rapport(cles: list, maint: datetime) -> None:
         for u in a_relire(cartes[k]) if k in cartes else []:
             if u not in us:
                 print(f"    écartée (site non reconnu comme officiel) {u}")
+        if k in social.regles():
+            for u, attendues in social.regles()[k]["preuves"].items():
+                for x in preuves_absentes(attendues, lues.get(u, {}).get("texte", "")):
+                    absentes += 1
+                    print(f"    PREUVE ABSENTE {u} : {x}")
+            print(f"    règle {'À REVOIR, ne pas publier' if absentes else 'INCHANGÉE, toutes les phrases sont sur la page'}")
+            continue
         print(f"    accueil d'alertes-rando.info : {'alerte présente' if accueil[k] else 'ALERTE ABSENTE'}")
     for u, x in lues.items():
         if x["etat"] == "lue":

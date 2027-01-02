@@ -134,7 +134,8 @@ continue le reste.
 
 Tu publies selon la position ci-dessus. Facebook porte les alertes rouges. Bluesky est le banc d'essai.
 Instagram porte aussi les alertes rouges (choix de l'éditeur, 2 janvier 2027) : l'image porte la date de
-vérification, parce que la légende ne se modifie plus. Le format des règles de bivouac n'est pas encore construit.
+vérification, parce que la légende ne se modifie plus. Le jeudi, chaque réseau porte une règle de bivouac ou un bon
+réflexe (ligne éditoriale validée par l'éditeur, 2 janvier 2027).
 
 Une mission dont la colonne `attend` de `admin/missions.csv` est remplie ne se fait pas, même à blanc.
 
@@ -150,8 +151,7 @@ est annonçable seulement si **toutes** ces conditions sont vraies :
 - elle n'a jamais été annoncée sur ce réseau.
 
 Une alerte orange, une source de presse seule ou un témoignage ne se publie pas. Les autres formats
-autorisés sont la levée d'une alerte déjà annoncée et le récapitulatif du vendredi. La fiche pratique
-n'est pas encore construite.
+autorisés sont la levée d'une alerte déjà annoncée, le récapitulatif du vendredi et le post du jeudi.
 
 ### Une alerte levée
 
@@ -160,6 +160,21 @@ L'annonce reste en ligne (règle de l'éditeur, 2 janvier 2027). `a-corriger` do
 Facebook, en réponse sous l'annonce sur Bluesky, où un post se fige cinq minutes après sa parution, et en
 commentaire non épinglé sur Instagram, où une correction prend aussi cette forme (`--en-reponse`). Sans levée
 officielle datée, rien à signaler : une échéance passée se traite par une `correction`, avec `--en-reponse` si l'éditeur veut garder l'annonce.
+
+### Le post du jeudi
+
+Les textes sont écrits d'avance dans `admin/regles.json` et l'éditeur les valide par lots de quatre. Son oui vaut pour
+ces mots exacts, pendant 60 jours : ils partent ensuite sans nouvelle demande, même en `approval`, seulement si tout ceci est vrai.
+
+1. Les alertes du jour sont traitées. Si deux d'entre elles partent ce jeudi, la règle attend le suivant.
+2. `python3 admin/social.py regles` donne la règle due. Aucune : rien à faire.
+3. `python3 admin/lecture.py --lancer 'regle|ID'` répond « règle INCHANGÉE ». « À REVOIR », ou une page non lue : ne publie
+   pas, corrige la fiche de `referentiel/bivouac.csv` si la règle a changé, et propose un nouveau texte à l'éditeur.
+4. `python3 admin/social.py brouillon RÉSEAU regle 'regle|ID'`, site construit : l'image se fabrique seule.
+5. Relecteur séparé, `verifier`, PR, fusion, puis ouverture du post en ligne, comme pour une annonce.
+
+Un mot changé dans `regles.json` annule l'accord. N'y écris jamais toi-même un accord sans le message de l'éditeur. Le
+dernier jeudi d'un lot, prépare les quatre textes suivants d'après le planning des saisons, sources relues, et montre-les-lui.
 
 ### Rythme
 
@@ -197,7 +212,7 @@ officielle datée, rien à signaler : une échéance passée se traite par une `
 4. La fusion déclenche l'envoi par GitHub Actions. Tu n'as jamais accès aux clés des réseaux.
 5. **Ouvre la publication en ligne** et vérifie le texte, l'image et le lien.
 
-Un oui vaut pour la publication montrée, pas pour la suivante. Si le texte change, redemande.
+Un oui vaut pour la publication montrée, pas pour la suivante (le post du jeudi a sa propre règle, plus haut). Si le texte change, redemande.
 
 ## 5. Sécurité
 
