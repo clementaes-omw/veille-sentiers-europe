@@ -129,7 +129,8 @@ RAISON_FIN = {
     "sans-source": "Plus aucune source ne parle de cette fermeture. Cela ne veut pas dire que c'est rouvert.",
     "remplacee": "Une autre règle ou une autre fiche a pris la suite."}
 MOIS_COURT = ("janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc.")
-RECENT = 60                                     # jours pendant lesquels une réouverture reste sur l'accueil
+RECENT = 60                                     # jours pendant lesquels une fiche rouverte reste verte
+ACCUEIL_ROUVERT = 30                            # jours pendant lesquels une réouverture reste sur l'accueil
 
 
 def dit_levee(c, lien=True) -> str:
@@ -146,12 +147,22 @@ def plaque_levee(c) -> str:
     return f'<li><a href="{url_alerte(c)}"><b{long}>{t(x["quoi"])}</b><span>{dit_levee(c, lien=False)}</span></a></li>'
 
 
-def tuile_levees(cards, titre="Rouvert ces deux derniers mois", niveau_titre="h2", suite="") -> str:
+def tuile_levees(cards, titre="Rouvert ces deux derniers mois", niveau_titre="h2") -> str:
     if not cards:
         return ""
     return (f'<section class="ar-bande f-citron"><div class="ar-compte">{d.galet("majorque", str(len(cards)))}'
             f'<{niveau_titre} class="ar-titre">{titre}</{niveau_titre}></div><ul class="ar-plaques">'
-            + "".join(map(plaque_levee, cards)) + f"</ul>{suite}</section>\n")
+            + "".join(map(plaque_levee, cards)) + "</ul></section>\n")
+
+
+def rouverts_accueil(cards) -> str:
+    """Sur l'accueil, la fermeture passe d'abord : les réouvertures viennent après toutes les alertes et la recherche par
+    sentier, sans bandeau de couleur (choix de l'éditeur, 02/01/2027)."""
+    if not cards:
+        return ""
+    return ('<section id="rouverts"><h2 class="ar-titre">Rouverts ces trente derniers jours</h2><ul class="ar-suivi">'
+            + "".join(f'<li><b><a href="{url_alerte(c)}">{t(b.levee_de(c)["quoi"])}</a></b>{dit_levee(c)}</li>' for c in cards)
+            + '</ul><p><a href="/reouvertures/">Toutes les réouvertures</a></p></section>\n')
 
 
 # ---------------------------------------------------------------- contexte
@@ -201,8 +212,8 @@ class Contexte:
     def etat_au(self) -> str:
         return b.fr_date(self.latest)
 
-    def levees_recentes(self) -> list:
-        depuis = (date.fromisoformat(self.latest) - timedelta(days=RECENT)).isoformat()
+    def levees_recentes(self, jours=RECENT) -> list:
+        depuis = (date.fromisoformat(self.latest) - timedelta(days=jours)).isoformat()
         return [c for c in self.levees if b.levee_de(c)["date"] >= depuis]
 
 
@@ -626,7 +637,7 @@ def page_accueil(ctx) -> str:
     tuiles = "".join(a.tuile_rouge(c, ref, "f-foret" if i else "f-rouge") for i, c in enumerate(paire))
     montre = (b.sentiers_de(montrees[0]) or [""])[0] if montrees else ""
     infos = [c for c in ctx.actives if sev_de(c) == "info"]
-    rouverts = tuile_levees(ctx.levees_recentes()[:6], suite=d.action("/reouvertures/", "Toutes les réouvertures"))
+    rouverts = rouverts_accueil(ctx.levees_recentes(ACCUEIL_ROUVERT)[:6])
     listes = ""
     for sev, ancre, titre in (("haute", "rouges", "Alertes rouges"), ("moyenne", "orange", "Alertes orange"),
                               ("info", "infos", "Infos à savoir avant de partir")):
@@ -636,7 +647,7 @@ def page_accueil(ctx) -> str:
                        '<div class="ar-fiches">' + "\n".join(carte_alerte(ctx, c) for c in lot)
                        + "</div></section>\n")
     corps = f"""{une}
-<div class="ar-hors-liste ar-pile">{f'<div class="ar-paire">{tuiles}</div>' if tuiles else ''}{a.autres_rouges(autres)}{a.tuile_orange(ctx, montre)}{a.tuile_infos(len(infos))}{rouverts}</div>
+<div class="ar-hors-liste ar-pile">{f'<div class="ar-paire">{tuiles}</div>' if tuiles else ''}{a.autres_rouges(autres)}{a.tuile_orange(ctx, montre)}{a.tuile_infos(len(infos))}</div>
 <details class="ar-toutes" id="toutes"><summary><span class="ar-titre">Liste des alertes actives</span><b>{n}</b></summary>
 <div class="cats" role="group" aria-label="Filtrer par catégorie">{filtres}</div>
 <p id="live" class="ar-cache" role="status" aria-live="polite"></p>
@@ -648,7 +659,7 @@ def page_accueil(ctx) -> str:
 {puces_sentiers(ctx)}</section>
 <section id="par-region"><h2 class="ar-titre">Sentiers fermés par région et par pays</h2>
 {puces_regions(ctx)}</section>
-<div class="ar-cote-a-cote"><section><h2 class="ar-titre">D'où viennent les alertes</h2>
+{rouverts}<div class="ar-cote-a-cote"><section><h2 class="ar-titre">D'où viennent les alertes</h2>
 <p>Une veille automatisée lit chaque jour les arrêtés des préfectures et des mairies, les pages des parcs, de l'ONF et des comités de la FFRandonnée, et la presse locale. Elle date ce qu'elle trouve et garde le lien vers la source. <a href="/a-propos/">Comment le site fonctionne</a>, <a href="/comment-savoir-si-un-sentier-est-ferme/">comment vérifier soi-même qu'un sentier est ouvert</a>.</p>
 {LEGENDE}</section>
 <section><h2 class="ar-titre">Bivouac et anciennes alertes</h2>

@@ -19,7 +19,7 @@ de fin, et le site affichait pareil une réouverture prouvée et une fiche aband
   préfectures refuse les robots : elles sont listées, pas contournées.
 - **La raison de chaque clôture** (`motif_fin:`), contrôlée au build. « Rouvert » exige la ligne `levee:` : date, passage, organisme, lien.
   Les 94 alertes closes ont été classées à la lecture de leur statut : 14 réouvertures prouvées, 80 autres fins.
-- **Le site le montre** : bandeau « Rouvert ces deux derniers mois », page `/reouvertures/`, fiche verte si la réouverture a moins de
+- **Le site le montre** : sur l'accueil, celles des trente derniers jours, après toutes les alertes ; page `/reouvertures/`, fiche verte si la réouverture a moins de
   60 jours. Une fiche close pour une autre raison dit laquelle, et que personne n'a écrit que c'est rouvert.
 - `python3 admin/reouvertures.py --delais` mesure le retard entre une levée et sa mise en ligne.
 
