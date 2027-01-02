@@ -8,8 +8,8 @@ Sources lues le 01/01/2027 :
   deleteRecord, app.bsky.feed.post, app.bsky.embed.*).
 - Facebook : developers.facebook.com/docs/graph-api/reference/page/photos/ et pages-api/posts.
 - Instagram : developers.facebook.com/docs/instagram-platform (media, media_publish).
-  Le renouvellement du jeton Instagram n'a pas pu être vérifié : il reste une tâche humaine tant que
-  la page officielle n'a pas été relue.
+  Relu le 02/01/2027 : un jeton Instagram dure 60 jours ; supprimer demande un jeton obtenu par Facebook ;
+  épingler un commentaire n'existe pas dans l'API.
 """
 import hashlib
 import http.client
@@ -242,17 +242,23 @@ class Facebook(Graph):
 
 
 class Instagram(Graph):
-    hote = "graph.instagram.com"
+    """Une légende ne se modifie pas par l'API : une levée ou une correction est un commentaire du compte."""
+    MODIFIE = False
 
     def __init__(self):
         self.compte, self.jeton = (os.environ[n] for n in SECRETS["instagram"])
+        # un jeton « IG… » vient d'une connexion Instagram ; tout autre passe par Facebook, qui sait aussi supprimer
+        self.hote = "graph.instagram.com" if self.jeton.startswith("IG") else "graph.facebook.com"
 
     def acces(self) -> str:
         return "compte " + self._g("GET", self.compte, fields="username")["username"]
 
     def publie(self, p: dict) -> tuple:
+        if p.get("repond_a"):
+            ref = self._g("POST", f"{p['repond_a']}/comments", message=affiche(p))["id"]
+            return ref, self._adresse(p["repond_a"])
         boite = self._g("POST", f"{self.compte}/media", image_url=image_publique(p["image"]),
-                        caption=p["texte"], alt_text=p["alt"])["id"]
+                        caption=affiche(p), alt_text=p["alt"])["id"]
         for _ in range(12):
             etat = self._g("GET", boite, fields="status_code").get("status_code")
             if etat == "FINISHED":
@@ -263,22 +269,32 @@ class Instagram(Graph):
         else:
             raise Refus("Instagram n'a pas fini de préparer l'image en une minute")
         ref = self._g("POST", f"{self.compte}/media_publish", creation_id=boite)["id"]
+        return ref, self._adresse(ref)
+
+    def _adresse(self, ref: str) -> str:
         try:
-            return ref, self._g("GET", ref, fields="permalink").get("permalink", "")
+            return self._g("GET", ref, fields="permalink").get("permalink", "")
         except (Refus, Panne):
-            return ref, ""
+            return ""
 
     def retrouve(self, p: dict):
+        if p.get("repond_a"):
+            for x in self._g("GET", f"{p['repond_a']}/comments", fields="id,text").get("data", []):
+                if (x.get("text") or "").strip() == affiche(p).strip():
+                    return x["id"], self._adresse(p["repond_a"])
+            return None
         for x in self._g("GET", f"{self.compte}/media", fields="id,caption,permalink").get("data", []):
-            if (x.get("caption") or "").strip() == p["texte"].strip():
+            if (x.get("caption") or "").strip() == affiche(p).strip():
                 return x["id"], x.get("permalink", "")
         return None
 
     def retire(self, reference: str):
-        raise Refus("Instagram ne permet pas de supprimer une publication par l'API")
+        if self.hote == "graph.instagram.com":
+            raise Refus("supprimer demande un jeton obtenu par Facebook : le faire dans l'app")
+        self._g("DELETE", reference)
 
     def remplace(self, p: dict, reference: str):
-        raise Refus("Instagram ne permet pas de modifier une publication par l'API")
+        raise Refus("une légende Instagram ne se modifie pas par l'API")
 
 
 CLIENTS = {"bluesky": Bluesky, "facebook": Facebook, "instagram": Instagram}

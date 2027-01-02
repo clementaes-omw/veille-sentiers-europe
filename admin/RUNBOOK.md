@@ -32,13 +32,14 @@
 | Alertes annonçables, et pourquoi les autres non | `python3 admin/social.py candidats` |
 | Annonces à corriger | `python3 admin/social.py a-corriger` |
 | Écrire un brouillon | `python3 admin/social.py brouillon bluesky annonce CLÉ [CLÉ…] [--essai]` |
-| Signaler une levée | `python3 admin/social.py brouillon bluesky levee CLÉ… --cible ID` : l'annonce reste en ligne |
-| Corriger ou retirer | `python3 admin/social.py brouillon bluesky correction CLÉ… --cible ID` (ou `retrait`) ; sur Bluesky, `--en-reponse` garde l'annonce et publie dessous |
+| Annonce Instagram | même commande avec `instagram`, site construit : l'image datée est fabriquée toute seule, jaune, rouge, verte ou sable, au hasard mais jamais comme un post voisin |
+| Signaler une levée | `python3 admin/social.py brouillon bluesky levee CLÉ… --cible ID` : l'annonce reste en ligne ; sur Instagram, c'est un commentaire |
+| Corriger ou retirer | `python3 admin/social.py brouillon bluesky correction CLÉ… --cible ID` (ou `retrait`) ; `--en-reponse` garde l'annonce et publie dessous (Bluesky ; seule forme possible sur Instagram) |
 | Récapitulatif | `python3 admin/social.py recap instagram --image F --alt T [--essai]` |
 | Tout contrôler, essais compris | `python3 admin/social.py verifier` |
 | Enregistrer la relecture | `python3 admin/social.py relecture F PASS --source URL --motif T` |
 | Enregistrer l'accord | `python3 admin/social.py approuver F --message ID` |
-| Image d'une page | `node admin/visuel.js _site /alertes/…/ admin/social/images/NOM.jpg` |
+| Image d'une page | `node admin/visuel.js _site /alertes/…/ admin/social/images/NOM.jpg [--date=AAAA-MM-JJ]` |
 | Accessibilité | dans un dossier temporaire, `npm pack axe-core && tar xzf axe-core-*.tgz`, puis `node admin/accessibilite.js _site CHEMIN/package/axe.min.js` |
 | Tests | `python3 -m unittest discover -s admin/tests -t .` |
 
@@ -58,8 +59,13 @@ ailleurs : `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` (un mot de passe d'applicati
 `FACEBOOK_PAGE_TOKEN` (jeton de Page issu d'un jeton utilisateur longue durée), `INSTAGRAM_USER_ID`,
 `INSTAGRAM_TOKEN`. La variable `GRAPH_VERSION` change la version de l'API Meta (v25.0 par défaut).
 
-À confirmer avant la première clé Instagram : la durée de vie du jeton et son renouvellement. La page
-officielle n'a pas pu être lue le 1er janvier 2027.
+Le même jeton de Page peut servir à Facebook et à Instagram si le compte Instagram est professionnel et relié à
+la Page. Issu d'un jeton utilisateur longue durée, il n'a pas de date d'expiration (doc Meta lue le 2 janvier
+2027). Droits à cocher : `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement`, `instagram_basic`,
+`instagram_content_publish`, `instagram_manage_comments`, `instagram_manage_contents` (suppression). L'application
+Meta doit être en mode Live, sinon les publications ne sont vues que de ses administrateurs. À vérifier au premier
+essai réel : la doc demande un jeton de Page pour publier, mais cite un jeton utilisateur pour commenter et supprimer.
+Un jeton commençant par `IG` (connexion Instagram seule) marche aussi, mais expire en 60 jours et ne supprime pas.
 
 ## Quand ça casse
 
