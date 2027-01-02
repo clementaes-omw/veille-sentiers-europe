@@ -22,7 +22,8 @@ SENTIERS = [{"nom": "GR®34"}, {"nom": "GR®22"}]
 
 
 def fiche(ville="Plevenon", titre=None, sev="HAUTE", fin="samedi 02/01/2027 à 8h", statut="ACTIF — NOUVEAU.",
-          source=None, tempete="", sentiers="GR®34", portion=None, detection="2027-01-01", verif="2027-01-01"):
+          source=None, tempete="", sentiers="GR®34", portion=None, detection="2027-01-01", verif="2027-01-01",
+          levee=""):
     suffixe = f"tempete-{tempete}" if tempete else "travaux"
     titre = titre or f"GR®34 à {ville} : interdit" + (f" pour la tempête {tempete}" if tempete else "")
     source = source or f"[Commune de {ville}, arrêté (lu le 01/01/2027)](https://www.{ville.lower()}.fr/arrete)"
@@ -38,6 +39,8 @@ validite: du jeudi 31/12/2026 à 22h au {fin}
 detection: {detection}
 verif: {verif}
 statut: {statut}
+motif_fin: {"rouvert" if levee else ""}
+levee: {levee}
 ordre: 1
 ---
 
@@ -59,6 +62,12 @@ Aucune alternative connue à ce jour.
 """)
 
 
+def rouverte(ville="Plevenon", url=None, **plus):
+    url = url or f"https://www.{ville.lower()}.fr/levee"
+    return fiche(ville, statut="[CLÔTURÉ] (2027-01-02) Arrêté levé.",
+                 levee=f"2027-01-02 | GR®34 à {ville} | Commune de {ville} | {url}", **plus)
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.cartes = {}
@@ -66,6 +75,10 @@ class Base(unittest.TestCase):
             p = mock.patch.object(cible, valeur, lambda: self.cartes)
             p.start()
             self.addCleanup(p.stop)
+        lit = social.publications
+        p = mock.patch.object(social, "publications", lambda d=None: lit(d or self.dossier))
+        p.start()
+        self.addCleanup(p.stop)
         p = mock.patch.object(b, "load_sentiers_pages", lambda: SENTIERS)
         p.start()
         self.addCleanup(p.stop)
@@ -80,6 +93,10 @@ class Base(unittest.TestCase):
     def publication(self, type_="annonce", cles=(), texte=None, reseau="bluesky", maint=MAINT, accord=True,
                     relue=True, cible="", **plus):
         fiches = [self.cartes[c] for c in cles]
+        if texte is None and type_ == "levee" and cible:
+            with contextlib.suppress(ValueError):
+                texte = social.texte_de_levee({"reseau": reseau, "cles": list(cles), "cible": cible}, fiches,
+                                              self.cartes, self.envois, self.textes())
         if texte is None:
             texte = (social.texte_annonce(fiches, maint.date()) if type_ == "annonce"
                      else "" if type_ == "retrait" else social.texte_fin(fiches, maint))
@@ -87,13 +104,17 @@ class Base(unittest.TestCase):
         e = social.empreinte_texte(p)
         if relue:
             p["relecture"] = {"verdict": "PASS", "le": maint.isoformat(), "motif": "test",
-                              "empreinte": e, "sources": [u for c in fiches for u in social.sources(c)]}
+                              "empreinte": e, "sources": [b.levee_de(c)["url"] for c in fiches if b.levee_de(c)] if type_ == "levee"
+                              else [u for c in fiches for u in social.sources(c)]}
         if accord:
             p["approbation"] = {"message": "cmsg_test", "le": maint.isoformat(), "empreinte": e}
         return p
 
     def refus(self, p, maint=MAINT, mode="approval"):
         return " | ".join(social.controle(p, maint, self.cartes, self.envois, mode, [p]))
+
+    def textes(self):
+        return {p["id"]: p["texte"] for _, p in social.publications(self.dossier)}
 
     def pose(self, p):
         social.ecrit(p, self.dossier / social.nom_fichier(p))
@@ -110,10 +131,11 @@ class Faux:
     REJOUABLE, MODIFIE = True, False
 
     def __init__(self, *pannes):
-        self.pannes, self.en_ligne, self.trace = list(pannes), {}, []
+        self.pannes, self.en_ligne, self.trace, self.reponses = list(pannes), {}, [], {}
 
     def publie(self, p):
         self.trace.append("publie")
+        self.reponses[p["id"]] = p.get("repond_a")
         suite = self.pannes.pop(0) if self.pannes else None
         if suite == "perdue":                                 # partie, mais la réponse n'arrive pas
             self.en_ligne[p["id"]] = p["texte"]
@@ -397,17 +419,67 @@ class ApresPublication(Base):
         self.assertEqual(list(self.passe(client).values()), ["envoye"])
         return cles, p
 
-    def test_alerte_levee(self):
+    def test_alerte_levee_bluesky(self):
+        """L'annonce reste en ligne ; la mention, datée et sourcée, lui répond ; le contrôle n'y revient plus."""
         client = Faux()
         cles, p = self.en_ligne(fiche(), client)
         self.assertEqual(social.a_corriger(MAINT, self.cartes, self.envois), [])
-        self.ajoute(fiche(statut="[CLÔTURÉ] (2027-01-02) Arrêté levé, sentier rouvert."))
-        with mock.patch.object(social, "publications", lambda *a: [(None, p)]):
-            self.assertIn("close", social.a_corriger(DEMAIN, self.cartes, self.envois)[0]["raisons"][0])
-        self.pose(self.publication("levee", cles, maint=DEMAIN, cible=p["id"]))
+        self.ajoute(rouverte())
+        self.assertEqual(len(social.a_corriger(DEMAIN, self.cartes, self.envois)[0]["raisons"]), 1)
+        l_ = self.publication("levee", cles, maint=DEMAIN, cible=p["id"])
+        self.assertEqual(l_["texte"], "Alerte levée le 2 janvier 2027. Source : Commune de Plevenon, https://www.plevenon.fr/levee")
+        self.pose(l_)
         self.assertEqual(list(self.passe(client, DEMAIN).values()), ["envoye"])
-        self.assertEqual([x["etat"] for x in self.envois], ["remplace", "envoye"])
-        self.assertEqual(len(client.en_ligne), 1)
+        self.assertEqual([x["etat"] for x in self.envois], ["envoye", "envoye"])
+        self.assertEqual((client.en_ligne[p["id"]], client.reponses[l_["id"]]), (p["texte"], self.envois[0]["reference"]))
+        self.assertEqual(social.a_corriger(DEMAIN, self.cartes, self.envois), [])
+
+    def test_levees_successives_facebook(self):
+        """Deux alertes levées l'une après l'autre : le texte d'origine reste, les deux mentions s'ajoutent."""
+        client = FauxFacebook()
+        cles = self.ajoute(fiche("Brest", tempete="Éric"), fiche("Lannion", tempete="Éric"))
+        p = self.publication(cles=cles, reseau="facebook")
+        self.pose(p)
+        self.passe(client)
+        for ville, cle in zip(("Lannion", "Brest"), reversed(cles)):
+            self.ajoute(rouverte(ville, tempete="Éric"))
+            l_ = self.publication("levee", [cle], maint=DEMAIN, cible=p["id"], reseau="facebook")
+            self.assertEqual(self.refus(l_, DEMAIN), "")
+            self.pose(l_)
+            self.assertEqual(list(self.passe(client, DEMAIN).values()), ["envoye"])
+        self.assertEqual(client.en_ligne[p["id"]], p["texte"] + "\n\n"
+                         "Alerte levée le 2 janvier 2027 pour Brest. Source : Commune de Brest, https://www.brest.fr/levee\n"
+                         "Alerte levée le 2 janvier 2027 pour Lannion. Source : Commune de Lannion, https://www.lannion.fr/levee")
+        self.assertEqual(client.trace.count("publie"), 1)
+        self.assertEqual(social.a_corriger(DEMAIN, self.cartes, self.envois), [])
+
+    def test_levee_partielle_surveille_le_reste(self):
+        client = Faux()
+        cles = self.ajoute(fiche("Brest", tempete="Éric"), fiche("Lannion", tempete="Éric"))
+        p = self.publication(cles=cles)
+        self.pose(p)
+        self.passe(client)
+        self.ajoute(rouverte("Brest", tempete="Éric"))
+        self.pose(self.publication("levee", cles[:1], cible=p["id"], maint=MAINT + timedelta(hours=1)))
+        self.passe(client, MAINT + timedelta(hours=1))
+        self.assertEqual(social.a_corriger(MAINT + timedelta(hours=1), self.cartes, self.envois), [])
+        self.ajoute(fiche("Lannion", tempete="Éric", fin="mardi 05/01/2027 à 8h"))
+        self.assertIn("la fiche a changé", social.a_corriger(MAINT + timedelta(hours=1), self.cartes, self.envois)[0]["raisons"][0])
+
+    def test_levee_sans_preuve_ou_deja_dite(self):
+        client = Faux()
+        cles, p = self.en_ligne(fiche(), client)
+        self.ajoute(fiche(statut="[CLÔTURÉ] (2027-01-02) avis disparu."))
+        self.assertIn("aucune levée datée et sourcée", self.refus(self.publication("levee", cles, maint=DEMAIN, cible=p["id"]), DEMAIN))
+        self.ajoute(rouverte(url="https://www.un-blog.example/rouvert"))
+        self.assertIn("pas officielle", self.refus(self.publication("levee", cles, maint=DEMAIN, cible=p["id"]), DEMAIN))
+        self.ajoute(rouverte())
+        bonne = self.publication("levee", cles, maint=DEMAIN, cible=p["id"])
+        bonne["relecture"]["sources"] = ["https://www.plevenon.fr/arrete"]
+        self.assertIn("pas une source officielle de la fiche", self.refus(bonne, DEMAIN))
+        self.pose(self.publication("levee", cles, maint=DEMAIN, cible=p["id"]))
+        self.passe(client, DEMAIN)
+        self.assertIn("déjà signalée", self.refus(self.publication("levee", cles, maint=DEMAIN, cible=p["id"]), DEMAIN))
 
     def test_arrete_expire_sans_levee(self):
         """L'échéance passe, la commune n'a rien publié : ni « rouvert », ni « levé »."""
@@ -434,7 +506,7 @@ class ApresPublication(Base):
         client = Faux()
         cles, p = self.en_ligne(fiche(), client)
         self.ajoute(fiche(statut="[CLÔTURÉ] (2027-01-01) levé."))
-        self.pose(self.publication("levee", cles, cible=p["id"]))
+        self.pose(self.publication("correction", cles, cible=p["id"]))
         with mock.patch.object(client, "retire", side_effect=reseaux.Panne("HTTP 503")):
             self.assertEqual(list(self.passe(client).values()), ["a_retirer"])
         self.assertEqual([x["etat"] for x in self.envois], ["a_retirer", "envoye"])
@@ -447,7 +519,7 @@ class ApresPublication(Base):
         client = FauxFacebook()
         cles, p = self.en_ligne(fiche(), client)
         self.ajoute(fiche(statut="[CLÔTURÉ] (2027-01-01) levé."))
-        self.pose(self.publication("levee", cles, cible=p["id"]))
+        self.pose(self.publication("correction", cles, cible=p["id"]))
         self.assertEqual(list(self.passe(client).values()), ["envoye"])
         self.assertEqual([x["etat"] for x in self.envois], ["remplace", "envoye"])
         self.assertIn("Fin d'alerte", client.en_ligne[p["id"]])
@@ -664,6 +736,27 @@ class Reglages(unittest.TestCase):
         self.assertEqual(r["text"], "Fermé à Éclès : alertes-rando.info fin")
         self.assertEqual(r["text"].encode()[i["byteStart"]:i["byteEnd"]].decode(), "alertes-rando.info")
         self.assertEqual(r["facets"][0]["features"][0]["uri"], "https://www.alertes-rando.info/a/")
+
+    def test_mention_de_levee_en_reponse(self):
+        """La réponse porte l'adresse et l'empreinte du post d'annonce, et le lien complet vers la source."""
+        with mock.patch.dict("os.environ", {"BLUESKY_HANDLE": "a", "BLUESKY_APP_PASSWORD": "b"}):
+            c = reseaux.Bluesky()
+        c.session = {"did": "did:x", "handle": "h", "accessJwt": "j"}
+        envoyes = []
+        def appel(methode, url, corps=None, *a, **k):
+            if "getRecord" in url:
+                self.assertIn("rkey=abc", url)
+                return {"uri": "at://did:x/app.bsky.feed.post/abc", "cid": "cid1"}
+            envoyes.append(corps["record"])
+            return {"uri": "at://did:x/app.bsky.feed.post/new"}
+        with mock.patch.object(reseaux, "appel", appel):
+            c.publie({"id": "i", "cree": "2027-01-02T08:20:00+01:00", "repond_a": "at://did:x/app.bsky.feed.post/abc",
+                      "texte": "Alerte levée le 2 janvier 2027. Source : Mairie, https://www.plevenon.fr/a/b"})
+        lien = {"uri": "at://did:x/app.bsky.feed.post/abc", "cid": "cid1"}
+        self.assertEqual(envoyes[0]["reply"], {"root": lien, "parent": lien})
+        self.assertNotIn("embed", envoyes[0])
+        self.assertTrue(envoyes[0]["text"].endswith("Mairie, plevenon.fr"))
+        self.assertEqual(envoyes[0]["facets"][0]["features"][0]["uri"], "https://www.plevenon.fr/a/b")
 
     def test_cle_jamais_dans_une_erreur(self):
         with mock.patch.dict("os.environ", {"FACEBOOK_PAGE_TOKEN": "SECRET123"}):

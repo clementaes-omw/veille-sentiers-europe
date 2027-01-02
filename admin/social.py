@@ -142,6 +142,13 @@ def est_officielle(url: str, c) -> bool:
     return len(nom) >= 3 and nom in zone
 
 
+def levees_signalees(x: dict, envois: list) -> set:
+    """Les alertes de l'annonce x dont la levée est déjà mentionnée sous elle, ou dans son texte."""
+    return {c for e in envois if e["type"] == "levee" and e["reseau"] == x["reseau"]
+            and e["etat"] not in ("echec", "supprime") and instant(e["envoye_le"]) >= instant(x["envoye_le"])
+            for c in e["cles"].split(" ")} & set(x["cles"].split(" "))
+
+
 def refus_annonce(c, maint: datetime) -> list:
     """Pourquoi une alerte ne s'annonce pas. Liste vide : elle est annonçable."""
     r = []
@@ -278,6 +285,37 @@ def texte_fin(fiches: list, maint: datetime) -> str:
     return f"Mise à jour. {nom_evenement(fiches)}{', '.join(morceaux)}. {fin}"
 
 
+def texte_levee(fiches: list, groupe: bool) -> str:
+    """La mention voulue par l'éditeur : l'annonce reste, on écrit quand l'alerte a été levée et qui le dit.
+    Une ligne par alerte, avec son lieu quand l'annonce en citait plusieurs."""
+    lignes = []
+    for c in fiches:
+        x = b.levee_de(c)
+        if not x:
+            raise ValueError(f"{b.titre_de(c)[:50]} : aucune levée datée et sourcée dans la fiche")
+        d = datetime.fromisoformat(str(x["date"])[:10])
+        ou = f" pour {lieux([c])}" if groupe else ""
+        lignes.append(f"Alerte levée le {jour(d)} {d.year}{ou}. Source : {x['selon']}, {x['url']}")
+    return "\n".join(lignes)
+
+
+def texte_de_levee(p: dict, fiches: list, cartes: dict, envois: list, textes: dict) -> str:
+    """Ce qui part pour une levée. Bluesky fige un post après cinq minutes : la mention est une réponse
+    sous l'annonce. Facebook se modifie : l'annonce garde son texte, la mention s'ajoute à la suite, avec
+    celles des levées précédentes."""
+    cible = next((x for x in envois if x["id"] == p.get("cible")), None)
+    if not cible:
+        raise ValueError("la publication visée n'est pas en ligne")
+    toutes = cible["cles"].split(" ")
+    if p["reseau"] != "facebook":
+        return texte_levee(fiches, len(toutes) > 1)
+    if not textes.get(cible["id"]):
+        raise ValueError("texte de l'annonce introuvable dans admin/social/ : impossible de la compléter")
+    dites = levees_signalees(cible, envois) | set(p["cles"])
+    return textes[cible["id"]] + "\n\n" + texte_levee([cartes[c] for c in toutes if c in dites and c in cartes],
+                                                      len(toutes) > 1)
+
+
 def stats_semaine(maint: datetime) -> dict:
     """Les chiffres du récapitulatif, comptés dans le registre. « En cours » exclut une interdiction échue
     et une interdiction qui n'a pas commencé : le site les suit, mais elles ne s'appliquent pas ce jour-là."""
@@ -325,17 +363,19 @@ def empreinte_texte(p: dict) -> str:
                      octets, p.get("alt"), p.get("cible"))
 
 
-def attendu(p: dict, fiches: list, maint: datetime) -> str:
+def attendu(p: dict, fiches: list, maint: datetime, cartes: dict = None, envois: list = ()) -> str:
     """Le seul texte permis : celui du gabarit, recalculé maintenant. Aucune phrase libre ne part, car
     aucun contrôle de mots n'attrape toutes les façons d'écrire une chose fausse."""
     if p["type"] == "annonce":
         return texte_annonce(fiches, maint.date())
-    return texte_fin(fiches, maint) if p["type"] in ("levee", "correction") else texte_recap(maint)
+    if p["type"] == "levee":
+        return texte_de_levee(p, fiches, cartes or {}, envois, {q.get("id"): q.get("texte", "") for _, q in publications()})
+    return texte_fin(fiches, maint) if p["type"] == "correction" else texte_recap(maint)
 
 
 def affiche(p: dict) -> str:
     """Le texte tel que le lecteur le voit. Sur Bluesky, l'adresse s'écrit en court et reste cliquable."""
-    return re.sub(r"https://www\.(alertes-rando\.info)/\S*", r"\1", p["texte"]) if p["reseau"] == "bluesky" else p["texte"]
+    return re.sub(r"https?://(?:www\.)?([^/\s]+)\S*", r"\1", p["texte"]) if p["reseau"] == "bluesky" else p["texte"]
 
 
 def nouvelle(reseau, type_, cles, texte, maint, cible="", image="", alt="") -> dict:
@@ -396,8 +436,10 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
             e.append("la publication visée n'a pas de référence dans envois.csv : voir le RUNBOOK")
         elif cible["reseau"] != p["reseau"] or not set(p["cles"]) <= set(cible["cles"].split(" ")):
             e.append("la publication visée ne parle pas de cette alerte sur ce réseau")
-        elif p["type"] != "retrait" and set(p["cles"]) != set(cible["cles"].split(" ")):
+        elif p["type"] == "correction" and set(p["cles"]) != set(cible["cles"].split(" ")):
             e.append("une correction reprend toutes les alertes de la publication visée")
+        elif p["type"] == "levee" and levees_signalees(cible, envois) & set(p["cles"]):
+            e.append("levée déjà signalée sous cette annonce")
         if p["reseau"] == "instagram":
             e.append("Instagram ne permet pas de retirer ou modifier par l'API : à faire à la main")
     if p["type"] in COMPTES:
@@ -434,15 +476,25 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
     if p["type"] == "levee":
         if not all(b.est_close(c) for c in fiches):
             e.append("levée refusée : la fiche n'est pas clôturée")
+        for c in fiches:
+            x = b.levee_de(c)
+            if not x:
+                e.append(f"{b.titre_de(c)[:50]} : aucune levée datée et sourcée dans la fiche")
+            elif not est_officielle(x["url"], c):
+                e.append(f"{b.titre_de(c)[:50]} : la source de la levée n'est pas officielle")
     if p["type"] == "recapitulatif" and any(
             x["type"] == "recapitulatif" and x["reseau"] == p["reseau"] and x["etat"] != "echec"
             and maint - instant(x["envoye_le"]) < RECAP_ECART for x in envois):
         e.append("un récapitulatif est déjà paru cette semaine sur ce réseau")
-    if txt != attendu(p, fiches, maint):
-        e.append("le texte n'est pas celui du gabarit : refaire le brouillon")
+    try:
+        if txt != attendu(p, fiches, maint, cartes, envois):
+            e.append("le texte n'est pas celui du gabarit : refaire le brouillon")
+    except ValueError as x:
+        e.append(str(x))
 
     # Le gabarit reprend le titre de la fiche : ces contrôles attrapent un titre que la fiche dément.
-    if p["type"] in ("annonce", "levee", "correction"):
+    # Une levée n'ajoute que des champs structurés de la fiche, déjà comparés au gabarit.
+    if p["type"] in ("annonce", "correction"):
         univers = "\n".join(texte_fiche(c) for c in fiches)
         permis = dates_citees(univers) | {(maint.day, maint.month)}
         for d_ in sorted(dates_citees(nu) - permis):
@@ -463,8 +515,9 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
             e.append("il manque la date de vérification du jour en toutes lettres")
         if lien_de(p["cles"]) not in txt:
             e.append(f"il manque le lien {lien_de(p['cles'])}")
+    permises = {(b.levee_de(c) or {}).get("url") for c in cartes.values()} if p["type"] == "levee" else set()
     for u in re.findall(r"https?://\S+", txt):
-        if not u.startswith(SITE + "/"):
+        if not u.startswith(SITE + "/") and u not in permises:
             e.append(f"lien hors du site : {u}")
 
     # ---- forme
@@ -506,10 +559,13 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
             if r.get("le", "")[:10] != maint.date().isoformat():
                 e.append("relecture d'un autre jour")
             if p["type"] in ("annonce", "levee", "correction"):
-                urls = {u for c in fiches for u in sources(c)}
+                levees = {(b.levee_de(c) or {}).get("url") for c in fiches}
+                urls = levees if p["type"] == "levee" else {u for c in fiches for u in sources(c)}
                 lues = set(r.get("sources") or [])
                 if not lues or not lues <= urls or not all(any(est_officielle(u, c) for c in fiches) for u in lues):
                     e.append("la source relue n'est pas une source officielle de la fiche")
+                elif p["type"] == "levee" and lues != levees:
+                    e.append("la source de chaque levée doit être relue")
                 elif p["type"] == "annonce" and not all(lues & set(sources(c)) for c in fiches):
                     e.append("une source officielle doit être relue pour chaque alerte")
         if mode == "approval":
@@ -575,7 +631,8 @@ def candidats(maint, cartes, envois) -> dict:
 
 
 def a_corriger(maint, cartes, envois) -> list:
-    """Annonces en ligne que le registre contredit : close, échue ou modifiée."""
+    """Annonces en ligne que le registre contredit : levée à signaler, close, échue ou modifiée.
+    Une levée déjà signalée ne revient pas : l'annonce reste en ligne avec sa mention."""
     textes = {p.get("id"): p.get("texte", "") for _, p in publications()}
     out = []
     for x in envois:
@@ -584,8 +641,21 @@ def a_corriger(maint, cartes, envois) -> list:
         cles = x["cles"].split(" ")
         fiches = [cartes[c] for c in cles if c in cartes]
         raisons = [] if len(fiches) == len(cles) else ["fiche disparue du registre"]
-        if len(fiches) == len(cles) and x["empreinte_fiche"] != empreinte(*map(empreinte_fiche, fiches)):
-            closes = [b.titre_de(c) for c in fiches if b.est_close(c)]
+        dites = levees_signalees(x, envois)
+        levees = [c for c in fiches if b.levee_de(c) and c["cle"] not in dites]
+        if levees:
+            raisons.append("levée à signaler (type levee) : " + ", ".join(b.titre_de(c) for c in levees))
+        # une empreinte par alerte, pour suivre les autres une fois l'une d'elles levée
+        avant = x["empreinte_fiche"].split(" ")
+        if len(fiches) != len(cles):
+            changees = []
+        elif len(avant) == len(cles):
+            changees = [c for c, h in zip(fiches, avant) if h != empreinte_fiche(c)]
+        else:                                             # envoi d'avant le 02/01/2027 : une seule empreinte
+            changees = fiches if x["empreinte_fiche"] != empreinte(*map(empreinte_fiche, fiches)) else []
+        changees = [c for c in changees if not b.levee_de(c)]
+        if changees:
+            closes = [b.titre_de(c) for c in changees if b.est_close(c)]
             raisons.append("close : " + ", ".join(closes) if closes
                            else "la fiche a changé (niveau, validité ou titre)")
         for c in situation(fiches, maint)["echues"]:
@@ -639,7 +709,13 @@ def main(argv=None) -> int:
         if inconnues:
             print("clé inconnue : " + ", ".join(inconnues), file=sys.stderr)
             return 1
-        texte = "" if type_ == "retrait" else attendu({"type": type_}, [cartes[c] for c in cles if c in cartes], maint)
+        try:
+            texte = "" if type_ == "retrait" else attendu(
+                {"type": type_, "reseau": o.reseau, "cles": cles, "cible": getattr(o, "cible", "")},
+                [cartes[c] for c in cles if c in cartes], maint, cartes, envois)
+        except ValueError as x:
+            print(x, file=sys.stderr)
+            return 1
         p = nouvelle(o.reseau, type_, cles, texte, maint, getattr(o, "cible", ""), o.image, o.alt)
         if getattr(o, "ecartee", []):
             p["ecartees"] = o.ecartee

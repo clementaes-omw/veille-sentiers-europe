@@ -177,13 +177,19 @@ def lit_source(url: str) -> dict:
     return r | {"etat": "lue", "detail": maniere, "texte": texte}
 
 
+def a_relire(c) -> list:
+    """Les pages à rouvrir : les sources de la fiche, et d'abord l'annonce de la levée s'il y en a une."""
+    levee = (b.levee_de(c) or {}).get("url")
+    return list(dict.fromkeys(([levee] if levee else []) + social.sources(c)))
+
+
 def cibles(cles: list, maint: datetime) -> dict:
     """{clé: [adresses officielles de la fiche]}"""
     cartes = social.registre()
     if not cles:
         tous = social.candidats(maint, cartes, [])["annoncables"]
         cles = sorted({c for groupes in tous.values() for g in groupes for c in g})
-    return {k: [u for u in social.sources(cartes[k]) if social.est_officielle(u, cartes[k])] if k in cartes else []
+    return {k: [u for u in a_relire(cartes[k]) if social.est_officielle(u, cartes[k])] if k in cartes else []
             for k in cles}
 
 
@@ -217,7 +223,7 @@ def rapport(cles: list, maint: datetime) -> None:
         for u in us:
             x = lues.get(u) or {"etat": "non lue", "detail": f"plus de {LIENS_MAX} liens"}
             print(f"    {x['etat']} ({x['detail']}) {u}")
-        for u in social.sources(cartes[k]) if k in cartes else []:
+        for u in a_relire(cartes[k]) if k in cartes else []:
             if u not in us:
                 print(f"    écartée (site non reconnu comme officiel) {u}")
         print(f"    accueil d'alertes-rando.info : {'alerte présente' if accueil[k] else 'ALERTE ABSENTE'}")

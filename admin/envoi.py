@@ -19,7 +19,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from admin import reseaux, social
-from admin.commun import ARRET, COL_ENVOIS, ENVOIS, RACINE, RESEAUX, ecrit_csv, empreinte, lit_csv, maintenant, modes
+from admin.commun import ARRET, COL_ENVOIS, ENVOIS, RACINE, RESEAUX, ecrit_csv, lit_csv, maintenant, modes
 
 ESSAIS = 2
 PAUSE = 20
@@ -56,7 +56,7 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
         fiches = [cartes[c] for c in p["cles"] if c in cartes]
         ligne = {**dict.fromkeys(COL_ENVOIS, ""), "id": p["id"], "reseau": p["reseau"], "type": p["type"],
                  "cles": " ".join(p["cles"]), "essais": "0", "empreinte_texte": social.empreinte_texte(p),
-                 "empreinte_fiche": empreinte(*map(social.empreinte_fiche, fiches))}
+                 "empreinte_fiche": " ".join(map(social.empreinte_fiche, fiches))}
         envois.append(ligne)
     cible = next((x for x in envois if x["id"] == p["cible"]), None) if p.get("cible") else None
     sur_place = p["type"] == "retrait" or (cible is not None and client.MODIFIE)
@@ -64,7 +64,7 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
 
     def conclut(etat, ref="", url=""):
         ligne.update(etat=etat, reference=ref or ligne["reference"], url=url or ligne["url"])
-        if etat == "envoye" and cible:
+        if etat == "envoye" and cible and p["type"] != "levee":    # une annonce levée reste en ligne
             # tant que l'ancienne publication Bluesky n'est pas retirée, les deux sont en ligne
             cible["etat"] = "supprime" if p["type"] == "retrait" else "remplace" if sur_place else "a_retirer"
         persiste(envois, f"Réseaux : {p['id']} {etat}")
@@ -111,7 +111,8 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
             elif sur_place:
                 res = client.remplace(p, cible["reference"])
             else:
-                res = client.publie(p)
+                # une levée répond à l'annonce ; tout autre texte est une publication à part
+                res = client.publie({**p, "repond_a": cible["reference"]} if p["type"] == "levee" else p)
         except reseaux.Refus as e:
             print(f"  refusé par le réseau : {e}")
             return conclut("echec")

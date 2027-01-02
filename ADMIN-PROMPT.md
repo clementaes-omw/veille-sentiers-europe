@@ -153,6 +153,13 @@ Une alerte orange, une source de presse seule ou un témoignage ne se publie pas
 autorisés sont la levée d'une alerte déjà annoncée et le récapitulatif du vendredi. La fiche pratique
 n'est pas encore construite. Instagram ne reçoit aucune alerte à chaud : elle ne pourrait pas y être retirée.
 
+### Une alerte levée
+
+L'annonce reste en ligne (règle de l'éditeur, 2 janvier 2027). `a-corriger` donne les levées à signaler. Le type
+`levee` ajoute « Alerte levée le … Source : … », tiré de la ligne `levee:` de la fiche : à la suite du texte sur
+Facebook, en réponse sous l'annonce sur Bluesky, où un post se fige cinq minutes après sa parution. Sans levée
+officielle datée, rien à signaler : une échéance passée se traite par une `correction`.
+
 ### Rythme
 
 - Deux publications par jour et par réseau au maximum, levées et corrections non comptées.
