@@ -24,6 +24,7 @@ APRES_TEMPETE = (timedelta(days=10), ("dégâts de tempête", 14))    # passé d
 ROUGE = 3                      # une alerte rouge ne reste jamais plus de trois jours sans recherche de levée
 LOIN = timedelta(days=45)      # au-delà, une date de fin annoncée n'empêche pas une réouverture anticipée
 SIGNAL = "À RELIRE"
+ANCIEN_SIGNAL = "À RECONFIRMER"    # son nom jusqu'au 02/01/2027 : ces recherches comptent aussi
 
 
 def cause(c, jour: date = None) -> tuple:
@@ -46,7 +47,7 @@ def dernieres_recherches(juges: list) -> dict:
     """{clé: jour de la dernière recherche de levée}"""
     out = {}
     for j in juges:
-        d = jour_de(j["juge_le"]) if j["signal"] == SIGNAL else None
+        d = jour_de(j["juge_le"]) if j["signal"] in (SIGNAL, ANCIEN_SIGNAL) else None
         if d:
             out[j["cle"]] = max(d, out.get(j["cle"], d))
     return out

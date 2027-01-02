@@ -33,7 +33,7 @@ les autres reviendront au passage suivant. Une fiche vaut une ou deux recherches
 
 Classe chaque signal, sinon il revient : `python3 admin/reouvertures.py juger VERDICT ID --motif "…"`.
 
-- `leve` : la fiche est close ou récrite sur une source qui écrit la levée ;
+- `leve` : tu as clos ou récrit la fiche ; la vraie raison est dans `motif_fin:`, pas ici ;
 - `toujours_ferme` : tu as cherché la levée et rien trouvé. Le motif dit où : « mairie, comité FFRandonnée et recueil lus le 04/01, rien ».
   Réservé aux signaux À RELIRE ; le calendrier compte à partir de ce jour-là ;
 - `a_confirmer` : une source non officielle annonce la réouverture. Le signal reste visible ;

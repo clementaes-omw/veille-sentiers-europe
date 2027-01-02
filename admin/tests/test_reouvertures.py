@@ -205,6 +205,7 @@ class Calendrier(unittest.TestCase):
         self.assertGreater(self.un(c)["retard"], 0)
         j = {"cle": c["cle"], "signal": calendrier.SIGNAL, "juge_le": "2027-01-19", "verdict": "toujours_ferme"}
         self.assertLess(self.un(c, [j])["retard"], 0)
+        self.assertLess(self.un(c, [dict(j, signal="À RECONFIRMER", verdict="ecarte")])["retard"], 0)
         self.assertGreater(self.un(c, [dict(j, signal="LEVÉE ANNONCÉE")])["retard"], 0, "écarter une annonce n'est pas chercher")
 
     def test_date_proche_sans_suite_on_attend_ce_jour(self):
