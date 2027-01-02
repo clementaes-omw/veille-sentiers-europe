@@ -89,7 +89,7 @@ def dimensions_jpeg(octets: bytes) -> tuple:
 class Bluesky:
     HOTE = "https://bsky.social/xrpc/"
     REJOUABLE = True      # la clé fixe (rkey) interdit un doublon : un second essai est sans danger
-    MODIFIE = False       # une publication ne s'y modifie pas : la nouvelle part, puis l'ancienne est retirée
+    MODIFIE = False       # un post s'y fige après cinq minutes : une correction le remplace, une levée y répond
     COLLECTION = "app.bsky.feed.post"
     ALPHABET = "234567abcdefghijklmnopqrstuvwxyz"
 
@@ -148,20 +148,29 @@ class Bluesky:
             if l_ and h:
                 img["aspectRatio"] = {"width": l_, "height": h}
             rec["embed"] = {"$type": "app.bsky.embed.images", "images": [img]}
-        elif rec["facets"]:
+        elif rec["facets"] and not p.get("repond_a"):
             rec["embed"] = {"$type": "app.bsky.embed.external", "external": {
                 "uri": rec["facets"][-1]["features"][0]["uri"], "title": "Alertes Rando",
                 "description": "Fermetures, risques et règles de bivouac sur les sentiers d'Europe, avec la source officielle."}}
+        if p.get("repond_a"):
+            annonce = self._lit(p["repond_a"].rsplit("/", 1)[1])
+            lien = {"uri": annonce["uri"], "cid": annonce["cid"]}
+            # sous une réponse, la racine reste l'annonce du début du fil
+            racine = (annonce.get("value") or {}).get("reply", {}).get("root", lien)
+            rec["reply"] = {"root": racine, "parent": lien}
         rkey = self.rkey(p)
         rep = appel("POST", self.HOTE + "com.atproto.repo.createRecord", {
             "repo": self._session()["did"], "collection": self.COLLECTION, "rkey": rkey, "record": rec}, self._auth())
         return rep["uri"], self._url(rkey)
 
+    def _lit(self, rkey: str) -> dict:
+        q = urllib.parse.urlencode({"repo": self._session()["did"], "collection": self.COLLECTION, "rkey": rkey})
+        return appel("GET", self.HOTE + "com.atproto.repo.getRecord?" + q, entetes=self._auth())
+
     def retrouve(self, p: dict):
         rkey = self.rkey(p)
-        q = urllib.parse.urlencode({"repo": self._session()["did"], "collection": self.COLLECTION, "rkey": rkey})
         try:
-            rep = appel("GET", self.HOTE + "com.atproto.repo.getRecord?" + q, entetes=self._auth())
+            rep = self._lit(rkey)
         except Refus as e:
             if "RecordNotFound" in str(e) or "Could not locate record" in str(e):
                 return None

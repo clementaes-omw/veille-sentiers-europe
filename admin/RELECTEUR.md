@@ -20,7 +20,8 @@ de `admin/social/`.
    - la date et l'heure de début et de fin, et le jour de la semaine s'il y en a un ;
    - le niveau : interdit, fermé, réglementé ou recommandé ne sont pas synonymes ;
    - la déviation : citée seulement si elle est officielle et ouverte à ces dates ;
-   - pour une levée : la source dit-elle que c'est levé, ou la date est-elle seulement passée ?
+   - pour une levée (type `levee`, seule la mention « Alerte levée le… » est nouvelle) : la page de la levée
+     donne-t-elle cette date, pour tout le passage annoncé fermé ? La source dit-elle que c'est levé, ou la date est-elle seulement passée ?
    Un message groupé ne donne que des lieux, et renvoie au site pour les dates et les portions. Vérifie :
    - le nombre, et que chaque mesure est en vigueur à l'heure de ta lecture ;
    - chaque lieu. « (forêts) » restreint et doit être exact. Un autre nom entre parenthèses est un repère :
