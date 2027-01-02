@@ -33,6 +33,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     await p.evaluate(() => document.fonts.ready);
     // Le premier bandeau remplit l'image : rien de la bande suivante n'est coupé au bord.
     await p.addStyleTag({ content: '.ar-nav,.ar-loupe,main .ar-cherche{visibility:hidden!important}' });
+    // Le galet à garder est celui qui porte un texte : les autres sont des roches de décor.
     await p.evaluate(([h, datee, titre, lieux, fond]) => {
       const bande = document.querySelector('main .ar-bande');
       if (!bande) throw new Error('page sans bandeau');
@@ -43,8 +44,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
       }
       const marge0 = bande.getBoundingClientRect().left;
       if (titre) {                                       // annonce groupée : un titre et des lieux, sans carte
-        const galet = bande.querySelector('.ar-galet'), r = galet && galet.getBoundingClientRect();
-        for (const x of [...bande.children]) if (!x.querySelector('.ar-titre--h1')) x.remove();
+        const galet = [...bande.querySelectorAll('.ar-galet')].find(x => x.textContent.trim()), r = galet && galet.getBoundingClientRect();
+        for (const x of [...bande.children]) if (!x.querySelector('.ar-titre--h1') && !x.matches('.ar-roches')) x.remove();
+        for (const x of bande.querySelectorAll('.ar-signe')) x.remove();      // le numéro d'un seul sentier ne vaut pas pour tous
         const h = bande.querySelector('.ar-titre--h1'), liste = document.createElement('ul');
         h.replaceChildren(...titre.split(/(®)/).map(x => x === '®' ? Object.assign(document.createElement('sup'), { textContent: x }) : x));
         liste.style.cssText = `list-style:none;margin:16px 0 0;padding:0;font-weight:600;font-size:${lieux.length > 5 ? 15 : 18}px;line-height:1.4`;
