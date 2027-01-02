@@ -351,13 +351,19 @@ class CeQuiNePartPas(Base):
 
     def test_recap_chiffres_du_registre(self):
         self.ajoute(fiche())
-        t = social.texte_recap(MAINT.date())
+        t = social.texte_recap(MAINT)
         p = self.publication("recapitulatif", texte=t)
         self.assertEqual(self.refus(p), "")
         self.assertIn("gabarit", self.refus(self.publication("recapitulatif", texte=t.replace("1 ", "9 ", 1))))
         self.envois = [{"id": "r", "reseau": "bluesky", "type": "recapitulatif", "cles": "", "etat": "envoye",
                         "envoye_le": "2026-12-30T09:00:00+01:00"}]
         self.assertIn("déjà paru cette semaine", self.refus(p))
+
+    def test_recap_sans_echue_ni_a_venir(self):
+        """Une interdiction échue la veille ou qui commence demain n'est pas « en cours »."""
+        self.ajoute(fiche(), fiche("Camaret", fin="vendredi 01/01/2027 à 7h"),
+                    {**fiche("Lannion"), "validite": "du 04/01/2027 au 04/07/2027"})
+        self.assertIn("1 alerte en cours, dont 1 rouge.", social.texte_recap(MAINT))
 
 
 class Tempete(Base):
