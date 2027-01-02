@@ -356,9 +356,9 @@ class CeQuiNePartPas(Base):
         p["relecture"]["sources"] = ["https://www.autre-commune.fr/"]
         self.assertIn("source relue", self.refus(p))
 
-    def test_instagram_sans_alerte_a_chaud(self):
+    def test_instagram_exige_une_image(self):
         cles = self.ajoute(fiche())
-        self.assertIn("pas d'alerte à chaud", self.refus(self.publication(cles=cles, reseau="instagram")))
+        self.assertIn("exige une image", self.refus(self.publication(cles=cles, reseau="instagram")))
 
     def test_plafond_du_jour(self):
         cles = self.ajoute(fiche())
@@ -544,6 +544,30 @@ class ApresPublication(Base):
         self.assertEqual(client.reponses[l_["id"]], self.envois[1]["reference"])
         self.assertEqual(social.a_corriger(plus_tard, self.cartes, self.envois), [])
         self.assertIn("ne vaut que pour", self.refus(self.publication("levee", cles, maint=plus_tard, cible=c["id"], en_reponse=True), plus_tard))
+
+    def test_instagram_levee_en_commentaire(self):
+        """Le post reste tel quel ; la levée est un commentaire, jamais posté deux fois après une coupure."""
+        class FauxInstagram(Faux):
+            REJOUABLE = False
+        for panne, essais in (((), "1"), ((None, "perdue"), "1")):
+            self.setUp()
+            client = FauxInstagram(*panne)
+            cles = self.ajoute(fiche())
+            with mock.patch.object(social, "controle", return_value=[]):
+                p = self.publication(cles=cles, reseau="instagram")
+                self.pose(p)
+                self.passe(client)
+                self.ajoute(rouverte())
+                l_ = self.publication("levee", cles, maint=DEMAIN, cible=p["id"], reseau="instagram")
+                self.pose(l_)
+                self.passe(client, DEMAIN)
+            self.assertEqual([x["etat"] for x in self.envois], ["envoye", "envoye"])
+            self.assertEqual(client.reponses[l_["id"]], self.envois[0]["reference"])
+            self.assertEqual(client.trace.count("publie"), 2)
+            self.assertEqual(social.affiche(l_), "Alerte levée le 2 janvier 2027. Source : Commune de Plevenon, plevenon.fr")
+        self.assertEqual(self.refus(self.publication("levee", cles, maint=DEMAIN + timedelta(days=1), cible=p["id"],
+                                                     reseau="instagram"), DEMAIN + timedelta(days=1)), "identifiant déjà envoyé | levée déjà signalée sous cette annonce")
+        self.assertIn("--en-reponse", self.refus(self.publication("correction", cles, maint=DEMAIN, cible=p["id"], reseau="instagram"), DEMAIN))
 
     def test_retrait_d_une_fiche_disparue(self):
         client = Faux()
@@ -757,6 +781,25 @@ class Reglages(unittest.TestCase):
         self.assertEqual(r["text"], "Fermé à Éclès : alertes-rando.info fin")
         self.assertEqual(r["text"].encode()[i["byteStart"]:i["byteEnd"]].decode(), "alertes-rando.info")
         self.assertEqual(r["facets"][0]["features"][0]["uri"], "https://www.alertes-rando.info/a/")
+
+    def test_instagram_commente_selon_le_jeton(self):
+        for jeton, hote, supprime in (("IGabc", "graph.instagram.com", False), ("EAAabc", "graph.facebook.com", True)):
+            with mock.patch.dict("os.environ", {"INSTAGRAM_USER_ID": "9", "INSTAGRAM_TOKEN": jeton}):
+                c = reseaux.Instagram()
+            vus = []
+            def appel(methode, url, **k):
+                vus.append((methode, url.split("?")[0], (k.get("brut") or b"").decode()))
+                return {"id": "c1", "permalink": "https://www.instagram.com/p/x/"}
+            p = {"reseau": "instagram", "repond_a": "77", "texte": "Alerte levée. Source : Mairie, https://www.plevenon.fr/a"}
+            with mock.patch.object(reseaux, "appel", appel):
+                self.assertEqual(c.publie(p), ("c1", "https://www.instagram.com/p/x/"))
+                self.assertEqual(vus[0][:2], ("POST", f"https://{hote}/v25.0/77/comments"))
+                self.assertIn("plevenon.fr&", vus[0][2] + "&")
+                if supprime:
+                    c.retire("77")
+                    self.assertEqual(vus[-1][0], "DELETE")
+                else:
+                    self.assertRaises(reseaux.Refus, c.retire, "77")
 
     def test_mention_de_levee_en_reponse(self):
         """La réponse porte l'adresse et l'empreinte du post d'annonce, et le lien complet vers la source."""

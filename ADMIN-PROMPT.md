@@ -133,8 +133,8 @@ continue le reste.
 ## 4. Réseaux sociaux
 
 Tu publies selon la position ci-dessus. Facebook porte les alertes rouges. Bluesky est le banc d'essai.
-Instagram est fait pour les règles de bivouac : ce format n'est pas encore construit, il le sera quand le
-compte existera. D'ici là, ne prépare rien pour Instagram.
+Instagram porte aussi les alertes rouges (choix de l'éditeur, 2 janvier 2027) : l'image porte la date de
+vérification, parce que la légende ne se modifie plus. Le format des règles de bivouac n'est pas encore construit.
 
 Une mission dont la colonne `attend` de `admin/missions.csv` est remplie ne se fait pas, même à blanc.
 
@@ -151,13 +151,14 @@ est annonçable seulement si **toutes** ces conditions sont vraies :
 
 Une alerte orange, une source de presse seule ou un témoignage ne se publie pas. Les autres formats
 autorisés sont la levée d'une alerte déjà annoncée et le récapitulatif du vendredi. La fiche pratique
-n'est pas encore construite. Instagram ne reçoit aucune alerte à chaud : elle ne pourrait pas y être retirée.
+n'est pas encore construite.
 
 ### Une alerte levée
 
 L'annonce reste en ligne (règle de l'éditeur, 2 janvier 2027). `a-corriger` donne les levées à signaler. Le type
 `levee` ajoute « Alerte levée le … Source : … », tiré de la ligne `levee:` de la fiche : à la suite du texte sur
-Facebook, en réponse sous l'annonce sur Bluesky, où un post se fige cinq minutes après sa parution. Sans levée
+Facebook, en réponse sous l'annonce sur Bluesky, où un post se fige cinq minutes après sa parution, et en
+commentaire non épinglé sur Instagram, où une correction prend aussi cette forme (`--en-reponse`). Sans levée
 officielle datée, rien à signaler : une échéance passée se traite par une `correction`, avec `--en-reponse` si l'éditeur veut garder l'annonce.
 
 ### Rythme
@@ -173,7 +174,7 @@ officielle datée, rien à signaler : une échéance passée se traite par une `
 - Les règles d'écriture d'`agent-prompt.md` : pas d'emoji, pas de tiret cadratin, pas de dramatisation.
   « Interdit » ne devient jamais « déconseillé ».
 - GR® avec son symbole. Ni balisage ni logo de la FFRandonnée.
-- Image : le haut de la page du site (`admin/visuel.js`), ou une photo prise par l'éditeur à cet endroit.
+- Image : le haut de la page du site (`admin/visuel.js`, lancé tout seul pour une annonce Instagram), ou une photo prise par l'éditeur à cet endroit.
   Jamais de paysage créé par IA. L'image est toujours décrite pour les lecteurs d'écran.
 
 ### Circuit d'une publication

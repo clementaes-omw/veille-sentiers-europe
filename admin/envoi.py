@@ -59,6 +59,8 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
                  "empreinte_fiche": " ".join(map(social.empreinte_fiche, fiches))}
         envois.append(ligne)
     cible = next((x for x in envois if x["id"] == p["cible"]), None) if p.get("cible") else None
+    # une levée, ou une correction « en réponse », se place sous l'annonce
+    envoi = {**p, "repond_a": cible["reference"]} if cible and (p["type"] == "levee" or p.get("en_reponse")) else p
     sur_place = p["type"] == "retrait" or (cible is not None and client.MODIFIE)
     rejouable = sur_place or client.REJOUABLE               # refaire ne peut pas créer de doublon
 
@@ -83,7 +85,7 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
         if sur_place:
             return "absente", None                          # rien de neuf à chercher : on refait le geste
         try:
-            res = client.retrouve(p)
+            res = client.retrouve(envoi)
             return ("trouvee", res) if res else ("absente", None)
         except (reseaux.Refus, reseaux.Panne) as e:
             print(f"  impossible de savoir si la publication est partie : {e}")
@@ -111,9 +113,7 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
             elif sur_place:
                 res = client.remplace(p, cible["reference"])
             else:
-                # une levée, ou une correction « en réponse », se place sous l'annonce
-                res = client.publie({**p, "repond_a": cible["reference"]} 
-                                     if p["type"] == "levee" or p.get("en_reponse") else p)
+                res = client.publie(envoi)
         except reseaux.Refus as e:
             print(f"  refusé par le réseau : {e}")
             return conclut("echec")

@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 from datetime import datetime, timedelta
@@ -374,8 +375,9 @@ def attendu(p: dict, fiches: list, maint: datetime, cartes: dict = None, envois:
 
 
 def affiche(p: dict) -> str:
-    """Le texte tel que le lecteur le voit. Sur Bluesky, l'adresse s'écrit en court et reste cliquable."""
-    return re.sub(r"https?://(?:www\.)?([^/\s]+)\S*", r"\1", p["texte"]) if p["reseau"] == "bluesky" else p["texte"]
+    """Le texte tel que le lecteur le voit. L'adresse s'écrit en court sur Bluesky, où elle reste cliquable, et sur
+    Instagram, où aucune ne l'est."""
+    return re.sub(r"https?://(?:www\.)?([^/\s]+)\S*", r"\1", p["texte"]) if p["reseau"] in ("bluesky", "instagram") else p["texte"]
 
 
 def nouvelle(reseau, type_, cles, texte, maint, cible="", image="", alt="") -> dict:
@@ -389,6 +391,22 @@ def nouvelle(reseau, type_, cles, texte, maint, cible="", image="", alt="") -> d
 
 def nom_fichier(p: dict) -> str:
     return f"{p['cree'][:10]}--{p['reseau']}--{p['type']}--{b.slug_texte(p['id'].split('|', 1)[1])[:80]}.json"
+
+
+def visuel(fiches: list, maint: datetime, site: Path = RACINE / "_site") -> tuple:
+    """(image, description) d'une annonce : la page du site, avec la date de vérification écrite dessus. Le
+    site doit être construit. visuel.js refuse une page vérifiée un autre jour."""
+    sortie = SOCIAL / "images" / f"{maint.date()}--{b.slug_cle(fiches[0]['cle'])[:80]}.jpg"
+    options = [f"--date={maint.date()}"]
+    if len(fiches) > 1:
+        options += [f"--titre={nom_evenement(fiches).replace(' :', chr(160) + ':')}{len(fiches)} fermetures ou interdictions",
+                    "--lieux=" + "|".join(lieux([c]) for c in fiches)]
+    r = subprocess.run(["node", str(ADMIN / "visuel.js"), str(site), f"/alertes/{b.slug_cle(fiches[0]['cle'])}/",
+                        str(sortie), *options], capture_output=True, text=True)
+    if r.returncode:
+        raise ValueError(f"visuel impossible : {r.stderr.strip()[-300:]}")
+    texte = re.sub(r"\s+", " ", texte_annonce(fiches, maint.date()).split("\n")[0])
+    return str(sortie.relative_to(RACINE)), f"Affiche rouge d'Alertes Rando. {texte}"
 
 
 def ecrit(p: dict, chemin: Path) -> Path:
@@ -438,12 +456,13 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
             e.append("la publication visée ne parle pas de cette alerte sur ce réseau")
         elif p["type"] == "correction" and set(p["cles"]) != set(cible["cles"].split(" ")):
             e.append("une correction reprend toutes les alertes de la publication visée")
-        elif p.get("en_reponse") and (p["type"], p["reseau"]) != ("correction", "bluesky"):
-            e.append("« en réponse » ne vaut que pour une correction sur Bluesky")
+        elif p.get("en_reponse") and (
+                p["type"] != "correction" or p["reseau"] not in ("bluesky", "instagram")):
+            e.append("« en réponse » ne vaut que pour une correction sur Bluesky ou Instagram")
         elif p["type"] == "levee" and levees_signalees(cible, envois) & set(p["cles"]):
             e.append("levée déjà signalée sous cette annonce")
-        if p["reseau"] == "instagram":
-            e.append("Instagram ne permet pas de retirer ou modifier par l'API : à faire à la main")
+        if p["reseau"] == "instagram" and p["type"] == "correction" and not p.get("en_reponse"):
+            e.append("une légende Instagram ne se modifie pas : corriger avec --en-reponse")
     if p["type"] in COMPTES:
         jour_p = maint.date().isoformat()
         n = sum(1 for x in envois if x["reseau"] == p["reseau"] and x["type"] in COMPTES
@@ -456,8 +475,6 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
     # ---- fond
     txt, nu = p["texte"], sans_url(p["texte"])
     if p["type"] == "annonce":
-        if p["reseau"] == "instagram":
-            e.append("pas d'alerte à chaud sur Instagram : elle ne s'y retire pas par l'API")
         for c in fiches:
             e += [f"{b.titre_de(c)[:50]} : {r}" for r in refus_annonce(c, maint)]
             if deja(p["reseau"], c["cle"], "annonce", envois):
@@ -547,7 +564,7 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
             e.append("image de plus de 1 Mo")
         if len((p.get("alt") or "").strip()) < 20:
             e.append("image sans description pour les lecteurs d'écran")
-    elif p["reseau"] == "instagram":
+    elif p["reseau"] == "instagram" and p["type"] in COMPTES:
         e.append("Instagram exige une image")
 
     # ---- relecture et accord
@@ -622,8 +639,6 @@ def candidats(maint, cartes, envois) -> dict:
             bons.append(c)
     out = {}
     for reseau in RESEAUX:
-        if reseau == "instagram":
-            continue
         groupes = {}
         for c in bons:
             if not deja(reseau, c["cle"], "annonce", envois):
@@ -683,7 +698,7 @@ def main(argv=None) -> int:
             q.add_argument("cles", nargs="*")
             q.add_argument("--cible", default="")
             q.add_argument("--en-reponse", action="store_true",
-                           help="correction Bluesky publiée sous l'annonce, qui reste en ligne")
+                           help="correction publiée sous l'annonce, qui reste en ligne (Bluesky, Instagram)")
             q.add_argument("--ecartee", action="append", default=[], metavar="CLÉ",
                            help="alerte du même événement dont la source n'a pas pu être relue aujourd'hui")
         q.add_argument("--image", default="")
@@ -717,6 +732,8 @@ def main(argv=None) -> int:
             texte = "" if type_ == "retrait" else attendu(
                 {"type": type_, "reseau": o.reseau, "cles": cles, "cible": getattr(o, "cible", "")},
                 [cartes[c] for c in cles if c in cartes], maint, cartes, envois)
+            if o.reseau == "instagram" and type_ == "annonce" and not o.image:
+                o.image, o.alt = visuel([cartes[c] for c in cles], maint)
         except ValueError as x:
             print(x, file=sys.stderr)
             return 1
