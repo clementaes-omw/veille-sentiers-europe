@@ -61,7 +61,7 @@ ailleurs : `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` (un mot de passe d'applicati
 
 Le même jeton de Page peut servir à Facebook et à Instagram si le compte Instagram est professionnel et relié à
 la Page. Issu d'un jeton utilisateur longue durée, il n'a pas de date d'expiration (doc Meta lue le 2 janvier
-2027). Droits à cocher : `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`,
+2027). Droits à cocher : `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `pages_manage_engagement`, `instagram_basic`,
 `instagram_content_publish`, `instagram_manage_comments`, `instagram_manage_contents` (suppression). L'application
 Meta doit être en mode Live, sinon les publications ne sont vues que de ses administrateurs. À vérifier au premier
 essai réel : la doc demande un jeton de Page pour publier, mais cite un jeton utilisateur pour commenter et supprimer.
