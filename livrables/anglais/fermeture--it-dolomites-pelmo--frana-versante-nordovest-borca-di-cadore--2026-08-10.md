@@ -1,5 +1,5 @@
 ---
-empreinte: 3bcf60e15081
+empreinte: d2935dfa6cc6
 title: Monte Pelmo: paths below the north face off limits
 ---
 
@@ -13,7 +13,7 @@ The Alta Via 1 does not cross the closed area. In August 2026, the Val di Zoldo 
 
 ## Dates
 
-Since 10 August 2026, until further notice. New rockfalls followed on 13 August 2026. On 13 September 2026 the mayor confirmed that the whole area below the north face was still off limits. On 1 January 2027 the municipality's notice was no longer online, but the order itself still was, and we have found no withdrawal of it.
+Since 10 August 2026, until further notice. New rockfalls followed on 13 August 2026. On 13 September 2026 the mayor confirmed that the whole area below the north face was still off limits. On 2 January 2027 the municipality's notice was no longer online, but the order itself still was, and we have found no withdrawal of it.
 
 ## Sources
 

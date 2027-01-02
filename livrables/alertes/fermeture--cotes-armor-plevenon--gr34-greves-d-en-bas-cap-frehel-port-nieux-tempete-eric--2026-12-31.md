@@ -7,8 +7,8 @@ itin: GR®34, littoral de Plévenon (Côtes-d'Armor)
 sev: HAUTE
 validite: du jeudi 31/12/2026 à 22h au samedi 02/01/2027 à 8h (arrêté municipal n°183/2026)
 detection: 2027-01-01
-verif: 2027-01-01
-statut: ACTIF — NOUVEAU. Arrêté n°183/2026 lu à l'image. À clôturer le 02/01 après 8h. Distinct de la fermeture Cap Fréhel ↔ Fort La Latte pour l'incendie de juillet (fiche GR34-CapFrehel), qui continue.
+verif: 2027-01-02
+statut: ACTIF. 02/01 à 7h : page de la commune relue, inchangée, aucune prolongation. L'arrêté n°183/2026 prend fin à 8h : à clôturer ensuite. Distinct de la fermeture Cap Fréhel ↔ Fort La Latte pour l'incendie de juillet (fiche GR34-CapFrehel), qui continue.
 ordre: 323
 ---
 

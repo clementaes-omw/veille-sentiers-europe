@@ -7,8 +7,8 @@ itin: Aucun P1 confirmé ; via ferrata locale (secteur Alpi Giulie, CAI FVG), ho
 sev: MOYENNE (source unique à ce jour : il Dolomiti + relais CAI)
 validite: fermée depuis le 04/09/2026, jusqu'à nouvel ordre : le CAI n'annonce aucune échéance de réouverture
 detection: 2026-09-05
-verif: 2026-12-26
-statut: ACTIF. 26/12 : une recherche ciblée, aucune réouverture ni remise en état annoncée ; il Dolomiti du 04/09/2026 reste la seule source de la fermeture.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : recherche ciblée, aucune réouverture ni remise en état annoncée ; il Dolomiti du 04/09/2026 reste la seule source de la fermeture.
 ordre: 219
 ---
 

@@ -7,7 +7,7 @@ itin: Stockalperweg (ViaStockalper, Brigue ↔ col du Simplon ↔ Gondo), tronç
 sev: MOYENNE
 validite: 09/11/2026 → 31/05/2027 (fermeture hivernale), flux officiel id 2605691
 detection: 2026-11-17
-verif: 2027-01-01
+verif: 2027-01-02
 statut: ACTIF. 31/12 : flux officiel relu (fichier du 31/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 273
 ---

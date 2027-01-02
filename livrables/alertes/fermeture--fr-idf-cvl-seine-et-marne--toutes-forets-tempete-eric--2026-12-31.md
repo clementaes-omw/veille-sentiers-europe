@@ -7,8 +7,8 @@ itin: GR®1, GR®11, GR®13 et tous les sentiers en forêt de Seine-et-Marne, ma
 sev: HAUTE
 validite: du jeudi 31/12/2026 au lundi 04/01/2027 (arrêté préfectoral n°2026-CAB-SIDPC-2327)
 detection: 2027-01-01
-verif: 2027-01-01
-statut: ACTIF — NOUVEAU. AP n°2026-CAB-SIDPC-2327 lu à l'image. Il ne dit pas si le 04/01 est inclus. À relire les 04 et 05/01.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : page de la préfecture relue, interdiction maintenue jusqu'au lundi 04/01. L'arrêté ne dit pas si le 04/01 est inclus. À relire les 04 et 05/01.
 ordre: 320
 ---
 

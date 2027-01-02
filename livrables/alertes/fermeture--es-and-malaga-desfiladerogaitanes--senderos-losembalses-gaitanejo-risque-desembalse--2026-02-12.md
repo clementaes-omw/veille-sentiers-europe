@@ -10,8 +10,8 @@ itin: Caminito del Rey [HYPOTHÈSE] les deux sentiers fermés (« Los Embalses �
 sev: INFO
 validite: fermeture sans date de fin (avis « hasta nuevo aviso », jusqu'à nouvel ordre), en vigueur depuis le 12/02/2026
 detection: 2026-09-27
-verif: 2026-12-27
-statut: ACTIF. 27/12 : page source relue, inchangée. État au 22/11 : avis de la Junta de Andalucía (Ventana del Visitante) toujours affiché, sans date de fin (« hasta nuevo aviso »), d'après la relecture de la veille du 22/11 ; confirmations précédentes : 27/09 et 04/10. Mention « à traiter » du 2 novembre soldée : le 12/02/2026 est la date d'effet de l'avis, pas une échéance. Prochaine action : relire l'avis sur juntadeandalucia.es, clôturer s'il est retiré.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : avis de la Junta de Andalucía (Ventana del Visitante) relu, toujours affiché, sans date de fin (« hasta nuevo aviso ») ; recherche de réouverture sans résultat. Le 12/02/2026 est la date d'effet de l'avis, pas une échéance. Prochaine action : clôturer si l'avis est retiré.
 ordre: 254
 ---
 

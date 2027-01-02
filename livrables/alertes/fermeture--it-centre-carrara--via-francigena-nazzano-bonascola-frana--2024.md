@@ -7,8 +7,8 @@ itin: Via Francigena — tronçon italien (P1)
 sev: INFO (dégradée MOYENNE → INFO le 30/11/2026 : aucune publication depuis le 10/06/2026, ni réouverture ni confirmation)
 validite: interruption maintenue jusqu'à nouvel ordre, aucune date de résorption annoncée par la presse locale (situation non résorbée depuis ~2024, dernière confirmation le 10/06/2026)
 detection: 2026-08-01 (avis de presse du 10/06/2026)
-verif: 2026-12-26
-statut: ACTIF. 26/12 : une recherche (Lucertola, Nazzano, Bonascola, lavori, riapertura), aucune source postérieure au 10/06/2026. INFO depuis le 30/11. Pistes non lues : albo pretorio et ordinanze du Comune di Carrara, Il Tirreno, Eco della Lunigiana. À remonter en MOYENNE si une source récente confirme la coupure.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : une recherche (Lucertola, Nazzano, Bonascola, lavori, riapertura), aucune source postérieure au 10/06/2026. INFO depuis le 30/11. Pistes non lues : albo pretorio et ordinanze du Comune di Carrara, Il Tirreno, Eco della Lunigiana. À remonter en MOYENNE si une source récente confirme la coupure.
 ordre: 96
 ---
 

@@ -8,7 +8,7 @@ sev: MOYENNE (variante GR®10F encore publiée à travers la zone fermée ; le G
 validite: depuis le 11/03/2026, jusqu'à nouvel ordre
 detection: 2026-12-28
 verif: 2026-12-28
-statut: ACTIF — NOUVEAU. Page « Actus sentiers » de l'agence touristique lue le 28/12, carte de l'ONF vue. Fermeture antérieure à la détection de neuf mois. Arrêté ou décision de l'ONF non trouvé. Le passage de l'ancien tracé dans la zone est déduit de la carte et des descriptifs (mongr.fr, pyrenees-pireneus.com), pas affirmé par l'agence. Vérificateur 28/12 : mongr.fr décrit encore le GR®10F par cette forêt, sans avis ; MOYENNE retenue sur sa recommandation.
+statut: ACTIF. Page « Actus sentiers » de l'agence touristique lue le 28/12, carte de l'ONF vue. Fermeture antérieure à la détection de neuf mois. Arrêté ou décision de l'ONF non trouvé. Le passage de l'ancien tracé dans la zone est déduit de la carte et des descriptifs (mongr.fr, pyrenees-pireneus.com), pas affirmé par l'agence. Vérificateur 28/12 : mongr.fr décrit encore le GR®10F par cette forêt, sans avis ; MOYENNE retenue sur sa recommandation.
 ordre: 301
 ---
 

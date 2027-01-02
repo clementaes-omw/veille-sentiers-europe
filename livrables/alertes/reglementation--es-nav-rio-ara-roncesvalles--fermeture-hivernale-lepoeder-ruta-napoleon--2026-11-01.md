@@ -8,7 +8,7 @@ sev: MOYENNE
 validite: du 01/11/2026 au 31/03/2027, note officielle du Gobierno de Navarra du 23/10/2026
 detection: 2026-11-02
 verif: 2026-12-28
-statut: ACTIF — CHANGÉ. 28/12 : note officielle 2026-2027 du Gobierno de Navarra retrouvée et lue sur navarra.es (dates, variante obligatoire, coordonnées du point de fermeture près de Bentartea). Note datée du 23/10/2026, le même jour que le relais de presse.
+statut: ACTIF. 28/12 : note officielle 2026-2027 du Gobierno de Navarra retrouvée et lue sur navarra.es (dates, variante obligatoire, coordonnées du point de fermeture près de Bentartea). Note datée du 23/10/2026, le même jour que le relais de presse.
 ordre: 263
 ---
 

@@ -7,14 +7,14 @@ itin: GR®52 / GTM (Mercantour)
 sev: INFO
 validite: rouvert 2026 via déviations rive g./dr.
 detection: 2026-06-29
-verif: 2026-11-17
-statut: ACTIF. État au 17/11 : page Info sentiers du parc national du Mercantour (mise à jour du 06/11/2026) : GR®52-GTM du vallon du Boréon rouvert pour 2026 avec un nouveau passage par la vacherie des Erps (balises 377 à 379). FFRando 06 non relue ce jour.
+verif: 2027-01-02
+statut: ACTIF. 02/01 : page Info sentiers du parc national du Mercantour relue, mise à jour du 06/11/2026 inchangée : GR®52-GTM du vallon du Boréon rouvert pour 2026 par la vacherie des Erps (balises 377 à 379). FFRando 06 en 403.
 ordre: 6
 ---
 
 ## Portion concernée
 
-GR®52, vallée du Boréon (Saint-Martin-Vésubie, 06) : **itinéraire rouvert pour 2026 par un nouveau passage, la vacherie des Erps (balises 377 à 379)**, d'après la page du parc national du Mercantour mise à jour le 06/11/2026. Le tracé historique entre les balises 377 et 380 était donné fermé jusqu'à nouvel ordre par la FFRandonnée des Alpes-Maritimes, dont la page n'a pas été relue le 17/11/2026. Raison : séquelles de la tempête Alex, tracé historique non rétabli.
+GR®52, vallée du Boréon (Saint-Martin-Vésubie, 06) : **itinéraire rouvert pour 2026 par un nouveau passage, la vacherie des Erps (balises 377 à 379)**, d'après la page du parc national du Mercantour mise à jour le 06/11/2026. Le tracé historique entre les balises 377 et 380 était donné fermé jusqu'à nouvel ordre par la FFRandonnée des Alpes-Maritimes, dont la page n'a pas pu être relue depuis. Raison : séquelles de la tempête Alex, tracé historique non rétabli.
 
 ## Alternative
 
