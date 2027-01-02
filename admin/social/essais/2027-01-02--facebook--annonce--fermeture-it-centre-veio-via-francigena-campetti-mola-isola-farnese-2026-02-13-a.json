@@ -1,0 +1,25 @@
+{
+  "id": "facebook|fermeture|IT-Centre-Veio|via-francigena-campetti-mola-isola-farnese|2026-02-13|annonce",
+  "reseau": "facebook",
+  "type": "annonce",
+  "cles": [
+    "fermeture|IT-Centre-Veio|via-francigena-campetti-mola-isola-farnese|2026-02-13"
+  ],
+  "texte": "Via Francigena à Isola Farnese : passage interdit près de Rome, depuis le 13 février, jusqu'à nouvel ordre. Vérifié le 2 janvier.\nSource et carte : https://www.alertes-rando.info/alertes/fermeture-it-centre-veio-via-francigena-campetti-mola-isola-farnese-2026-02-13/",
+  "image": "",
+  "alt": "",
+  "cible": "",
+  "cree": "2027-01-02T08:29:01+01:00",
+  "expire": "2027-01-02T20:29:01+01:00",
+  "relecture": {
+    "verdict": "PASS",
+    "le": "2027-01-02T08:31:38+01:00",
+    "sources": [
+      "https://parcodiveio.it/ordinanza-di-interdizione-al-transito-del-tratto-di-via-francigena-da-campetti-a-cascata-isola-farnese/",
+      "https://parcodiveio.it/wp-content/uploads/2026/02/Decreto-del-Presidente-n.-T00008-del-13.02.2026.pdf"
+    ],
+    "motif": "Lecture 53266347952 : décret T00008 relu en direct à 8 h 29, interdiction sans date de fin, aucune levée",
+    "empreinte": "fdea4a560d915d63"
+  },
+  "approbation": null
+}
