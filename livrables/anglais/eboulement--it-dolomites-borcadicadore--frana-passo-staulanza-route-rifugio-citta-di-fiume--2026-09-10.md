@@ -1,5 +1,5 @@
 ---
-empreinte: 7c2da6b34223
+empreinte: c70797fd938f
 title: Passo Staulanza: road and car park for the Rifugio Città di Fiume closed
 ---
 
@@ -13,7 +13,7 @@ No other road to the refuge is known. For the ways in on foot, see the alert on 
 
 ## Dates
 
-Rockfall on 10 September 2026. Road and car park closed until further notice, pending safety checks. No reopening had been published by 26 December 2026.
+Rockfall on 10 September 2026. Road and car park closed until further notice, pending safety checks. No reopening had been published by 2 January 2027.
 
 ## Sources
 

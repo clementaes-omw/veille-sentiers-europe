@@ -7,8 +7,8 @@ itin: GR®34, littoral de Camaret-sur-Mer (presqu'île de Crozon, Finistère)
 sev: HAUTE
 validite: du jeudi 31/12/2026 à 12h au samedi 02/01/2027 à 9h (arrêté municipal du 30/12/2026)
 detection: 2027-01-01
-verif: 2027-01-01
-statut: ACTIF — NOUVEAU. Page de la communauté de communes lue ; page de la mairie en 404, arrêté non lu. À clôturer le 02/01 après 9h sauf prolongation. Crozon et Roscanvel : rien trouvé.
+verif: 2027-01-02
+statut: ACTIF. 02/01 à 7h : page de la communauté de communes relue, inchangée, aucune prolongation. Échéance à 9h : à clôturer ensuite.
 ordre: 325
 ---
 

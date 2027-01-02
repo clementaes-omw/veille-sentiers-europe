@@ -7,7 +7,7 @@ itin: Via Alpina (Suisse, tronçon 1.6, vallée de Schächen, Uri)
 sev: MOYENNE
 validite: 21/12/2026 → 15/01/2027, flux officiel id 2607750
 detection: 2026-12-22
-verif: 2027-01-01
+verif: 2027-01-02
 statut: ACTIF. 31/12 : flux officiel relu (fichier du 31/12/2026), avis de la fiche toujours présents, dates inchangées.
 ordre: 295
 ---

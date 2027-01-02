@@ -7,8 +7,8 @@ itin: GR®34, côte sauvage à Batz-sur-Mer (Loire-Atlantique)
 sev: MOYENNE
 validite: du mercredi 30/12/2026 à 16h à la fin de l'épisode de vent, estimée par la commune au samedi 02/01/2027
 detection: 2026-12-31
-verif: 2027-01-01
-statut: ACTIF. 01/01 au matin : page communale relue, inchangée ; l'arrêté 26-458 joint ne vise que trois parcs, d'où MOYENNE. À relire le 02/01.
+verif: 2027-01-02
+statut: ACTIF. 02/01 au matin : page communale relue, inchangée, fin toujours estimée au 02/01 ; l'arrêté 26-458 joint ne vise que trois parcs, d'où MOYENNE. À relire le 03/01.
 ordre: 315
 ---
 

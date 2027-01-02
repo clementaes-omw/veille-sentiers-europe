@@ -8,7 +8,7 @@ sev: MOYENNE
 validite: variable selon les sites, le plus souvent jusqu'à nouvel ordre ; liste du comité FFRandonnée du Finistère lue le 01/01/2027
 detection: 2026-07-03
 verif: 2027-01-01
-statut: ACTIF — CHANGÉ. 01/01 : liste « Actualités des sentiers » (html/7958) comparée site par site à la fiche. Huit sites de la fiche n'y sont plus : ni levée ni maintien trouvés, à recouper en mairie (Plougonvelin, Moëlan, Névez, Camaret-Pen Hat, Telgruc, Pouldreuzic, St-Pabu ; Brest Ste-Anne, sans avis retrouvé). Douarnenez a sa propre fiche.
+statut: ACTIF. 01/01 : liste « Actualités des sentiers » (html/7958) comparée site par site à la fiche. Huit sites de la fiche n'y sont plus : ni levée ni maintien trouvés, à recouper en mairie (Plougonvelin, Moëlan, Névez, Camaret-Pen Hat, Telgruc, Pouldreuzic, St-Pabu ; Brest Ste-Anne, sans avis retrouvé). Douarnenez a sa propre fiche.
 ordre: 9
 ---
 
