@@ -360,7 +360,7 @@ def empreinte_texte(p: dict) -> str:
     f = RACINE / p["image"] if p.get("image") else None
     octets = hashlib.sha256(f.read_bytes()).hexdigest() if f and f.is_file() else ""
     return empreinte(p["id"], p["reseau"], p["type"], " ".join(p["cles"]), p["cree"], p["texte"], p.get("image"),
-                     octets, p.get("alt"), p.get("cible"))
+                     octets, p.get("alt"), p.get("cible"), *(["en réponse"] if p.get("en_reponse") else []))
 
 
 def attendu(p: dict, fiches: list, maint: datetime, cartes: dict = None, envois: list = ()) -> str:
@@ -425,7 +425,7 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
         e.append("identifiant déjà envoyé")
     if sum(1 for a in autres if a.get("id") == p["id"] and encore_bonne(a, maint)) > 1:
         e.append("deux fichiers portent le même identifiant")
-    cibles = {x["id"]: x for x in envois if x["etat"] in ("envoye", "a_retirer")}
+    cibles = {x["id"]: x for x in envois if x["etat"] in ("envoye", "complete", "a_retirer")}
     if p.get("cible") and p["type"] not in ("levee", "correction", "retrait"):
         e.append("seule une levée, une correction ou un retrait vise une autre publication")
     if p["type"] in ("levee", "correction", "retrait"):
@@ -438,6 +438,8 @@ def controle(p: dict, maint: datetime, cartes: dict, envois: list, mode: str = "
             e.append("la publication visée ne parle pas de cette alerte sur ce réseau")
         elif p["type"] == "correction" and set(p["cles"]) != set(cible["cles"].split(" ")):
             e.append("une correction reprend toutes les alertes de la publication visée")
+        elif p.get("en_reponse") and (p["type"], p["reseau"]) != ("correction", "bluesky"):
+            e.append("« en réponse » ne vaut que pour une correction sur Bluesky")
         elif p["type"] == "levee" and levees_signalees(cible, envois) & set(p["cles"]):
             e.append("levée déjà signalée sous cette annonce")
         if p["reseau"] == "instagram":
@@ -680,6 +682,8 @@ def main(argv=None) -> int:
             q.add_argument("type", choices=TYPES)
             q.add_argument("cles", nargs="*")
             q.add_argument("--cible", default="")
+            q.add_argument("--en-reponse", action="store_true",
+                           help="correction Bluesky publiée sous l'annonce, qui reste en ligne")
             q.add_argument("--ecartee", action="append", default=[], metavar="CLÉ",
                            help="alerte du même événement dont la source n'a pas pu être relue aujourd'hui")
         q.add_argument("--image", default="")
@@ -717,6 +721,8 @@ def main(argv=None) -> int:
             print(x, file=sys.stderr)
             return 1
         p = nouvelle(o.reseau, type_, cles, texte, maint, getattr(o, "cible", ""), o.image, o.alt)
+        if getattr(o, "en_reponse", False):
+            p["en_reponse"] = True
         if getattr(o, "ecartee", []):
             p["ecartees"] = o.ecartee
         suspens = next((x for x in envois if x["id"] == p["id"] and x["etat"] in ("en_cours", "a_verifier")), None)

@@ -7,7 +7,7 @@ dans envois.csv AVANT l'envoi, et un essai raté est d'abord recherché sur le r
     python3 admin/envoi.py            envoie ce qui peut l'être
     python3 admin/envoi.py --acces    vérifie les clés sans rien publier
 
-États dans envois.csv : en_cours, envoye, remplace, supprime, echec (le réseau a dit non, rien n'est
+États dans envois.csv : en_cours, envoye, complete (corrigée par une réponse, encore en ligne), remplace, supprime, echec (le réseau a dit non, rien n'est
 parti), a_verifier (issue inconnue : regarder la page du réseau), a_retirer (remplacée par une nouvelle,
 mais encore en ligne). controle.py montre les quatre qui demandent un geste.
 """
@@ -66,7 +66,7 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
         ligne.update(etat=etat, reference=ref or ligne["reference"], url=url or ligne["url"])
         if etat == "envoye" and cible and p["type"] != "levee":    # une annonce levée reste en ligne
             # tant que l'ancienne publication Bluesky n'est pas retirée, les deux sont en ligne
-            cible["etat"] = "supprime" if p["type"] == "retrait" else "remplace" if sur_place else "a_retirer"
+            cible["etat"] = "supprime" if p["type"] == "retrait" else "complete" if p.get("en_reponse") else "remplace" if sur_place else "a_retirer"
         persiste(envois, f"Réseaux : {p['id']} {etat}")
         if etat == "envoye" and cible and cible["etat"] == "a_retirer":
             try:
@@ -111,8 +111,9 @@ def envoie(p: dict, client, envois: list, cartes: dict, persiste=pousse, pause=P
             elif sur_place:
                 res = client.remplace(p, cible["reference"])
             else:
-                # une levée répond à l'annonce ; tout autre texte est une publication à part
-                res = client.publie({**p, "repond_a": cible["reference"]} if p["type"] == "levee" else p)
+                # une levée, ou une correction « en réponse », se place sous l'annonce
+                res = client.publie({**p, "repond_a": cible["reference"]} 
+                                     if p["type"] == "levee" or p.get("en_reponse") else p)
         except reseaux.Refus as e:
             print(f"  refusé par le réseau : {e}")
             return conclut("echec")

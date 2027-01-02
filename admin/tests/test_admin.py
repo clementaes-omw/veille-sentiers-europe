@@ -524,6 +524,27 @@ class ApresPublication(Base):
         self.assertEqual([x["etat"] for x in self.envois], ["remplace", "envoye"])
         self.assertIn("Fin d'alerte", client.en_ligne[p["id"]])
 
+    def test_correction_en_reponse(self):
+        """L'annonce reste, la correction lui répond ; une levée ultérieure répond à la correction."""
+        client, tard = Faux(), MAINT + timedelta(days=1, hours=4)
+        cles, p = self.en_ligne(fiche(), client)
+        c = self.publication("correction", cles, maint=tard, cible=p["id"], en_reponse=True)
+        self.pose(c)
+        self.assertEqual(list(self.passe(client, tard).values()), ["envoye"])
+        self.assertEqual([x["etat"] for x in self.envois], ["complete", "envoye"])
+        self.assertEqual((len(client.en_ligne), client.reponses[c["id"]]), (2, self.envois[0]["reference"]))
+        self.assertEqual(social.a_corriger(tard, self.cartes, self.envois), [])
+        self.assertNotEqual(social.empreinte_texte(c), social.empreinte_texte({**c, "en_reponse": False}))
+        self.ajoute(rouverte())
+        plus_tard = tard + timedelta(hours=2)
+        self.assertEqual([x["id"] for x in social.a_corriger(plus_tard, self.cartes, self.envois)], [c["id"]])
+        l_ = self.publication("levee", cles, maint=plus_tard, cible=c["id"])
+        self.pose(l_)
+        self.assertEqual(list(self.passe(client, plus_tard).values()), ["envoye"])
+        self.assertEqual(client.reponses[l_["id"]], self.envois[1]["reference"])
+        self.assertEqual(social.a_corriger(plus_tard, self.cartes, self.envois), [])
+        self.assertIn("ne vaut que pour", self.refus(self.publication("levee", cles, maint=plus_tard, cible=c["id"], en_reponse=True), plus_tard))
+
     def test_retrait_d_une_fiche_disparue(self):
         client = Faux()
         cles, p = self.en_ligne(fiche(), client)

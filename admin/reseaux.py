@@ -155,7 +155,9 @@ class Bluesky:
         if p.get("repond_a"):
             annonce = self._lit(p["repond_a"].rsplit("/", 1)[1])
             lien = {"uri": annonce["uri"], "cid": annonce["cid"]}
-            rec["reply"] = {"root": lien, "parent": lien}
+            # sous une réponse, la racine reste l'annonce du début du fil
+            racine = (annonce.get("value") or {}).get("reply", {}).get("root", lien)
+            rec["reply"] = {"root": racine, "parent": lien}
         rkey = self.rkey(p)
         rep = appel("POST", self.HOTE + "com.atproto.repo.createRecord", {
             "repo": self._session()["did"], "collection": self.COLLECTION, "rkey": rkey, "record": rec}, self._auth())

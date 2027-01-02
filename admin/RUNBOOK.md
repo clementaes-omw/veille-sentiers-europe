@@ -33,7 +33,7 @@
 | Annonces à corriger | `python3 admin/social.py a-corriger` |
 | Écrire un brouillon | `python3 admin/social.py brouillon bluesky annonce CLÉ [CLÉ…] [--essai]` |
 | Signaler une levée | `python3 admin/social.py brouillon bluesky levee CLÉ… --cible ID` : l'annonce reste en ligne |
-| Corriger ou retirer | `python3 admin/social.py brouillon bluesky correction CLÉ… --cible ID` (ou `retrait`) |
+| Corriger ou retirer | `python3 admin/social.py brouillon bluesky correction CLÉ… --cible ID` (ou `retrait`) ; sur Bluesky, `--en-reponse` garde l'annonce et publie dessous |
 | Récapitulatif | `python3 admin/social.py recap instagram --image F --alt T [--essai]` |
 | Tout contrôler, essais compris | `python3 admin/social.py verifier` |
 | Enregistrer la relecture | `python3 admin/social.py relecture F PASS --source URL --motif T` |
