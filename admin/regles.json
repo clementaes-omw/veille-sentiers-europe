@@ -2,12 +2,12 @@
   {
     "id": "haut-jura",
     "jeudi": "2027-01-07",
-    "titre": "Haut-Jura : votre tente a une saison",
-    "lignes": ["Oui, de 19 h à 9 h, près des sentiers balisés", "Non du 15 décembre au 30 juin", "dans les forêts d’altitude protégées"],
-    "galet": "Selon|la date",
+    "titre": "Haut-Jura : pas de bivouac dans cinq forêts",
+    "lignes": ["Massacre, Risoux et Haute-Joux", "Ban-Arobiers et Combe Noire", "Règle générale du parc : autorisé de 19 h à 9 h", "tout près des sentiers balisés"],
+    "galet": "Jusqu’au|30 juin",
     "source": "Parc naturel régional du Haut-Jura",
-    "court": "Haut-Jura : votre tente a une saison. Bivouac autorisé de 19 h à 9 h tout près des sentiers balisés, mais interdit du 15 décembre au 30 juin dans cinq forêts d’altitude, dont le Massacre et le Risoux. Règle lue le {date} sur le site du parc.\nLes autres parcs : {lien}",
-    "long": "Haut-Jura : votre tente a une saison.\n\nLe parc autorise le bivouac, de 19 h à 9 h, tout près des sentiers balisés, des villages ou des refuges. Mais du 15 décembre au 30 juin, il est interdit dans cinq forêts d’altitude : le Massacre, le Bois de Ban-Arobiers, le Risoux, la Haute-Joux et la Combe Noire.\n\nLa Réserve naturelle de la Haute Chaîne du Jura a sa propre règle : la nuit s’y passe sans tente.\n\nAvant de partir, regardez dans quelle forêt tombe votre nuit.\n\nRègle lue le {date} sur le site du Parc naturel régional du Haut-Jura. Les autres parcs : {lien}",
+    "court": "Haut-Jura : pas de bivouac dans cinq forêts du 15 décembre au 30 juin, dont le Massacre et le Risoux. La règle générale du parc : oui, de 19 h à 9 h, tout près des sentiers balisés. Règle lue le {date} sur le site du parc.\nLes autres parcs : {lien}",
+    "long": "Haut-Jura : pas de bivouac dans cinq forêts jusqu’au 30 juin.\n\nDu 15 décembre au 30 juin, le bivouac est interdit dans cinq forêts d’altitude : le Massacre, le Bois de Ban-Arobiers, le Risoux, la Haute-Joux et la Combe Noire.\n\nLa règle générale du parc : le bivouac est autorisé de 19 h à 9 h, tout près des sentiers balisés, des villages ou des refuges.\n\nLa Réserve naturelle de la Haute Chaîne du Jura a sa propre règle : la nuit s’y passe sans tente.\n\nAvant de partir, regardez dans quelle forêt tombe votre nuit.\n\nRègle lue le {date} sur le site du Parc naturel régional du Haut-Jura. Les autres parcs : {lien}",
     "preuves": {
       "https://www.parc-haut-jura.fr/tourisme/le-bivouac/": [
         "le bivouac se pratique entre 19h et 9h du matin",
