@@ -1,5 +1,34 @@
 # Verdict qualité du registre, 2027-01-02
 
+## Passage du soir, 2 janvier, après 17h20
+
+Vérificateur distinct de l'auteur des fiches. Périmètre : 7 fiches modifiées le soir, section « Levées ou expirées » du digest, dernière ligne du log, lignes ajoutées à `admin/reouvertures.csv`. Constat bloquant restant dans ce périmètre : aucun.
+
+| Fiche | Verdict |
+| --- | --- |
+| Plévenon | PASS après correction : lieux, heure de début et camping remis dans la chronologie. Page de la commune relue, fin à 8h |
+| Camaret-sur-Mer | PASS après correction : voie verte et début de l'interdiction remis dans la chronologie. Mairie et communauté de communes relues, fin à 9h |
+| Concarneau | PASS après correction : le texte de l'arrêté n'a pas pu être consulté, c'est redit au lecteur. Page et actualités de la ville lues, aucune réouverture des sentiers |
+| Morbihan | PASS, page de la préfecture relue, fins à 15h (littoral) et 10h (forêts) |
+| Yvelines | PASS après correction : forêts traversées par le GR®1 et le GR®22 et portée de l'arrêté remises dans la chronologie. Fin à 12h confirmée ; Dampierre connu par Infos Yvelines seul |
+| Seine-et-Marne | PASS après correction : « à minuit » remplacé par « dimanche 3 janvier à 0h », fermeture des espaces naturels sensibles jusqu'au 3 janvier inclus ajoutée. Arrêté n°2027/CAB/SIDPC/002 lu en entier |
+| Fontainebleau | PASS après correction de la même heure. Page de l'ONF relue : zones brûlées et zone tampon toujours interdites |
+
+Aucune fiche n'est close en « rouvert ». Journal des réouvertures : 17 des 24 alertes concernées recoupées à la source, sans contradiction. Trois pages seulement survolées : Écrins, Val Grande, érosion du GR®34 dans le Finistère. Quatre non recoupées : La Réunion, Drôme, Ariège, Guadalajara.
+
+Non lu ce soir : arrêté municipal de Dampierre-en-Yvelines ; article d'Ouest-France du 01/01 sur le pays de Concarneau (refus 403), dont un extrait de recherche dit le chemin du Douric rouvert, sans parler des sentiers ; page du Département de Seine-et-Marne.
+
+À traiter le 03/01 :
+
+1. **Seine-et-Marne** `fermeture|FR-IDF-CVL-Seine-et-Marne|toutes-forets-tempete-Eric|2026-12-31` : clôturer en `rouvert`, sans y inclure les espaces naturels sensibles du Département, fermés ce jour-là. Retirer la mention de la tempête dans la fiche Fontainebleau.
+2. **Digest du 02/01, « Contexte et vérifications »**, hors de mon périmètre : la ligne sur la tempête donne encore les forêts de Seine-et-Marne interdites jusqu'au 4 janvier et les échéances du matin comme à venir.
+3. **Concarneau** : chercher la réouverture. La source officielle est lue : trancher la sévérité si l'interdiction tient encore.
+4. **Tatras polonaises** : tous les sentiers du TPN fermés le 02/01, réouverture prévue le 03/01 et à confirmer par le parc. Communiqué relu.
+
+Les points 1, 2 et 4 (Seine-et-Marne) de la liste du matin sont remplacés par ceux-ci. Le reste du verdict du matin est inchangé.
+
+## Passage du matin
+
 Vérificateur : agents/verificateur-alertes.md. Je suis un agent distinct de l'agent de veille, et aucune des fiches contrôlées n'est de ma main. Contrôle fait entre 7h15 et 7h20, heure de Paris.
 
 Périmètre : 60 fiches et le digest. Contrôle approfondi sur 9 fiches (Manche, Orne, Morbihan, Aude, Brest, Binic-Étables, Concarneau, Amroth, Hérault), sources rouvertes pour les autres alertes rouges, contrôle léger sur le reste. Constat bloquant restant : aucun.
